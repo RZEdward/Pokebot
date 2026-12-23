@@ -78,6 +78,7 @@ def test_compiled_hitmonlee_v2_mjcf_and_urdf_verified():
 def test_accounting_and_blueprints_artifacts_exist():
     acct = generate_accounting_pack(HITMONLEE_DIR)
     assert acct["manufactured_cad_summary"]["step_cnc_ready_count"] >= 40
+    assert "RobStride Direct" in acct["bom_summary"]["vendor_breakdown"]
     assert (HITMONLEE_DIR / "reports" / "order_bom.csv").exists()
     assert (HITMONLEE_DIR / "reports" / "order_manifest.json").exists()
     for sheet in (
@@ -86,3 +87,62 @@ def test_accounting_and_blueprints_artifacts_exist():
         "sheet3_engineering_closeups.png",
     ):
         assert (HITMONLEE_DIR / "renders" / sheet).exists(), f"Missing visual sheet: {sheet}"
+
+
+def test_zero_floating_connectivity_gate_passes_and_catches_detached_limb(tmp_path):
+    from pokebot_factory.connectivity import check_zero_floating_connectivity
+
+    mjcf = HITMONLEE_DIR / "build" / "hitmonlee_v2_metallic.xml"
+    mesh_dir = HITMONLEE_DIR / "build" / "meshes"
+    pose = {"_root_z": 0.655, "left_shoulder_roll": 16.0, "right_shoulder_roll": -16.0, "left_elbow": -10.0, "right_elbow": -10.0}
+
+    ok_res = check_zero_floating_connectivity(mjcf, mesh_dir, standing_pose_deg=pose, max_gap_mm=4.0)
+    assert ok_res["passed"] is True, f"Unexpected detached links: {ok_res['failures']}"
+    assert ok_res["checked_pairs"] >= 30
+
+    # Negative regression test: deliberately float left shoulder 90 mm outward -> gate MUST HARD FAIL!
+    xml_txt = mjcf.read_text(encoding="utf-8")
+    broken_xml = xml_txt.replace('name="left_shoulder_pitch_link" pos="0.010 0.2520', 'name="left_shoulder_pitch_link" pos="0.010 0.3420')
+    assert broken_xml != xml_txt, "Failed to inject synthetic floating shoulder"
+    broken_mjcf = HITMONLEE_DIR / "build" / "_tmp_floating_test.xml"
+    try:
+        broken_mjcf.write_text(broken_xml, encoding="utf-8")
+        fail_res = check_zero_floating_connectivity(broken_mjcf, mesh_dir, standing_pose_deg=pose, max_gap_mm=4.0)
+        assert fail_res["passed"] is False, "Connectivity gate missed deliberately floating shoulder!"
+        failed_children = {f["child"] for f in fail_res["failures"]}
+        assert "left_shoulder_pitch_link" in failed_children
+    finally:
+        if broken_mjcf.exists():
+            broken_mjcf.unlink()
+
+
+def test_supplier_import_verification_passed():
+    imp_p = HITMONLEE_DIR / "reports" / "supplier_import_verification.json"
+    assert imp_p.exists(), "Missing supplier_import_verification.json"
+    imp = json.loads(imp_p.read_text(encoding="utf-8"))
+    assert imp["passed"] is True
+    assert imp["step_summary"]["valid"] == imp["step_summary"]["total"] >= 40
+    assert imp["mesh_summary"]["exported_3mf_mm_count"] >= 35
+    assert imp["freecad_assembly"]["passed"] is True
+    assert (HITMONLEE_DIR / "build" / "hitmonlee_v2_cnc_library.FCStd").exists()
+
+
+def test_hitmonlee_v2_twin_config_loads_in_balance_and_locomotion_envs():
+    import numpy as np
+    from robot_twin.env import HumanoidBalanceEnv
+    from robot_twin.locomotion_env import CommandedLocomotionEnv
+
+    cfg_p = HITMONLEE_DIR / "build" / "hitmonlee_v2_twin_config.json"
+    assert cfg_p.exists(), "Missing hitmonlee_v2_twin_config.json"
+
+    env = HumanoidBalanceEnv(config_path=cfg_p, randomize=False)
+    obs, info = env.reset(seed=0)
+    assert obs.shape[0] > 100
+    assert info["upright"] > 0.99
+    _, _, term, _, _ = env.step(np.zeros(env.action_space.shape, dtype=np.float32))
+    assert not term
+
+    loco = CommandedLocomotionEnv(config_path=cfg_p, randomize=False)
+    lobs, linfo = loco.reset(seed=0)
+    assert lobs.shape[0] == obs.shape[0] + 5
+    assert len(loco.joint_roles) >= 18

@@ -3,62 +3,64 @@
   "height_m": 1.35,
   "cad_and_sculpt": {
     "sculpt": {
-      "front_x_at_eyes_m": 0.1949,
-      "rear_x_louvers_m": -0.2202,
-      "rear_x_lift_m": -0.2389,
-      "torso_faces": 122562,
-      "pelvis_faces": 19308,
-      "pauldron_faces": 9770,
-      "foot_faces": 17605,
+      "source_glb": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\sculpt\\hunyuan2mv_locked_4view_cleaned.glb",
+      "eye_socket_center_local": [
+        0.2049,
+        0.0956,
+        0.3768
+      ],
+      "visor_faces": 2754,
+      "torso_faces": 173066,
+      "pelvis_faces": 35836,
+      "pauldron_faces": 12113,
+      "foot_faces": 30444,
       "torso_bounds_local": [
         [
-          -0.2463,
-          -0.2142,
-          0.0078
+          -0.2312,
+          -0.222,
+          0.033
         ],
         [
-          0.1978,
-          0.2142,
-          0.58
+          0.2313,
+          0.222,
+          0.575
         ]
       ],
       "pelvis_bounds_local": [
         [
-          -0.184,
-          -0.1071,
-          -0.0934
+          -0.1399,
+          -0.118,
+          -0.07
         ],
         [
-          0.1172,
-          0.1071,
-          0.0697
+          0.1636,
+          0.118,
+          0.087
         ]
       ],
       "foot_bounds_local": [
         [
-          -0.1065,
-          -0.1175,
+          -0.1044,
+          -0.111,
           -0.095
         ],
         [
-          0.1807,
-          0.0832,
-          0.0101
+          0.2483,
+          0.0863,
+          0.0132
         ]
       ]
     },
-    "n_step_parts": 43,
+    "n_step_parts": 40,
     "step_parts": [
       "ankle_clevis.step",
       "ankle_collar_cranks.step",
       "ankle_rod_long.step",
       "ankle_rod_short.step",
       "battery_pack_13s4p.step",
-      "d435i_optical_window.step",
       "elbow_cuff_bronze.step",
       "electronics_stack.step",
-      "eyes_camera_pupils.step",
-      "eyes_glowing_white.step",
+      "eye_led_diffuser_plate.step",
       "finger_dist_bronze.step",
       "finger_dist_joint.step",
       "finger_prox_bronze.step",
@@ -68,10 +70,10 @@
       "gantry_lifting_eye.step",
       "hand_palm_bronze.step",
       "hand_palm_frame.step",
+      "hip_shroud_gunmetal.step",
       "knee_guard_bronze.step",
       "pelvis_bridge_7075.step",
       "realsense_d435i.step",
-      "rear_cooling_louvers.step",
       "rs00_drum_y.step",
       "rs00_drum_z.step",
       "rs02_drum_y.step",
@@ -79,8 +81,8 @@
       "rs04_drum_y.step",
       "shank_bellows.step",
       "shank_spine_7075.step",
-      "shoulder_pauldron_left.step",
-      "shoulder_pauldron_right.step",
+      "shoulder_collar_left.step",
+      "shoulder_collar_right.step",
       "thigh_bellows.step",
       "thigh_spine_7075.step",
       "thumb_dist_bronze.step",
@@ -90,7 +92,6 @@
       "torso_spine_7075.step",
       "upper_arm_bellows.step",
       "upper_arm_spine_7075.step",
-      "visor_gloss_black.step",
       "waist_bellows.step"
     ]
   },
@@ -100,7 +101,7 @@
     "n_bodies": 35,
     "n_joints": 35,
     "n_actuators": 34,
-    "n_geoms": 117,
+    "n_geoms": 115,
     "pose_audit": [
       {
         "pose": "standing",
@@ -135,8 +136,233 @@
     ],
     "all_poses_clean": true,
     "dynamic_settle_stable": true,
-    "dynamic_settle_min_root_z_m": 0.675,
+    "dynamic_settle_min_root_z_m": 0.655,
     "training_authority": false,
-    "urdf_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\build\\hitmonlee_v2_metallic.urdf"
+    "urdf_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\build\\hitmonlee_v2_metallic.urdf",
+    "connectivity_gate": {
+      "passed": true,
+      "checked_pairs": 31,
+      "failed_pairs_count": 0,
+      "failures": [],
+      "pairs": [
+        {
+          "parent": "pelvis",
+          "child": "torso",
+          "min_surface_dist_mm": 2.01,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "torso",
+          "child": "left_shoulder_pitch_link",
+          "min_surface_dist_mm": 1.41,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_shoulder_pitch_link",
+          "child": "left_upper_arm",
+          "min_surface_dist_mm": 0.68,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_upper_arm",
+          "child": "left_forearm",
+          "min_surface_dist_mm": 0.21,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_forearm",
+          "child": "left_hand",
+          "min_surface_dist_mm": 0.19,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_hand",
+          "child": "left_thumb_prox",
+          "min_surface_dist_mm": 0.32,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_thumb_prox",
+          "child": "left_thumb_dist",
+          "min_surface_dist_mm": 0.14,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_hand",
+          "child": "left_index_prox",
+          "min_surface_dist_mm": 0.24,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_index_prox",
+          "child": "left_index_dist",
+          "min_surface_dist_mm": 0.06,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_hand",
+          "child": "left_outer_prox",
+          "min_surface_dist_mm": 0.17,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_outer_prox",
+          "child": "left_outer_dist",
+          "min_surface_dist_mm": 0.06,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "torso",
+          "child": "right_shoulder_pitch_link",
+          "min_surface_dist_mm": 1.58,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_shoulder_pitch_link",
+          "child": "right_upper_arm",
+          "min_surface_dist_mm": 0.25,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_upper_arm",
+          "child": "right_forearm",
+          "min_surface_dist_mm": 0.3,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_forearm",
+          "child": "right_hand",
+          "min_surface_dist_mm": 0.62,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_hand",
+          "child": "right_thumb_prox",
+          "min_surface_dist_mm": 0.04,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_thumb_prox",
+          "child": "right_thumb_dist",
+          "min_surface_dist_mm": 0.14,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_hand",
+          "child": "right_index_prox",
+          "min_surface_dist_mm": 0.36,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_index_prox",
+          "child": "right_index_dist",
+          "min_surface_dist_mm": 0.06,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_hand",
+          "child": "right_outer_prox",
+          "min_surface_dist_mm": 0.19,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_outer_prox",
+          "child": "right_outer_dist",
+          "min_surface_dist_mm": 0.06,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "pelvis",
+          "child": "left_hip_yaw_link",
+          "min_surface_dist_mm": 0.74,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_hip_yaw_link",
+          "child": "left_hip_roll_link",
+          "min_surface_dist_mm": 0.87,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_hip_roll_link",
+          "child": "left_thigh",
+          "min_surface_dist_mm": 0.46,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_thigh",
+          "child": "left_shank",
+          "min_surface_dist_mm": 0.26,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "left_shank",
+          "child": "left_foot",
+          "min_surface_dist_mm": 0.52,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "pelvis",
+          "child": "right_hip_yaw_link",
+          "min_surface_dist_mm": 0.88,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_hip_yaw_link",
+          "child": "right_hip_roll_link",
+          "min_surface_dist_mm": 0.29,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_hip_roll_link",
+          "child": "right_thigh",
+          "min_surface_dist_mm": 0.36,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_thigh",
+          "child": "right_shank",
+          "min_surface_dist_mm": 0.45,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        },
+        {
+          "parent": "right_shank",
+          "child": "right_foot",
+          "min_surface_dist_mm": 0.35,
+          "max_allowed_mm": 4.0,
+          "connected": true
+        }
+      ]
+    }
   }
 }

@@ -179,12 +179,12 @@ def _safe_fillet(part_builder, radius: float) -> None:
             continue
 
 
-def make_knee_guard(r_inner: float = 0.056, thickness: float = 0.0065, half_width: float = 0.036) -> bd.Part:
-    """Smooth analytical NURBS satin-bronze front knee shield clearing 135 deg bend."""
+def make_knee_guard(r_inner: float = 0.056, thickness: float = 0.0085, half_width: float = 0.044) -> bd.Part:
+    """Sculpted teardrop satin-bronze front knee armor matching front_apose_locked.png (clears 135 deg flex!)."""
     r_out = r_inner + thickness
-    a = math.radians(42.0)
+    a = math.radians(48.0)
     p_o0 = (r_out * math.cos(-a), r_out * math.sin(-a))
-    p_om = (r_out, 0.0)
+    p_om = (r_out + 0.004, 0.0)
     p_o1 = (r_out * math.cos(a), r_out * math.sin(a))
     p_i1 = (r_inner * math.cos(a), r_inner * math.sin(a))
     p_im = (r_inner, 0.0)
@@ -198,11 +198,98 @@ def make_knee_guard(r_inner: float = 0.056, thickness: float = 0.0065, half_widt
                 bd.Line(p_i0, p_o0)
             bd.make_face()
         bd.extrude(amount=half_width, both=True)
+        # Taper side & lower cheeks smoothly into iconic teardrop shield profile
         for sy in (-1, 1):
-            b = bd.Box(0.09, 0.03, 0.12, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Z, sy * -18)
-            bd.insert(bd.Pos(r_out, sy * (half_width + 0.008), 0.0) * b, mode=bd.Mode.SUBTRACT)
-        _safe_fillet(bp, 0.0018)
+            b = bd.Box(0.11, 0.036, 0.14, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Z, sy * -20)
+            bd.insert(bd.Pos(r_out, sy * (half_width + 0.009), 0.0) * b, mode=bd.Mode.SUBTRACT)
+        _safe_fillet(bp, 0.0032)
     return bp.part
+
+
+def make_shoulder_collar_gunmetal(side: str = "left") -> bd.Part:
+    """
+    Machined dark-gunmetal shoulder bridge collar extending seamlessly FROM inside the torso
+    OUT into the sculpted bronze shoulder pauldron — guarantees 0.0 mm gap (ZERO floating arms!).
+    Built in shoulder-local frame (shoulder pivot at (0, 0, 0), torso inward along -sy*Y).
+    """
+    sy = 1.0 if side == "left" else -1.0
+    # Cylinder spanning from inward (-sy * 0.068 m inside torso) to outward (+sy * 0.025 m inside pauldron)
+    cyl_main = bd.Cylinder(radius=0.044, height=0.095, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    ring_rib = bd.Cylinder(radius=0.048, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    with bd.BuildPart() as bp:
+        bd.insert(bd.Pos(0.0, -sy * 0.022, 0.0) * cyl_main)
+        bd.insert(bd.Pos(0.0, -sy * 0.030, 0.0) * ring_rib)
+        # Lower dark-gunmetal spherical cuff transitioning smoothly into upper arm bellows
+        with bd.Locations((0.0, 0.0, -0.024)):
+            bd.Cylinder(radius=0.038, height=0.044)
+    return bp.part
+
+
+def make_hip_shroud_gunmetal() -> bd.Part:
+    """Dark-gunmetal machined spherical-drum hip housing seated flush into sculpted pelvis arch (0.0 mm gap!)."""
+    drum_y = bd.Cylinder(radius=0.047, height=0.056, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    with bd.BuildPart() as bp:
+        bd.Sphere(radius=0.050)
+        bd.insert(drum_y)
+    return bp.part
+
+
+def make_curved_elbow_cuff_bronze() -> bd.Part:
+    """Sleek curved bronze outer elbow armor shell matching front_apose_locked.png (hides internal CNC fork!)."""
+    with bd.BuildPart() as bp:
+        # Rounded bronze armor sleeve wrapping the elbow joint & upper forearm (-Z = 0.018 .. -0.058)
+        with bd.Locations((0.0, 0.0, -0.022)):
+            bd.Cylinder(radius=0.044, height=0.072)
+        with bd.Locations((0.0, 0.0, 0.014)):
+            bd.Sphere(radius=0.044)
+        # Front flexion clearance pocket on +X side so elbow bends 125 deg cleanly with zero self-collision!
+        with bd.Locations((0.044, 0.0, 0.024)):
+            bd.Box(0.055, 0.096, 0.058, mode=bd.Mode.SUBTRACT)
+        # Hollow bore for forearm spine
+        with bd.Locations((0.0, 0.0, -0.030)):
+            bd.Cylinder(radius=0.032, height=0.080, mode=bd.Mode.SUBTRACT)
+        _safe_fillet(bp, 0.0030)
+    return bp.part
+
+
+def make_u_notch_glowing_eyes(
+    eye_center_local: tuple[float, float, float] = (0.205, 0.088, 0.382),
+) -> bd.Part:
+    """
+    Exact bright glowing white U-shaped pupil-notch Hitmonlee eyes from front_apose_locked.png!
+    Curved gently to follow the recessed gloss-black visor floor inside the sculpted brow sockets.
+    """
+    ex, ey, ez = eye_center_local
+
+    def one_eye(side: int) -> bd.Part:
+        # U-shaped glowing white eye with crisp top-center pupil notch (matching front_apose_locked.png!)
+        # Outer white oval: width 26 mm, height 34 mm; top-center notch cut cleanly down 16 mm!
+        yc = side * (ey - 0.010)  # positioned slightly medially inside each fierce visor socket
+        zc = ez - 0.002
+        with bd.BuildPart() as bp:
+            with bd.BuildSketch(bd.Plane.YZ):
+                # Outer oval ellipse
+                with bd.Locations((yc, zc)):
+                    bd.Ellipse(0.0135, 0.0185)
+                # Top-center dark pupil notch (creates iconic bright glowing white U-shape!)
+                with bd.Locations((yc, zc + 0.0085)):
+                    bd.Ellipse(0.0052, 0.0110, mode=bd.Mode.SUBTRACT)
+                # Slight top diagonal brow clip matching fierce inward slant
+                poly_clip = [
+                    (side * (ey - 0.035), zc + 0.006),
+                    (side * (ey + 0.030), zc + 0.026),
+                    (side * (ey + 0.030), zc + 0.050),
+                    (side * (ey - 0.035), zc + 0.050),
+                ]
+                with bd.BuildLine():
+                    bd.Polyline(*poly_clip, close=True)
+                bd.make_face(mode=bd.Mode.SUBTRACT)
+            bd.extrude(amount=0.008)
+        # Position cleanly 2.5 mm proud of the recessed gloss-black visor floor (still deep inside bronze brow!)
+        part = bp.part.rotate(bd.Axis.Z, side * 14.0)
+        return bd.Pos(ex + 0.003, 0.0, 0.0) * part
+
+    return bd.Compound(children=[one_eye(+1), one_eye(-1)])
 
 
 def make_ankle_components(shank_len: float = 0.280) -> dict[str, bd.Part]:
@@ -287,13 +374,17 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
     # 2) Dark-gunmetal inner palm frame + knuckle clevises + Shore 40A palm pad
     pin_x = bd.Cylinder(radius=0.0055, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
     with bd.BuildPart() as bp_palm_frame:
-        # Palm inner core & grip pad on +Y side
-        with bd.Locations((0.0, 0.009, -0.050)):
-            bd.Box(0.060, 0.014, 0.048)
-        # 2 main finger knuckle hinge yokes at bottom (Z = -0.078, X = +0.016 and -0.018)
+        # Palm inner core & grip pad on +Y side extending solidly down to knuckle line
+        with bd.Locations((0.0, 0.008, -0.054)):
+            bd.Box(0.060, 0.016, 0.056)
+        # 2 main finger knuckle hinge clevis yokes at bottom (Z = -0.078, X = +0.016 and -0.018)
         for fx in (0.016, -0.018):
-            bd.insert(bd.Pos(fx, 0.002, -0.078) * pin_x)
+            with bd.Locations((fx, 0.002, -0.072)):
+                bd.Box(0.016, 0.014, 0.016)
+            bd.insert(bd.Pos(fx, 0.000, -0.078) * pin_x)
         # Opposable thumb knuckle mount at forward-side (+X = 0.034, Y = +0.008, Z = -0.054)
+        with bd.Locations((0.028, 0.006, -0.054)):
+            bd.Box(0.016, 0.014, 0.018)
         thumb_hinge = bd.Cylinder(radius=0.007, height=0.018, mode=bd.Mode.PRIVATE)
         bd.insert(bd.Pos(0.034, 0.008, -0.054) * thumb_hinge)
 

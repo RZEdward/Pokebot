@@ -109,7 +109,13 @@ def generate_accounting_pack(embodiment_dir: str | Path) -> dict[str, Any]:
         line_cost = qty * unit_cost_usd
         total_mass_kg += line_mass
         total_cost_usd += line_cost
-        vendor = str(item.get("supplier") or item.get("vendor") or "TBD")
+        suppliers_list = item.get("suppliers") or []
+        vendor = str(
+            item.get("supplier")
+            or (suppliers_list[0] if isinstance(suppliers_list, list) and suppliers_list else None)
+            or item.get("vendor")
+            or "TBD"
+        )
         vrec = by_vendor.setdefault(vendor, {"line_count": 0, "total_cost_usd": 0.0, "total_mass_kg": 0.0})
         vrec["line_count"] += 1
         vrec["total_cost_usd"] = round(vrec["total_cost_usd"] + line_cost, 2)

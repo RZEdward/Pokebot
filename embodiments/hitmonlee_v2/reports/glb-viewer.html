@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Hitmonlee V2 Metallic — Trackpad-Friendly 3D Model Viewer</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#0d1117; color:#e6edf3; }
+  header { padding:16px 24px; border-bottom:1px solid #30363d; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  header h1 { margin:0; font-size:18px; color:#d89c6a; }
+  .controls { display:flex; gap:10px; align-items:center; font-size:13px; color:#8b949e; }
+  input[type=file] { color:#e6edf3; background:#161b22; border:1px solid #30363d; padding:6px 10px; border-radius:6px; cursor:pointer; }
+  model-viewer { width:100vw; height:calc(100vh - 68px); background:radial-gradient(circle at 50% 40%, #242b36 0%, #0d1117 85%); }
+  .hint { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:rgba(13,17,23,0.85); border:1px solid #30363d; padding:8px 16px; border-radius:999px; font-size:12.5px; color:#c9d1d9; pointer-events:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Hitmonlee V2 Metallic — Interactive 3D Sculpt Viewer (No Mouse Needed)</h1>
+  <div class="controls">
+    <span>Load any <code>.glb</code>:</span>
+    <input id="picker" type="file" accept=".glb,.gltf"/>
+  </div>
+</header>
+<model-viewer id="mv" src="../sculpt/hunyuan2mv_locked_4view_cleaned.glb" camera-controls touch-action="pan-y" auto-rotate shadow-intensity="1" exposure="1.05" environment-image="neutral" alt="Hitmonlee V2 Metallic 3D Model"></model-viewer>
+<div class="hint">Trackpad: 1-finger click-drag to orbit &nbsp;|&nbsp; 2-finger scroll/pinch to zoom &nbsp;|&nbsp; Shift + drag to pan &nbsp;|&nbsp; Or pick a local .glb file above</div>
+<script>
+  const mv = document.getElementById("mv");
+  document.getElementById("picker").addEventListener("change", (e) => {
+    const f = e.target.files[0];
+    if (f) { mv.src = URL.createObjectURL(f); }
+  });
+</script>
+</body>
+</html>

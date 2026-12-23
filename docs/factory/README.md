@@ -1,5 +1,7 @@
 # Pokebot Production Factory — Reproducible 151-Robot Engineering Pipeline
 
+> **Start here for the visual step-by-step guide (Stage 0 → Stage 7 with real Hitmonlee V2 images):** [physical-build-pipeline.html](physical-build-pipeline.html) | [physical-build-pipeline.md](physical-build-pipeline.md)
+
 **Purpose:** One standardized, reproducible software & hardware research factory for taking *any* robot embodiment (`embodiments/<robot_id>/`, designed to scale cleanly across the original 151 Pokémon robots) from concept to orderable CNC/3D-print parts, MuJoCo & Isaac Sim digital twins, sim-to-real RL policies, and complete cost/mass/risk accountancy.
 
 ---

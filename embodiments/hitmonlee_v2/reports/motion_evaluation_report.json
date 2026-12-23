@@ -1,0 +1,105 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "authorized": true,
+  "authorization_note": "Authorized by Ross 2026-12-23T18:15Z after passing Cycles visual QA, 31/31 zero-floating gate, and 40/40 STEP+3MF+FreeCAD supplier import verification.",
+  "all_passed": false,
+  "tasks": [
+    {
+      "name": "1. Quiet Standing & Push Recovery (PPO)",
+      "passed": true,
+      "train_seconds": 0.0,
+      "max_recovered_impulse_ns": 20.8,
+      "failure_threshold_ns": 25.6,
+      "sweep": [
+        {
+          "force_n": 0.0,
+          "impulse_ns": 0.0,
+          "survived_s": 15.0,
+          "survived_full": true,
+          "max_tilt_deg": 0.6,
+          "peak_torque_pct": 12.2,
+          "max_temp_c": 25.0
+        },
+        {
+          "force_n": 40.0,
+          "impulse_ns": 6.4,
+          "survived_s": 15.0,
+          "survived_full": true,
+          "max_tilt_deg": 2.7,
+          "peak_torque_pct": 17.8,
+          "max_temp_c": 25.0
+        },
+        {
+          "force_n": 70.0,
+          "impulse_ns": 11.2,
+          "survived_s": 15.0,
+          "survived_full": true,
+          "max_tilt_deg": 5.0,
+          "peak_torque_pct": 25.3,
+          "max_temp_c": 25.0
+        },
+        {
+          "force_n": 100.0,
+          "impulse_ns": 16.0,
+          "survived_s": 15.0,
+          "survived_full": true,
+          "max_tilt_deg": 9.5,
+          "peak_torque_pct": 31.9,
+          "max_temp_c": 25.0
+        },
+        {
+          "force_n": 130.0,
+          "impulse_ns": 20.8,
+          "survived_s": 15.0,
+          "survived_full": true,
+          "max_tilt_deg": 14.8,
+          "peak_torque_pct": 43.1,
+          "max_temp_c": 25.0
+        },
+        {
+          "force_n": 160.0,
+          "impulse_ns": 25.6,
+          "survived_s": 2.64,
+          "survived_full": false,
+          "max_tilt_deg": 49.6,
+          "peak_torque_pct": 40.7,
+          "max_temp_c": 25.0
+        }
+      ],
+      "video_rel": "reports/videos/01_standing_push_recovery.mp4",
+      "summary": "15s quiet stand + recovered up to 20.8 N*s horizontal torso push (CAN 2ms delay). Honest limit: Tips over without stepping at >= 25.6 N*s."
+    },
+    {
+      "name": "2. Simple Forward Walking Locomotion (PPO)",
+      "passed": false,
+      "train_seconds": 207.6,
+      "survived_s": 12.0,
+      "forward_distance_m": 0.89,
+      "mean_vx_m_s": 0.065,
+      "command_vx_m_s": 0.35,
+      "left_foot_strikes": 19,
+      "lateral_drift_m": 0.03,
+      "peak_torque_pct": 85.6,
+      "max_temp_c": 29.2,
+      "high_speed_stress_075_m_s": {
+        "survived_s": 2.22,
+        "distance_m": -0.31,
+        "fell": true
+      },
+      "video_rel": "reports/videos/02_simple_walking_motion.mp4",
+      "summary": "Walked +0.89 m over 12.0s (mean 0.07 m/s vs 0.35 cmd, 19 left strides, drift +0.03 m, peak torque 86%). Untrained 0.75 m/s stress: -0.31 m / 2.2s (fell)."
+    },
+    {
+      "name": "3. Active 3-Finger Fist Clench & Martial-Arts Squat",
+      "passed": true,
+      "min_height_m": 0.561,
+      "max_knee_flex_deg": 67.1,
+      "max_finger_curl_deg": 92.3,
+      "min_upright": 0.9973,
+      "self_collision_hits": 0,
+      "max_temp_c": 25.0,
+      "video_rel": "reports/videos/03_martial_fist_and_crouch.mp4",
+      "summary": "Dynamic squat down to 0.561 m (67.1 deg knee), active XC330 3-finger fist clench to 92.3 deg + strike + return to stand; min upright 0.9973, 0 self-collisions."
+    }
+  ]
+}

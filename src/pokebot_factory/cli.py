@@ -14,6 +14,7 @@ from .accounting import generate_accounting_pack
 from .blueprints import generate_blueprints
 from .dashboard import generate_visual_review_html
 from .hitmonlee_builder import build_hitmonlee_v2
+from .import_verify import verify_supplier_imports
 from robot_twin.isaac_export import prepare_isaac_export_bundle
 
 
@@ -75,6 +76,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "build":
         summary = build_hitmonlee_v2(emb_dir)
+        imp = verify_supplier_imports(emb_dir, export_3mf=True, build_fcstd=True)
+        print(f"  Supplier import gate: passed={imp['passed']} | STEP={imp['step_summary']['valid']}/{imp['step_summary']['total']} | 3MF={imp['mesh_summary']['exported_3mf_mm_count']} | FreeCAD={imp['freecad_assembly'].get('passed')}")
         acct = generate_accounting_pack(emb_dir)
         print(f"  Accounting pack: {acct['bom_summary']['line_items']} BOM lines | ${acct['bom_summary']['base_cost_usd']:,.0f} base | {acct['manufactured_cad_summary']['step_cnc_ready_count']} STEP parts")
         bp = generate_blueprints(emb_dir)
