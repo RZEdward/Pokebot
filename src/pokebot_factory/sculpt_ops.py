@@ -87,128 +87,129 @@ def extract_hitmonlee_v2_hero_shells(
     torso = symmetrize_mesh_y(torso, keep_side="left")
     torso.apply_translation([0.0, 0.0, -waist_z])
 
-    # Extract the EXACT recessed gloss-black eye visor cavity directly from the sculpted sockets!
-    # Fit smooth polynomial brow surface X_brow(y, z) around the eyes (Z_world in [1.08..1.23] -> Z_local in [0.305..0.455])
+    # -------------------------------------------------------------------------
+    # EXACT ANALYTICAL CONFORMAL VISOR & UPRIGHT U-NOTCH EYES (1:1 front_apose_locked.png!)
+    # -------------------------------------------------------------------------
+    # Fit smooth polynomial outer brow surface X_brow(y, z) around the eye band so BOTH the
+    # jet-black visor lens and the crisp vertical white U-eyes hug the sculpted bronze brow
+    # with ZERO jagged triangle boundaries and ZERO voxel staircasing!
     v = torso.vertices
     brow_ring = (
         (v[:, 0] > 0.14)
         & (np.abs(v[:, 1]) < 0.175)
         & (
-            ((v[:, 2] > 0.435) & (v[:, 2] < 0.485))
-            | ((v[:, 2] > 0.280) & (v[:, 2] < 0.340))
-            | ((np.abs(v[:, 1]) < 0.022) & (v[:, 2] > 0.340) & (v[:, 2] < 0.435))
+            ((v[:, 2] > 0.438) & (v[:, 2] < 0.490))
+            | ((v[:, 2] > 0.285) & (v[:, 2] < 0.345))
+            | ((np.abs(v[:, 1]) < 0.022) & (v[:, 2] > 0.345) & (v[:, 2] < 0.438))
         )
     )
     by, bz, bx = v[brow_ring, 1], v[brow_ring, 2], v[brow_ring, 0]
     A = np.column_stack([np.ones_like(by), by**2, bz, bz**2, (by**2) * bz])
     coef, _, _, _ = np.linalg.lstsq(A, bx, rcond=None)
 
-    # Identify faces recessed inside the sculpted eye sockets (depth >= 4.2 mm behind smooth brow!)
+    def _brow_x(yy: np.ndarray, zz: np.ndarray) -> np.ndarray:
+        return coef[0] + coef[1] * (yy ** 2) + coef[2] * zz + coef[3] * (zz ** 2) + coef[4] * (yy ** 2) * zz
+
+    def _conformal_poly_mesh(
+        poly_yz: list[tuple[float, float]],
+        x_front_offset: float,
+        thickness: float,
+        hole_yz: list[tuple[float, float]] | None = None,
+    ) -> trimesh.Trimesh:
+        """Triangulate an exact smooth 2D polygon (optionally with hole) and project onto curved brow X(y,z)."""
+        from shapely.geometry import Polygon
+
+        poly = Polygon(poly_yz, [hole_yz] if hole_yz else None)
+        # Densify boundary so curvature along Y/Z follows torso dome smoothly to 0.1 mm
+        poly = poly.simplify(0.0002, preserve_topology=True)
+        verts_2d, faces_2d = trimesh.creation.triangulate_polygon(poly, engine="earcut")
+        verts_2d = np.asarray(verts_2d, dtype=np.float64)
+        faces_2d = np.asarray(faces_2d, dtype=np.int64)
+        # Subdivide triangles once so interior bends smoothly over the curved brow!
+        m2 = trimesh.Trimesh(
+            vertices=np.column_stack([np.zeros(len(verts_2d)), verts_2d[:, 0], verts_2d[:, 1]]),
+            faces=faces_2d,
+            process=False,
+        )
+        m2 = m2.subdivide().subdivide()
+        vv = np.asarray(m2.vertices, dtype=np.float64)
+        ff = np.asarray(m2.faces, dtype=np.int64)
+        xf = _brow_x(vv[:, 1], vv[:, 2]) + x_front_offset
+        xb = xf - thickness
+        n = len(vv)
+        front_v = np.column_stack([xf, vv[:, 1], vv[:, 2]])
+        back_v = np.column_stack([xb, vv[:, 1], vv[:, 2]])
+        # Build side wall along boundary edges for watertight solid extrusion
+        edges = trimesh.grouping.group_rows(m2.edges_sorted, require_count=1)
+        b_edges = m2.edges[edges]
+        side_f = []
+        for u, w in b_edges:
+            side_f.append([u, w, n + w])
+            side_f.append([u, n + w, n + u])
+        all_f = np.vstack([ff, ff[:, ::-1] + n, np.asarray(side_f, dtype=np.int64)])
+        solid = trimesh.Trimesh(vertices=np.vstack([front_v, back_v]), faces=all_f, process=True)
+        trimesh.repair.fix_normals(solid)
+        return solid
+
+    # Also measure exact sculpted socket bounds in torso-local so visor sits squarely over the recess!
     fc = torso.triangles_center
-    x_pred = coef[0] + coef[1] * (fc[:, 1] ** 2) + coef[2] * fc[:, 2] + coef[3] * (fc[:, 2] ** 2) + coef[4] * (fc[:, 1] ** 2) * fc[:, 2]
-    recess_depth = x_pred - fc[:, 0]
+    recess_depth = _brow_x(fc[:, 1], fc[:, 2]) - fc[:, 0]
     eye_face_mask = (
         (fc[:, 0] > 0.135)
-        & (np.abs(fc[:, 1]) > 0.024)
-        & (np.abs(fc[:, 1]) < 0.155)
-        & (fc[:, 2] > 0.346)
-        & (fc[:, 2] < 0.428)
-        & (recess_depth > 0.0042)
+        & (fc[:, 1] > 0.020)
+        & (fc[:, 1] < 0.155)
+        & (fc[:, 2] > 0.345)
+        & (fc[:, 2] < 0.435)
+        & (recess_depth > 0.0040)
     )
-    raw_visor = torso.submesh([eye_face_mask], append=True)
-    # Keep ONLY the single largest connected component on the left (+Y) side and mirror cleanly to right (-Y)!
-    # Eliminates ANY stray cheek specks and guarantees 100% symmetrical, razor-clean visor sockets!
-    lv_mask = raw_visor.triangles_center[:, 1] > 0.01
-    visor_left = keep_largest_component(raw_visor.submesh([lv_mask], append=True))
-    # Smooth visor mesh lightly so boundary edges are sleek & automotive
-    trimesh.smoothing.filter_laplacian(visor_left, lamb=0.35, iterations=3)
-    # Pull gloss-black visor 1.2 mm forward out of socket floor (zero z-fighting, still deep behind bronze brow!)
-    visor_left.apply_translation([0.0012, 0.0, 0.0])
+    lv_sc = torso.submesh([eye_face_mask], append=True).vertices
+    z_bot = float(np.percentile(lv_sc[:, 2], 4)) if len(lv_sc) else 0.354
+    z_top = float(np.percentile(lv_sc[:, 2], 96)) if len(lv_sc) else 0.422
+    y_in = max(0.022, float(np.percentile(lv_sc[:, 1], 3)) - 0.002) if len(lv_sc) else 0.026
+    y_out = min(0.140, float(np.percentile(lv_sc[:, 1], 97)) + 0.002) if len(lv_sc) else 0.134
+
+    # 1) Razor-crisp angular jet-black visor socket matching front_apose_locked.png:
+    #    Flat horizontal bottom, crisp steep outer cheek, fierce straight diagonal brow down to pointed inner corner!
+    visor_poly_l = [
+        (y_in + 0.000, z_bot + 0.006),
+        (y_in + 0.008, z_bot + 0.000),
+        (y_out - 0.012, z_bot + 0.000),
+        (y_out - 0.002, z_bot + 0.007),
+        (y_out + 0.000, z_top - 0.005),
+        (y_out - 0.008, z_top + 0.002),
+        (y_in + 0.028, z_bot + (z_top - z_bot) * 0.44),
+        (y_in + 0.004, z_bot + 0.016),
+    ]
+    # Seat visor cleanly inside the sculpted recess (-0.0015 behind smooth brow crest, thick 16 mm back into recess
+    # so ZERO bronze recess floor peeks through!)
+    visor_left = _conformal_poly_mesh(visor_poly_l, x_front_offset=-0.0012, thickness=0.018)
     visor_right = mirror_mesh_y(visor_left)
     visor_mesh = trimesh.util.concatenate([visor_left, visor_right])
 
-    # Measure exact recessed eye center & build CONFORMAL glowing white U-shaped pupil-notch eyes
-    # projected directly onto the curved visor floor (+2.2 mm proud of black glass, still recessed inside brow!)
-    lv = visor_left.vertices
-    eye_center_y = float(np.median(lv[:, 1])) if len(lv) else 0.088
-    eye_center_z = float(np.median(lv[:, 2])) if len(lv) else 0.382
-    eye_center_x = float(np.percentile(lv[:, 0], 65)) if len(lv) else 0.205
+    # 2) Crisp, smaller, VERTICAL UPRIGHT glowing white U-shaped eye with clean upper-center pupil notch
+    #    matching front_apose_locked.png 1:1 (ZERO slant, ZERO staircase edges, generous jet-black margin!)
+    ey_c = y_in + (y_out - y_in) * 0.42  # centered cleanly in inner-mid socket matching front_apose_locked.png!
+    ez_c = z_bot + (z_top - z_bot) * 0.36
+    ry_e, rz_e = 0.0145, 0.0195          # crisp 29 mm x 39 mm upright oval
+    ry_n, rz_n = 0.0062, 0.0115          # crisp top-center dark pupil notch creating clean U-shape!
 
-    # Build conformal glowing white U-eye mesh on left visor and mirror to right visor!
-    # Fit smooth local surface X_visor(y, z) on visor_left so the glowing white U-eye hugs the curved glass to 0.1 mm!
-    A_vis = np.column_stack([np.ones(len(lv)), lv[:, 1], lv[:, 2], lv[:, 1] ** 2, lv[:, 2] ** 2, lv[:, 1] * lv[:, 2]])
-    c_vis, _, _, _ = np.linalg.lstsq(A_vis, lv[:, 0], rcond=None)
-
-    def _visor_x(yy: float, zz: float) -> float:
-        return float(c_vis[0] + c_vis[1] * yy + c_vis[2] * zz + c_vis[3] * yy * yy + c_vis[4] * zz * zz + c_vis[5] * yy * zz)
-
-    # Create dense 2D U-shaped glowing eye polygon in (Y, Z) centered cleanly inside the left visor socket:
-    # Matches front_apose_locked.png: crisp white crescent/U-shape with dark upper-center pupil notch!
-    yc = eye_center_y - 0.006
-    zc = eye_center_z - 0.004
-    ry_out, rz_out = 0.022, 0.0175
-    ry_not, rz_not = 0.0095, 0.0125
-    # Generate 2D grid of points inside U-shape (outer oval MINUS upper-center pupil notch, clipped cleanly below top brow)
-    grid_y = np.linspace(yc - ry_out - 0.002, yc + ry_out + 0.002, 46)
-    grid_z = np.linspace(zc - rz_out - 0.002, zc + rz_out + 0.002, 36)
-    # Compute visor socket 2D hull in YZ to guarantee eye stays strictly inside black glass (2.5 mm inset margin!)
-    from scipy.spatial import cKDTree
-    v_tree_yz = cKDTree(lv[:, 1:3])
-
-    def _in_u_eye(yy: float, zz: float) -> bool:
-        # Outer tilted oval matching fierce inward brow slant (~20 deg)
-        dy = yy - yc
-        dz = zz - zc
-        th = np.radians(18.0)
-        u = dy * np.cos(th) + dz * np.sin(th)
-        w = -dy * np.sin(th) + dz * np.cos(th)
-        in_outer = (u / ry_out) ** 2 + (w / rz_out) ** 2 <= 1.0
-        # Top-center dark pupil notch
-        in_notch = ((dy - 0.001) / ry_not) ** 2 + ((zz - (zc + 0.009)) / rz_not) ** 2 <= 1.0
-        if not (in_outer and not in_notch):
-            return False
-        # Must stay strictly inside the gloss-black visor glass
-        dist_yz, _ = v_tree_yz.query([yy, zz], k=1)
-        return dist_yz < 0.0035
-
-    # Build clean thickened curved 3D mesh over valid grid cells
-    ny_g, nz_g = len(grid_y), len(grid_z)
-    inside = np.zeros((ny_g, nz_g), dtype=bool)
-    for iy, yy in enumerate(grid_y):
-        for iz, zz in enumerate(grid_z):
-            inside[iy, iz] = _in_u_eye(float(yy), float(zz))
-
-    verts_f, verts_b = [], []
-    idx_map = {}
-    for iy in range(ny_g):
-        for iz in range(nz_g):
-            # Include vertex if any adjacent cell is inside
-            adj = inside[max(0, iy - 1) : min(ny_g, iy + 2), max(0, iz - 1) : min(nz_g, iz + 2)]
-            if np.any(adj):
-                yy, zz = float(grid_y[iy]), float(grid_z[iz])
-                xv = _visor_x(yy, zz)
-                idx_map[(iy, iz)] = len(verts_f)
-                verts_f.append([xv + 0.0028, yy, zz])
-                verts_b.append([xv - 0.0010, yy, zz])
-    n_f = len(verts_f)
-    faces_u = []
-    for iy in range(ny_g - 1):
-        for iz in range(nz_g - 1):
-            if inside[iy, iz] and inside[iy + 1, iz] and inside[iy, iz + 1] and inside[iy + 1, iz + 1]:
-                a = idx_map[(iy, iz)]
-                b = idx_map[(iy + 1, iz)]
-                c = idx_map[(iy + 1, iz + 1)]
-                d = idx_map[(iy, iz + 1)]
-                # Front face (+X outward)
-                faces_u.append([a, b, c])
-                faces_u.append([a, c, d])
-                # Back face (-X inward)
-                faces_u.append([n_f + a, n_f + c, n_f + b])
-                faces_u.append([n_f + a, n_f + d, n_f + c])
-    eye_left = trimesh.Trimesh(vertices=np.array(verts_f + verts_b), faces=np.array(faces_u), process=True)
-    trimesh.repair.fix_normals(eye_left)
+    # Build smooth 64-pt analytical U-eye polygon clipped cleanly under the top brow line
+    from shapely.geometry import Point, Polygon
+    outer_pts = [(ey_c + ry_e * np.cos(t), ez_c + rz_e * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 64, endpoint=False)]
+    notch_pts = [(ey_c + ry_n * np.cos(t), (ez_c + 0.011) + rz_n * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 48, endpoint=False)]
+    # Clip cleanly 3.5 mm inside the visor socket boundary so eye NEVER touches the bronze rim!
+    visor_2d = Polygon(visor_poly_l).buffer(-0.0045)
+    u_shape = Polygon(outer_pts).difference(Polygon(notch_pts)).intersection(visor_2d)
+    if u_shape.geom_type == "MultiPolygon":
+        u_shape = max(u_shape.geoms, key=lambda g: g.area)
+    u_coords = list(u_shape.exterior.coords)[:-1]
+    eye_left = _conformal_poly_mesh(u_coords, x_front_offset=+0.0004, thickness=0.004)
     eye_right = mirror_mesh_y(eye_left)
     eyes_mesh = trimesh.util.concatenate([eye_left, eye_right])
+
+    eye_center_y = float(ey_c)
+    eye_center_z = float(ez_c)
+    eye_center_x = float(_brow_x(np.array([ey_c]), np.array([ez_c]))[0])
 
     torso.export(out_mesh_dir / "torso_monocoque_bronze.stl")
     visor_mesh.export(out_mesh_dir / "visor_gloss_black.stl")

@@ -234,12 +234,12 @@
         "has_stl": true,
         "cad_file": "build/meshes/eyes_glowing_white.stl",
         "bbox_mm": [
-          26.2,
-          220.9,
-          33.4
+          16.7,
+          179.8,
+          34.5
         ],
-        "est_volume_cm3": 10.27,
-        "est_unit_mass_g": 79.6
+        "est_volume_cm3": 4.78,
+        "est_unit_mass_g": 37.0
       },
       {
         "part_id": "finger_dist_bronze",
@@ -990,12 +990,12 @@
         "has_stl": true,
         "cad_file": "build/meshes/visor_gloss_black.stl",
         "bbox_mm": [
-          60.9,
-          277.6,
-          74.2
+          76.0,
+          276.2,
+          69.7
         ],
-        "est_volume_cm3": 31.48,
-        "est_unit_mass_g": 37.8
+        "est_volume_cm3": 164.8,
+        "est_unit_mass_g": 197.8
       },
       {
         "part_id": "waist_bellows",

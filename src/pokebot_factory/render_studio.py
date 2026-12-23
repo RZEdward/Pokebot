@@ -71,7 +71,7 @@ def setup_cycles_studio(scene, samples: int = 36):
     ramp.color_ramp.elements[1].color = (0.28, 0.28, 0.30, 1.0)
 
     bg_refl = nt.nodes.new("ShaderNodeBackground")
-    bg_refl.inputs["Strength"].default_value = 1.5
+    bg_refl.inputs["Strength"].default_value = 1.15
 
     lp = nt.nodes.new("ShaderNodeLightPath")
     mix = nt.nodes.new("ShaderNodeMixShader")
@@ -85,13 +85,15 @@ def setup_cycles_studio(scene, samples: int = 36):
     nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
 
 
-def make_pbr(name, color, metallic, roughness, alpha=1.0, emission=0.0, coat=0.0):
+def make_pbr(name, color, metallic, roughness, alpha=1.0, emission=0.0, coat=0.0, spec=None):
     mat = bpy.data.materials.new(name)
     mat.use_nodes = True
     bsdf = mat.node_tree.nodes["Principled BSDF"]
     bsdf.inputs["Base Color"].default_value = (*color, 1.0)
     bsdf.inputs["Metallic"].default_value = metallic
     bsdf.inputs["Roughness"].default_value = roughness
+    if spec is not None and "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = spec
     if coat > 0.0 and "Coat Weight" in bsdf.inputs:
         bsdf.inputs["Coat Weight"].default_value = coat
         bsdf.inputs["Coat Roughness"].default_value = 0.14
@@ -131,18 +133,20 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     scene = bpy.context.scene
     setup_cycles_studio(scene, samples=32 if xray else 36)
 
-    # Calibrated luxury anodized bronze & dark metallic-bronze bellows matching front_apose_locked.png!
-    m_bronze = make_pbr("SatinBronze", (0.36, 0.225, 0.14), 0.86, 0.27, alpha=0.18 if xray else 1.0, coat=0.18)
-    m_gunmetal = make_pbr("DarkGunmetal", (0.045, 0.048, 0.055), 0.90, 0.24)
-    m_bellows = make_pbr("BronzeBellows", (0.070, 0.052, 0.042), 0.76, 0.30, alpha=0.14 if xray else 1.0, coat=0.10)
-    m_chrome = make_pbr("BrushedChrome", (0.86, 0.88, 0.91), 0.98, 0.12)
+    # Calibrated EXACT deep satin cocoa-bronze & charcoal-pewter bellows measured directly from front_apose_locked.png!
+    # Concept chest Linear RGB = [0.202, 0.105, 0.063] (deep warm cocoa-bronze, NOT pale champagne!)
+    m_bronze = make_pbr("SatinBronze", (0.215, 0.118, 0.072), 0.78, 0.34, alpha=0.18 if xray else 1.0, coat=0.10)
+    m_gunmetal = make_pbr("DarkGunmetal", (0.042, 0.045, 0.050), 0.88, 0.26)
+    m_bellows = make_pbr("CharcoalBellows", (0.062, 0.056, 0.052), 0.74, 0.30, alpha=0.14 if xray else 1.0, coat=0.08)
+    m_chrome = make_pbr("BrushedChrome", (0.82, 0.84, 0.88), 0.96, 0.14)
     # Internal CNC 7075-T6 skeleton: dark anodized in normal view so zero bare silver pokes out; bright cyan-blue in X-Ray!
-    m_cnc = make_pbr("CNC7075_XRay", (0.12, 0.56, 0.95), 0.85, 0.22) if xray else make_pbr("CNC7075_Dark", (0.05, 0.054, 0.06), 0.90, 0.24)
-    m_rod = make_pbr("PushrodSteel", (0.52, 0.55, 0.60), 0.94, 0.18)
-    m_batt = make_pbr("BatteryPack", (0.88, 0.32, 0.10) if xray else (0.05, 0.05, 0.06), 0.45, 0.32)
-    m_elec = make_pbr("Electronics", (0.14, 0.78, 0.36) if xray else (0.05, 0.06, 0.06), 0.55, 0.30)
-    m_visor = make_pbr("GlossBlackVisor", (0.008, 0.008, 0.012), 0.10, 0.03, coat=0.8)
-    m_eyes = make_pbr("GlowingWhiteEyes", (0.98, 0.99, 1.0), 0.0, 0.08, emission=4.2)
+    m_cnc = make_pbr("CNC7075_XRay", (0.12, 0.56, 0.95), 0.85, 0.22) if xray else make_pbr("CNC7075_Dark", (0.045, 0.048, 0.054), 0.88, 0.26)
+    m_rod = make_pbr("PushrodSteel", (0.50, 0.53, 0.58), 0.94, 0.18)
+    m_batt = make_pbr("BatteryPack", (0.88, 0.32, 0.10) if xray else (0.045, 0.048, 0.052), 0.45, 0.32)
+    m_elec = make_pbr("Electronics", (0.14, 0.78, 0.36) if xray else (0.045, 0.052, 0.052), 0.55, 0.30)
+    # Deep obsidian low-glare black visor (never washes out grey under studio softbox!)
+    m_visor = make_pbr("ObsidianBlackVisor", (0.003, 0.003, 0.005), 0.0, 0.18, coat=0.03, spec=0.06)
+    m_eyes = make_pbr("GlowingWhiteEyes", (0.97, 0.99, 1.0), 0.0, 0.08, emission=3.4)
 
     joints = {}
     pelvis = make_empty(scene, "pelvis", None, (0, 0, HIP_Z))

@@ -609,14 +609,14 @@
     },
     {
       "file": "eyes_glowing_white.stl",
-      "faces": 5112,
+      "faces": 2112,
       "bbox_mm": [
-        26.24,
-        220.86,
-        33.43
+        16.67,
+        179.78,
+        34.52
       ],
-      "area_cm2": 34.23,
-      "watertight": false,
+      "area_cm2": 34.83,
+      "watertight": true,
       "exported_3mf_mm": false,
       "valid_mesh": true
     },
@@ -1155,14 +1155,14 @@
     },
     {
       "file": "visor_gloss_black.stl",
-      "faces": 2754,
+      "faces": 512,
       "bbox_mm": [
-        60.87,
-        277.58,
-        74.19
+        75.98,
+        276.21,
+        69.72
       ],
-      "area_cm2": 104.94,
-      "watertight": false,
+      "area_cm2": 317.57,
+      "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
     },
