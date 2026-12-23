@@ -2,6 +2,18 @@
 
 These curated artifacts keep the training evidence viewable from a fresh checkout. The full run folders remain in local `runs/` and are excluded from Git.
 
+## Current Hitmonlee-inspired CAD-linked candidate · 44.285 kg estimate
+
+`cad44kg-balance/appearance-v3-transfer-5seed.evaluation.json` is the current five-seed paired static-stance screen at 43.842 kg (0.99× nominal), on six surfaces. Ankle-PD passed 21/30 episodes (7.45 s mean survival), a historical 39 kg PPO residual passed 13/30 (6.87 s), and neutral hold passed 0/30 (1.87 s). Both active controllers passed 0/5 lateral-slope episodes; PD passed 3/5 medium-friction episodes and all five forward-slope episodes. This is evaluation-only transfer evidence; the policy was trained against a different model. That five-seed result belongs to the preceding MJCF hash and must not be treated as the newest body result. After rebuilding the CAD export and correcting link-local sensor transforms, a fresh matched-gain three-seed ankle-PD screen on the current MJCF passed 4/18 episodes; it passed 3/3 forward-slope trials, 1/3 medium-friction trials, and 0/3 nominal, low-friction, lateral-slope, and compliant-pad trials. This weaker result is preliminary (three seeds per surface) and is preserved at `cad44kg-balance/appearance-v4-cad-aligned-pd.evaluation.json`; it flags that body/mass changes require controller retuning and another held-out evaluation. Appearance and surface-fit gates still fail; see `design/cad/body-v2/shell-reference-pointcloud-fit.json`.
+
+## Hitmonlee-inspired CAD-linked candidate · 39 kg estimate
+
+`cad39kg-balance/` is an archived earlier 39 kg candidate and its PPO/PD/neutral comparison. It is not the latest actuator allocation. The current candidate is `src/robot_twin/models/humanoid_28dof_candidate39kg.xml` with exact per-run snapshots under each `runs/<run-id>/` directory. New held-out stance results are `runs/stance-pd-heldout-ak80anklepitch-fullrange-20261102.json`, `runs/stance-pd-heldout-ak80anklepitch-fullrange-seed80000-20261102.json`, and the paired zero-residual result `runs/stance-pd-residual-heldout-seed70000.json`. `../assets/cad39kg-gait-reference-failed.mp4` still shows why the hand-authored gait is not accepted as walking.
+
+The latest mass estimate remains 39 kg (34–44 kg engineering envelope), not an as-built measurement. The completed 100,000-step residual PPO policy and ankle-PD baseline each passed **90/90** held-out eight-second stance episodes across six surfaces, three total-mass scales (0.9×, 1.0×, 1.1×), and five seeds per condition. Neutral hold fell in 90/90. The per-surface evaluator label bug was corrected before generating the final report. See `runs/cad39kg-balance-residual-100k-ak80-v1/heldout5-policy.evaluation.json` and `runs/cad39kg-balance-residual-100k-ak80-v1/heldout-eval.mp4`. These results cover static stance only; they do not establish commanded walking, recovery, or hardware performance.
+
+The exterior design gate currently fails. CAD shell and source-derived appearance meshes are separate and have large bidirectional nearest-vertex gaps; see `design/cad/body-v2/shell-reference-pointcloud-fit.json`. This screening metric is not exact surface deviation, but it rules out treating the current shell envelopes as a finalized Hitmonlee exterior.
+
 ## v4: curriculum + 50 Hz PPO
 
 - `balance-v4-run.json` records 100,096 PPO steps, seed, package versions, and source/config/model hashes.

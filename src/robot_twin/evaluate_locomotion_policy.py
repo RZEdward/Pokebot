@@ -17,7 +17,7 @@ from robot_twin.env import CONFIG_PATH, load_config
 from robot_twin.locomotion import phase_gait_action
 from robot_twin.locomotion_env import CommandedLocomotionEnv
 
-COMMAND_NAMES = ("forward", "reverse", "left", "right")
+COMMAND_NAMES = ("forward", "reverse", "left", "right", "turn_left", "turn_right")
 
 
 def main() -> None:
@@ -62,7 +62,10 @@ def main() -> None:
     )
     baseline_settings = run_config["evaluation_baselines"]["ankle_upright_pd"]
     gait_settings = run_config["locomotion_reference"]
-    commands = dict(zip(COMMAND_NAMES, run_config["locomotion_training"]["commands"], strict=True))
+    configured_commands = run_config["locomotion_training"]["commands"]
+    if len(configured_commands) > len(COMMAND_NAMES):
+        parser.error(f"At most {len(COMMAND_NAMES)} named evaluation commands are supported")
+    commands = dict(zip(COMMAND_NAMES[:len(configured_commands)], configured_commands, strict=True))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     metrics_path = args.metrics or args.output.with_suffix(".json")
     render_every = max(1, round((1.0 / env.dt) / 10.0))
@@ -94,6 +97,7 @@ def main() -> None:
                         }
                         tracking_scores = []
                         body_velocities = []
+                        body_yaw_rates = []
                         upright_values = []
                         steps = 0
                         fell = False
@@ -122,6 +126,7 @@ def main() -> None:
                             observation, _, terminated, truncated, info = transition
                             tracking_scores.append(info["velocity_tracking_score"])
                             body_velocities.append(info["body_velocity_m_s"])
+                            body_yaw_rates.append(info["body_yaw_rate_rad_s"])
                             upright_values.append(info["upright"])
                             if controller == "ppo" and steps % render_every == 0:
                                 video.append_data(env.render())
@@ -143,6 +148,7 @@ def main() -> None:
                                 "randomization": info["randomization"],
                                 "mean_tracking_score": float(np.mean(tracking_scores)),
                                 "mean_body_velocity_m_s": np.mean(body_velocities, axis=0).tolist(),
+                                "mean_body_yaw_rate_rad_s": float(np.mean(body_yaw_rates)),
                                 "min_upright": float(np.min(upright_values)),
                                 "displacement_world_m": (env.data.qpos[:3] - initial_position)
                                 .astype(float)

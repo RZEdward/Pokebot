@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/srl-ethz/Sensorized-Soft-Skin/c08d4868a07e010759e7d26925d190eabac0f80a/skin%20molds/inner%20parts.3mf",
+  "resolved_url": "https://raw.githubusercontent.com/srl-ethz/Sensorized-Soft-Skin/c08d4868a07e010759e7d26925d190eabac0f80a/skin%20molds/inner%20parts.3mf",
+  "publisher": "ETH Zurich Soft Robotics Lab / skin authors",
+  "commit": "c08d4868a07e010759e7d26925d190eabac0f80a",
+  "retrieved_utc": "2026-12-01T05:53:14.487297+00:00",
+  "sha256": "6f7d355696c69a1e7535c46460f0f3b41a9438974ffffe1052813a9bff94d39e",
+  "cached_source": "assets/reference_models/eth-sensorized-skin/inner-parts.3mf",
+  "license_scope": "Unchanged reference mold asset. No LICENSE file found in the reviewed pinned repository inventory; license scope unspecified, not inferred from the CC BY paper.",
+  "adopted": false
+}

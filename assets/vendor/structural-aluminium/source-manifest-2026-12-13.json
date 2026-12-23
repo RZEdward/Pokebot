@@ -1,0 +1,32 @@
+{
+  "retrieved_date": "2026-12-13",
+  "purpose": "Internal connector material/process reference; no procurement or hardware qualification",
+  "sources": [
+    {
+      "publisher": "Hydro",
+      "url": "https://www.hydro.com/globalassets/01-products--services/extruded-profiles/americas/ena-resources/alloy-data-sheets/hydro_2019_data_sheet_6061.pdf",
+      "license": "Copyright Hydro; public technical reference, no open-source redistribution license identified",
+      "local_pdf_cached": false,
+      "download_result": "HTTP 403; not bypassed",
+      "facts": {
+        "density_reported_lb_in3": 0.098,
+        "product_form": "Extruded products",
+        "T6_T6511_minimum_ultimate_MPa_from_extracted_table": 260,
+        "T6_T6511_minimum_0_2_percent_yield_MPa_from_extracted_table": 240
+      },
+      "verification": "Web PDF text extracted; screenshot tool failed. Table values are reference-only and not adopted as design allowables.",
+      "limits": "Stated extruded product/temper and test conditions do not qualify arbitrary machined plate, welded regions or printed alloy. Supplier certification still required."
+    },
+    {
+      "publisher": "Protolabs",
+      "url": "https://www.protolabs.com/materials/aluminum/",
+      "license": "Copyright Protolabs; public technical reference",
+      "facts": {
+        "machining_alloy_listed": "6061-T651",
+        "metal_print_alloy_listed": "AlSi10Mg"
+      },
+      "limits": "Capability list does not prove manufacturability, China sourcing or price for this candidate; no strength equivalence between processes is assumed."
+    }
+  ],
+  "design_decision": "Keep uniform 2700 kg/m3 as a conditional CAD mass estimate. Evaluate machined wrought alloy for these connectors. Do not label this 6061 estimate a qualified metal-print specification. Printed alternatives need separately sourced alloy/process plus structural/tolerance/mass evidence. Exterior material and colours unchanged."
+}

@@ -1,0 +1,11 @@
+---
+description: Engineering rigor, fail-closed training authority, real BOM/FEA standards, and workspace safety
+alwaysApply: true
+---
+
+# Engineering & Safety Rules
+
+- `training_authority` MUST stay `false` (strictly fail-closed) until explicit user visual approval.
+- Keep simulated mass within `±2%` of supplier-backed BOM, `4g` FEA `SF >= 2.0`, and `0` self-collisions across full ROM.
+- Zero `tmp/` dependencies in active code; never touch user's open FreeCAD GUI; archive rather than delete into `_archive/`.
+- See `.agents/rules/02-engineering-and-safety.md` for full details.

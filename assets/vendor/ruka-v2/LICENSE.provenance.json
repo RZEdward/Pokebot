@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/LICENSE",
+  "resolved_url": "https://raw.githubusercontent.com/ruka-hand-v2/RUKA-v2/f19818821c90f985be30ce3ea7b35e5c5db6b7ce/LICENSE",
+  "publisher": "RUKA-v2 code authors",
+  "commit": "f19818821c90f985be30ce3ea7b35e5c5db6b7ce",
+  "retrieved_utc": "2026-11-28T07:11:43.531978+00:00",
+  "sha256": "59ccc01d961d6b858e8d05241442b01e351e2309f604816d1394faafe7b4e926",
+  "cached_source": "assets/vendor/ruka-v2/LICENSE",
+  "license_scope": "MIT for this code repository; not automatically a license for external Onshape CAD or character art.",
+  "adopted": false
+}

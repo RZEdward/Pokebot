@@ -1,0 +1,14 @@
+{
+  "retrieved_utc": "2026-12-02T19:01:44Z",
+  "scope": "Reference-only primary source cache provenance for NMB DDLF-1260ZZ outline; no part selection or load claim.",
+  "files": [
+    {
+      "path": "assets/vendor/hand-carrier-fasteners/nmb-ddlf-1260zz-outline.pdf",
+      "source_url": "https://product.minebeamitsumi.com/en/product/category/bearing/miniature_small/parts/DDLF1260ZZ.pdf",
+      "source_owner": "MinebeaMitsumi/NMB",
+      "source_scope": "Manufacturer dimensional outline. Inspected page 1; axial width B spans full width including flange and C1 is inside B.",
+      "sha256": "1040A66FA1989816F2E0B01186316178A79AF85331879B57E937F0D6A8B9351F"
+    }
+  ],
+  "access_notes": "No additional source file cached for Bossard BN 4719: its manufacturer family page and technical drawing are public, and the Bossard-authored PDF is indexed at the linked TME mirror, but direct retrieval was blocked by the host anti-bot challenge. No CADENAS gated download attempted."
+}

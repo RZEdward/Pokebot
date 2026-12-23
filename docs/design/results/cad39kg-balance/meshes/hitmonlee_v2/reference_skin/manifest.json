@@ -1,0 +1,160 @@
+{
+  "source": "assets/reference_models/pokemon-3d-api/hitmonlee_1350mm_robot_frame.obj",
+  "source_sha256": "c9f5774615d2ae16c1630447751c76a5f9f69ddf4e09109056790de20d2c28e8",
+  "purpose": "appearance-only articulated surface; not CAD, collision, mass, or manufacturing geometry",
+  "coordinate_frame": "robot X forward, Y left, Z up; local meshes use the matching neutral MJCF link origins",
+  "segments": [
+    {
+      "name": "head",
+      "file": "head.obj",
+      "triangles": 748,
+      "vertices": 542,
+      "link_origin_m": [
+        0.0,
+        0.0,
+        1.13
+      ],
+      "local_bounds_mm": [
+        -279.050995,
+        207.408156,
+        -335.982701,
+        335.982635,
+        -55.20641999999998,
+        220.0
+      ]
+    },
+    {
+      "name": "torso",
+      "file": "torso.obj",
+      "triangles": 1008,
+      "vertices": 710,
+      "link_origin_m": [
+        0.0,
+        0.0,
+        0.875
+      ],
+      "local_bounds_mm": [
+        -279.050995,
+        209.255277,
+        -280.436386,
+        280.436386,
+        -124.00314300000002,
+        251.23144000000002
+      ]
+    },
+    {
+      "name": "left_thigh",
+      "file": "left_thigh.obj",
+      "triangles": 474,
+      "vertices": 340,
+      "link_origin_m": [
+        0.0,
+        0.15,
+        0.76
+      ],
+      "local_bounds_mm": [
+        -238.809602,
+        165.84736,
+        -149.9340290115,
+        72.91100700000001,
+        -274.72833,
+        56.57056399999999
+      ]
+    },
+    {
+      "name": "right_thigh",
+      "file": "right_thigh.obj",
+      "triangles": 474,
+      "vertices": 340,
+      "link_origin_m": [
+        0.0,
+        -0.15,
+        0.76
+      ],
+      "local_bounds_mm": [
+        -238.809602,
+        165.84736,
+        -72.91094100000001,
+        150.0659709885,
+        -274.72833,
+        56.57056399999999
+      ]
+    },
+    {
+      "name": "left_shank",
+      "file": "left_shank.obj",
+      "triangles": 660,
+      "vertices": 390,
+      "link_origin_m": [
+        0.0,
+        0.165,
+        0.475
+      ],
+      "local_bounds_mm": [
+        -113.73142,
+        46.9703182,
+        -108.991888,
+        43.661539000000005,
+        -314.166339,
+        17.396405000000016
+      ]
+    },
+    {
+      "name": "right_shank",
+      "file": "right_shank.obj",
+      "triangles": 660,
+      "vertices": 390,
+      "link_origin_m": [
+        0.0,
+        -0.165,
+        0.475
+      ],
+      "local_bounds_mm": [
+        -113.73142,
+        46.9703182,
+        -43.661539000000005,
+        108.991888,
+        -314.166339,
+        17.396405000000016
+      ]
+    },
+    {
+      "name": "left_foot",
+      "file": "left_foot.obj",
+      "triangles": 836,
+      "vertices": 608,
+      "link_origin_m": [
+        0.0,
+        0.155,
+        0.145
+      ],
+      "local_bounds_mm": [
+        -133.258386,
+        279.050995,
+        -133.5598919,
+        82.028402,
+        -145.0,
+        15.833661000000006
+      ]
+    },
+    {
+      "name": "right_foot",
+      "file": "right_foot.obj",
+      "triangles": 836,
+      "vertices": 608,
+      "link_origin_m": [
+        0.0,
+        -0.155,
+        0.145
+      ],
+      "local_bounds_mm": [
+        -133.258386,
+        279.050995,
+        -82.028402,
+        133.5598919,
+        -145.0,
+        15.833661000000006
+      ]
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "status": "EXPERIMENTAL_REFERENCE_ROLLOUTS",
+  "task": "phase_gait_reference_with_ankle_pd",
+  "physics_backend": "MuJoCo",
+  "robot_config": "C:\\Users\\ross\\Projects\\Pokebot\\src\\robot_twin\\robot_config_candidate39kg.json",
+  "robot_model": "C:\\Users\\ross\\Projects\\Pokebot\\src\\robot_twin\\models\\humanoid_28dof_candidate39kg.xml",
+  "robot_model_sha256": "acceee51a9b8a84b95d8af83d9c26ae8afda613f1254a2c931812cae4bba90fe",
+  "gait_settings": {
+    "status": "UNVALIDATED_LOW_SPEED_TRAJECTORY_BASELINE",
+    "frequency_hz": 0.8,
+    "startup_ramp_s": 0.6,
+    "max_speed_m_s": 0.25,
+    "max_yaw_rate_rad_s": 0.5,
+    "max_stride_length_m": 0.16,
+    "stance_fraction": 0.62,
+    "leg_segment_lengths_m": [
+      0.285,
+      0.33
+    ],
+    "hip_to_ground_nominal_m": 0.575,
+    "swing_clearance_m": 0.045,
+    "hip_roll_amplitude_rad": 0.12,
+    "hip_yaw_turn_amplitude_rad": 0.12,
+    "waist_yaw_turn_amplitude_rad": 0.12,
+    "arm_counter_swing": -0.7,
+    "elbow_flex_amplitude_rad": 0.3
+  },
+  "episode_seconds_requested": 4.0,
+  "episodes": [
+    {
+      "command": "forward",
+      "command_body_frame": {
+        "vx_m_s": 0.15,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      },
+      "seed": 7100,
+      "duration_s": 2.34,
+      "fell": true,
+      "min_upright": 0.46181616313259366,
+      "displacement_world_m": [
+        -0.6985457357601428,
+        0.0021516872531013903,
+        -0.35680952333655946
+      ],
+      "yaw_change_rad": 0.005694174550969809,
+      "final_root_position_m": [
+        -0.6985457357601428,
+        0.0021516872531013903,
+        0.41319047666344055
+      ]
+    },
+    {
+      "command": "reverse",
+      "command_body_frame": {
+        "vx_m_s": -0.15,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.0
+      },
+      "seed": 7101,
+      "duration_s": 2.32,
+      "fell": true,
+      "min_upright": 0.43324403763227587,
+      "displacement_world_m": [
+        -0.7151353778434864,
+        -0.036362119482251695,
+        -0.376918138673265
+      ],
+      "yaw_change_rad": 0.014854320352232225,
+      "final_root_position_m": [
+        -0.7151353778434864,
+        -0.036362119482251695,
+        0.393081861326735
+      ]
+    },
+    {
+      "command": "left",
+      "command_body_frame": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.12,
+        "yaw_rate_rad_s": 0.0
+      },
+      "seed": 7102,
+      "duration_s": 2.2600000000000002,
+      "fell": true,
+      "min_upright": 0.46217924244053704,
+      "displacement_world_m": [
+        -0.6959112833638371,
+        -0.015100337340324633,
+        -0.3555142509624221
+      ],
+      "yaw_change_rad": -0.002950338253624373,
+      "final_root_position_m": [
+        -0.6959112833638371,
+        -0.015100337340324633,
+        0.4144857490375779
+      ]
+    },
+    {
+      "command": "right",
+      "command_body_frame": {
+        "vx_m_s": 0.0,
+        "vy_m_s": -0.12,
+        "yaw_rate_rad_s": 0.0
+      },
+      "seed": 7103,
+      "duration_s": 2.2600000000000002,
+      "fell": true,
+      "min_upright": 0.4618679180277264,
+      "displacement_world_m": [
+        -0.6957771162479189,
+        -0.015878770571794334,
+        -0.3559363001399959
+      ],
+      "yaw_change_rad": -0.0017560329785653729,
+      "final_root_position_m": [
+        -0.6957771162479189,
+        -0.015878770571794334,
+        0.41406369986000413
+      ]
+    },
+    {
+      "command": "turn_left",
+      "command_body_frame": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": 0.3
+      },
+      "seed": 7104,
+      "duration_s": 2.2800000000000002,
+      "fell": true,
+      "min_upright": 0.43945885184068145,
+      "displacement_world_m": [
+        -0.7140086144201012,
+        -0.022354202548902257,
+        -0.3762408491663399
+      ],
+      "yaw_change_rad": 0.06832766651224172,
+      "final_root_position_m": [
+        -0.7140086144201012,
+        -0.022354202548902257,
+        0.39375915083366014
+      ]
+    },
+    {
+      "command": "turn_right",
+      "command_body_frame": {
+        "vx_m_s": 0.0,
+        "vy_m_s": 0.0,
+        "yaw_rate_rad_s": -0.3
+      },
+      "seed": 7105,
+      "duration_s": 2.2800000000000002,
+      "fell": true,
+      "min_upright": 0.43947992280482256,
+      "displacement_world_m": [
+        -0.7149545058930812,
+        -0.013598319013737457,
+        -0.3767548561962368
+      ],
+      "yaw_change_rad": -0.011685305758101982,
+      "final_root_position_m": [
+        -0.7149545058930812,
+        -0.013598319013737457,
+        0.39324514380376324
+      ]
+    }
+  ],
+  "limitations": [
+    "No PPO locomotion training is included in this baseline evaluation.",
+    "The gait is an unvalidated phase trajectory without contact-phase feedback.",
+    "The mass, inertias, actuator response, and ground parameters are provisional."
+  ]
+}

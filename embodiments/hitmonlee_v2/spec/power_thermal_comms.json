@@ -1,0 +1,63 @@
+{
+  "schema_version": "hitmonlee-v2-power-thermal-comms-1.0",
+  "recorded_utc": "2026-12-23",
+  "power": {
+    "pack_topology": "13S4P Molicel INR-21700-P45B",
+    "nominal_voltage_v": 46.8,
+    "full_charge_voltage_v": 54.6,
+    "cutoff_voltage_v": 39.0,
+    "driver_max_voltage_v": 60.0,
+    "voltage_headroom_v": 5.4,
+    "capacity_ah": 18.0,
+    "energy_wh": 842.4,
+    "continuous_discharge_a": 140.0,
+    "peak_discharge_a": 200.0,
+    "bms": "13S 120A Smart BMS (JBD / Daly UART/CAN telemetry, cell balancing, OCP/UVP/OVP/OTP)",
+    "safety_protection": {
+      "precharge": "Soft-start anti-spark precharge resistor (22 Ohm 10W) + main contactor/MOSFET switch",
+      "main_fuse": "150A ANL / MIDI bolt-down main fuse at pack positive terminal",
+      "regen_ovp_clamp": {
+        "clamp_trigger_v": 57.0,
+        "driver_ovp_ceiling_v": 60.0,
+        "chopper_topology": "Dedicated MOSFET brake chopper + 2x 1.0 Ohm 100W aluminum-housed wirewound dump resistors in parallel (0.5 Ohm, 200W continuous / 2 kW 1 s pulse)",
+        "max_dump_current_a": 114.0,
+        "max_dump_power_w": 6498.0
+      },
+      "estop": "Dual-layer: recessed physical red mushroom E-stop on rear upper torso + 433/915 MHz fail-safe wireless RF E-stop cutting main contactor coil"
+    },
+    "dc_dc_rails": [
+      { "rail": "19V_COMPUTE", "input_v": "36-60V", "output_v": 19.0, "rated_a": 5.0, "load": "Jetson Orin NX 16GB (25W-40W) + NVMe" },
+      { "rail": "11.1V_HANDS", "input_v": "36-60V", "output_v": 11.1, "rated_a": 8.0, "load": "8x ROBOTIS XC330-T288-T + forearm/hand STM32 bridges" },
+      { "rail": "5V_SENSORS", "input_v": "36-60V", "output_v": 5.0, "rated_a": 6.0, "load": "Eye cameras, RealSense D435i, IMU, backlit eyes (<1.5W), audio, 4-ch CAN-FD" }
+    ],
+    "battery_extraction": "Rear -X straight pull from Z=1000 mm bay behind bolted rear service hatch (preserving V1 400 mm clear corridor)"
+  },
+  "comms_and_compute": {
+    "main_compute": "NVIDIA Jetson Orin NX 16GB (up to 100 TOPS, carrier board with M.2 NVMe & PCIe/USB CAN-FD)",
+    "safety_watchdog_mcu": "STM32G4 / Teensy 4.1 hardware watchdog cutting contactor if compute heartbeat stalls >50 ms",
+    "can_bus_topology": {
+      "bitrate_bps": 1000000,
+      "control_rate_hz": 500,
+      "target_rate_hz": 1000,
+      "channels": [
+        { "channel": "can0_left_leg", "nodes": 6, "joints": ["left_hip_yaw", "left_hip_roll", "left_hip_pitch", "left_knee", "left_ankle_0", "left_ankle_1"] },
+        { "channel": "can1_right_leg", "nodes": 6, "joints": ["right_hip_yaw", "right_hip_roll", "right_hip_pitch", "right_knee", "right_ankle_0", "right_ankle_1"] },
+        { "channel": "can2_left_arm", "nodes": 5, "joints": ["left_shoulder_pitch", "left_shoulder_roll", "left_shoulder_yaw", "left_elbow", "left_wrist"] },
+        { "channel": "can3_right_arm", "nodes": 5, "joints": ["right_shoulder_pitch", "right_shoulder_roll", "right_shoulder_yaw", "right_elbow", "right_wrist"] }
+      ],
+      "hand_buses": "2x local 1 Mbps Dynamixel TTL buses (left/right) bridged to Jetson via USB/UART"
+    }
+  },
+  "thermal": {
+    "limb_strategy": "Exposed dark-gunmetal Type-III anodized 6061-T6 joint drums thermally bonded via 3 W/mK silicone TIM pads directly to RobStride stator backs — ambient natural + walking-motion convection",
+    "torso_strategy": "Dedicated lower-rear cool intake grille + upper-rear warm exhaust grille driven by 2x 40x40x20 mm PWM high-static-pressure blowers (Sunon MagLev / Noctua) cooling Jetson Orin NX heatsink, PDB, DC-DCs, and brake dump resistors",
+    "telemetry": "Every RobStride motor reports live winding/MOSFET temp over CAN; BMS reports 4x pack NTCs; Jetson reports SoC temp; firmware enforces soft torque derate at 85 C and hard safe-stop at 100 C"
+  },
+  "sensing_and_commissioning": {
+    "primary_imu": "Dual-redundant or industrial MEMS IMU (Xsens MTi-3 / BNO085 + LSM6DSV backup) on rubber vibration-isolation grommets rigid to aluminum torso core near COM",
+    "eye_cameras": "2x Raspberry Pi Camera Module 3 behind curved gloss-black PC visor (Snell ray-traced 8.5 mm optical windows; upgraded to 350 mm EMI-shielded FFC/CSI-to-coax to fix V1 272.4 mm vs 200 mm ribbon failure)",
+    "near_foot_vision": "1x Intel RealSense D435i (downward-angled 45 deg behind flush lower-chest smoked window) closing V1's 3.30 m floor blind spot",
+    "audio": "Upper-crown isolated 2-mic array (separated from rear blowers & speaker) + 5W speaker + AEC",
+    "gantry_lift_point": "Load-rated M8 forged steel/7075 lifting eye (D-ring) bolted directly into top aluminum shoulder spine, accessible via small removable rear crown plug for overhead safety gantry bring-up"
+  }
+}

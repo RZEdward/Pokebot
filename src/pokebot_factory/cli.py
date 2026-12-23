@@ -1,0 +1,96 @@
+"""Single reproducible CLI entrypoint for the Pokebot 151-Robot Production Factory."""
+
+from __future__ import annotations
+
+import argparse
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+from .accounting import generate_accounting_pack
+from .blueprints import generate_blueprints
+from .dashboard import generate_visual_review_html
+from .hitmonlee_builder import build_hitmonlee_v2
+from robot_twin.isaac_export import prepare_isaac_export_bundle
+
+
+def find_blender() -> Path:
+    candidates = [
+        Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"),
+        Path(r"C:\Program Files\Blender Foundation\Blender 4.4\blender.exe"),
+        Path(r"C:\Program Files\Blender Foundation\Blender 4.3\blender.exe"),
+    ]
+    for p in candidates:
+        if p.exists():
+            return p
+    found = shutil.which("blender")
+    if found:
+        return Path(found)
+    raise FileNotFoundError("Blender executable not found on system.")
+
+
+def stitch_review_sheets(render_dir: Path) -> list[Path]:
+    specs = [
+        ("sheet1_hero_turnaround.png", ["s1_front.png", "s1_hero34.png", "s1_side.png", "s1_rear.png"]),
+        ("sheet2_articulation_poses.png", ["s2_crouch.png", "s2_walk.png", "s2_martial.png", "s2_kick.png"]),
+        ("sheet3_engineering_closeups.png", ["s3_closeup_eyes.png", "s3_closeup_fist.png", "s3_closeup_ankle_crouch.png", "s3_xray_fullbody.png"]),
+    ]
+    out_paths = []
+    for out_name, panels in specs:
+        imgs = [Image.open(render_dir / f) for f in panels]
+        w, h = imgs[0].size
+        sheet = Image.new("RGB", (w * len(imgs), h), (240, 240, 242))
+        for i, im in enumerate(imgs):
+            sheet.paste(im, (i * w, 0))
+        dst = render_dir / out_name
+        sheet.resize((2200, int(2200 * h / (w * len(imgs)))), Image.LANCZOS).save(dst)
+        out_paths.append(dst)
+        print(f"  Stitched visual sheet: {dst}")
+    return out_paths
+
+
+def run_blender_studio(embodiment_dir: Path) -> list[Path]:
+    blender = find_blender()
+    studio_script = Path(__file__).resolve().parent / "render_studio.py"
+    cmd = [str(blender), "--background", "--python", str(studio_script), "--", str(embodiment_dir.resolve())]
+    print(f"[Factory] Launching Blender Studio: {' '.join(cmd)}")
+    subprocess.run(cmd, check=True)
+    return stitch_review_sheets(embodiment_dir / "renders")
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="pokebot-factory", description="Pokebot 151-Robot Production Factory CLI")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+    p_build = sub.add_parser("build", help="Run full CAD + Sculpt + Sim + Blender Visual Gate for an embodiment")
+    p_build.add_argument("embodiment_dir", type=Path)
+    p_build.add_argument("--skip-render", action="store_true")
+    p_render = sub.add_parser("render", help="Render Blender photoreal review sheets only")
+    p_render.add_argument("embodiment_dir", type=Path)
+
+    args = parser.parse_args(argv)
+    emb_dir = args.embodiment_dir.resolve()
+
+    if args.cmd == "build":
+        summary = build_hitmonlee_v2(emb_dir)
+        acct = generate_accounting_pack(emb_dir)
+        print(f"  Accounting pack: {acct['bom_summary']['line_items']} BOM lines | ${acct['bom_summary']['base_cost_usd']:,.0f} base | {acct['manufactured_cad_summary']['step_cnc_ready_count']} STEP parts")
+        bp = generate_blueprints(emb_dir)
+        print(f"  Engineering blueprints: {bp['count']} drawings + {bp['index_sheet']}")
+        urdf_path = Path(summary["simulation"]["urdf_path"])
+        isaac_out = emb_dir / "build" / "isaac_usd_handoff"
+        prepare_isaac_export_bundle(urdf_path, isaac_out)
+        print(f"  Isaac Sim OpenUSD handoff bundle: {isaac_out}")
+        if not args.skip_render:
+            run_blender_studio(emb_dir)
+            html_out = generate_visual_review_html(emb_dir)
+            print(f"  Visual review dashboard: {html_out}")
+    elif args.cmd == "render":
+        run_blender_studio(emb_dir)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

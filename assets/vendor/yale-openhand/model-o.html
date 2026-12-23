@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><!--><html lang="en"> <!--<![endif]-->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Yale OpenHand Project - Model O</title>
+	<meta name="description" content="Model O - A multifunctional hand with underactuated fingers based on the hand topology of commercial robotic hands">
+	<meta name="author" content="Raymond R. Ma, Lael U. Odhner, Aaron M. Dollar">
+	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+	<link rel="shortcut icon" href="favicon.ico"/>
+
+	<link rel="stylesheet" href="base.css">
+	<link rel="stylesheet" href="skeleton.css">
+	<link rel="stylesheet" href="layout.css">
+	<link rel="stylesheet" href="gallery.css">
+	<script src="jquery-1.9.1.min.js"></script>
+	<script src="startup.js"></script>
+</head>
+<body>
+	<div id="header"><!-- stretches across width in static position -->
+		<div class="container">
+			<div id="titlebar" class="eight columns">
+				<a href="index.html"><img src="images/logo.png" alt="OpenHand"/></a>
+				<h2>MODEL O</h2>
+			</div>
+
+			<nav id="menu" class="eight columns">
+				<ul>
+					<li><a href="#about">ABOUT</a></li>
+					<li><a href="#performance">PERFORMANCE</a></li>
+					<li><a href="#build">BUILD</a></li>
+				</ul>
+			</nav>
+		</div>
+	</div>
+
+	<div class="rowA">
+		<div class="container">
+			<div class="page" id="about">
+				<div class="sixteen columns"><h1>About Model O</h1><hr></div>
+
+				<div class="six columns">
+					<p>The Model O is an open-source derivative of the <a href="http://spectrum.ieee.org/robotics/humanoids/inexpensive-durable-plastic-hands-let-robots-get-a-grip" target="_blank">iHY</a> and <a href="http://www.righthandrobotics.com/" target="_blank">RightHand Robotics'</a> Reflex Hand designs, the result of the collaboration between Yale, Harvard, and iRobot during the DARPA ARM challenge. It includes three independently driven, underactuated fingers, as well as a fourth actuator that controls abduction and adduction. This allows the hand to transition between power-grasping and precision-grasping configurations.</p>
+					<p>This design offers a low-cost alternative to expensive research hands available commercially. Source files are provided below for researchers to freely modify and expand.</p>
+					<br>
+					<cite>L.U. Odhner, L.P. Jentoft, M.R. Claffee, N. Corson, Y. Tenzer, R.R. Ma, M. Buehler, R. Kohout, R.D. Howe, and A.M. Dollar<br>
+					"<strong><a href="http://www.eng.yale.edu/grablab/pubs/Odhner_IJRR2014.pdf" target="_blank">A Compliant, Underactuated Hand for Robust Manipulation</a></strong>," International Journal of Robotics Research, vol. 33(5), pp. 736-52, 2014.</cite>
+				</div>
+				<div class="ten columns">
+					<div class="gallery_wrapper">
+						<div class="gallery_dummy"></div>
+
+						<ul class="gallery" name="g1">
+							<li>
+								<input id="g1_s1" type="radio" name="g1" checked="true"/>
+								<label for="g1_s1"></label>
+								<img src="images/o/t1.jpg"/>
+							</li>
+							<li>
+								<input id="g1_s2" type="radio" name="g1"/>
+								<label for="g1_s2"></label>
+								<img src="images/o/t2.jpg"/>
+							</li>
+							<li>
+								<input id="g1_s3" type="radio" name="g1"/>
+								<label for="g1_s3"></label>
+								<img src="images/o/t3.jpg"/>
+							</li>
+							<li>
+								<input id="g1_s4" type="radio" name="g1"/>
+								<label for="g1_s4"></label>
+								<img src="images/o/t4.jpg"/>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sixteen columns page_spacer"></div>
+
+				<div class="sixteen columns"><h1>Design Options</h1><hr></div>
+				<div class="sixteen columns"><h2>Fingers</h2></div>
+				<div class="sixteen columns" style="text-align:center;">
+					<div class="five columns offset-by-three alpha">
+						<img src="images/o/finger_pf.gif" class="full_img"/>
+						<h6>Pivot-Flexure</h6>
+					</div>
+					<div class="five columns omega">
+						<img src="images/o/finger_pp.gif" class="full_img"/>
+						<h6>Pivot-Pivot</h6>
+					</div>
+				</div>
+
+				<div class="sixteen columns page_spacer"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="rowB">
+		<div class="container">
+			<div class="page" id="performance">
+				<div class="sixteen columns"><h1>Performance</h1><hr></div>
+
+				<div class="six columns">
+					<h2>Specifications</h2>
+					<ul class="p_ul">
+						<li><strong>Actuators:</strong> 4x Dynamixel XM430/RX-28/MX-28</li>
+						<li><strong>Base Height:</strong> 90mm</li>
+						<li><strong>Base Diameter:</strong> 100-125mm</li>
+						<li><strong>Weight:</strong> 750g</li>
+						<li><strong>Holding Force:</strong> 11-13N</li>
+					</ul><hr>
+					<h2>Capabilities (Video)</h2>
+					<ul class="p_ul">
+						<li><a href="https://youtu.be/-g2e2WFG7C8" target="_blank">iHY Hand Functionality (Spectrum)</a></li>
+						<li><a href="http://youtu.be/YFv6DMH9IqI" target="_blank">iHY Hand Functionality (IJRR)</a></li>
+					</ul>
+				</div>
+				<div class="ten columns">
+					<div class="gallery_wrapper">
+						<div class="gallery_dummy"></div>
+
+						<ul class="gallery" name="g2">
+							<li>
+								<input id="g2_s1" type="radio" name="g2" checked="true"/>
+								<label for="g2_s1"></label>
+								<img src="images/o/p1.jpg"/>
+							</li>
+							<li>
+								<input id="g2_s2" type="radio" name="g2"/>
+								<label for="g2_s2"></label>
+								<img src="images/o/p2.jpg"/>
+							</li>
+							<li>
+								<input id="g2_s3" type="radio" name="g2"/>
+								<label for="g2_s3"></label>
+								<img src="images/o/p3.jpg"/>
+							</li>
+							<li>
+								<input id="g2_s4" type="radio" name="g2"/>
+								<label for="g2_s4"></label>
+								<img src="images/o/p4.jpg"/>
+							</li>
+							<li>
+								<input id="g2_s5" type="radio" name="g2"/>
+								<label for="g2_s5"></label>
+								<img src="images/o/p5.jpg"/>
+							</li>
+							<li>
+								<input id="g2_s6" type="radio" name="g2"/>
+								<label for="g2_s6"></label>
+								<img src="images/o/p6.jpg"/>
+							</li>
+							<li>
+								<input id="g2_s7" type="radio" name="g2"/>
+								<label for="g2_s7"></label>
+								<img src="images/o/p7.jpg"/>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sixteen columns page_spacer"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="rowA">
+		<div class="container">
+			<div class="page" id="build">
+				<div class="sixteen columns"><h1>Build</h1><hr></div>
+
+				<div class="six columns">
+					<img src="images/main - exploded.png" class="full_img"/>
+				</div>
+				<div class="ten columns">
+					<h2>CAD</h2>
+						<ul class="p_ul">
+							<li>Revisions 2.0.0 and 1.0.0 [<a href="https://github.com/grablab/openhand-hardware/tree/master/model%20o" target="_blank">Github</a>]</li>
+							<li>Revision 1.0.0 (02/17/2015) [<a href="model o/model o 1.0.zip">.zip</a>]</li>
+						</ul>
+					<hr>
+					<h2>Instructions</h2>
+						<ul class="p_ul">
+							<li><a href="model o/Fabrication - Model O 2.0.pdf">Revision 2.0.0 Guide [XM430]</a> (7/16/2019)</li><br>
+							<li><a href="model o/Fabrication - Model O 1.0.pdf">Revision 1.0.0 Guide [RX-28/MX-64]</a> (02/23/2015)</li><br>
+							<li><a href="hdm.html">HDM Quickstart Guide</a></li>
+							<li><a href="OpenHand Finger Guide.pdf">Finger Fabrication Guide</a></li>
+							<li><a href="OpenHand CAD Guide.pdf">CAD Guide</a></li>
+						</ul>
+				</div>
+
+				<div class="sixteen columns" style="text-align:center; margin-top:2em;">
+					<a rel="license" href="http://creativecommons.org/licenses/by-nc/3.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-nc/3.0/88x31.png" /></a><br />
+
+					<cite>This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-nc/3.0/">Creative Commons Attribution-NonCommercial 3.0 Unported License</a>.</cite>
+				</div>
+				<div class="sixteen columns page_spacer"></div>
+			</div>
+		</div>
+	</div>
+
+	<div id="footer">
+		<a href="index.html">Home</a> | <a href="model_q.html">Model Q</a> | <a href="model_vf.html">Model VF</a> | <a href="stewart_hand.html">Stewart Hand</a> | <a href="model_t.html">Model T</a> | <a href="model_t42.html"> Model T42</a> | <a href="model_o.html"> Model O</a> | <a href="model_m2.html"> Model M2</a> | <a href="sphinx_hand.html"> Sphinx Hand</a> | <a href="model_f3.html"> Model F3</a> | <a href="couplings.html">Couplings</a> | <a href="hdm.html"> HDM</a><br>
+		<div class="container">
+			<div class="eight columns" style="text-align:left;">
+				<a href="http://www.eng.yale.edu/grablab/"><img src="images/logo_yale.png"></a>
+			</div>
+			<div class="eight columns" style="text-align:right;">
+				<a href="http://www.youtube.com/user/grablabyale" target="_blank"><img src="images/logo_youtube.png"></a>
+				<a href="https://github.com/grablab" target="_blank"><img src="images/logo_github.png"></a>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

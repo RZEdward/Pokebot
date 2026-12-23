@@ -1,0 +1,11 @@
+{
+  "url": "https://www.eng.yale.edu/grablab/openhand/model_o.html",
+  "resolved_url": "https://www.eng.yale.edu/grablab/openhand/model_o.html",
+  "publisher": "Yale GRAB Lab",
+  "commit": null,
+  "retrieved_utc": "2026-11-28T07:11:37.149078+00:00",
+  "sha256": "a28d5e16f39a29c066c36eeb77ae62e8963866c30d7e6bfde8d2d626cc8f6a75",
+  "cached_source": "assets/vendor/yale-openhand/model-o.html",
+  "license_scope": "CC BY-NC 3.0 stated on project page; character licenses are separate.",
+  "adopted": false
+}

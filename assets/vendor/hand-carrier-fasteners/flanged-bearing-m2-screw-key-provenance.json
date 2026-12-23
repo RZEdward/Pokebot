@@ -1,0 +1,40 @@
+{
+  "retrieved_utc": "2026-12-02T19:01:44Z",
+  "scope": "Reference source-cache provenance for bearing equivalents, a Bossard M2x6 screw catalog, and a Wera 2 mm key datasheet; no selection or load claim.",
+  "files": [
+    {
+      "path": "assets/vendor/hand-carrier-fasteners/nmb-bearing-product-catalog-2019.pdf",
+      "source_url": "https://product.minebeamitsumi.com/en/resource/pdf/bearing/NMB_BRG_ProductCatalog_E_Oct2019.pdf",
+      "source_owner": "MinebeaMitsumi/NMB",
+      "source_scope": "Manufacturer catalog; cached prior to this task.",
+      "sha256": "BFBB4CAA9B7E7E944FEC946B1E7FD284C0596BCEC5FF200EA93C38CAE07482EF"
+    },
+    {
+      "path": "assets/vendor/hand-carrier-fasteners/nmb-ddlf-1360zz-detailed-spec.pdf",
+      "source_url": "https://nmbtc.com/wp-content/uploads/parts/spec-sheets/DDLF-1360ZZRA3P25L0.pdf",
+      "source_owner": "MinebeaMitsumi/NMB Technologies",
+      "source_scope": "Manufacturer detailed specification for suffix DDLF-1360ZZRA3P25L0; not asserted as full ordering suffix for base DDLF-1360ZZ.",
+      "sha256": "EAC556847F9CC92812A0166805861FF226E5759033A147F727AA877BAF4A96A5"
+    },
+    {
+      "path": "assets/vendor/hand-carrier-fasteners/bossard-bn610-catalog.pdf",
+      "source_url": "https://www.electrokit.com/upload/quick/ef/7d/8095_41036137.pdf",
+      "source_owner": "Bossard-authored catalog PDF; hosted by ElectroKit",
+      "sha256": "9BD0F26566E78981A975C9727E5711B4EB2E61278496DBCF3B5FE84443BF694B"
+    },
+    {
+      "path": "assets/vendor/hand-carrier-fasteners/wera-950-pks-2mm-datasheet.pdf",
+      "source_url": "https://hybris-media.wera.de/en/05133151001.pdf",
+      "source_owner": "Wera",
+      "sha256": "07177D81D50D872437910905504D7B89642D5A137409A07A500FD371ADC555EC"
+    },
+    {
+      "path": "assets/vendor/hand-carrier-fasteners/nmb-ddlf-1260zz-outline.pdf",
+      "source_url": "https://product.minebeamitsumi.com/en/product/category/bearing/miniature_small/parts/DDLF1260ZZ.pdf",
+      "source_owner": "MinebeaMitsumi/NMB",
+      "source_scope": "Manufacturer dimensional outline for DDLF-1260ZZ. Drawing confirms B=4 mm includes flange in the axial envelope, with C1=.8 mm inside B.",
+      "sha256": "1040A66FA1989816F2E0B01186316178A79AF85331879B57E937F0D6A8B9351F"
+    }
+  ],
+  "license_and_access": "No CAD was downloaded. NMB CAD access is registration-gated. Bossard PARTcommunity CAD access is registration-gated. EZO catalog access is password-gated and EZO terms prohibit copying/distributing catalog content without permission; no EZO catalog copy was cached."
+}

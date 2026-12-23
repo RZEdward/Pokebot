@@ -2,6 +2,8 @@
 
 Simulation-first engineering workspace for a custom Hitmonlee-inspired humanoid robot.
 
+Start with the [current design index](docs/design/README.md), [illustrated CAD/MuJoCo review](docs/design/full-appearance-review.html), and [current engineering checkpoint](docs/design/status/execution-checkpoint.md). The body is under design; the executable training models below are historical research embodiments, not the finished robot.
+
 ## Current executable slices
 
 The repository contains two MuJoCo paths:
@@ -11,7 +13,7 @@ The repository contains two MuJoCo paths:
 
 The 3D model is a provisional simulation embodiment, not a calibrated digital twin or manufacturing release. Its 25 kg mass case, link mass/inertias, actuator limits, contact compliance and 1.35 m working height are design assumptions until components are selected and physical measurements are made. Proprioceptive standing and an experimental command-conditioned planar velocity task are implemented. A bounded residual PPO policy matches the ankle-PD reference on 48/54 three-seed surface/mass trials in the 25 kg design case, but the same policy passed only 1/18 extrapolated 35 kg trials and 0/18 at 50 kg. The 35 kg and 50 kg cases were stress-test points only; neither is a proposed robot mass or evidence that the finished robot should be heavier. Robot mass must be estimated from the chosen structure, actuators, battery and electronics. Five locomotion PPO variants have failed the walking criterion; crouch, sit/get-up, ground recovery, turning and impact actions remain unimplemented or untrained.
 
-See [the phase 1–4 engineering report](docs/design/phase1-4-progress.html), [robot-twin architecture](docs/design/robot-twin-architecture.md), and [runbook](docs/design/robot-twin-runbook.md).
+See [the phase 1–4 engineering report](docs/design/archive/phase1-4-progress.html), [robot-twin architecture](docs/design/archive/robot-twin-architecture.md), and [runbook](docs/design/operations/robot-twin-runbook.md).
 
 ### Train the 3D embodiment
 
@@ -117,7 +119,7 @@ robot specification + MJCF model
 
 ## Character appearance study
 
-The mechanics model intentionally stays independent from the surface design. A generated, Hitmonlee-inspired industrial-design concept and its review notes are in [`docs/design/hitmonlee-robot-appearance.html`](docs/design/hitmonlee-robot-appearance.html); the source image and exact prompt are in `assets/concepts/`. Treat the render as a silhouette/material direction only. It does not define dimensions, collision, mass properties, actuator packaging, or a safe build. A scaled front/side silhouette now gives the design a reviewable 1.5 m character reference. The next CAD gate is to reconcile that scale with the 1.2–1.4 m project envelope, then fit real motor/gearbox volumes and center-of-mass constraints.
+The mechanics model intentionally stays independent from the surface design. A generated, Hitmonlee-inspired industrial-design concept and its review notes are in [`docs/design/archive/hitmonlee-robot-appearance.html`](docs/design/archive/hitmonlee-robot-appearance.html); the source image and exact prompt are in `assets/concepts/`. Treat the render as a silhouette/material direction only. It does not define dimensions, collision, mass properties, actuator packaging, or a safe build. A scaled front/side silhouette now gives the design a reviewable 1.5 m character reference. The next CAD gate is to reconcile that scale with the 1.2–1.4 m project envelope, then fit real motor/gearbox volumes and center-of-mass constraints.
 
 Inspect the model contract and reset contacts before editing the MJCF:
 
@@ -132,8 +134,8 @@ The learned policy is one skill. It does not access hardware or issue bus comman
 ## Repository map
 
 - `docs/overview/phase_1_to_4_foundation.html` — visual overview of the runnable base, training evidence, live viewing, and upstream references.
-- `docs/design/hitmonlee-robot-appearance.html` — generated industrial-design concept, editable proportion sheet, design critique and CAD gate.
-- `docs/design/body-design-and-motion-validation.md` — CAD/motion distinction, current model boundaries, validation plan and staged path toward calibrated simulator and supplier geometry.
+- `docs/design/archive/hitmonlee-robot-appearance.html` — generated industrial-design concept, editable proportion sheet, design critique and CAD gate.
+- `docs/design/archive/body-design-and-motion-validation.md` — CAD/motion distinction, current model boundaries, validation plan and staged path toward calibrated simulator and supplier geometry.
 - `design/cad/body-layout-v1.json` + `tools/cad/build_hitmonlee_body_v1.FCMacro` — reproducible FreeCAD concept envelope assembly inputs and generator; not a manufacturing release.
 - `design/cad/body-v1/` — editable FCStd, concept STEP, shell-only STEP/STL prototypes, validation report and engineering preview images. The last verified full STEP round-trip passed 87/87 solids, and all 87 solids carry their JSON source path and resolved value. The JSON/generator now define a 28-joint study chain, but the saved FCStd/report still contain the earlier 14 axis references pending rebuild. The shell STL contains 30 hollow split panels (285,718 facets); the shell STEP round-trip imports 30 valid features but narrowly misses its volume-delta threshold. All geometry remains prototype-only; physical fit and manufacturing validation are open.
 - `design/cad/reference-hitmonlee/` — licensed appearance reference import and attribution; source mesh is visual reference only.

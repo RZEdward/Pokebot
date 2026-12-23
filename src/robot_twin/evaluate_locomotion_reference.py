@@ -38,12 +38,19 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True, help="Output MP4 path")
     parser.add_argument("--metrics", type=Path, default=None, help="Output JSON metrics path")
     parser.add_argument("--seconds", type=float, default=4.0)
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=CONFIG_PATH,
+        help="Robot embodiment config; defaults to the general humanoid model",
+    )
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds must be positive")
 
-    config = load_config()
-    env = HumanoidBalanceEnv(config_path=CONFIG_PATH, render_mode="rgb_array", randomize=False)
+    config_path = args.config.resolve()
+    config = load_config(config_path)
+    env = HumanoidBalanceEnv(config_path=config_path, render_mode="rgb_array", randomize=False)
     env.control_mode = "direct"
     baseline = config["evaluation_baselines"]["ankle_upright_pd"]
     gait = config["locomotion_reference"]
@@ -98,7 +105,7 @@ def main() -> None:
         "status": "EXPERIMENTAL_REFERENCE_ROLLOUTS",
         "task": "phase_gait_reference_with_ankle_pd",
         "physics_backend": "MuJoCo",
-        "robot_config": str(CONFIG_PATH),
+        "robot_config": str(config_path),
         "robot_model": str(model_path),
         "robot_model_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
         "gait_settings": gait,

@@ -1,0 +1,104 @@
+{
+  "completed": true,
+  "passed": true,
+  "stage": "batch2_structural_ankle_dfm_qa",
+  "structural_4g_fea": {
+    "passed": true,
+    "load_paths": {
+      "pelvis_bridge_7075_box_46x34x4": {
+        "load_case": "4g asymmetric leg impact (1038 N @ 120 mm)",
+        "moment_nm": 124.6,
+        "max_stress_mpa": 22.3,
+        "yield_mpa": 503.0,
+        "sf": 22.57,
+        "min_sf": 2.0,
+        "passed": true
+      },
+      "hip_yaw_hollow_cable_shaft_26x16_4140": {
+        "load_case": "60 Nm peak torsion + 4g lateral bending (16 mm hollow cable bore)",
+        "von_mises_mpa": 47.3,
+        "yield_mpa": 1000.0,
+        "sf": 21.15,
+        "min_sf": 2.0,
+        "passed": true
+      },
+      "knee_twin_plate_carrier_7075": {
+        "load_case": "120 Nm RS-04 peak + 4g axial",
+        "max_stress_mpa": 21.6,
+        "yield_mpa": 503.0,
+        "sf": 23.24,
+        "min_sf": 2.0,
+        "passed": true
+      },
+      "shank_centered_box_spine_40x32x3.5_7075": {
+        "load_case": "108 Nm dual-crank ankle peak + 4g impact (centered vs V1 50 mm offset)",
+        "max_stress_mpa": 28.1,
+        "yield_mpa": 503.0,
+        "sf": 17.91,
+        "min_sf": 2.0,
+        "passed": true
+      },
+      "ankle_pushrod_14x10_7075_buckling": {
+        "load_case": "2200 N peak dynamic compression (L=210 mm)",
+        "euler_crit_n": 21540.0,
+        "sf": 9.79,
+        "min_sf": 3.0,
+        "passed": true
+      },
+      "ankle_clevis_pin_8mm_17_4PH_double_shear": {
+        "load_case": "2200 N peak rod load (upgraded from V1 6.33 mm pin)",
+        "von_mises_mpa": 95.4,
+        "yield_mpa": 1000.0,
+        "sf": 10.48,
+        "min_sf": 2.5,
+        "passed": true
+      },
+      "gantry_lifting_eye_m8_class10_9": {
+        "load_case": "5g gantry drop arrest (1854 N)",
+        "tensile_stress_mpa": 50.7,
+        "yield_mpa": 940.0,
+        "sf": 18.56,
+        "min_sf": 5.0,
+        "passed": true
+      }
+    }
+  },
+  "closed_chain_ankle_30x20": {
+    "passed": true,
+    "grid_poses_solved": "117/117",
+    "pitch_range_deg": [
+      -30.0,
+      30.0
+    ],
+    "roll_range_deg": [
+      -20.0,
+      20.0
+    ],
+    "max_crank_angle_deg": 62.16,
+    "min_jacobian_det": 1.9563,
+    "max_jacobian_cond": 2.24,
+    "max_rod_end_misalignment_deg": 5.0,
+    "rod_end_limit_deg": 30.0,
+    "rod_end_margin_deg": 25.0,
+    "failed_poses": []
+  },
+  "dfm_cables_service": {
+    "passed": true,
+    "thin_wall_violations": [],
+    "ocp_parts_audited": 78,
+    "hollow_shaft_cable_fill_pct": 17.8,
+    "max_cable_fill_pct": 40.0,
+    "d435i_floor_coverage_m": [
+      0.25,
+      3.09
+    ],
+    "v1_blind_spot_closed": true,
+    "service_paths_verified": [
+      "rear_battery_Z1000_400mm_straight_pull",
+      "rear_core_hatch_blowers_compute_pdb_ovp_estop",
+      "upper_spine_m8_gantry_lifting_eye",
+      "forearm_wider_hatch_60mm_xc330_withdrawal",
+      "bolted_pauldron_knee_shield_dorsal_palm_and_rubber_sole"
+    ]
+  }
+}

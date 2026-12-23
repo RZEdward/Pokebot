@@ -1,0 +1,142 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "height_m": 1.35,
+  "cad_and_sculpt": {
+    "sculpt": {
+      "front_x_at_eyes_m": 0.1949,
+      "rear_x_louvers_m": -0.2202,
+      "rear_x_lift_m": -0.2389,
+      "torso_faces": 122562,
+      "pelvis_faces": 19308,
+      "pauldron_faces": 9770,
+      "foot_faces": 17605,
+      "torso_bounds_local": [
+        [
+          -0.2463,
+          -0.2142,
+          0.0078
+        ],
+        [
+          0.1978,
+          0.2142,
+          0.58
+        ]
+      ],
+      "pelvis_bounds_local": [
+        [
+          -0.184,
+          -0.1071,
+          -0.0934
+        ],
+        [
+          0.1172,
+          0.1071,
+          0.0697
+        ]
+      ],
+      "foot_bounds_local": [
+        [
+          -0.1065,
+          -0.1175,
+          -0.095
+        ],
+        [
+          0.1807,
+          0.0832,
+          0.0101
+        ]
+      ]
+    },
+    "n_step_parts": 43,
+    "step_parts": [
+      "ankle_clevis.step",
+      "ankle_collar_cranks.step",
+      "ankle_rod_long.step",
+      "ankle_rod_short.step",
+      "battery_pack_13s4p.step",
+      "d435i_optical_window.step",
+      "elbow_cuff_bronze.step",
+      "electronics_stack.step",
+      "eyes_camera_pupils.step",
+      "eyes_glowing_white.step",
+      "finger_dist_bronze.step",
+      "finger_dist_joint.step",
+      "finger_prox_bronze.step",
+      "finger_prox_joint.step",
+      "forearm_bellows.step",
+      "forearm_spine_7075.step",
+      "gantry_lifting_eye.step",
+      "hand_palm_bronze.step",
+      "hand_palm_frame.step",
+      "knee_guard_bronze.step",
+      "pelvis_bridge_7075.step",
+      "realsense_d435i.step",
+      "rear_cooling_louvers.step",
+      "rs00_drum_y.step",
+      "rs00_drum_z.step",
+      "rs02_drum_y.step",
+      "rs03_drum_x.step",
+      "rs04_drum_y.step",
+      "shank_bellows.step",
+      "shank_spine_7075.step",
+      "shoulder_pauldron_left.step",
+      "shoulder_pauldron_right.step",
+      "thigh_bellows.step",
+      "thigh_spine_7075.step",
+      "thumb_dist_bronze.step",
+      "thumb_dist_joint.step",
+      "thumb_prox_bronze.step",
+      "thumb_prox_joint.step",
+      "torso_spine_7075.step",
+      "upper_arm_bellows.step",
+      "upper_arm_spine_7075.step",
+      "visor_gloss_black.step",
+      "waist_bellows.step"
+    ]
+  },
+  "simulation": {
+    "mjcf_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\build\\hitmonlee_v2_metallic.xml",
+    "total_mass_kg": 37.962,
+    "n_bodies": 35,
+    "n_joints": 35,
+    "n_actuators": 34,
+    "n_geoms": 117,
+    "pose_audit": [
+      {
+        "pose": "standing",
+        "self_collisions": [],
+        "clean": true
+      },
+      {
+        "pose": "deep_crouch",
+        "self_collisions": [],
+        "clean": true
+      },
+      {
+        "pose": "mid_walk",
+        "self_collisions": [],
+        "clean": true
+      },
+      {
+        "pose": "martial_guard_fist",
+        "self_collisions": [],
+        "clean": true
+      },
+      {
+        "pose": "balance_kick",
+        "self_collisions": [],
+        "clean": true
+      },
+      {
+        "pose": "wide_reach",
+        "self_collisions": [],
+        "clean": true
+      }
+    ],
+    "all_poses_clean": true,
+    "dynamic_settle_stable": true,
+    "dynamic_settle_min_root_z_m": 0.675,
+    "training_authority": false,
+    "urdf_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\build\\hitmonlee_v2_metallic.urdf"
+  }
+}

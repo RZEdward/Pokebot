@@ -1,0 +1,531 @@
+{
+  "source_document": "design/cad/body-v2/hitmonlee_body_layout_02.FCStd",
+  "units": "mm in CAD; MJCF mesh scale 0.001",
+  "meshes": [
+    {
+      "name": "head",
+      "body": "head",
+      "source_objects": [
+        "HeadCowlFront",
+        "HeadCowlRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        1130
+      ],
+      "local_mesh_bounds_mm": [
+        -283.79669189453125,
+        212.1153106689453,
+        -329.666748046875,
+        329.666748046875,
+        -40.954925537109375,
+        217.0
+      ],
+      "volume_mm3": 80060441.45034553,
+      "mass_volume_mm3": 5192115.803529011,
+      "mass_volume_method": "EXTERIOR_AREA_TIMES_NOMINAL_WALL_ESTIMATE",
+      "facets": 60888,
+      "file": "head.stl",
+      "sha256": "f69744ac5e827130a67f3aeff9724dc7c67419c1f0f3a090a828b92e8a381301"
+    },
+    {
+      "name": "eye_left",
+      "body": "head",
+      "source_objects": [
+        "EyeSurroundLeft"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        1130
+      ],
+      "local_mesh_bounds_mm": [
+        94.50119328,
+        217.07320677,
+        11.27725083,
+        218.64502688,
+        -117.07774013,
+        32.15551749
+      ],
+      "volume_mm3": 0.0,
+      "mass_volume_mm3": 0.0,
+      "mass_volume_method": "VISUAL_REFERENCE_SURFACE_NOT_MASS_BEARING",
+      "facets": 146,
+      "file": "eye_left.obj",
+      "sha256": "977211e84e8219d4063160bd066582622fd9e5f3d75a90c22057a26f628dcd60"
+    },
+    {
+      "name": "eye_right",
+      "body": "head",
+      "source_objects": [
+        "EyeSurroundRight"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        1130
+      ],
+      "local_mesh_bounds_mm": [
+        94.50119328,
+        217.07320749,
+        -218.64502688,
+        -11.27723429,
+        -117.07774013,
+        32.15551749
+      ],
+      "volume_mm3": 0.0,
+      "mass_volume_mm3": 0.0,
+      "mass_volume_method": "VISUAL_REFERENCE_SURFACE_NOT_MASS_BEARING",
+      "facets": 146,
+      "file": "eye_right.obj",
+      "sha256": "73fb3c66607d13d768fd5c922322202804b6110db0c81d1d2ce6dda8e39cc645"
+    },
+    {
+      "name": "torso",
+      "body": "torso",
+      "source_objects": [
+        "TorsoFairingFront",
+        "TorsoFairingRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        875
+      ],
+      "local_mesh_bounds_mm": [
+        -283.8999938964844,
+        213.99044799804688,
+        -277.04998779296875,
+        277.04998779296875,
+        -100.60798645019531,
+        215.0
+      ],
+      "volume_mm3": 1415537.6664206823,
+      "mass_volume_mm3": 1415537.6664206823,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 29662,
+      "file": "torso.stl",
+      "sha256": "f75a513ca485d075310dca85300da822f53cec4895281cbce134241da1b7aa73"
+    },
+    {
+      "name": "pelvis",
+      "body": "pelvis",
+      "source_objects": [
+        "PelvicGuardFront",
+        "PelvicGuardRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        770
+      ],
+      "local_mesh_bounds_mm": [
+        -170.08517456054688,
+        170.08517456054688,
+        -198.01251220703125,
+        198.01251220703125,
+        -80.0,
+        80.0
+      ],
+      "volume_mm3": 491686.69983232464,
+      "mass_volume_mm3": 491686.69983232464,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 4192,
+      "file": "pelvis.stl",
+      "sha256": "bde0b4171452ac9b3501e6409e562d8b46400aeed504b9ed78e411f0f148fb12"
+    },
+    {
+      "name": "left_thigh",
+      "body": "left_thigh",
+      "source_objects": [
+        "LeftThighShellFront",
+        "LeftThighShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        150,
+        760
+      ],
+      "local_mesh_bounds_mm": [
+        -232.1999969482422,
+        232.1999969482422,
+        -134.10000610351562,
+        75.5,
+        -270.0,
+        25.0
+      ],
+      "volume_mm3": 765129.2652689957,
+      "mass_volume_mm3": 765129.2652689957,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 12096,
+      "file": "left_thigh.stl",
+      "sha256": "3c8cd652876239f442f20f30348ba47389a15780b3c4edd43a08982a8eecbb79"
+    },
+    {
+      "name": "right_thigh",
+      "body": "right_thigh",
+      "source_objects": [
+        "RightThighShellFront",
+        "RightThighShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -150,
+        760
+      ],
+      "local_mesh_bounds_mm": [
+        -232.1999969482422,
+        232.1999969482422,
+        -75.5,
+        134.10000610351562,
+        -270.0,
+        25.0
+      ],
+      "volume_mm3": 765128.331904063,
+      "mass_volume_mm3": 765128.331904063,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 12068,
+      "file": "right_thigh.stl",
+      "sha256": "cce139dcd7ee4910257f6bc2947e734a1bfecefa7c382db59fc5f31331224557"
+    },
+    {
+      "name": "left_shank",
+      "body": "left_shank",
+      "source_objects": [
+        "LeftShankShellFront",
+        "LeftShankShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        165,
+        475
+      ],
+      "local_mesh_bounds_mm": [
+        -67.0,
+        67.0,
+        -66.96830749511719,
+        66.96830749511719,
+        -306.5992431640625,
+        22.060564041137695
+      ],
+      "volume_mm3": 355482.2853675836,
+      "mass_volume_mm3": 355482.2853675836,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 1420,
+      "file": "left_shank.stl",
+      "sha256": "eb6aca166a307181af19e15a5e1444e385ef785d943a88f9d801eda880c1e4ec"
+    },
+    {
+      "name": "right_shank",
+      "body": "right_shank",
+      "source_objects": [
+        "RightShankShellFront",
+        "RightShankShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -165,
+        475
+      ],
+      "local_mesh_bounds_mm": [
+        -67.0,
+        67.0,
+        -66.96830749511719,
+        66.96830749511719,
+        -306.5992431640625,
+        22.060564041137695
+      ],
+      "volume_mm3": 355482.28536757873,
+      "mass_volume_mm3": 355482.28536757873,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 1420,
+      "file": "right_shank.stl",
+      "sha256": "fe47ac412ddcaf2912b0e29a08a442cf40fa67d29c0949e13fd99ec13ceaf798"
+    },
+    {
+      "name": "left_shank_bands",
+      "body": "left_shank",
+      "source_objects": [
+        "LeftShankBand1",
+        "LeftShankBand2",
+        "LeftShankBand3"
+      ],
+      "frame_origin_mm": [
+        0,
+        165,
+        475
+      ],
+      "local_mesh_bounds_mm": [
+        -63.82926559448242,
+        64.0,
+        -73.95730590820312,
+        53.95730209350586,
+        -246.0,
+        -60.0
+      ],
+      "volume_mm3": 199051.3105314491,
+      "mass_volume_mm3": 199051.3105314491,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 996,
+      "file": "left_shank_bands.stl",
+      "sha256": "dcd980875f5435ebd30cdaddbde45385d06fceebd8bd2caf1235c542453c4324"
+    },
+    {
+      "name": "right_shank_bands",
+      "body": "right_shank",
+      "source_objects": [
+        "RightShankBand1",
+        "RightShankBand2",
+        "RightShankBand3"
+      ],
+      "frame_origin_mm": [
+        0,
+        -165,
+        475
+      ],
+      "local_mesh_bounds_mm": [
+        -63.82926559448242,
+        64.0,
+        -53.95730209350586,
+        73.95730590820312,
+        -246.0,
+        -60.0
+      ],
+      "volume_mm3": 199051.3105314491,
+      "mass_volume_mm3": 199051.3105314491,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 996,
+      "file": "right_shank_bands.stl",
+      "sha256": "715e4c29f2b9612e36f9e2eebd69da833a45117cfb8570def96f1bde5a12c6ba"
+    },
+    {
+      "name": "left_upper_arm",
+      "body": "left_upper_arm",
+      "source_objects": [
+        "LeftUpperArmShellFront",
+        "LeftUpperArmShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        245,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -64.0,
+        64.0,
+        -64.0,
+        64.0,
+        -320.0,
+        0.0
+      ],
+      "volume_mm3": 352863.68685120577,
+      "mass_volume_mm3": 352863.68685120577,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 1384,
+      "file": "left_upper_arm.stl",
+      "sha256": "532a11c5a8c97c49ba48c4225b9aadb077e7122ebd2a4d2659d3ae3899c30429"
+    },
+    {
+      "name": "right_upper_arm",
+      "body": "right_upper_arm",
+      "source_objects": [
+        "RightUpperArmShellFront",
+        "RightUpperArmShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -245,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -64.0,
+        64.0,
+        -64.0,
+        64.0,
+        -320.0,
+        0.0
+      ],
+      "volume_mm3": 352863.68685120484,
+      "mass_volume_mm3": 352863.68685120484,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 1384,
+      "file": "right_upper_arm.stl",
+      "sha256": "115f56bfdbe046056cdd63d6a5c9f25a9c7a98fdabca46ed9a6ac469b30b3fb1"
+    },
+    {
+      "name": "left_forearm",
+      "body": "left_forearm",
+      "source_objects": [
+        "LeftForearmShellFront",
+        "LeftForearmShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        565,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -54.0,
+        54.0,
+        -54.0,
+        54.0,
+        -340.0,
+        0.0
+      ],
+      "volume_mm3": 301215.90362618933,
+      "mass_volume_mm3": 301215.90362618933,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 1348,
+      "file": "left_forearm.stl",
+      "sha256": "37f9dd92f2d397f84aeb024538928fba70ba5e8d683d6f43fca2a1dc15fd1a7f"
+    },
+    {
+      "name": "right_forearm",
+      "body": "right_forearm",
+      "source_objects": [
+        "RightForearmShellFront",
+        "RightForearmShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -565,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -54.0,
+        54.0,
+        -54.0,
+        54.0,
+        -340.0,
+        0.0
+      ],
+      "volume_mm3": 301215.90362618957,
+      "mass_volume_mm3": 301215.90362618957,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 1348,
+      "file": "right_forearm.stl",
+      "sha256": "6b639f18f9a23305733fde9b64a31ed48beb3209858ce7f97133676ae1a4ba52"
+    },
+    {
+      "name": "left_hand",
+      "body": "left_hand",
+      "source_objects": [
+        "LeftHandShellFront",
+        "LeftHandShellRear",
+        "LeftHandFinger1",
+        "LeftHandFinger2",
+        "LeftHandFinger3"
+      ],
+      "frame_origin_mm": [
+        0,
+        1005,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -143.0,
+        107.0,
+        -20.0,
+        110.0,
+        -81.35334014892578,
+        51.862831115722656
+      ],
+      "volume_mm3": 194928.6805246674,
+      "mass_volume_mm3": 194928.6805246674,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 11172,
+      "file": "left_hand.stl",
+      "sha256": "b5435c99fd3ccb8353b1312078f01920d581f63c7ba5e5ba534e7b4940559221"
+    },
+    {
+      "name": "right_hand",
+      "body": "right_hand",
+      "source_objects": [
+        "RightHandShellFront",
+        "RightHandShellRear",
+        "RightHandFinger1",
+        "RightHandFinger2",
+        "RightHandFinger3"
+      ],
+      "frame_origin_mm": [
+        0,
+        -1005,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -143.0,
+        107.0,
+        -110.0,
+        20.0,
+        -81.35334014892578,
+        51.862831115722656
+      ],
+      "volume_mm3": 194944.47101319447,
+      "mass_volume_mm3": 194944.47101319447,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 11174,
+      "file": "right_hand.stl",
+      "sha256": "6f519ac2d5caeb0652010faa5bb9bfa252bec7d30ddc874101272f1c95acc28a"
+    },
+    {
+      "name": "left_foot",
+      "body": "left_foot",
+      "source_objects": [
+        "LeftFootUpperShellFront",
+        "LeftFootUpperShellRear",
+        "LeftFootToeInner",
+        "LeftFootToeCenter",
+        "LeftFootToeOuter"
+      ],
+      "frame_origin_mm": [
+        0,
+        155,
+        145
+      ],
+      "local_mesh_bounds_mm": [
+        -123.0,
+        295.99298095703125,
+        -84.99481201171875,
+        84.99481201171875,
+        -148.0,
+        45.0
+      ],
+      "volume_mm3": 673166.6753678136,
+      "mass_volume_mm3": 673166.6753678136,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 33532,
+      "file": "left_foot.stl",
+      "sha256": "4b3939b16117c57969d018f482889db5ae0ac0d7c248f55dfe04418e10a4ed81"
+    },
+    {
+      "name": "right_foot",
+      "body": "right_foot",
+      "source_objects": [
+        "RightFootUpperShellFront",
+        "RightFootUpperShellRear",
+        "RightFootToeInner",
+        "RightFootToeCenter",
+        "RightFootToeOuter"
+      ],
+      "frame_origin_mm": [
+        0,
+        -155,
+        145
+      ],
+      "local_mesh_bounds_mm": [
+        -123.0,
+        295.99298095703125,
+        -84.99481201171875,
+        84.99481201171875,
+        -148.0,
+        45.0
+      ],
+      "volume_mm3": 673166.6753679835,
+      "mass_volume_mm3": 673166.6753679835,
+      "mass_volume_method": "CAD_SOLID_VOLUME",
+      "facets": 33532,
+      "file": "right_foot.stl",
+      "sha256": "c1177e6fcb4066d5e7bbb6ac55b79b7c6f83a2b420450842460986aedae192ae"
+    }
+  ]
+}

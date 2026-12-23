@@ -7,7 +7,17 @@ runs/*
 !runs/.gitkeep
 *.mp4
 !docs/design/assets/*.mp4
+!design/appearance-v1/articulation-pose-audit.mp4
+!design/appearance-v1/shank-mechanism-kinematic.mp4
+!design/appearance-v1/knee-cassette-kinematic.mp4
+!design/appearance-v1/assembled-knee-review.mp4
+*.FCBak
 *.gif
 *.egg-info/
 dist/
 build/
+_archive/*
+!_archive/v1_legacy/
+_archive/v1_legacy/*
+!_archive/v1_legacy/README.md
+embodiments/*/concept/_drafts/

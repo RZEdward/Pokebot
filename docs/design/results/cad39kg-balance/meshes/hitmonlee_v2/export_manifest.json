@@ -1,0 +1,435 @@
+{
+  "source_document": "design/cad/body-v2/hitmonlee_body_layout_02.FCStd",
+  "units": "mm in CAD; MJCF mesh scale 0.001",
+  "meshes": [
+    {
+      "name": "head",
+      "body": "head",
+      "source_objects": [
+        "HeadCowlFront",
+        "HeadCowlRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        1130
+      ],
+      "local_mesh_bounds_mm": [
+        -157.56622314453125,
+        219.90342712402344,
+        -198.37672424316406,
+        198.37672424316406,
+        -55.0,
+        217.0
+      ],
+      "volume_mm3": 777042.7904657866,
+      "facets": 6608,
+      "file": "head.stl",
+      "sha256": "b81c0d8b3bb6cf2d0c73858a7906543287d12e79ac93d227b71b3601bb984ff4"
+    },
+    {
+      "name": "eye_left",
+      "body": "head",
+      "source_objects": [
+        "EyeSurroundLeft"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        1130
+      ],
+      "local_mesh_bounds_mm": [
+        154.0,
+        221.9981231689453,
+        7.031816482543945,
+        92.96818542480469,
+        63.0,
+        153.0
+      ],
+      "volume_mm3": 275459.983385479,
+      "facets": 3472,
+      "file": "eye_left.stl",
+      "sha256": "5b1cbca295ecada4b6c3cf91b616b2a3206f601ba7b98e57d3a8566700c27827"
+    },
+    {
+      "name": "eye_right",
+      "body": "head",
+      "source_objects": [
+        "EyeSurroundRight"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        1130
+      ],
+      "local_mesh_bounds_mm": [
+        154.0,
+        221.9981231689453,
+        -92.96818542480469,
+        -7.031816482543945,
+        63.0,
+        153.0
+      ],
+      "volume_mm3": 275459.983385479,
+      "facets": 3566,
+      "file": "eye_right.stl",
+      "sha256": "9d09066378e803fc57b9b805c2d10a281b1569dee19cdadd91046f00a307969f"
+    },
+    {
+      "name": "torso",
+      "body": "torso",
+      "source_objects": [
+        "TorsoFairingFront",
+        "TorsoFairingRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        875
+      ],
+      "local_mesh_bounds_mm": [
+        -180.4198760986328,
+        180.4198760986328,
+        -238.3111572265625,
+        238.38800048828125,
+        -95.0,
+        207.0
+      ],
+      "volume_mm3": 959060.2006566024,
+      "facets": 8828,
+      "file": "torso.stl",
+      "sha256": "7f67b12edd7a788b7826d966c0e6a91faa5e18d8595d70e6149deff1f22af7d9"
+    },
+    {
+      "name": "pelvis",
+      "body": "pelvis",
+      "source_objects": [
+        "PelvicGuardFront",
+        "PelvicGuardRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        0,
+        770
+      ],
+      "local_mesh_bounds_mm": [
+        -170.08517456054688,
+        170.08517456054688,
+        -198.01251220703125,
+        198.01251220703125,
+        -80.0,
+        80.0
+      ],
+      "volume_mm3": 491686.69983232464,
+      "facets": 4192,
+      "file": "pelvis.stl",
+      "sha256": "bde0b4171452ac9b3501e6409e562d8b46400aeed504b9ed78e411f0f148fb12"
+    },
+    {
+      "name": "left_thigh",
+      "body": "left_thigh",
+      "source_objects": [
+        "LeftThighShellFront",
+        "LeftThighShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        150,
+        760
+      ],
+      "local_mesh_bounds_mm": [
+        -87.82635498046875,
+        87.82635498046875,
+        -87.88005828857422,
+        92.89368438720703,
+        -279.07110595703125,
+        16.593034744262695
+      ],
+      "volume_mm3": 441502.3113119304,
+      "facets": 1348,
+      "file": "left_thigh.stl",
+      "sha256": "c2a68634cd9057f86ff77d509b7ff5a5be34bea7fa64472e390a813286534221"
+    },
+    {
+      "name": "right_thigh",
+      "body": "right_thigh",
+      "source_objects": [
+        "RightThighShellFront",
+        "RightThighShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -150,
+        760
+      ],
+      "local_mesh_bounds_mm": [
+        -87.82635498046875,
+        87.82635498046875,
+        -92.89368438720703,
+        87.88005828857422,
+        -279.07110595703125,
+        16.593034744262695
+      ],
+      "volume_mm3": 441502.31131191575,
+      "facets": 1348,
+      "file": "right_thigh.stl",
+      "sha256": "8c76b6c743717dae654401b710a792fe61efa313cfad5f2413cf9238c1113f9e"
+    },
+    {
+      "name": "left_shank",
+      "body": "left_shank",
+      "source_objects": [
+        "LeftShankShellFront",
+        "LeftShankShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        165,
+        475
+      ],
+      "local_mesh_bounds_mm": [
+        -67.0,
+        67.0,
+        -66.96205139160156,
+        66.96205139160156,
+        -306.7498474121094,
+        -5.74538516998291
+      ],
+      "volume_mm3": 324886.451073045,
+      "facets": 1420,
+      "file": "left_shank.stl",
+      "sha256": "692814f5f5a3fae1efe8d551391c146002d16d745aefbfba5a1d764a3e5325d4"
+    },
+    {
+      "name": "right_shank",
+      "body": "right_shank",
+      "source_objects": [
+        "RightShankShellFront",
+        "RightShankShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -165,
+        475
+      ],
+      "local_mesh_bounds_mm": [
+        -67.0,
+        67.0,
+        -66.96205139160156,
+        66.96205139160156,
+        -306.7498474121094,
+        -5.74538516998291
+      ],
+      "volume_mm3": 324886.45107304584,
+      "facets": 1420,
+      "file": "right_shank.stl",
+      "sha256": "c1c770fbe7d82d0ab00213bad31fe404f39a73ceed6eed15d51424bdec5b4b07"
+    },
+    {
+      "name": "left_upper_arm",
+      "body": "left_upper_arm",
+      "source_objects": [
+        "LeftUpperArmShellFront",
+        "LeftUpperArmShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        245,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -63.6668815612793,
+        63.6668815612793,
+        -62.277137756347656,
+        96.331787109375,
+        -204.03915405273438,
+        14.749848365783691
+      ],
+      "volume_mm3": 192494.04543064936,
+      "facets": 960,
+      "file": "left_upper_arm.stl",
+      "sha256": "1c8d8286b3ab11cd382558a4066fb2a55412676d218ea45a0cd67a9edb358e99"
+    },
+    {
+      "name": "right_upper_arm",
+      "body": "right_upper_arm",
+      "source_objects": [
+        "RightUpperArmShellFront",
+        "RightUpperArmShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -245,
+        1020
+      ],
+      "local_mesh_bounds_mm": [
+        -63.6668815612793,
+        63.6668815612793,
+        -96.331787109375,
+        62.277137756347656,
+        -204.03915405273438,
+        14.749848365783691
+      ],
+      "volume_mm3": 192494.0454306421,
+      "facets": 960,
+      "file": "right_upper_arm.stl",
+      "sha256": "0881b4e5d26c504caaf57f0995daf64ce10a5658eeafc66e150cd1a08843ffce"
+    },
+    {
+      "name": "left_forearm",
+      "body": "left_forearm",
+      "source_objects": [
+        "LeftForearmShellFront",
+        "LeftForearmShellRear"
+      ],
+      "frame_origin_mm": [
+        20,
+        290,
+        830
+      ],
+      "local_mesh_bounds_mm": [
+        -53.84542465209961,
+        83.84542846679688,
+        -53.54610061645508,
+        67.6679458618164,
+        -206.20225524902344,
+        7.540485382080078
+      ],
+      "volume_mm3": 197439.32067538926,
+      "facets": 1088,
+      "file": "left_forearm.stl",
+      "sha256": "b72b1f95666ec1b310d5c379bcdec2491700a945b833e31a266b529d9a3a6f33"
+    },
+    {
+      "name": "right_forearm",
+      "body": "right_forearm",
+      "source_objects": [
+        "RightForearmShellFront",
+        "RightForearmShellRear"
+      ],
+      "frame_origin_mm": [
+        20,
+        -290,
+        830
+      ],
+      "local_mesh_bounds_mm": [
+        -53.84542465209961,
+        83.84542846679688,
+        -67.6679458618164,
+        53.583003997802734,
+        -206.20225524902344,
+        7.540485382080078
+      ],
+      "volume_mm3": 197439.32067538367,
+      "facets": 1088,
+      "file": "right_forearm.stl",
+      "sha256": "813ef1da015efc7693600d2e24756af1a2223eed3f2302b73b22a3829abcf38a"
+    },
+    {
+      "name": "left_hand",
+      "body": "left_hand",
+      "source_objects": [
+        "LeftHandShellFront",
+        "LeftHandShellRear",
+        "LeftHandFinger1",
+        "LeftHandFinger2",
+        "LeftHandFinger3"
+      ],
+      "frame_origin_mm": [
+        35,
+        315,
+        580
+      ],
+      "local_mesh_bounds_mm": [
+        -15.0,
+        75.0,
+        -33.93746566772461,
+        33.9748420715332,
+        -38.0,
+        75.0
+      ],
+      "volume_mm3": 86555.49968108887,
+      "facets": 9708,
+      "file": "left_hand.stl",
+      "sha256": "233c91100a0ff531709acc39ff758b562bc9b93b4d9017978d047a317e345826"
+    },
+    {
+      "name": "right_hand",
+      "body": "right_hand",
+      "source_objects": [
+        "RightHandShellFront",
+        "RightHandShellRear",
+        "RightHandFinger1",
+        "RightHandFinger2",
+        "RightHandFinger3"
+      ],
+      "frame_origin_mm": [
+        35,
+        -315,
+        580
+      ],
+      "local_mesh_bounds_mm": [
+        -15.0,
+        75.0,
+        -33.93746566772461,
+        33.9748420715332,
+        -38.0,
+        75.0
+      ],
+      "volume_mm3": 86555.49968106444,
+      "facets": 9708,
+      "file": "right_hand.stl",
+      "sha256": "5d9d4460bd2cccfea401f7adabee808ac8a694d2a828b734f1da4c62b223bd32"
+    },
+    {
+      "name": "left_foot",
+      "body": "left_foot",
+      "source_objects": [
+        "LeftFootUpperShellFront",
+        "LeftFootUpperShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        155,
+        145
+      ],
+      "local_mesh_bounds_mm": [
+        -123.0,
+        267.0,
+        -84.97846984863281,
+        84.97846984863281,
+        -121.0,
+        -25.0
+      ],
+      "volume_mm3": 364899.5705803819,
+      "facets": 12898,
+      "file": "left_foot.stl",
+      "sha256": "bbfe38484de20dff0ce5a803b3887c9b16976302ebb9becd6df829522007f58a"
+    },
+    {
+      "name": "right_foot",
+      "body": "right_foot",
+      "source_objects": [
+        "RightFootUpperShellFront",
+        "RightFootUpperShellRear"
+      ],
+      "frame_origin_mm": [
+        0,
+        -155,
+        145
+      ],
+      "local_mesh_bounds_mm": [
+        -123.0,
+        267.0,
+        -84.97846984863281,
+        84.97846984863281,
+        -121.0,
+        -25.0
+      ],
+      "volume_mm3": 364899.5705807847,
+      "facets": 12898,
+      "file": "right_foot.stl",
+      "sha256": "4e7c93d916e045da7e864b48c7e3c3262a73a1b70a719275a139245315520d73"
+    }
+  ]
+}

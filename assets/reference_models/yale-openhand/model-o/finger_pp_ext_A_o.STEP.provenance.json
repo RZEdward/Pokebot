@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/grablab/openhand-hardware/b10197dcd79e7bcfa92c6d5a0bfa479e6a789fba/model%20o/RX28-MX28/step/finger_pp_ext_A_o.STEP",
+  "resolved_url": "https://raw.githubusercontent.com/grablab/openhand-hardware/b10197dcd79e7bcfa92c6d5a0bfa479e6a789fba/model%20o/RX28-MX28/step/finger_pp_ext_A_o.STEP",
+  "publisher": "Yale GRAB Lab / OpenHand contributors",
+  "commit": "b10197dcd79e7bcfa92c6d5a0bfa479e6a789fba",
+  "retrieved_utc": "2026-11-28T07:11:46.375827+00:00",
+  "sha256": "018980a4395406a13999f4125aee268f6aa382bda3fdbd574fd959e988ebc744",
+  "cached_source": "assets/reference_models/yale-openhand/model-o/finger_pp_ext_A_o.STEP",
+  "license_scope": "CC BY-NC 3.0, per pinned repository LICENSE.md; unchanged comparison asset.",
+  "adopted": false
+}

@@ -1,0 +1,13 @@
+{
+  "url": "https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008154-DS-1-camera-module-3-step.zip?disposition=attachment",
+  "portal": "https://pip.raspberrypi.com/categories/1207-design-files",
+  "sha256": "b2e2026ea5322bddf1ddcbae97c094822ee9e0ca92d7bc5c748f60a8b5ef6683",
+  "files": [
+    "Camera_module_3_wide_model_simple.stp",
+    "__MACOSX/._Camera_module_3_wide_model_simple.stp",
+    "Camera_module_3_std_model_simple.stp",
+    "__MACOSX/._Camera_module_3_std_model_simple.stp"
+  ],
+  "purpose": "Manufacturer CAD packaging reference; retain upstream licensing/provenance",
+  "download_date": "2026-11-02"
+}

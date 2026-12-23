@@ -1,0 +1,10 @@
+{
+  "source_url": "https://pip-assets.raspberrypi.com/categories/1207-design-files/documents/RP-008155-DS-1-camera-module-3-wide-mechanical-drawing.pdf?disposition=inline",
+  "publisher": "Raspberry Pi Ltd",
+  "document": "RP-008155-DS-1 Camera Module 3 Wide mechanical drawing",
+  "cached_path": "assets/vendor/raspberry-pi/camera-module-3-wide-mechanical-drawing.pdf",
+  "sha256": "c5f87a9b48d63857fb9d3c0a3deeec797325c56d198c80bcb77a2062e6925b92",
+  "bytes": 946851,
+  "retrieved_utc": "2026-11-05",
+  "use": "Primary dimensions for board outline, candidate mounting datums, and product envelope. Verify drawing interpretation against current supplier hardware before release."
+}

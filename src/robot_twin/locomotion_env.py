@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any, ClassVar
 
 import gymnasium as gym
@@ -11,7 +12,7 @@ from gymnasium import spaces
 
 from robot_twin.controllers import ankle_upright_pd_action
 from robot_twin.env import CONFIG_PATH, HumanoidBalanceEnv, load_config
-from robot_twin.locomotion import phase_gait_action
+from robot_twin.locomotion import phase_gait_action, resolve_joint_roles
 
 
 class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
@@ -30,10 +31,9 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
         render_mode: str | None = None,
         randomize: bool = True,
         reference_mode: str = "ankle_pd",
+        model_bundle: Path | None = None,
     ) -> None:
         super().__init__()
-        self.config = load_config(config_path)
-        self.task_config = self.config["locomotion_training"]
         if reference_mode not in {"ankle_pd", "phase_gait_plus_ankle_pd"}:
             raise ValueError(f"Unsupported locomotion reference mode: {reference_mode}")
         self.reference_mode = reference_mode
@@ -42,7 +42,11 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
             render_mode=render_mode,
             randomize=randomize,
             control_mode="direct",
+            model_bundle=model_bundle,
         )
+        self.config = self.base.config
+        self.task_config = self.config["locomotion_training"]
+        self.joint_roles = resolve_joint_roles(self.base.joint_names, config=self.config)
         self.action_space = self.base.action_space
         self.observation_space = spaces.Box(
             low=-np.inf,
@@ -74,16 +78,35 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
     def model_path(self):
         return self.base.model_path
 
+    @property
+    def joint_names(self) -> list[str]:
+        return self.base.joint_names
+
+    def _root_height(self) -> float:
+        return self.base._root_height()
+
     def set_randomization_intensity(self, intensity: float) -> None:
         self.base.set_randomization_intensity(intensity)
 
     def _observation(self) -> np.ndarray:
+        # The command and velocity reward are body-frame quantities.  The balance
+        # environment intentionally keeps its original observation unchanged, but
+        # locomotion must not ask a policy to compare body-frame commands with
+        # world-frame root velocities (especially after the robot yaws).
+        proprioception = self.base._obs().copy()
+        q0 = self.base._root_qpos_adr
+        v0 = self.base._root_qvel_adr
+        rotation = np.empty(9)
+        mujoco.mju_quat2Mat(rotation, self.data.qpos[q0 + 3 : q0 + 7])
+        body_rotation = rotation.reshape(3, 3).T
+        proprioception[4:7] = body_rotation @ self.data.qvel[v0 : v0 + 3]
+        proprioception[7:10] = body_rotation @ self.data.qvel[v0 + 3 : v0 + 6]
         phase = (
             2.0 * np.pi * self.config["locomotion_reference"]["frequency_hz"] * self.data.time
             + self.gait_phase_offset
         )
         gait_phase = np.asarray([np.sin(phase), np.cos(phase)], dtype=np.float32)
-        return np.concatenate((self.base._obs(), self.command, gait_phase)).astype(np.float32)
+        return np.concatenate((proprioception, self.command, gait_phase)).astype(np.float32)
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         super().reset(seed=seed)
@@ -108,10 +131,21 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
         return self._observation(), info
 
     def _body_velocity(self) -> np.ndarray:
+        q0 = self.base._root_qpos_adr
+        v0 = self.base._root_qvel_adr
         rotation = np.empty(9)
-        mujoco.mju_quat2Mat(rotation, self.data.qpos[3:7])
+        mujoco.mju_quat2Mat(rotation, self.data.qpos[q0 + 3 : q0 + 7])
         matrix = rotation.reshape(3, 3)
-        return matrix.T @ self.data.qvel[:3]
+        return matrix.T @ self.data.qvel[v0 : v0 + 3]
+
+    def _body_yaw_rate(self) -> float:
+        """Return root yaw rate in the robot body frame, in rad/s."""
+        q0 = self.base._root_qpos_adr
+        v0 = self.base._root_qvel_adr
+        rotation = np.empty(9)
+        mujoco.mju_quat2Mat(rotation, self.data.qpos[q0 + 3 : q0 + 7])
+        matrix = rotation.reshape(3, 3)
+        return float((matrix.T @ self.data.qvel[v0 + 3 : v0 + 6])[2])
 
     def step(self, action: np.ndarray):
         return self._step(action, residual=True)
@@ -124,9 +158,11 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
         policy_action = np.clip(np.asarray(action, dtype=np.float32), -1.0, 1.0)
         if policy_action.shape != (self.model.nu,) or not np.all(np.isfinite(policy_action)):
             raise ValueError(f"Expected {self.model.nu} finite normalized actions")
-        baseline = ankle_upright_pd_action(
-            self.base, self.config["evaluation_baselines"]["ankle_upright_pd"]
-        )
+        ankle_pd_settings = self.config.get("evaluation_baselines", {}).get("ankle_upright_pd")
+        if ankle_pd_settings is not None:
+            baseline = ankle_upright_pd_action(self.base, ankle_pd_settings)
+        else:
+            baseline = np.zeros(self.model.nu, dtype=np.float32)
         if self.reference_mode == "phase_gait_plus_ankle_pd":
             command = {
                 "vx_m_s": float(self.command[0]),
@@ -153,13 +189,16 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
         _, _, terminated, truncated, base_info = self.base.step(combined)
         body_velocity = self._body_velocity()
         velocity_error = body_velocity[:2] - self.command[:2]
+        yaw_rate = self._body_yaw_rate()
+        yaw_error = yaw_rate - float(self.command[2])
         tracking = float(
             np.exp(
                 -float(np.dot(velocity_error, velocity_error))
                 / self.task_config["tracking_sigma_m_s"] ** 2
+                - yaw_error**2 / self.task_config.get("yaw_tracking_sigma_rad_s", 0.25) ** 2
             )
         )
-        height_error = (self.data.qpos[2] - self.config["base_height_m"]) / 0.18
+        height_error = (self._root_height() - self.config["base_height_m"]) / 0.18
         action_cost = float(np.mean(policy_action**2))
         smooth_cost = float(np.mean((policy_action - self.last_policy_action) ** 2))
         upright = float(base_info["upright"])
@@ -178,14 +217,18 @@ class CommandedLocomotionEnv(gym.Env[np.ndarray, np.ndarray]):
         info["reward"] = float(reward)
         info["command_body_m_s"] = self.command.astype(float).tolist()
         info["body_velocity_m_s"] = body_velocity.astype(float).tolist()
+        info["body_yaw_rate_rad_s"] = yaw_rate
+        info["yaw_rate_error_rad_s"] = yaw_error
         info["velocity_tracking_score"] = tracking
         info["gait_phase_offset_rad"] = self.gait_phase_offset
         return self._observation(), float(reward), bool(terminated), bool(truncated), info
 
     def _info(self, reward: float, tracking: float) -> dict[str, Any]:
+        q0 = self.base._root_qpos_adr
         return {
             "reward": reward,
-            "root_position": self.data.qpos[:3].astype(float).tolist(),
+            "root_position": self.data.qpos[q0 : q0 + 3].astype(float).tolist(),
+            "root_height_m": self._root_height(),
             "upright": float(self.base._info(0.0)["upright"]),
             "episode_step": int(self.base.steps),
             "joint_angles": self.data.qpos[self.base.qpos_ids].astype(float).tolist(),

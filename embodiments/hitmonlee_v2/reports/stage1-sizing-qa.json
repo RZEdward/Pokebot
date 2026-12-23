@@ -1,0 +1,177 @@
+{
+  "completed": true,
+  "passed": true,
+  "stage": "stage_0_and_1_system_sizing_and_accountancy",
+  "embodiment": "embodiments/hitmonlee_v2",
+  "training_authorized": false,
+  "bom_accountancy": {
+    "passed": true,
+    "line_item_count": 17,
+    "total_robot_mass_kg": 37.794,
+    "within_35_to_45kg_target": true,
+    "base_cost_usd": 14703.0,
+    "contingency_pct": 15.0,
+    "all_in_cost_usd": 16908.45,
+    "catalog_verified_cost_pct": 56.1,
+    "estimate_to_quote_cost_pct": 43.9,
+    "missing_suppliers": [],
+    "by_subsystem": {
+      "Actuators": {
+        "mass_kg": 16.2,
+        "cost_usd": 5400.0,
+        "items": 4
+      },
+      "Hands": {
+        "mass_kg": 0.184,
+        "cost_usd": 400.0,
+        "items": 1
+      },
+      "Power": {
+        "mass_kg": 5.46,
+        "cost_usd": 1033.0,
+        "items": 4
+      },
+      "Structure & CNC": {
+        "mass_kg": 6.8,
+        "cost_usd": 2600.0,
+        "items": 1
+      },
+      "Bearings & Linkage": {
+        "mass_kg": 1.95,
+        "cost_usd": 950.0,
+        "items": 1
+      },
+      "Exterior Armor": {
+        "mass_kg": 3.55,
+        "cost_usd": 1350.0,
+        "items": 1
+      },
+      "Compliant Sleeves & Pads": {
+        "mass_kg": 1.35,
+        "cost_usd": 520.0,
+        "items": 1
+      },
+      "Compute & Comms": {
+        "mass_kg": 0.55,
+        "cost_usd": 850.0,
+        "items": 1
+      },
+      "Sensors & Audio": {
+        "mass_kg": 0.65,
+        "cost_usd": 680.0,
+        "items": 1
+      },
+      "Wiring & Cooling": {
+        "mass_kg": 1.1,
+        "cost_usd": 420.0,
+        "items": 1
+      },
+      "Commissioning Rig (Off-Robot)": {
+        "mass_kg": 0.0,
+        "cost_usd": 500.0,
+        "items": 1
+      }
+    }
+  },
+  "power_and_can": {
+    "passed": true,
+    "pack_full_v": 54.6,
+    "driver_max_v": 60.0,
+    "voltage_headroom_v": 5.4,
+    "ovp_clamp_v": 57.0,
+    "regen_dump_safety_factor": 5.42,
+    "energy_wh": 842.4,
+    "can_channels": {
+      "can0_left_leg": {
+        "nodes": 6,
+        "hz": 500.0,
+        "bus_util_pct": 78.0,
+        "util_at_1000hz_pct": 156.0,
+        "passed": true
+      },
+      "can1_right_leg": {
+        "nodes": 6,
+        "hz": 500.0,
+        "bus_util_pct": 78.0,
+        "util_at_1000hz_pct": 156.0,
+        "passed": true
+      },
+      "can2_left_arm": {
+        "nodes": 5,
+        "hz": 500.0,
+        "bus_util_pct": 65.0,
+        "util_at_1000hz_pct": 130.0,
+        "passed": true
+      },
+      "can3_right_arm": {
+        "nodes": 5,
+        "hz": 500.0,
+        "bus_util_pct": 65.0,
+        "util_at_1000hz_pct": 130.0,
+        "passed": true
+      }
+    }
+  },
+  "dynamic_sizing": {
+    "passed": true,
+    "maneuvers": {
+      "1_quiet_standing": {
+        "knee_req_nm": 5.9,
+        "knee_cont_nm": 40.0,
+        "knee_cont_pct": 14.7,
+        "ankle_req_nm": 8.3,
+        "ankle_dual_cont_nm": 36.0,
+        "passed": true
+      },
+      "2_deep_crouch_standup": {
+        "knee_req_nm": 41.0,
+        "knee_peak_nm": 120.0,
+        "knee_peak_pct": 34.1,
+        "hip_pitch_req_nm": 43.4,
+        "hip_peak_nm": 120.0,
+        "hip_peak_pct": 36.2,
+        "passed": true
+      },
+      "3_walking_0_5_m_s": {
+        "hip_roll_req_nm": 34.5,
+        "hip_roll_peak_nm": 60.0,
+        "hip_roll_peak_pct": 57.5,
+        "knee_walk_req_nm": 41.8,
+        "knee_peak_pct": 34.9,
+        "swing_speed_rad_s": 5.5,
+        "rs04_noload_rad_s": 20.94,
+        "passed": true
+      },
+      "4_push_recovery_15_Ns": {
+        "overturning_moment_nm": 67.5,
+        "single_ankle_dual_crank_peak_nm": 108.0,
+        "two_leg_ankle_peak_nm": 216.0,
+        "hip_roll_peak_nm": 60.0,
+        "passed": true
+      },
+      "5_controlled_balance_kick": {
+        "swing_hip_req_nm": 53.8,
+        "rs04_peak_nm": 120.0,
+        "hip_peak_pct": 44.9,
+        "kick_speed_rad_s": 8.0,
+        "rs04_noload_rad_s": 20.94,
+        "passed": true
+      },
+      "6_arm_fist_grasp_brace": {
+        "shoulder_pitch_cup_nm": 7.87,
+        "rs02_peak_nm": 17.0,
+        "shoulder_peak_pct": 46.3,
+        "elbow_cup_nm": 3.69,
+        "rs00_peak_nm": 14.0,
+        "elbow_peak_pct": 26.3,
+        "xc330_cup_torque_nm": 0.191,
+        "xc330_cont_nm": 0.23,
+        "xc330_cont_pct": 82.9,
+        "full_fist_95_95_deg_capable": true,
+        "brace_100N_servo_backdrive_nm": 0.0,
+        "passed": true
+      }
+    }
+  },
+  "risk_count": 12
+}

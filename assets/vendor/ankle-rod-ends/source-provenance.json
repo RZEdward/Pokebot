@@ -1,0 +1,65 @@
+{
+  "reviewed_on": "2026-12-04",
+  "status": "REFERENCE_RESEARCH_ONLY_NO_COMPONENT_ADOPTION",
+  "license": "Manufacturer technical references; no open redistribution or CAD reuse license asserted.",
+  "connection_candidate": {
+    "input_path": "design/character-exterior/studies/surface-refinement/smooth-feet/rod-connection-inputs.json",
+    "manufacturer_engagement_reference": "https://www.timken.com/product/rod-end-bearings-and-spherical-bearings/",
+    "manufacturer_minimum_engagement_major_diameters": 1.5,
+    "assessment": "Nominal catalog AM-4 and HXAM-4T lengths, thread lengths and jamnut dimensions are recorded with primary URLs in the candidate input. Configured exposure reserves room for nuts and adjustment. This does not establish mating-material strength, UNJF nut/thread compatibility, fatigue, service access or supplier release."
+  },
+  "sources": [
+    {
+      "manufacturer": "Timken Aurora",
+      "model": "MM-M6",
+      "url": "https://cad.timken.com/item/metric-rod-ends/ies-male-rod-ends-metric-general-purpose-precision/mm-m6",
+      "facts": {
+        "bore_mm": 6,
+        "head_diameter_mm": 19,
+        "head_width_mm": 7,
+        "ball_width_mm": 9,
+        "ball_diameter_mm": 12.7,
+        "base_to_center_mm": 36,
+        "thread_length_mm": 22,
+        "thread": "M6 x 1.0-6g",
+        "clevis_mounted_catalog_angle_deg": 13,
+        "shoulder_bolt_mounted_catalog_angle_deg": 23,
+        "ultimate_radial_static_load_N": 7296,
+        "approximate_mass_g": 18,
+        "PTFE_liner_option": "T suffix, availability/selection not confirmed"
+      },
+      "limitations": "Catalog mounting-specific angles are not an installed one-sided motion certificate. Exact mounting, spacers, tolerances, internal articulation and angle convention remain to be checked. Ultimate static load is not continuous operating capacity. Manufacturer CAD links exist; no CAD file was downloaded or substituted."
+    },
+    {
+      "manufacturer": "SKF",
+      "model": "SI 6 E",
+      "url": "https://www.skf.com/group/products/plain-bearings/spherical-plain-bearings-rod-ends/rod-ends/productid-SI%206%20E",
+      "facts": {
+        "bore_mm": 6,
+        "head_diameter_mm": 22,
+        "thread": "M6 female",
+        "catalog_tilt_angle_deg": 13,
+        "basic_dynamic_load_N": 3400,
+        "basic_static_load_N": 8150
+      },
+      "assessment": "Not selected; the catalog tilt alone does not cover the current roughly 18-degree required foot-end cone."
+    },
+    {
+      "manufacturer": "NHBB",
+      "url": "https://www.nhbb.com/knowledge-center/engineering-reference/rod-end-spherical-bearings/misalignment",
+      "assessment": "Primary mounting-method reference: installed spacers and clevis geometry affect articulation; a design-reference angle must not be treated as permitted functioning motion under load."
+    },
+    {
+      "manufacturer": "Timken",
+      "url": "https://www.timken.com/wp-content/uploads/2023/12/Technical-Data.pdf",
+      "access": "Search text accessible; direct PDF request returned HTTP 403 and PDF page images were not delivered by the web screenshot tool. No claim of visual diagram verification.",
+      "assessment": "Mounting and lubrication reference only; angle diagrams require a usable primary copy before resolving the convention."
+    }
+  ],
+  "engineering_open_items": [
+    "Existing simplified rod models do not define the finished threaded tube-end adapters, engagement length, locking, fatigue or service access.",
+    "A smaller tube by itself is not a valid assembly replacement when the existing male rod-end thread and its required adapter may govern diameter.",
+    "Confirm installed one-sided articulation and mounting-specific angle conventions before selecting any smaller rod end.",
+    "Retain the full ankle motion domain and accepted exterior; no source, dimension or load assumption authorizes training or supplier release."
+  ]
+}

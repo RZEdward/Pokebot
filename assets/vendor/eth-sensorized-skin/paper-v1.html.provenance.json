@@ -1,0 +1,11 @@
+{
+  "url": "https://arxiv.org/html/2404.19448v1",
+  "resolved_url": "https://arxiv.org/html/2404.19448v1",
+  "publisher": "Jana Egli et al., ETH Zurich / NTU",
+  "commit": null,
+  "retrieved_utc": "2026-12-01T05:53:08.492208+00:00",
+  "sha256": "ec72af69643f7d7283ffcd178d83fcfca66869ba5c4576866f37ee68fe896809",
+  "cached_source": "assets/vendor/eth-sensorized-skin/paper-v1.html",
+  "license_scope": "Paper states CC BY 4.0; this does not establish the separate mold-CAD license.",
+  "adopted": false
+}

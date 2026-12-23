@@ -4,7 +4,7 @@
   "display_name": "Hitmonlee-like humanoid",
   "status": "PROVISIONAL_SIMULATION_EMBODIMENT",
   "units": "SI",
-  "nominal_mass_kg": 25.0,
+  "nominal_mass_kg": 25.550000000000008,
   "mass_authority": "PLACEHOLDER_DESIGN_ALLOCATION_NOT_AS_BUILT_OR_VENDOR_SOURCED",
   "model_path": "src/robot_twin/models/humanoid_28dof.xml",
   "timestep_s": 0.002,
@@ -119,11 +119,20 @@
   },
   "evaluation_baselines": {
     "ankle_upright_pd": {
-      "proportional_gain": 0.5,
+      "proportional_gain": 2.0,
       "angular_damping": 0.08,
-      "residual_scale": 0.05,
-      "pitch_ankle_joints": ["left_ankle_pitch", "right_ankle_pitch"],
-      "roll_ankle_joints": ["left_ankle_roll", "right_ankle_roll"]
+      "residual_scale": 0.1,
+      "pitch_ankle_joints": [
+        "left_ankle_pitch",
+        "right_ankle_pitch"
+      ],
+      "roll_ankle_joints": [
+        "left_ankle_roll",
+        "right_ankle_roll"
+      ],
+      "gravity_slope_feedforward": true,
+      "pitch_slope_feedforward_scale": 2.0,
+      "roll_slope_feedforward_scale": 1.0
     }
   },
   "locomotion_reference": {
@@ -134,7 +143,10 @@
     "max_yaw_rate_rad_s": 0.5,
     "max_stride_length_m": 0.16,
     "stance_fraction": 0.62,
-    "leg_segment_lengths_m": [0.285, 0.33],
+    "leg_segment_lengths_m": [
+      0.285,
+      0.33
+    ],
     "hip_to_ground_nominal_m": 0.575,
     "swing_clearance_m": 0.045,
     "hip_roll_amplitude_rad": 0.12,
@@ -154,10 +166,26 @@
     "smooth_cost_weight": 0.015,
     "fall_penalty": 5.0,
     "commands": [
-      [0.15, 0.0, 0.0],
-      [-0.15, 0.0, 0.0],
-      [0.0, 0.12, 0.0],
-      [0.0, -0.12, 0.0]
+      [
+        0.15,
+        0.0,
+        0.0
+      ],
+      [
+        -0.15,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.12,
+        0.0
+      ],
+      [
+        0.0,
+        -0.12,
+        0.0
+      ]
     ]
   },
   "surfaces": {
@@ -558,8 +586,8 @@
         0
       ],
       "range_rad": [
-        -1.5707963267948966,
-        1.5707963267948966
+        -1.8325957145940461,
+        1.8325957145940461
       ],
       "module": "shoulder"
     },
@@ -572,8 +600,8 @@
       ],
       "axis_robot": [
         0,
-        1,
-        0
+        0,
+        1
       ],
       "range_rad": [
         -2.0943951023931953,
@@ -584,14 +612,14 @@
     {
       "name": "left_elbow_pitch",
       "origin_m": [
-        0.02,
-        0.29,
-        0.83
+        0.0,
+        0.565,
+        1.02
       ],
       "axis_robot": [
         0,
-        1,
-        0
+        0,
+        1
       ],
       "range_rad": [
         0.0,
@@ -602,14 +630,14 @@
     {
       "name": "left_wrist_yaw",
       "origin_m": [
-        0.035,
-        0.315,
-        0.63
+        0.0,
+        0.905,
+        1.02
       ],
       "axis_robot": [
         0,
-        0,
-        1
+        -1,
+        0
       ],
       "range_rad": [
         -0.7853981633974483,
@@ -620,14 +648,14 @@
     {
       "name": "left_wrist_pitch",
       "origin_m": [
-        0.035,
-        0.315,
-        0.63
+        0.0,
+        0.905,
+        1.02
       ],
       "axis_robot": [
         0,
-        1,
-        0
+        0,
+        1
       ],
       "range_rad": [
         -0.7853981633974483,
@@ -666,8 +694,8 @@
         0
       ],
       "range_rad": [
-        -1.5707963267948966,
-        1.5707963267948966
+        -1.8325957145940461,
+        1.8325957145940461
       ],
       "module": "shoulder"
     },
@@ -680,8 +708,8 @@
       ],
       "axis_robot": [
         0,
-        1,
-        0
+        0,
+        -1
       ],
       "range_rad": [
         -2.0943951023931953,
@@ -692,14 +720,14 @@
     {
       "name": "right_elbow_pitch",
       "origin_m": [
-        0.02,
-        -0.29,
-        0.83
+        0.0,
+        -0.565,
+        1.02
       ],
       "axis_robot": [
         0,
-        1,
-        0
+        0,
+        -1
       ],
       "range_rad": [
         0.0,
@@ -710,27 +738,9 @@
     {
       "name": "right_wrist_yaw",
       "origin_m": [
-        0.035,
-        -0.315,
-        0.63
-      ],
-      "axis_robot": [
-        0,
-        0,
-        1
-      ],
-      "range_rad": [
-        -0.7853981633974483,
-        0.7853981633974483
-      ],
-      "module": "wrist"
-    },
-    {
-      "name": "right_wrist_pitch",
-      "origin_m": [
-        0.035,
-        -0.315,
-        0.63
+        0.0,
+        -0.905,
+        1.02
       ],
       "axis_robot": [
         0,
@@ -742,11 +752,45 @@
         0.7853981633974483
       ],
       "module": "wrist"
+    },
+    {
+      "name": "right_wrist_pitch",
+      "origin_m": [
+        0.0,
+        -0.905,
+        1.02
+      ],
+      "axis_robot": [
+        0,
+        0,
+        -1
+      ],
+      "range_rad": [
+        -0.7853981633974483,
+        0.7853981633974483
+      ],
+      "module": "wrist"
     }
   ],
   "reference_mass_com_m": [
-    0.011300000000000001,
-    0.0,
-    0.7126
-  ]
+    0.0044227005870841486,
+    0.015636007827788654,
+    0.747683953033268
+  ],
+  "sensor_frame_positions_robot_m": {
+    "camera_eye_left": [
+      0.22,
+      0.086,
+      1.081
+    ],
+    "camera_eye_right": [
+      0.22,
+      -0.086,
+      1.081
+    ]
+  },
+  "neutral_joint_positions_rad": {
+    "left_shoulder_roll": 1.5707963267948966,
+    "right_shoulder_roll": -1.5707963267948966
+  }
 }

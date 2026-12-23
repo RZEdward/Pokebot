@@ -19,6 +19,7 @@ from stable_baselines3.common.callbacks import CallbackList
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv
 
+from robot_twin.engineering.training_gate import reject_inspection_only_training
 from robot_twin.env import ROOT, load_config
 from robot_twin.experiments import RunTelemetry, write_json_atomic
 from robot_twin.locomotion_env import CommandedLocomotionEnv
@@ -33,6 +34,12 @@ def main() -> None:
     parser.add_argument("--steps", type=int, default=100000)
     parser.add_argument("--seed", type=int, default=23)
     parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=Path(__file__).with_name("robot_config.json"),
+        help="Robot embodiment/task config; defaults to the standard robot config",
+    )
     parser.add_argument("--resume", type=Path, help="Continue from an SB3 locomotion checkpoint")
     parser.add_argument("--torch-threads", type=int, default=1)
     parser.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
@@ -53,10 +60,29 @@ def main() -> None:
         pass
 
     run_dir = args.run_dir.resolve()
+    config_path = args.config.resolve()
+    if not config_path.is_file():
+        parser.error(f"Robot config does not exist: {config_path}")
+    config = load_config(config_path)
+    try:
+        reject_inspection_only_training(config)
+    except (TypeError, ValueError) as exc:
+        parser.error(str(exc))
+    configured_model = Path(config["model_path"])
+    local_model = config_path.parent / configured_model
+    model_source = local_model.resolve() if local_model.is_file() else (ROOT / configured_model).resolve()
+    if not model_source.is_file():
+        parser.error(f"Configured MJCF does not exist: {model_source}")
     run_dir.mkdir(parents=True, exist_ok=False)
-    config = load_config()
-    model_source = ROOT / config["model_path"]
     shutil.copy2(model_source, run_dir / "robot_model.xml")
+    model_mesh_dir = model_source.parent / "meshes"
+    if model_mesh_dir.is_dir():
+        shutil.copytree(model_mesh_dir, run_dir / "meshes")
+    mesh_hashes = {
+        str(path.relative_to(run_dir / "meshes")).replace("\\", "/"): sha256_file(path)
+        for path in sorted((run_dir / "meshes").rglob("*"))
+        if path.is_file()
+    } if (run_dir / "meshes").is_dir() else {}
     run_config = dict(config)
     run_config["model_path"] = "robot_model.xml"
     write_json_atomic(run_dir / "robot_config_snapshot.json", run_config)
@@ -133,10 +159,14 @@ def main() -> None:
         "task": "command_conditioned_velocity_tracking",
         "control_mode": "ankle_pd_plus_whole_body_residual",
         "reference_mode": args.reference_mode,
-        "observation_features": "proprioception, planar velocity command, sine/cosine gait phase",
+        "observation_features": (
+            "proprioception with body-frame root linear/angular velocity, planar velocity "
+            "command, sine/cosine gait phase"
+        ),
         "robot_config_snapshot": "robot_config_snapshot.json",
         "robot_model": "robot_model.xml",
         "robot_model_sha256": sha256_file(model_source),
+        "robot_mesh_sha256": mesh_hashes,
         "robot_config_sha256": sha256_file(config_snapshot),
         "randomization_schedule": "0 to 1 linearly by 60% of planned steps; sampled episode values are logged",
         "source_sha256": {

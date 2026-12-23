@@ -1,0 +1,11 @@
+{
+  "url": "https://srl-ethz.github.io/Sensorized-Soft-Skin/",
+  "resolved_url": "https://srl-ethz.github.io/Sensorized-Soft-Skin/",
+  "publisher": "ETH Zurich Soft Robotics Lab / skin authors",
+  "commit": null,
+  "retrieved_utc": "2026-12-01T05:53:06.141978+00:00",
+  "sha256": "c7f6c14941c0d8d4e0f22b0bbb818dfcf41b54e18b68e80a0014af427199717e",
+  "cached_source": "assets/vendor/eth-sensorized-skin/project.html",
+  "license_scope": "Primary technical reference; no website-wide redistribution license inferred.",
+  "adopted": false
+}

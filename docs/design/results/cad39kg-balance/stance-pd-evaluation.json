@@ -1,0 +1,896 @@
+{
+  "schema_version": 1,
+  "status": "HELD_OUT_PD_EVALUATION_SYNTHETIC_CANDIDATE_MODEL",
+  "created_utc": "2026-11-02T06:15:51.692202+00:00",
+  "robot_config": "C:\\Users\\ross\\Projects\\Pokebot\\src\\robot_twin\\robot_config_candidate39kg.json",
+  "robot_config_sha256": "113d0815baf561df524495f05861fdb0efdad02cef9bb0751f661f046834c812",
+  "mjcf_sha256": "077bb75319772e1ba02b524aacb2099226aa975039015b18aef7309eed195792",
+  "nominal_mass_kg": 39.0,
+  "randomization": "34\u201344 kg total mass and \u00b110% body mass redistribution; surface conditions vary; randomized starts",
+  "episode_seconds": 10.0,
+  "initial_perturbation": "roll/pitch \u00b12 degrees, root xy \u00b110 mm, joint offsets \u00b10.015 rad, velocity noise sigma 0.015",
+  "controller": "ankle_upright_pd",
+  "controller_parameters": {
+    "proportional_gain": 1.0,
+    "angular_damping": 0.08,
+    "gravity_slope_feedforward": true,
+    "pitch_slope_feedforward_scale": 2.0,
+    "roll_slope_feedforward_scale": 1.0,
+    "pitch_ankle_joints": [
+      "left_ankle_pitch",
+      "right_ankle_pitch"
+    ],
+    "roll_ankle_joints": [
+      "left_ankle_roll",
+      "right_ankle_roll"
+    ]
+  },
+  "seed_base": 10100,
+  "episodes_per_surface": 5,
+  "per_surface": {
+    "nominal": {
+      "episodes": 5,
+      "no_fall_fraction": 1.0,
+      "mean_survival_s": 10.0,
+      "min_upright_mean": 0.992030402934845,
+      "torque_saturation_fraction_mean": 0.0
+    },
+    "low_friction": {
+      "episodes": 5,
+      "no_fall_fraction": 1.0,
+      "mean_survival_s": 10.0,
+      "min_upright_mean": 0.9920985286766093,
+      "torque_saturation_fraction_mean": 0.0
+    },
+    "medium_friction": {
+      "episodes": 5,
+      "no_fall_fraction": 1.0,
+      "mean_survival_s": 10.0,
+      "min_upright_mean": 0.9934503585146001,
+      "torque_saturation_fraction_mean": 0.0
+    },
+    "forward_slope": {
+      "episodes": 5,
+      "no_fall_fraction": 1.0,
+      "mean_survival_s": 10.0,
+      "min_upright_mean": 0.9975573244942251,
+      "torque_saturation_fraction_mean": 0.0
+    },
+    "lateral_slope": {
+      "episodes": 5,
+      "no_fall_fraction": 1.0,
+      "mean_survival_s": 10.0,
+      "min_upright_mean": 0.9874389791582867,
+      "torque_saturation_fraction_mean": 0.0
+    },
+    "compliant_pad": {
+      "episodes": 5,
+      "no_fall_fraction": 0.8,
+      "mean_survival_s": 8.892,
+      "min_upright_mean": 0.8578463689714688,
+      "torque_saturation_fraction_mean": 0.08968609865470853
+    }
+  },
+  "overall": {
+    "episodes": 30,
+    "no_fall_fraction": 0.9666666666666667,
+    "mean_survival_s": 9.815333333333335
+  },
+  "episodes": [
+    {
+      "seed": 10100,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.994225598358771,
+      "final_root_position_m": [
+        0.030221563040236044,
+        -0.005366636660935412,
+        0.7697024362789519
+      ],
+      "max_abs_actuator_torque_nm": 11.391266529238537,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 36.897692255537706,
+      "reference_com_m": [
+        0.043235761615698184,
+        -0.005467325849332306,
+        0.6895756579414883
+      ],
+      "surface": "nominal",
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 10101,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9982617564400712,
+      "final_root_position_m": [
+        -0.012158174977753082,
+        -0.0029590383180893294,
+        0.7697045662514064
+      ],
+      "max_abs_actuator_torque_nm": 9.647561069530555,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 35.279185054870595,
+      "reference_com_m": [
+        -0.0004016281516960283,
+        -0.00209224420918004,
+        0.6894736340867584
+      ],
+      "surface": "nominal",
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 10102,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9914508233444984,
+      "final_root_position_m": [
+        0.032844340403372814,
+        -0.004759152968310529,
+        0.7687953184027768
+      ],
+      "max_abs_actuator_torque_nm": 14.1236465241272,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 39.410136709406395,
+      "reference_com_m": [
+        0.044518052979913375,
+        -0.006797743154496811,
+        0.6897428059261758
+      ],
+      "surface": "nominal",
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 10103,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9967167669918853,
+      "final_root_position_m": [
+        0.006219803133667707,
+        -0.01603954122765237,
+        0.769318119234269
+      ],
+      "max_abs_actuator_torque_nm": 9.360491766230046,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 38.69506953841127,
+      "reference_com_m": [
+        0.018194313982919916,
+        -0.01911248801985991,
+        0.6935972794934782
+      ],
+      "surface": "nominal",
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 10104,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9794970695389988,
+      "final_root_position_m": [
+        0.0356687256684696,
+        -0.018753880521913204,
+        0.7688294805709887
+      ],
+      "max_abs_actuator_torque_nm": 21.911807262130246,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 42.40756401861375,
+      "reference_com_m": [
+        0.04846092021466155,
+        -0.01626035470974246,
+        0.6912028777249921
+      ],
+      "surface": "nominal",
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 11100,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9971301345789214,
+      "final_root_position_m": [
+        0.0089375396296339,
+        8.124500133315139e-06,
+        0.7696125418287078
+      ],
+      "max_abs_actuator_torque_nm": 8.290090741693898,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 37.0628647743381,
+      "reference_com_m": [
+        0.020510988532333473,
+        0.0022601709689385203,
+        0.6882773576644754
+      ],
+      "surface": "low_friction",
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 11101,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9963416095466416,
+      "final_root_position_m": [
+        0.0028052888221533996,
+        -0.023239950205256137,
+        0.7693878816519721
+      ],
+      "max_abs_actuator_torque_nm": 8.905806105186805,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 37.87049285354474,
+      "reference_com_m": [
+        0.015337922026313884,
+        -0.022805176887845904,
+        0.6940696758758368
+      ],
+      "surface": "low_friction",
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 11102,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9820218409223661,
+      "final_root_position_m": [
+        0.04728248413758164,
+        -0.01651835459881158,
+        0.7689851095320249
+      ],
+      "max_abs_actuator_torque_nm": 20.775001145916512,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.1410386157565,
+      "reference_com_m": [
+        0.05797633672847096,
+        -0.014466281726216433,
+        0.6907738131158054
+      ],
+      "surface": "low_friction",
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 11103,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.993802507383539,
+      "final_root_position_m": [
+        0.048978207771220326,
+        -0.011769229393868609,
+        0.7692156534155659
+      ],
+      "max_abs_actuator_torque_nm": 11.881771496948149,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 34.38755733401791,
+      "reference_com_m": [
+        0.060281265780113585,
+        -0.01259239874525006,
+        0.6928398819921021
+      ],
+      "surface": "low_friction",
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 11104,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.991196550951579,
+      "final_root_position_m": [
+        0.016432206723858266,
+        0.020818515395883308,
+        0.7690543821073942
+      ],
+      "max_abs_actuator_torque_nm": 13.990051407147494,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.56942906194913,
+      "reference_com_m": [
+        0.027722213205240293,
+        0.01831352552488543,
+        0.6863958770499614
+      ],
+      "surface": "low_friction",
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 12100,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9819293615639128,
+      "final_root_position_m": [
+        0.05074801836256333,
+        0.011103766484993234,
+        0.7689888797655258
+      ],
+      "max_abs_actuator_torque_nm": 20.38021752980206,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.003968178036175,
+      "reference_com_m": [
+        0.062103080898240556,
+        0.01059508175971946,
+        0.6930749959900986
+      ],
+      "surface": "medium_friction",
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 12101,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9979297473512013,
+      "final_root_position_m": [
+        -0.029319907665127768,
+        -0.005403912043887953,
+        0.7697043969412524
+      ],
+      "max_abs_actuator_torque_nm": 12.934232070189626,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 34.095967527200905,
+      "reference_com_m": [
+        -0.01813590095581639,
+        -0.004218359406232487,
+        0.6929410498915105
+      ],
+      "surface": "medium_friction",
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 12102,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9938152011486798,
+      "final_root_position_m": [
+        0.01278702384023175,
+        -0.013083863157993834,
+        0.7693782441155553
+      ],
+      "max_abs_actuator_torque_nm": 12.294032451367807,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 38.02746944337,
+      "reference_com_m": [
+        0.02544052430531407,
+        -0.013502802216530427,
+        0.6873181477895465
+      ],
+      "surface": "medium_friction",
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 12103,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9963300325449013,
+      "final_root_position_m": [
+        0.023170099748930827,
+        0.021014221680924285,
+        0.7695839950381876
+      ],
+      "max_abs_actuator_torque_nm": 9.502659429870564,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 35.058127587534756,
+      "reference_com_m": [
+        0.03561323807917678,
+        0.02301784338152799,
+        0.6891807544538315
+      ],
+      "surface": "medium_friction",
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 12104,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9972474499643046,
+      "final_root_position_m": [
+        -0.002165524312472621,
+        0.011453331262700307,
+        0.7694466570120788
+      ],
+      "max_abs_actuator_torque_nm": 7.511820560709278,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 37.691016618497585,
+      "reference_com_m": [
+        0.01004407366543859,
+        0.012117012983096373,
+        0.6935558827509761
+      ],
+      "surface": "medium_friction",
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 13100,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9938880296857201,
+      "final_root_position_m": [
+        -0.04590916882054277,
+        -0.024272806756524126,
+        0.7692954199047767
+      ],
+      "max_abs_actuator_torque_nm": 16.01286023324458,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 36.169759667951496,
+      "reference_com_m": [
+        -0.027323575065244982,
+        -0.026653135700051393,
+        0.6921969351472805
+      ],
+      "surface": "forward_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 13101,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.999756953175305,
+      "final_root_position_m": [
+        -0.006801963471898815,
+        0.013738395814771018,
+        0.769458192076128
+      ],
+      "max_abs_actuator_torque_nm": 10.946816446060216,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 40.157007126761364,
+      "reference_com_m": [
+        0.0117558183045276,
+        0.012916242573526861,
+        0.6926428435619576
+      ],
+      "surface": "forward_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 13102,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9989812222219328,
+      "final_root_position_m": [
+        -0.027864263261219727,
+        -0.019224599034257397,
+        0.7694325305462705
+      ],
+      "max_abs_actuator_torque_nm": 14.973926851737765,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.05351936994563,
+      "reference_com_m": [
+        -0.010427759942579468,
+        -0.02138359127223858,
+        0.6876229294795344
+      ],
+      "surface": "forward_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 13103,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9968599458769705,
+      "final_root_position_m": [
+        -0.01598683156088535,
+        0.014371174160366684,
+        0.768447942539647
+      ],
+      "max_abs_actuator_torque_nm": 11.474861959045729,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 34.32554090187645,
+      "reference_com_m": [
+        0.0016371681972523044,
+        0.013550931165283704,
+        0.6885434315929412
+      ],
+      "surface": "forward_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 13104,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.998300471511197,
+      "final_root_position_m": [
+        -0.0208950488392252,
+        0.021178960242165496,
+        0.7690985277239841
+      ],
+      "max_abs_actuator_torque_nm": 12.258061739087431,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 38.4776689658309,
+      "reference_com_m": [
+        -0.003500658670222277,
+        0.024787368138583767,
+        0.6985010067631949
+      ],
+      "surface": "forward_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 14100,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9805222586956457,
+      "final_root_position_m": [
+        0.055673832290400044,
+        -0.02129713432827104,
+        0.7687727530932321
+      ],
+      "max_abs_actuator_torque_nm": 20.947045443750326,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.195124184791844,
+      "reference_com_m": [
+        0.06723199719715506,
+        -0.019022566397949192,
+        0.6943860163167551
+      ],
+      "surface": "lateral_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 14101,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9870565504567692,
+      "final_root_position_m": [
+        0.01653734813761986,
+        -0.033734209820680164,
+        0.76881935990839
+      ],
+      "max_abs_actuator_torque_nm": 17.279258938550868,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 42.57486827366979,
+      "reference_com_m": [
+        0.02865315091412144,
+        -0.02556718277872487,
+        0.6889932169770856
+      ],
+      "surface": "lateral_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 14102,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9832973072385573,
+      "final_root_position_m": [
+        0.03169598071761659,
+        -0.003177408181866377,
+        0.7679533769196478
+      ],
+      "max_abs_actuator_torque_nm": 19.621871134599395,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 43.07905943475058,
+      "reference_com_m": [
+        0.042898711052605495,
+        -0.0032684174980313393,
+        0.6856664340574303
+      ],
+      "surface": "lateral_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 14103,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9937202871131479,
+      "final_root_position_m": [
+        0.017921356378131633,
+        -0.003916041699469224,
+        0.7696975106848383
+      ],
+      "max_abs_actuator_torque_nm": 12.392816654433735,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 37.228097384098945,
+      "reference_com_m": [
+        0.031115690600480944,
+        -0.003172678756882941,
+        0.6945376064235979
+      ],
+      "surface": "lateral_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 14104,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9925984922873133,
+      "final_root_position_m": [
+        0.01633877728296298,
+        -0.013598418975173946,
+        0.7697210948826921
+      ],
+      "max_abs_actuator_torque_nm": 13.147912796116872,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 36.60048825297565,
+      "reference_com_m": [
+        0.029176061514539442,
+        -0.011456372146634117,
+        0.6975801859346145
+      ],
+      "surface": "lateral_slope",
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "seed": 15100,
+      "steps": 223,
+      "survival_s": 4.46,
+      "fell": true,
+      "min_upright": 0.3148758993175711,
+      "final_root_position_m": [
+        0.6851558251448832,
+        -0.0055987144405223906,
+        0.49842874078308314
+      ],
+      "max_abs_actuator_torque_nm": 24.0,
+      "saturated_step_fraction": 0.4484304932735426,
+      "total_mass_kg": 43.37326943707159,
+      "reference_com_m": [
+        0.6225836242158207,
+        -0.006173386573401872,
+        0.4429943074305999
+      ],
+      "surface": "compliant_pad",
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    },
+    {
+      "seed": 15101,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9982697594590157,
+      "final_root_position_m": [
+        -0.003603279488751207,
+        -0.015408614716242042,
+        0.7692643856650407
+      ],
+      "max_abs_actuator_torque_nm": 7.785363476140038,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 34.64991619862586,
+      "reference_com_m": [
+        0.007555160370688575,
+        -0.015120909946098783,
+        0.6907831953478375
+      ],
+      "surface": "compliant_pad",
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    },
+    {
+      "seed": 15102,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9840862655068907,
+      "final_root_position_m": [
+        0.02098130641611445,
+        -0.0044023825373504235,
+        0.7689961872889595
+      ],
+      "max_abs_actuator_torque_nm": 19.725721836297534,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.41677179592939,
+      "reference_com_m": [
+        0.03307526264925821,
+        -0.003167668320832532,
+        0.6922520296704101
+      ],
+      "surface": "compliant_pad",
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    },
+    {
+      "seed": 15103,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9981115706783161,
+      "final_root_position_m": [
+        0.006298285097519688,
+        -0.01837723690270338,
+        0.7693025201440775
+      ],
+      "max_abs_actuator_torque_nm": 8.273494547331746,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 35.89668043582538,
+      "reference_com_m": [
+        0.01747619678518797,
+        -0.016313427378506492,
+        0.6902315399111141
+      ],
+      "surface": "compliant_pad",
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    },
+    {
+      "seed": 15104,
+      "steps": 500,
+      "survival_s": 10.0,
+      "fell": false,
+      "min_upright": 0.9938883498955511,
+      "final_root_position_m": [
+        -0.002928183283195468,
+        -0.01943267997355184,
+        0.7684821706713986
+      ],
+      "max_abs_actuator_torque_nm": 13.293549943177492,
+      "saturated_step_fraction": 0.0,
+      "total_mass_kg": 41.00570398108572,
+      "reference_com_m": [
+        0.008612555856596694,
+        -0.01941038665854914,
+        0.6932959444792256
+      ],
+      "surface": "compliant_pad",
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    }
+  ],
+  "wall_seconds": 9.73796030000085,
+  "limitations": [
+    "No per-link mass redistribution, actuator thermal model, speed curve, latency, or hardware calibration.",
+    "Controller selection is simulation-only; gains must not be transferred to real actuators."
+  ]
+}

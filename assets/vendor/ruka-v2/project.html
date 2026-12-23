@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="We introduce Ruka-v2: a fully open-sourced, tendon-driven humanoid hand featuring a decoupled 2-DOF parallel wrist and abduction/adduction at the fingers. The parallel wrist adds smooth, independent flexion/extension and radial/ulnar deviation, enabling manipulation in confined environments such as cabinets. Abduction enables motions such as grasping thin objects, in-hand rotation, and calligraphy.">   
+  <meta name="keywords" content="Ruka-v2, tendon-driven, humanoid hand, robot learning, closed-loop policy"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RUKA-v2: Tendon Driven Open-Source Dexterous Hand with Wrist and Abduction for Robot Learning</title>
+
+
+  <!-- For Google Analytical. It's optional! -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id="></script> -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', ''); // Optional: Fill id to ''.
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/custom.css">
+  <link rel="icon" href="./static/images/favicon.png">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+  <script src="static/js/full_screen_video.js"></script>
+  <script src="static/js/auto_resize_first_page_text.js"></script>
+  <script src="static/js/open_in_new_tab.js"></script>
+</head>
+<body>
+
+<!-- <div class="full-page-image">
+  <video id="bg-video" autoplay loop muted playsinline>
+    <source src="static/videos/full_screen.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="first-page-title" style="padding: 0 39.5px">
+    <div class="is-size-1" id="first-page-main-title-text">
+      </span> RUKA-v2              
+    </div>
+    <div class="is-size-3" id="first-page-sub-title-text">
+      Tendon Driven Open-Source Dexterous Hand with Wrist and Abduction for Robot Learning
+    </div>
+  </div>
+</div> -->
+  
+<nav class="navbar" role="navigation" aria-label="main navigation">
+</nav>
+<!-- Paper Info Section -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <!-- Title -->
+          <h1 class="title is-1 publication-title">
+            </span>RUKA-v2: Tendon Driven Open-Source Dexterous Hand with Wrist and Abduction for Robot Learning
+            <br>
+          </h1>
+
+          <!-- Conference -->
+          <h2 class="title is-4 has-text-link">
+            <!-- <a href="https://dex-manipulation.github.io/icra2026/index.html#schedule" class="conference"> -->
+              International Conference on Humanoid Robots (Humanoids) 2026
+            </a>
+          </h2>
+
+         <!-- Authors -->
+        <div class="is-size-5 publication-authors">
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://www.linkedin.com/in/xinqi-liu-889256299/" style="color: #2980b9 !important;">Xinqi (Lucas) Liu<sup>*2</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://www.linkedin.com/in/sissi-h-013288321/" style="color: #2980b9 !important;">Ruoxi Hu<sup>*1</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://aojedao.github.io/Portfolio/" style="color: #2980b9 !important;">Alejandro Ojeda Olarte<sup>1</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://www.linkedin.com/in/zhuoran-chen-90a18a251/" style="color: #2980b9 !important;">Zhuoran Chen<sup>2</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://kmang0.github.io/KMAWeb/" style="color: #2980b9 !important;">Kenny Ma<sup>1</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://charlesji.com/" style="color: #2980b9 !important;">Charles Cheng Ji<sup>1</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://lerrelpinto.com/" style="color: #2980b9 !important;">Lerrel Pinto<sup>1</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://raunaqbhirangi.github.io/" style="color: #2980b9 !important;">Raunaq Bhirangi <sup>1</sup></a></span>
+          <span class="author-block" style="margin-right: 1rem;"><a href="https://irmakguzey.github.io/" style="color: #2980b9 !important;">Irmak Guzey <sup>1</sup></a></span>
+        </div>
+        <div class="is-size-5 publication-authors">
+          <span class="author-block" style="margin-right: 1rem;"><sup>1</sup>New York University</span>
+          <span class="author-block"><sup>2</sup>New York University Shanghai</span>
+          <br>
+          <span class="author-block"><sup>*</sup>Equal Contribution</span>
+        </div>
+
+
+          <!-- Buttons -->
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper PDF -->
+              <!-- <span class="link-block">
+                <a href="https://arxiv.org/pdf/2506.01944"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                  <span>Paper</span>
+                </a>
+              </span> -->
+
+              <!-- arXiv -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2603.26660"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="ai ai-arxiv"></i></span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              
+              <!-- Code -->
+              <span class="link-block">
+                <a href="https://github.com/ruka-hand-v2/RUKA-v2"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon"><i class="fab fa-github"></i></span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+              <span class="link-block">
+                  <a href="https://x.com/irmakkguzey/status/2038656028145787351" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                     <img src="static/images/X.png" alt="X" style="height: 1.2em;">
+                    </span>
+                    <span>Summary</span>
+                  </a>
+                </span>
+
+              <!-- CAD -->
+              <span class="link-block">
+                  <a href="https://cad.onshape.com/documents/59040ba514e65eea2b4930b4/w/888a0bf0536dace5ae45ae11/e/e63b444e9d421004a621f462" class="external-link button is-normal is-rounded is-dark" target="_blank">
+                    <span class="icon">
+                      <img src="static/images/onshape_logo.png" alt="Onshape" style="height: 1.2em;">
+                    </span>
+                    <span>CAD</span>
+                  </a>
+                </span>
+
+                 <span class="link-block">
+                  <a href="https://ruka-2.gitbook.io/ruka-v2" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fa-solid fa-book"></i>
+                    </span>
+                    <span>Assembly</span>
+                  </a>
+                </span>
+
+              
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TODO: Teaser -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <iframe width="840" height="472" src="https://www.youtube.com/embed/WKVG-CsXR4E?si=Q6dgGQQSL7b689Qa" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <!-- If it is image
+        <img id="teaser" height="100%" src="/path/to/image">
+      -->
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+       <!-- Abstract -->
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">          
+          <p>
+            Lack of accessible and dexterous robot hardware has been a significant bottleneck to achieving human-level dexterity in robots. Last year, we released Ruka, a fully open-sourced, tendon-driven humanoid hand with 11 degrees of freedom - 2 per finger and 3 at the thumb - buildable for under $1,300. It was one of the first fully open-sourced humanoid hands, and introduced a novel data-driven approach to finger control that captures tendon dynamics within the control system. Despite these contributions, Ruka lacked two degrees of freedom essential for closely imitating human behavior: wrist mobility and finger adduction/abduction. 
+          </p>
+          <p>
+           In this paper, we introduce Ruka-v2: a fully open-sourced, tendon-driven humanoid hand featuring a decoupled 2-DOF parallel wrist and abduction/adduction at the fingers. The parallel wrist adds smooth, independent flexion/extension and radial/ulnar deviation, enabling manipulation in confined environments such as cabinets. Abduction enables motions such as grasping thin objects, in-hand rotation, and calligraphy. 
+          </p>
+          <p>
+           We present the design of Ruka-v2 and evaluate it against Ruka through user studies on teleoperated tasks, finding a 51.3% reduction in completion time and a 21.2% increase in success rate. We further demonstrate its full range of applications for robot learning: bimanual and single-arm teleoperation across 13 dexterous tasks, and autonomous policy learning on 3 tasks. All 3D print files, assembly instructions, controller software, and videos are open-sourced.
+          </p>
+        </div>
+        <!-- /Abstract -->
+      </div>
+    </div>
+
+
+    <!-- TODO: Paper video. -->
+    <!-- <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Summary Video</h2>
+        <div class="publication-video">
+          <iframe src="https://www.youtube.com/embed/MrKrnHhk8IA?rel=0&amp;showinfo=0"
+                  frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div> -->
+    <!--/ Paper video. -->
+  </div>
+</section>
+
+<!-- Overview. -->
+<!-- <section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Overview</h2>
+        <div class="content has-text-justified mt-4">
+          <p>
+            <strong>RUKA-v2 is a fully open-sourced, tendon-driven humanoid hand with 18 degrees of freedom</strong>,
+            extending RUKA with a decoupled 2-DOF parallel wrist and finger abduction/adduction.
+            All structural components are 3D printed; bearings, fasteners, and springs are off-the-shelf.
+            Actuators are mounted proximally in the forearm to reduce distal inertia, with tendons routed
+            through the wrist to each finger via guides that prevent sharp bends across all wrist poses.
+          </p>
+          <p>
+            The wrist enables manipulation in confined spaces such as cabinets, while abduction/adduction
+            supports grasping thin objects, in-hand reorientation, and fine dexterous tasks like calligraphy.
+            RUKA-v2 is designed to be accessible (under <strong>$2,000</strong>, no specialized tooling beyond a 3D printer),
+            reliable (thermally stable for extended runs, easily repairable in-house), and directly suitable
+            for robot learning via teleoperation and policy training.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+<!--/ Overview. -->
+<!-- Hardware Design -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Hardware Design</h2>
+        <div class="content">
+          <p>
+            Building on RUKA, <strong>RUKA-v2</strong> introduces two hardware capabilities critical for human-like manipulation:
+            a <strong>decoupled 2-DOF parallel wrist</strong> and <strong>controlled finger abduction/adduction</strong>.
+            All major structural components are 3D printed; bearings, fasteners, and springs are off-the-shelf parts.
+            The total material cost is under <strong>$2,000</strong>, with actuators placed proximally in the forearm
+            to reduce distal inertia and simplify maintenance.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hardware Overview Figure -->
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <img src="./static/images/hardware_overview.jpeg" alt="RUKA-v2 Hardware Overview">
+        <p class="has-text-centered mt-2">
+          <strong>(A)</strong> RUKA-v2 features 16 degrees of freedom across the fingers and thumb,
+          with joints at the DIP, PIP, MCP, and Adduction axes on each finger, and IP, MCP,
+          and CMC joints on the thumb. An additional 2-DOF wrist provides flexion/extension
+          and radial/ulnar deviation.
+          <strong>(B)</strong> The independent knuckle module enables abduction/adduction at the MCP
+          joints, allowing the fingers to splay and converge laterally. The middle finger
+          remains fixed as a structural reference.
+          <strong>(C)</strong> The 2-DOF wrist module supports near-human range of motion: flexion/extension
+          (top) and radial/ulnar deviation (bottom), actuated independently via decoupled
+          parallel linkages.
+        </p>
+      </div>
+    </div>
+
+<!--/ Hardware Design -->
+
+ <!-- Wrist Kinematics -->
+    <div class="content mt-6">
+      <h3 class="title is-4">Wrist Kinematics</h3>
+      <div class="columns is-vcentered">
+        <div class="column is-half">
+          <img src="./static/images/wrist.jpeg" alt="2-DOF Wrist Kinematics">
+        </div>
+        <div class="column is-half">
+          <p>
+            RUKA-v2 features a <strong>decoupled parallel wrist</strong> providing flexion/extension and radial/ulnar deviation,
+            independently actuated while maintaining predictable tendon geometry.
+            Intersecting rotation axes meet at a single pivot point defined by a passive spherical ball joint,
+            minimizing translational palm motion during rotation and reducing cross-axis coupling.
+          </p>
+          <p>
+            Finger tendons pass through a through-hole near the wrist rotation center, then are redirected
+            by a bearing-supported routing plate — limiting wrist-induced variation in tendon length and
+            improving controllability across all wrist poses.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Finger Abduction/Adduction -->
+    <div class="content mt-5">
+      <h3 class="title is-4">Finger Abduction / Adduction</h3>
+      <div class="columns is-vcentered">
+        <div class="column is-half">
+          <p>
+            RUKA-v2 adds <strong>controlled abduction/adduction</strong> at the MCP joints via independent knuckle modules,
+            enabling lateral finger spacing for pinching thin objects, conforming to irregular geometry,
+            and stabilizing objects during in-hand reorientation.
+          </p>
+          <p>
+            Each joint is driven by a dedicated forearm tendon, with a spring return to neutral.
+            The middle finger remains fixed as a stable geometric reference. This configuration adds passive
+            compliance during contact and enforces a well-defined default posture.
+          </p>
+        </div>
+        <div class="column is-half">
+          <img src="./static/images/knuckle.jpeg" alt="Finger Abduction/Adduction Module">
+        </div>
+      </div>
+    </div>
+
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Controller</h2>
+        <h4 class="title is-5">RUKA-v2's controller uses Anyteleop's vector based retargeting module and linear interpolation. </h4>
+
+    <div id="ftf-video-display-controller">
+        <div class="video-content" id="video-teleop-sim2real">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered"> Human Video </h4>
+              <video  controls autoplay muted loop playsinline width="125%">
+                <source src="./static/videos/replay_human.mov" type="video/mp4">
+              </video>
+            </div>
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">URDF Simulation</h4>
+              <video  controls autoplay muted loop playsinline width="125%">
+                <source src="./static/videos/replay_urdf.mov" type="video/mp4">
+              </video>
+            </div>
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Robot Transfer</h4>
+              <video  controls autoplay muted loop playsinline width="95%">
+                <source src="./static/videos/replay_robot_1.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Experiments -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Single Arm Teleoperation</h2>
+        <h4 class="title is-5">We use Open Teach to teleoperate RUKA-v2 with the Oculus VR headset. </h4>
+
+    <!-- FTF Performance with Toggle Videos -->
+      <div class="tabs is-centered is-boxed" id="ftf-video-tabs">
+        <ul>
+          <li class="is-active" data-target="video-pen"><a>Picking Up Pen</a></li>
+          <li data-target="video-writing"><a>Writing</a></li>
+          <li data-target="video-box"><a>Grasp Weight from Box</a></li>
+          <li data-target="video-box-bread"><a>Grasp Bread from Box</a></li>
+          <li data-target="video-music"><a>Open Music Box</a></li>
+          <li data-target="video-adapter"><a>Plug in Charger</a></li>
+          <li data-target="video-book"><a>Open Book</a></li>
+          <li data-target="video-card"><a>Card Sliding</a></li>
+          <li data-target="video-pick"><a>Toy Pick and Place</a></li>
+          <li data-target="video-oven"><a>Open Oven</a></li>
+        </ul>
+      </div>
+
+      <div id="ftf-video-display">
+        <div class="video-content" id="video-pen">
+          <div class="columns">
+            <div class="column is-centered">
+              <h4 class="title is-5 has-text-centered">Picking Up Pen </h4>
+              <video  controls autoplay muted loop playsinline width="75%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/pen_teleop.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-writing" style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Writing (3x speed) </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/writing_r.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-box"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Grasping Weight from Box </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/box_weight.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-box-bread"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Grasping Bread from Box </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/box_bread.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-music"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Open Music Box </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/music_box.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-adapter"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Plug in Charger </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/usb_plugging.mp4" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-book"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Opening Book</h4>
+              <video  controls autoplay muted loop playsinline width="75%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/book_open.MOV" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      <div class="video-content" id="video-card"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Card Sliding </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/card_sliding.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+      </div><div class="video-content" id="video-pick"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Toy Pick and Place </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/pick_place.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+      </div><div class="video-content" id="video-oven"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Opening Oven </h4>
+              <video  controls autoplay muted loop playsinline width="100%">
+                <source src="./static/videos/Oven_teleop.MOV" type="video/mp4">
+              </video>
+            </div>
+          </div>
+      </div>
+    </section>
+
+
+  <section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Bimanual Teleoperation</h2>
+
+    <!-- FTF Performance with Toggle Videos -->
+      <div class="tabs is-centered is-boxed" id="ftf-video-tabs-bimanual">
+        <ul>
+          <li class="is-active" data-target="video-bim-oven"><a>Grab Bread from Oven</a></li>
+          <li data-target="video-bim-declutter"><a>Decluttering</a></li>
+          <li data-target="video-bim-wiping"><a>Wiping Table</a></li>
+        </ul>
+      </div>
+
+      <div id="ftf-video-display-bimanual">
+        <div class="video-content" id="video-bim-oven">
+          <div class="columns">
+            <div class="column is-centered">
+              <h4 class="title is-5 has-text-centered">Grab Bread from Oven (4x speed)</h4>
+              <video  controls autoplay muted loop playsinline width="70%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/bim_oven_bread.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-bim-declutter" style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered"> Decluttering and Place in Basket (4x speed) </h4>
+              <video  controls autoplay muted loop playsinline width="70%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/bim_decluttering.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-bim-wiping"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Wiping Table (4x speed)</h4>
+              <video  controls autoplay muted loop playsinline width="75%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/bim_wiping.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        </div>
+    </section>
+
+  <section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Policy Learning</h2>
+            <h4 class="title is-5">We use BAKU to train autonomous visual behavior cloning policies with RUKA-v2 from teleoperated demos. </h4>
+      <div class="tabs is-centered is-boxed" id="ftf-video-tabs-policy">
+        <ul>
+          <li class="is-active" data-target="video-pen-policy"><a>Pen Pickup</a></li>
+          <li data-target="video-music-policy"><a>Open Music Box</a></li>
+          <li data-target="video-bread-policy"><a>Bread Pick and Place</a></li>
+        </ul>
+      </div>
+
+      <div id="ftf-video-display-policy">
+        <div class="video-content" id="video-pen-policy">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered"> Rollout on Training Pen (3x speed) </h4>
+              <video  controls autoplay muted loop playsinline width="125%">
+                <source src="./static/videos/pen_policy.MOV" type="video/mp4">
+              </video>
+            </div>
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Generalization to Plastic Knife (3.5x speed)</h4>
+              <video  controls autoplay muted loop playsinline width="125%">
+                <source src="./static/videos/fork_policy.mov" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-music-policy"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Opening Music Box Rollout (2x speed) </h4>
+              <video  controls autoplay muted loop playsinline width="90%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/music_policy.MOV" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+        <div class="video-content" id="video-bread-policy"  style="display: none;">
+          <div class="columns">
+            <div class="column">
+              <h4 class="title is-5 has-text-centered">Bread Pick and Place Rollout (3.5x speed) </h4>
+              <video  controls autoplay muted loop playsinline width="90%" style="display: block; margin: 0 auto;">
+                <source src="./static/videos/bread_policy.MOV" type="video/mp4">
+              </video>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+
+    <section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Payload Tests</h2>
+      <p>Static payload evaluation under representative loading conditions. In each trial, a bag with incrementally added weights was suspended from the hand, and the maximum load held stably for the specified duration was recorded.</p>
+
+      <!-- Load Test Images -->
+      <div class="columns is-centered mt-4">
+        <div class="column has-text-centered">
+          <img src="./static/images/payload_dip_pip.jpg" alt="Finger DIP-PIP load test">
+          <p class="mt-2"><strong>(a)</strong> Finger DIP–PIP load</p>
+        </div>
+        <div class="column has-text-centered">
+          <img src="./static/images/payload_supination.jpg" alt="Wrist supination load test">
+          <p class="mt-2"><strong>(b)</strong> Wrist supination</p>
+        </div>
+        <div class="column has-text-centered">
+          <img src="./static/images/payload_sideways.jpg" alt="Wrist radial/ulnar load test">
+          <p class="mt-2"><strong>(c)</strong> Wrist radial/ulnar</p>
+        </div>
+      </div>
+
+      <!-- Payload Table -->
+      <div class="columns is-centered">
+        <div class="column is-four-fifths">
+          <div class="table-container">
+            <table class="table is-fullwidth is-bordered is-striped">
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th class="has-text-centered">Max Load (g)</th>
+                  <th class="has-text-centered">Hold Time (s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Non-thumb fingers DIP-PIP</td>
+                  <td class="has-text-centered">1200</td>
+                  <td class="has-text-centered">15</td>
+                </tr>
+                <tr>
+                  <td>Non-thumb fingers MCP</td>
+                  <td class="has-text-centered">780</td>
+                  <td class="has-text-centered">15</td>
+                </tr>
+                <tr>
+                  <td>Non-thumb fingers adduction</td>
+                  <td class="has-text-centered">150</td>
+                  <td class="has-text-centered">15</td>
+                </tr>
+                <tr>
+                  <td>Thumb</td>
+                  <td class="has-text-centered">835</td>
+                  <td class="has-text-centered">20</td>
+                </tr>
+                <tr>
+                  <td>Wrist (forearm supination)</td>
+                  <td class="has-text-centered">1215</td>
+                  <td class="has-text-centered">20</td>
+                </tr>
+                <tr>
+                  <td>Wrist (forearm pronation)</td>
+                  <td class="has-text-centered">1215</td>
+                  <td class="has-text-centered">20</td>
+                </tr>
+                <tr>
+                  <td>Wrist (radial-side-up)</td>
+                  <td class="has-text-centered">835</td>
+                  <td class="has-text-centered">20</td>
+                </tr>
+                <tr>
+                  <td>Wrist (ulnar-side-up)</td>
+                  <td class="has-text-centered">835</td>
+                  <td class="has-text-centered">20</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    </section>
+
+    <!-- Failure Case Analysis -->
+    <!-- Failure Case Analysis -->
+    <!-- <section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Teleoperation</h2>
+
+      <h4 class="title is-5">Overforce-Induced Object Damage (Binary Gripper)</h4>
+      <p>Binary gripper policies often result in crushed objects during manipulation.</p>
+      <div class="columns is-centered">
+        <div class="column">
+          <div class="content has-text-centered">
+            <video class="medium-video" controls muted loop autoplay playsinlinee height="100%">
+              <source src="./static/videos/egg_bin.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="content has-text-centered">
+            <video class="medium-video" controls muted loop autoplay playsinline height="100%">
+              <source src="./static/videos/bread_bin.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="content has-text-centered">
+            <video class="medium-video" controls muted loop autoplay playsinline height="100%">
+              <source src="./static/videos/cap_bin.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+
+      <h4 class="title is-5">Grasp Instability from Misaligned Distance Mapping (Continuous Gripper)</h4>
+      <p>Continuous gripper policies incorrectly map human hand distances to robot gripper apertures, resulting in unstable grasps or missed pickups.</p>
+      <div class="columns is-centered">
+        <div class="column">
+          <div class="content has-text-centered">
+            <video class="medium-video" controls muted loop autoplay playsinline height="100%">
+              <source src="./static/videos/bread_con.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="content has-text-centered">
+            <video class="medium-video" controls muted loop autoplay playsinline height="100%">
+              <source src="./static/videos/cup_con.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="column">
+          <div class="content has-text-centered">
+            <video class="medium-video" controls muted loop autoplay playsinline height="100%">
+              <source src="./static/videos/cap_con.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<!-- TODO: BibTex -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@misc{liu2026rukav2tendondrivenopensource,
+      title={Ruka-v2: Tendon Driven Open-Source Dexterous Hand with Wrist and Abduction for Robot Learning}, 
+      author={Xinqi Lucas Liu and Ruoxi Hu and Alejandro Ojeda Olarte and Zhuoran Chen and Kenny Ma and Charles Cheng Ji and Lerrel Pinto and Raunaq Bhirangi and Irmak Guzey},
+      year={2026},
+      eprint={2603.26660},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2603.26660}, 
+}
+</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is modified from <a
+              href="https://github.com/nerfies/nerfies.github.io">Nerfies Template</a> and <a
+              href="https://feel-the-force-ftf.github.io/">Feel the Force website</a>.
+            Some website materials are adapted from <a
+              href="https://transic-robot.github.io/">T<span style="font-variant-caps:all-small-caps;">RANSIC</span></a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+
+</html>

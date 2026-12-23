@@ -1,0 +1,19 @@
+{
+  "publisher": "Seeger-Orbis",
+  "retrieved_utc": "2026-12-02T18:42:14Z",
+  "files": [
+    {
+      "source_url": "https://www.seeger-orbis.com/fileadmin/assets/pdf_datenblaetter/datenblatt_seeger-ringe_472.pdf",
+      "sha256": "c4dc6913f7a92bfb4ec38a8d7ba5ac4b4b62b2c295bb04814eb6fc40d3c2fbf2",
+      "path": "assets/vendor/hand-carrier-fasteners/seeger-orbis-j-ring-din472-datasheet.pdf",
+      "label": "Seeger rings for bores J8–J58 / DIN 472 datasheet"
+    },
+    {
+      "source_url": "https://www.seeger-orbis.com/fileadmin/assets/zertifikate/SEEGER-KATALOGUE-light-2022_11.pdf",
+      "sha256": "01808278133e07628062fd439b12225d15decab992639ede6c5b7722266a8734",
+      "path": "assets/vendor/hand-carrier-fasteners/seeger-orbis-catalogue-light-2022.pdf",
+      "label": "Seeger catalogue light 2022, assembly pliers section"
+    }
+  ],
+  "license_scope": "Manufacturer technical reference cached for internal research; no redistribution or CAD license inferred."
+}

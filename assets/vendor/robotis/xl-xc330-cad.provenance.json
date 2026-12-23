@@ -1,0 +1,10 @@
+{
+  "publisher": "ROBOTIS",
+  "manufacturer_landing_url": "https://www.robotis.com/service/download.php?no=1987",
+  "direct_download_url": "https://www.dropbox.com/s/qlzmp8mlvzrxmzu/XL,XC-330.stp?dl=1",
+  "retrieved_utc": "2026-12-02T10:07:46.575085+00:00",
+  "landing_sha256": "182cbe72916fe50830d8282c3adadf66d6375d6e35e40e6290a9d8c2d4be2223",
+  "step_sha256": "e2f7b060801a1d6a21f23bca2554f29a402f7d73b8498cb201c9e6adf3139eb6",
+  "license_scope": "Manufacturer-distributed technical CAD reference. No open-source redistribution license or rights to internal design inferred.",
+  "model_scope": "Shared XL/XC-330 manufacturer STEP. Exact configurations, bounds, connectors and mounting datums require inspection."
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://ruka-hand-v2.github.io/",
+  "resolved_url": "https://ruka-hand-v2.github.io/",
+  "publisher": "RUKA-v2 authors, NYU / NYU Shanghai",
+  "commit": null,
+  "retrieved_utc": "2026-11-28T07:11:39.222643+00:00",
+  "sha256": "e55568df3f6f461379daa833a03a14b90a12c3f1683b63ff895b707badccd9ec",
+  "cached_source": "assets/vendor/ruka-v2/project.html",
+  "license_scope": "Public technical reference; no general website redistribution license inferred.",
+  "adopted": false
+}

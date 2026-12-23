@@ -1,0 +1,275 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="generic_28dof_humanoid">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="true" balanceinertia="true" />
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="10" />
+  <size njmax="3000" nconmax="500" />
+  <default>
+    <joint limited="true" damping="1.5" armature="0.02" frictionloss="0.1" />
+    <geom contype="2" conaffinity="1" condim="4" friction="0.9 0.01 0.001" solref="0.01 1" solimp="0.95 0.99 0.001" rgba="0.78 0.43 0.12 0" group="3" />
+  </default>
+  <visual>
+    <headlight ambient="0.34 0.34 0.34" diffuse="0.84 0.84 0.84" specular="0.12 0.12 0.12" />
+    <rgba haze="0.12 0.16 0.19 1" />
+    <global offwidth="960" offheight="720" />
+  </visual>
+  <asset>
+    <mesh name="cad_head" file="meshes/hitmonlee_v2/head.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_eye_left" file="meshes/hitmonlee_v2/eye_left.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_eye_right" file="meshes/hitmonlee_v2/eye_right.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_torso" file="meshes/hitmonlee_v2/torso.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_pelvis" file="meshes/hitmonlee_v2/pelvis.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_left_thigh" file="meshes/hitmonlee_v2/left_thigh.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_right_thigh" file="meshes/hitmonlee_v2/right_thigh.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_left_shank" file="meshes/hitmonlee_v2/left_shank.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_right_shank" file="meshes/hitmonlee_v2/right_shank.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_left_upper_arm" file="meshes/hitmonlee_v2/left_upper_arm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_right_upper_arm" file="meshes/hitmonlee_v2/right_upper_arm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_left_forearm" file="meshes/hitmonlee_v2/left_forearm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_right_forearm" file="meshes/hitmonlee_v2/right_forearm.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_left_hand" file="meshes/hitmonlee_v2/left_hand.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_right_hand" file="meshes/hitmonlee_v2/right_hand.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_left_foot" file="meshes/hitmonlee_v2/left_foot.stl" scale="0.001 0.001 0.001" />
+    <mesh name="cad_right_foot" file="meshes/hitmonlee_v2/right_foot.stl" scale="0.001 0.001 0.001" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="0 -2 3" dir="0 0 -1" diffuse="0.9 0.9 0.9" />
+    <camera name="overview" pos="2.5 0 0.68" xyaxes="0 1 0 0 0 1" fovy="38" />
+    <geom name="floor" type="plane" size="5 5 0.1" contype="1" conaffinity="2" rgba="0.23 0.26 0.30 1" friction="0.9 0.01 0.001" group="0" />
+    <body name="pelvis" pos="0 0 0.77">
+      <freejoint name="root_free" />
+      <inertial pos="0 0 0" mass="3.54693639" fullinertia="0.0403289759 0.0313435084 0.0330082425 0 0 0" />
+      <geom name="pelvis_collision" type="ellipsoid" pos="0 0 0" size="0.17 0.24 0.12" mass="0" rgba="0.38 0.10 0.12 0" group="3" />
+      <body name="waist_yaw_link" pos="0 0 0.105">
+        <inertial pos="0 0 0" mass="0.540731747" fullinertia="0.000376110497 0.000376110497 0.000535399247 0 0 0" />
+        <joint name="waist_yaw" axis="0 0 1" range="-0.611 0.611" />
+        <body name="torso" pos="0 0 0">
+          <joint name="waist_pitch" axis="0 1 0" range="-0.349 0.349" />
+          <inertial pos="0 5.98086898e-06 0.0994136346" mass="6.0994766" fullinertia="0.129778827 0.100307913 0.0871972724 0 0 1.58373679e-06" />
+          <geom name="torso_collision" type="capsule" fromto="0 0 0 0 0 0.29" size="0.14" mass="0" rgba="0.72 0.53 0.34 0" group="3" />
+          <geom name="chest_shell" type="ellipsoid" pos="0.015 0 0.19" size="0.18 0.225 0.155" contype="0" conaffinity="0" mass="0" rgba="0.78 0.62 0.43 0" group="0" />
+          <geom name="abdomen_shell" type="ellipsoid" pos="0.005 0 0.055" size="0.125 0.175 0.115" contype="0" conaffinity="0" mass="0" rgba="0.72 0.53 0.34 0" group="0" />
+          <geom name="left_deltoid_shell" type="ellipsoid" pos="0 0.222 0.145" size="0.095 0.103 0.105" contype="0" conaffinity="0" mass="0" rgba="0.82 0.69 0.51 1" group="0" />
+          <geom name="right_deltoid_shell" type="ellipsoid" pos="0 -0.222 0.145" size="0.095 0.103 0.105" contype="0" conaffinity="0" mass="0" rgba="0.82 0.69 0.51 1" group="0" />
+          <camera name="camera_side_left" pos="0.020 0.135 0.285" xyaxes="1 0 0 0 0 1" fovy="100" />
+          <camera name="camera_side_right" pos="0.020 -0.135 0.285" xyaxes="1 0 0 0 0 -1" fovy="100" />
+          <camera name="camera_rear" pos="-0.145 0 0.285" xyaxes="0 1 0 0 0 1" fovy="100" />
+          <camera name="camera_downward" pos="0 0 -0.115" xyaxes="1 0 0 0 1 0" fovy="95" />
+          <body name="neck_yaw_link" pos="0 0 0.255">
+            <inertial pos="0 0 0" mass="0.262731747" fullinertia="9.13354955e-05 9.13354955e-05 9.27264971e-05 0 0 0" />
+            <joint name="neck_yaw" axis="0 0 1" range="-0.785 0.785" />
+            <body name="head" pos="0 0 0">
+              <joint name="neck_pitch" axis="0 1 0" range="-0.436 0.436" />
+              <inertial pos="0.0500459406 0 0.0893430927" mass="2.52795442" fullinertia="0.0285135103 0.0390296572 0.0415034836 0 -0.0017129744 0" />
+              <geom name="head_collision" type="ellipsoid" pos="0.015 0 0.06" size="0.12 0.13 0.15" mass="0" rgba="0.76 0.59 0.40 0" group="3" />
+              <camera name="camera_eye_left" pos="0.195 0.032 0.110" xyaxes="0 1 0 0 0 -1" fovy="75" />
+              <camera name="camera_eye_right" pos="0.195 -0.032 0.110" xyaxes="0 1 0 0 0 -1" fovy="75" />
+              <camera name="camera_upward" pos="0 0 0.195" xyaxes="1 0 0 0 -1 0" fovy="95" />
+              <site name="mic_front_left" pos="0.05 0.055 0.17" size="0.006" />
+              <site name="mic_front_right" pos="0.05 -0.055 0.17" size="0.006" />
+              <site name="mic_rear_left" pos="-0.075 0.055 0.16" size="0.006" />
+              <site name="mic_rear_right" pos="-0.075 -0.055 0.16" size="0.006" />
+              <site name="speaker_front" pos="0.150 0 -0.010" size="0.01" />
+              <geom name="cad_shell_head" type="mesh" mesh="cad_head" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+              <geom name="cad_shell_eye_left" type="mesh" mesh="cad_eye_left" contype="0" conaffinity="0" mass="0" rgba="0.22 0.055 0.16 1" group="0" />
+              <geom name="cad_shell_eye_right" type="mesh" mesh="cad_eye_right" contype="0" conaffinity="0" mass="0" rgba="0.22 0.055 0.16 1" group="0" />
+            </body>
+          </body>
+          <body name="left_shoulder_yaw_link" pos="0 0.245 0.145">
+            <inertial pos="0 0 0" mass="0.340731747" fullinertia="0.000147632997 0.000147632997 0.000129294247 0 0 0" />
+            <joint name="left_shoulder_yaw" axis="0 0 1" range="-1.571 1.571" />
+            <body name="left_shoulder_roll_link">
+              <inertial pos="0 0 0" mass="0.340731747" fullinertia="0.000129294247 0.000147632997 0.000147632997 0 0 0" />
+              <joint name="left_shoulder_roll" axis="1 0 0" range="-1.571 1.571" />
+              <body name="left_upper_arm">
+                <joint name="left_shoulder_pitch" axis="0 1 0" range="-2.094 1.571" />
+                <inertial pos="0.00567139921 0.0168258061 -0.0685930854" mass="1.22572889" fullinertia="0.0102488303 0.00924410179 0.00390369145 -5.68237087e-05 0.000183570251 0.000543459891" />
+                <geom type="capsule" fromto="0 0 0 0.02 0.045 -0.19" size="0.058" mass="0" rgba="0.80 0.66 0.48 0" group="3" />
+                <geom name="left_upper_arm_shell" type="capsule" fromto="0 0 0 0.02 0.045 -0.19" size="0.067" contype="0" conaffinity="0" mass="0" rgba="0.84 0.71 0.54 0" group="0" />
+                <geom name="left_elbow_cuff" type="cylinder" pos="0.02 0.045 -0.18" size="0.069 0.014" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+                <body name="left_elbow_link" pos="0.02 0.045 -0.19">
+                  <inertial pos="0 0 0" mass="0.340731747" fullinertia="0.000147632997 0.000129294247 0.000147632997 0 0 0" />
+                  <joint name="left_elbow_pitch" axis="0 1 0" range="0 2.356" />
+                  <body name="left_forearm">
+                    <inertial pos="0.0150000005 0.0106358162 -0.099815189" mass="0.707687928" fullinertia="0.00391399806 0.0036141598 0.00201508811 1.33279098e-12 -1.80558119e-13 4.6755507e-07" />
+                    <geom type="capsule" fromto="0 0 0 0.015 0.025 -0.20" size="0.043" mass="0" rgba="0.78 0.61 0.43 0" group="3" />
+                    <geom name="left_forearm_shell" type="capsule" fromto="0 0 0 0.015 0.025 -0.20" size="0.052" contype="0" conaffinity="0" mass="0" rgba="0.84 0.71 0.54 0" group="0" />
+                    <geom name="left_wrist_cuff" type="cylinder" pos="0.015 0.025 -0.18" size="0.052 0.012" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+                    <body name="left_wrist_yaw_link" pos="0.015 0.025 -0.20">
+                      <inertial pos="0 0 0" mass="0.262731747" fullinertia="9.13354955e-05 9.13354955e-05 9.27264971e-05 0 0 0" />
+                      <joint name="left_wrist_yaw" axis="0 0 1" range="-0.785 0.785" />
+                      <body name="left_wrist_pitch_link">
+                        <inertial pos="0 0 0" mass="0.262731747" fullinertia="9.13354955e-05 9.27264971e-05 9.13354955e-05 0 0 0" />
+                        <joint name="left_wrist_pitch" axis="0 1 0" range="-0.785 0.785" />
+                        <body name="left_hand" pos="0 0 -0.05">
+                          <inertial pos="0.0163798524 5.9613985e-06 0.00590136348" mass="0.268626731" fullinertia="0.000729485226 0.000777734028 0.000553165297 -2.18111816e-08 -2.15915293e-05 -2.0175343e-08" />
+                          <geom type="ellipsoid" pos="0.015 0 -0.03" size="0.055 0.045 0.075" mass="0" rgba="0.69 0.50 0.34 0" group="3" />
+                          <geom name="cad_shell_left_hand" type="mesh" mesh="cad_left_hand" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                        </body>
+                      </body>
+                    </body>
+                    <geom name="cad_shell_left_forearm" type="mesh" mesh="cad_left_forearm" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  </body>
+                </body>
+                <geom name="cad_shell_left_upper_arm" type="mesh" mesh="cad_left_upper_arm" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+              </body>
+            </body>
+          </body>
+          <body name="right_shoulder_yaw_link" pos="0 -0.245 0.145">
+            <inertial pos="0 0 0" mass="0.340731747" fullinertia="0.000147632997 0.000147632997 0.000129294247 0 0 0" />
+            <joint name="right_shoulder_yaw" axis="0 0 1" range="-1.571 1.571" />
+            <body name="right_shoulder_roll_link">
+              <inertial pos="0 0 0" mass="0.340731747" fullinertia="0.000129294247 0.000147632997 0.000147632997 0 0 0" />
+              <joint name="right_shoulder_roll" axis="1 0 0" range="-1.571 1.571" />
+              <body name="right_upper_arm">
+                <joint name="right_shoulder_pitch" axis="0 1 0" range="-2.094 1.571" />
+                <inertial pos="0.00567139921 -0.0168258061 -0.0685930854" mass="1.22572889" fullinertia="0.0102488303 0.00924410179 0.00390369145 5.68237087e-05 0.000183570251 -0.000543459891" />
+                <geom type="capsule" fromto="0 0 0 0.02 -0.045 -0.19" size="0.058" mass="0" rgba="0.80 0.66 0.48 0" group="3" />
+                <geom name="right_upper_arm_shell" type="capsule" fromto="0 0 0 0.02 -0.045 -0.19" size="0.067" contype="0" conaffinity="0" mass="0" rgba="0.84 0.71 0.54 0" group="0" />
+                <geom name="right_elbow_cuff" type="cylinder" pos="0.02 -0.045 -0.18" size="0.069 0.014" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+                <body name="right_elbow_link" pos="0.02 -0.045 -0.19">
+                  <inertial pos="0 0 0" mass="0.340731747" fullinertia="0.000147632997 0.000129294247 0.000147632997 0 0 0" />
+                  <joint name="right_elbow_pitch" axis="0 1 0" range="0 2.356" />
+                  <body name="right_forearm">
+                    <inertial pos="0.0150000005 -0.0106307198 -0.099815189" mass="0.707687928" fullinertia="0.00391416964 0.0036141598 0.00201525969 -1.33777009e-12 -1.80558119e-13 -4.69301789e-07" />
+                    <geom type="capsule" fromto="0 0 0 0.015 -0.025 -0.20" size="0.043" mass="0" rgba="0.78 0.61 0.43 0" group="3" />
+                    <geom name="right_forearm_shell" type="capsule" fromto="0 0 0 0.015 -0.025 -0.20" size="0.052" contype="0" conaffinity="0" mass="0" rgba="0.84 0.71 0.54 0" group="0" />
+                    <geom name="right_wrist_cuff" type="cylinder" pos="0.015 -0.025 -0.18" size="0.052 0.012" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+                    <body name="right_wrist_yaw_link" pos="0.015 -0.025 -0.20">
+                      <inertial pos="0 0 0" mass="0.262731747" fullinertia="9.13354955e-05 9.13354955e-05 9.27264971e-05 0 0 0" />
+                      <joint name="right_wrist_yaw" axis="0 0 1" range="-0.785 0.785" />
+                      <body name="right_wrist_pitch_link">
+                        <inertial pos="0 0 0" mass="0.262731747" fullinertia="9.13354955e-05 9.27264971e-05 9.13354955e-05 0 0 0" />
+                        <joint name="right_wrist_pitch" axis="0 1 0" range="-0.785 0.785" />
+                        <body name="right_hand" pos="0 0 -0.05">
+                          <inertial pos="0.0163798524 5.9613985e-06 0.00590136348" mass="0.268626731" fullinertia="0.000729485226 0.000777734028 0.000553165297 -2.18111816e-08 -2.15915293e-05 -2.0175343e-08" />
+                          <geom type="ellipsoid" pos="0.015 0 -0.03" size="0.055 0.045 0.075" mass="0" rgba="0.69 0.50 0.34 0" group="3" />
+                          <geom name="cad_shell_right_hand" type="mesh" mesh="cad_right_hand" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                        </body>
+                      </body>
+                    </body>
+                    <geom name="cad_shell_right_forearm" type="mesh" mesh="cad_right_forearm" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  </body>
+                </body>
+                <geom name="cad_shell_right_upper_arm" type="mesh" mesh="cad_right_upper_arm" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+              </body>
+            </body>
+          </body>
+          <geom name="cad_shell_torso" type="mesh" mesh="cad_torso" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+        </body>
+      </body>
+      <body name="left_hip_yaw_link" pos="0 0.15 -0.01">
+        <inertial pos="0 0 0" mass="0.750731747" fullinertia="0.000573841122 0.000573841122 0.000585825497 0 0 0" />
+        <joint name="left_hip_yaw" axis="0 0 1" range="-0.611 0.611" />
+        <body name="left_hip_roll_link">
+          <inertial pos="0 0 0" mass="0.750731747" fullinertia="0.000585825497 0.000573841122 0.000573841122 0 0 0" />
+          <joint name="left_hip_roll" axis="1 0 0" range="-0.436 0.436" />
+          <body name="left_thigh">
+            <joint name="left_hip_pitch" axis="0 1 0" range="-1.745 0.785" />
+            <inertial pos="0 0.000388027863 -0.0965014493" mass="2.82375629" fullinertia="0.0348026552 0.0342409097 0.00968378702 0 0 3.80618385e-05" />
+            <geom type="capsule" fromto="0 0 0 0 0 -0.285" size="0.085" mass="0" rgba="0.70 0.50 0.32 0" group="3" />
+            <geom name="left_thigh_shell" type="ellipsoid" pos="0 0 -0.145" size="0.094 0.103 0.17" contype="0" conaffinity="0" mass="0" rgba="0.84 0.70 0.51 0" group="0" />
+            <geom name="left_thigh_band_hip" type="cylinder" pos="0 0 -0.045" size="0.097 0.012" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+            <geom name="left_thigh_band_knee" type="cylinder" pos="0 0 -0.255" size="0.096 0.012" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+            <body name="left_shank" pos="0 0.015 -0.285">
+              <joint name="left_knee_pitch" axis="0 1 0" range="0 2.356" />
+              <inertial pos="0 0 -0.111628957" mass="2.2692583" fullinertia="0.0310762998 0.0305839045 0.00540236298 0 0 0" />
+              <geom type="capsule" fromto="0 0 0 0 0 -0.285" size="0.045" mass="0" rgba="0.64 0.43 0.27 0" group="3" />
+              <geom name="left_shank_shell" type="ellipsoid" pos="0 0 -0.145" size="0.060 0.067 0.168" contype="0" conaffinity="0" mass="0" rgba="0.79 0.63 0.44 0" group="0" />
+              <geom name="left_shank_band_knee" type="cylinder" pos="0 0 -0.035" size="0.064 0.011" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+              <geom name="left_shank_band_ankle" type="cylinder" pos="0 0 -0.255" size="0.060 0.011" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+              <body name="left_ankle_pitch_link" pos="0 -0.01 -0.33">
+                <inertial pos="0 0 0" mass="0.750731747" fullinertia="0.000573841122 0.000585825497 0.000573841122 0 0 0" />
+                <joint name="left_ankle_pitch" axis="0 1 0" range="-0.611 0.611" />
+                <body name="left_foot" pos="0 0 0">
+                  <joint name="left_ankle_roll" axis="1 0 0" range="-0.349 0.349" />
+                  <inertial pos="0.0303766585 0 -0.0662709274" mass="1.91617243" fullinertia="0.0122090818 0.0216893265 0.0176584579 0 0.00206591603 0" />
+                  <geom name="left_ankle_strut" type="capsule" fromto="0 0 0 0 0 -0.11" size="0.025" contype="0" conaffinity="0" mass="0" rgba="0.25 0.27 0.29 1" group="0" />
+                  <geom name="left_sole" type="box" pos="0.072 0 -0.133" size="0.19 0.075 0.012" mass="0" rgba="0.17 0.15 0.13 0" group="3" />
+                  <geom name="left_foot_shell" type="ellipsoid" pos="0.075 0 -0.103" size="0.185 0.078 0.038" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 0" group="0" />
+                  <geom name="left_toe_inner" type="ellipsoid" pos="0.216 0.036 -0.121" size="0.064 0.027 0.027" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  <geom name="left_toe_center" type="ellipsoid" pos="0.232 0 -0.121" size="0.070 0.027 0.027" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  <geom name="left_toe_outer" type="ellipsoid" pos="0.216 -0.036 -0.121" size="0.064 0.027 0.027" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  <geom name="cad_shell_left_foot" type="mesh" mesh="cad_left_foot" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                </body>
+              </body>
+              <geom name="cad_shell_left_shank" type="mesh" mesh="cad_left_shank" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+            </body>
+            <geom name="cad_shell_left_thigh" type="mesh" mesh="cad_left_thigh" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_yaw_link" pos="0 -0.15 -0.01">
+        <inertial pos="0 0 0" mass="0.750731747" fullinertia="0.000573841122 0.000573841122 0.000585825497 0 0 0" />
+        <joint name="right_hip_yaw" axis="0 0 1" range="-0.611 0.611" />
+        <body name="right_hip_roll_link">
+          <inertial pos="0 0 0" mass="0.750731747" fullinertia="0.000585825497 0.000573841122 0.000573841122 0 0 0" />
+          <joint name="right_hip_roll" axis="1 0 0" range="-0.436 0.436" />
+          <body name="right_thigh">
+            <joint name="right_hip_pitch" axis="0 1 0" range="-1.745 0.785" />
+            <inertial pos="0 -0.000388027863 -0.0965014493" mass="2.82375629" fullinertia="0.0348026552 0.0342409097 0.00968378702 0 0 -3.80618385e-05" />
+            <geom type="capsule" fromto="0 0 0 0 0 -0.285" size="0.085" mass="0" rgba="0.70 0.50 0.32 0" group="3" />
+            <geom name="right_thigh_shell" type="ellipsoid" pos="0 0 -0.145" size="0.094 0.103 0.17" contype="0" conaffinity="0" mass="0" rgba="0.84 0.70 0.51 0" group="0" />
+            <geom name="right_thigh_band_hip" type="cylinder" pos="0 0 -0.045" size="0.097 0.012" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+            <geom name="right_thigh_band_knee" type="cylinder" pos="0 0 -0.255" size="0.096 0.012" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+            <body name="right_shank" pos="0 -0.015 -0.285">
+              <joint name="right_knee_pitch" axis="0 1 0" range="0 2.356" />
+              <inertial pos="0 0 -0.111628957" mass="2.2692583" fullinertia="0.0310762998 0.0305839045 0.00540236298 0 0 0" />
+              <geom type="capsule" fromto="0 0 0 0 0 -0.285" size="0.045" mass="0" rgba="0.64 0.43 0.27 0" group="3" />
+              <geom name="right_shank_shell" type="ellipsoid" pos="0 0 -0.145" size="0.060 0.067 0.168" contype="0" conaffinity="0" mass="0" rgba="0.79 0.63 0.44 0" group="0" />
+              <geom name="right_shank_band_knee" type="cylinder" pos="0 0 -0.035" size="0.064 0.011" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+              <geom name="right_shank_band_ankle" type="cylinder" pos="0 0 -0.255" size="0.060 0.011" contype="0" conaffinity="0" mass="0" rgba="0.94 0.84 0.66 1" group="0" />
+              <body name="right_ankle_pitch_link" pos="0 0.01 -0.33">
+                <inertial pos="0 0 0" mass="0.750731747" fullinertia="0.000573841122 0.000585825497 0.000573841122 0 0 0" />
+                <joint name="right_ankle_pitch" axis="0 1 0" range="-0.611 0.611" />
+                <body name="right_foot" pos="0 0 0">
+                  <joint name="right_ankle_roll" axis="1 0 0" range="-0.349 0.349" />
+                  <inertial pos="0.0303766585 0 -0.0662709274" mass="1.91617243" fullinertia="0.0122090818 0.0216893265 0.0176584579 0 0.00206591603 0" />
+                  <geom name="right_ankle_strut" type="capsule" fromto="0 0 0 0 0 -0.11" size="0.025" contype="0" conaffinity="0" mass="0" rgba="0.25 0.27 0.29 1" group="0" />
+                  <geom name="right_sole" type="box" pos="0.072 0 -0.133" size="0.19 0.075 0.012" mass="0" rgba="0.17 0.15 0.13 0" group="3" />
+                  <geom name="right_foot_shell" type="ellipsoid" pos="0.075 0 -0.103" size="0.185 0.078 0.038" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 0" group="0" />
+                  <geom name="right_toe_inner" type="ellipsoid" pos="0.216 0.036 -0.121" size="0.064 0.027 0.027" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  <geom name="right_toe_center" type="ellipsoid" pos="0.232 0 -0.121" size="0.070 0.027 0.027" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  <geom name="right_toe_outer" type="ellipsoid" pos="0.216 -0.036 -0.121" size="0.064 0.027 0.027" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                  <geom name="cad_shell_right_foot" type="mesh" mesh="cad_right_foot" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+                </body>
+              </body>
+              <geom name="cad_shell_right_shank" type="mesh" mesh="cad_right_shank" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+            </body>
+            <geom name="cad_shell_right_thigh" type="mesh" mesh="cad_right_thigh" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+          </body>
+        </body>
+      </body>
+      <geom name="cad_shell_pelvis" type="mesh" mesh="cad_pelvis" contype="0" conaffinity="0" mass="0" rgba="0.79 0.66 0.50 1" group="0" />
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="act_waist_yaw" joint="waist_yaw" kp="65" kv="7" ctrlrange="-0.611 0.611" forcerange="-8.5 8.5" />
+    <position name="act_waist_pitch" joint="waist_pitch" kp="65" kv="7" ctrlrange="-0.349 0.349" forcerange="-8.5 8.5" />
+    <position name="act_neck_yaw" joint="neck_yaw" kp="16" kv="2" ctrlrange="-0.785 0.785" forcerange="-2.5 2.5" />
+    <position name="act_neck_pitch" joint="neck_pitch" kp="16" kv="2" ctrlrange="-0.436 0.436" forcerange="-2.5 2.5" />
+    <position name="act_left_hip_yaw" joint="left_hip_yaw" kp="115" kv="10" ctrlrange="-0.611 0.611" forcerange="-24 24" />
+    <position name="act_left_hip_roll" joint="left_hip_roll" kp="115" kv="10" ctrlrange="-0.436 0.436" forcerange="-24 24" />
+    <position name="act_left_hip_pitch" joint="left_hip_pitch" kp="115" kv="10" ctrlrange="-1.745 0.785" forcerange="-48 48" />
+    <position name="act_left_knee_pitch" joint="left_knee_pitch" kp="100" kv="9" ctrlrange="0 2.356" forcerange="-48 48" />
+    <position name="act_left_ankle_pitch" joint="left_ankle_pitch" kp="62" kv="6" ctrlrange="-0.611 0.611" forcerange="-24 24" />
+    <position name="act_left_ankle_roll" joint="left_ankle_roll" kp="62" kv="6" ctrlrange="-0.349 0.349" forcerange="-24 24" />
+    <position name="act_right_hip_yaw" joint="right_hip_yaw" kp="115" kv="10" ctrlrange="-0.611 0.611" forcerange="-24 24" />
+    <position name="act_right_hip_roll" joint="right_hip_roll" kp="115" kv="10" ctrlrange="-0.436 0.436" forcerange="-24 24" />
+    <position name="act_right_hip_pitch" joint="right_hip_pitch" kp="115" kv="10" ctrlrange="-1.745 0.785" forcerange="-48 48" />
+    <position name="act_right_knee_pitch" joint="right_knee_pitch" kp="100" kv="9" ctrlrange="0 2.356" forcerange="-48 48" />
+    <position name="act_right_ankle_pitch" joint="right_ankle_pitch" kp="62" kv="6" ctrlrange="-0.611 0.611" forcerange="-24 24" />
+    <position name="act_right_ankle_roll" joint="right_ankle_roll" kp="62" kv="6" ctrlrange="-0.349 0.349" forcerange="-24 24" />
+    <position name="act_left_shoulder_yaw" joint="left_shoulder_yaw" kp="38" kv="4.5" ctrlrange="-1.571 1.571" forcerange="-8 8" />
+    <position name="act_left_shoulder_roll" joint="left_shoulder_roll" kp="38" kv="4.5" ctrlrange="-1.571 1.571" forcerange="-8 8" />
+    <position name="act_left_shoulder_pitch" joint="left_shoulder_pitch" kp="38" kv="4.5" ctrlrange="-2.094 1.571" forcerange="-8 8" />
+    <position name="act_left_elbow_pitch" joint="left_elbow_pitch" kp="25" kv="3" ctrlrange="0 2.356" forcerange="-8 8" />
+    <position name="act_left_wrist_yaw" joint="left_wrist_yaw" kp="12" kv="1.5" ctrlrange="-0.785 0.785" forcerange="-2.5 2.5" />
+    <position name="act_left_wrist_pitch" joint="left_wrist_pitch" kp="12" kv="1.5" ctrlrange="-0.785 0.785" forcerange="-2.5 2.5" />
+    <position name="act_right_shoulder_yaw" joint="right_shoulder_yaw" kp="38" kv="4.5" ctrlrange="-1.571 1.571" forcerange="-8 8" />
+    <position name="act_right_shoulder_roll" joint="right_shoulder_roll" kp="38" kv="4.5" ctrlrange="-1.571 1.571" forcerange="-8 8" />
+    <position name="act_right_shoulder_pitch" joint="right_shoulder_pitch" kp="38" kv="4.5" ctrlrange="-2.094 1.571" forcerange="-8 8" />
+    <position name="act_right_elbow_pitch" joint="right_elbow_pitch" kp="25" kv="3" ctrlrange="0 2.356" forcerange="-8 8" />
+    <position name="act_right_wrist_yaw" joint="right_wrist_yaw" kp="12" kv="1.5" ctrlrange="-0.785 0.785" forcerange="-2.5 2.5" />
+    <position name="act_right_wrist_pitch" joint="right_wrist_pitch" kp="12" kv="1.5" ctrlrange="-0.785 0.785" forcerange="-2.5 2.5" />
+  </actuator>
+</mujoco>

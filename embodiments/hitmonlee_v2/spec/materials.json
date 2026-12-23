@@ -1,0 +1,164 @@
+{
+  "schema_version": "hitmonlee-v2-materials-spec-1.0",
+  "recorded_utc": "2026-12-22",
+  "concept_visual_inspiration": "Hitmonlee V2 Metallic visual direction (brushed satin-bronze armor + dark gunmetal anodized joints + dark charcoal corrugated limbs + gloss-black visor & backlit white almond eyes)",
+  "qualification_policy": "Visual PBR values are illustrative engineering targets only. Physical finish, abrasion resistance, adhesion, bellows fatigue life, and friction coefficients MUST be qualified with supplier master coupons before hardware release.",
+  "materials": {
+    "MAT_BRONZE_PA12": {
+      "name": "Vapor-Smoothed MJF PA12 + 2K Satin Bronze Metallic Clearcoat",
+      "role": "Primary exterior armor shells (torso capsule, pelvic armor, shoulder pauldrons, bicep/wrist cuffs, knee caps, gauntlet palms, finger phalange shells, armored boots)",
+      "base_process": "HP Multi Jet Fusion (MJF) PA12 + chemical vapor smoothing",
+      "coating_stack": "2K epoxy adhesion primer (25 um) + fine-flake satin bronze metallic basecoat (30 um) + 2K satin/matte polyurethane clearcoat (40 um)",
+      "density_kg_m3": 1010.0,
+      "coating_area_mass_kg_m2": 0.14,
+      "nominal_wall_mm": {
+        "torso_and_pelvis": 2.8,
+        "limb_armor_and_boots": 2.5,
+        "palm_and_fingers": 1.8
+      },
+      "min_printable_wall_mm": 1.5,
+      "fastening": "Brass M2/M3 heat-set threaded inserts in >= 2.0 mm boss walls",
+      "pbr_visual": {
+        "base_color_srgb": [0.49, 0.36, 0.26],
+        "metalness": 0.65,
+        "roughness": 0.34,
+        "mujoco_rgba": [0.54, 0.40, 0.29, 1.0],
+        "mujoco_specular": 0.42,
+        "mujoco_shininess": 0.50,
+        "mujoco_reflectance": 0.07
+      },
+      "qualification_status": "UNQUALIFIED_SUPPLIER_COUPON_REQUIRED"
+    },
+    "MAT_GUNMETAL_AL": {
+      "name": "CNC 6061-T6 / 7075-T6 Aluminum — Type-III Dark Gunmetal Hard Anodize",
+      "role": "Concentric spherical shoulder/hip ball-sockets, cylindrical elbow/knee hinge hubs, wrist swivel rings, pin-knuckle clevis barrels, structural internal spine & bearing cassettes",
+      "base_process": "5-axis / 3-axis CNC machining",
+      "coating_stack": "Bead blast (glass bead #100) + MIL-A-8625 Type III dark charcoal/gunmetal hardcoat anodize (25-40 um)",
+      "density_kg_m3": 2700.0,
+      "nominal_wall_mm": {
+        "housing_shell": 3.0,
+        "structural_bracket": 4.5,
+        "knuckle_barrel": 2.0
+      },
+      "pbr_visual": {
+        "base_color_srgb": [0.16, 0.17, 0.19],
+        "metalness": 0.80,
+        "roughness": 0.34,
+        "mujoco_rgba": [0.20, 0.21, 0.24, 1.0],
+        "mujoco_specular": 0.50,
+        "mujoco_shininess": 0.60,
+        "mujoco_reflectance": 0.10
+      },
+      "qualification_status": "STANDARD_INDUSTRIAL_ALLOY_COUPON_FOR_COLOR_MATCH"
+    },
+    "MAT_CHARCOAL_TPU_BELLOWS": {
+      "name": "Industrial SLS/MJF TPU 90A-95A Corrugated Joint & Limb Sleeves",
+      "role": "Dark brushed charcoal/gunmetal corrugated spring-coil leg sleeves, corrugated arm sleeves, ankle gaiters, and waist collar rings (forearm rear hatch uses matching dark-charcoal rigid PA12 split clamshell for 60 mm XC330 service withdrawal)",
+      "base_process": "SLS/MJF TPU 90A-95A (high-flex bellows) / dyed charcoal PA12 (rigid ribbed waist & forearm service clamshell)",
+      "coating_stack": "Deep charcoal dye + dry PTFE/silicone low-friction surface conditioning",
+      "density_kg_m3": 1180.0,
+      "nominal_wall_mm": {
+        "corrugated_bellows": 2.0,
+        "rigid_ribbed_clamshell": 2.4
+      },
+      "fatigue_requirement": ">= 100,000 flex cycles across rated joint ROM without crease tearing",
+      "pbr_visual": {
+        "base_color_srgb": [0.19, 0.20, 0.22],
+        "metalness": 0.45,
+        "roughness": 0.42,
+        "mujoco_rgba": [0.24, 0.25, 0.28, 1.0],
+        "mujoco_specular": 0.30,
+        "mujoco_shininess": 0.38,
+        "mujoco_reflectance": 0.04
+      },
+      "qualification_status": "UNQUALIFIED_FATIGUE_AND_BUCKLING_COUPON_REQUIRED"
+    },
+    "MAT_BRUSHED_SILVER_CLAW": {
+      "name": "Brushed Clear-Anodized 6061-T6 Aluminum (or Metallic-Silver PA12 Lightweight Option)",
+      "role": "Tapered foot claws bolted to foot chassis",
+      "base_process": "CNC 6061-T6 (baseline durable) or MJF PA12 + silver metallic 2K clearcoat (lightweight option)",
+      "density_kg_m3": 2700.0,
+      "lightweight_alt_density_kg_m3": 1010.0,
+      "pbr_visual": {
+        "base_color_srgb": [0.78, 0.80, 0.83],
+        "metalness": 0.88,
+        "roughness": 0.20,
+        "mujoco_rgba": [0.80, 0.82, 0.85, 1.0],
+        "mujoco_specular": 0.70,
+        "mujoco_shininess": 0.80,
+        "mujoco_reflectance": 0.18
+      },
+      "qualification_status": "STANDARD_ALLOY_FINISH_SAMPLE_REQUIRED"
+    },
+    "MAT_VISOR_PC": {
+      "name": "Optical-Grade Smoked Gloss-Black Polycarbonate Visor",
+      "role": "Recessed curved eye visor bezel shielding stereo cameras behind low-haze tinted window",
+      "base_process": "CNC / thermoformed 2.0 mm polycarbonate + anti-scratch hardcoat",
+      "density_kg_m3": 1200.0,
+      "nominal_wall_mm": 2.0,
+      "pbr_visual": {
+        "base_color_srgb": [0.02, 0.022, 0.026],
+        "metalness": 0.10,
+        "roughness": 0.08,
+        "mujoco_rgba": [0.03, 0.03, 0.035, 1.0],
+        "mujoco_specular": 0.85,
+        "mujoco_shininess": 0.92,
+        "mujoco_reflectance": 0.15
+      },
+      "qualification_status": "OPTICAL_TRANSMISSION_TEST_REQUIRED_WITH_CAMERAS"
+    },
+    "MAT_EYE_OPTICS": {
+      "name": "Diffused Backlit White Acrylic / Micro-OLED Almond Eye Lenses",
+      "role": "Crisp illuminated white Hitmonlee eye lenses recessed cleanly inside MAT_VISOR_PC",
+      "power_budget_w": 1.5,
+      "supply_voltage_v": 5.0,
+      "density_kg_m3": 1190.0,
+      "pbr_visual": {
+        "base_color_srgb": [0.95, 0.97, 1.0],
+        "emissive_srgb": [0.75, 0.82, 0.90],
+        "emissive_intensity": 0.65,
+        "metalness": 0.0,
+        "roughness": 0.15,
+        "mujoco_rgba": [0.95, 0.97, 1.0, 1.0],
+        "mujoco_specular": 0.35,
+        "mujoco_shininess": 0.50,
+        "mujoco_reflectance": 0.05
+      },
+      "qualification_status": "BENCH_GLARE_TEST_REQUIRED_NEXT_TO_CAMERAS"
+    },
+    "MAT_GRIP_SILICONE": {
+      "name": "Cast Shore 40A Black Silicone Grip Pads",
+      "role": "2.0 mm bonded palmar & fingertip grasp pads (verified in hand-grasp-bracing-v2 for 67 mm ball & 350 g cup)",
+      "density_kg_m3": 1120.0,
+      "friction_coeff_mu": 0.75,
+      "nominal_wall_mm": 2.0,
+      "pbr_visual": {
+        "base_color_srgb": [0.08, 0.08, 0.09],
+        "metalness": 0.0,
+        "roughness": 0.85,
+        "mujoco_rgba": [0.10, 0.10, 0.11, 1.0],
+        "mujoco_specular": 0.04,
+        "mujoco_shininess": 0.05,
+        "mujoco_reflectance": 0.0
+      },
+      "qualification_status": "BENCH_PULL_SLIP_TEST_REQUIRED"
+    },
+    "MAT_SOLE_RUBBER": {
+      "name": "Vulcanized Shore 65A Nitrile/Neoprene Sole Tread",
+      "role": "4.0 mm replaceable bolted flat indoor high-friction foot sole",
+      "density_kg_m3": 1250.0,
+      "friction_coeff_mu": 0.85,
+      "nominal_wall_mm": 4.0,
+      "pbr_visual": {
+        "base_color_srgb": [0.07, 0.07, 0.08],
+        "metalness": 0.0,
+        "roughness": 0.90,
+        "mujoco_rgba": [0.09, 0.09, 0.10, 1.0],
+        "mujoco_specular": 0.02,
+        "mujoco_shininess": 0.04,
+        "mujoco_reflectance": 0.0
+      },
+      "qualification_status": "FLOOR_FRICTION_BENCH_TEST_REQUIRED"
+    }
+  }
+}

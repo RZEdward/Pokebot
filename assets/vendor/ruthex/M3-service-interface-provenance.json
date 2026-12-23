@@ -1,0 +1,31 @@
+{
+  "sources": [
+    {
+      "path": "assets/vendor/ruthex/RX-M3x5.7.stp",
+      "source_url": "https://cdn.shopify.com/s/files/1/0567/7019/9760/files/ruthex_RX-M3x5_7.stp?v=1621261355",
+      "source_page": "https://www.ruthex.de/pages/cad-daten",
+      "sha256": "3686e4730b18fa3f0a83585da28dc7eca70e5da21cedd3f75f3205c5ad11b917",
+      "bytes": 1257489,
+      "retrieved_date": "2026-12-06",
+      "license": "Manufacturer technical reference; redistribution licence not inferred. No public release or procurement implied."
+    },
+    {
+      "path": "assets/vendor/ruthex/RX-series-datasheet-2022.pdf",
+      "source_url": "https://www.igo3d.com/mediafiles/Sonstiges/Ruthex/ruthex_Datenblatt_RX-Serie.pdf",
+      "source_page": "https://www.ruthex.de/pages/cad-daten",
+      "sha256": "6bfc05690afce95e31ad652a8c1860ea9d8781373cf34f5730c935f703bf1fde",
+      "bytes": 342196,
+      "retrieved_date": "2026-12-06",
+      "license": "Manufacturer technical reference; redistribution licence not inferred. No public release or procurement implied."
+    },
+    {
+      "path": "assets/vendor/accu/SSK-M3-14-A2-BL.pdf",
+      "source_url": "https://www.accu.co.uk/api/product-datasheet?id=153239",
+      "source_page": "https://www.accu.co.uk/api/product-datasheet?id=153239",
+      "sha256": "6098f0b103499a672e58874aca18d8d0f5e62d78d12815172619f89e801d62c4",
+      "bytes": 513113,
+      "retrieved_date": "2026-12-06",
+      "license": "Manufacturer technical reference; redistribution licence not inferred. No public release or procurement implied."
+    }
+  ]
+}

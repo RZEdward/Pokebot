@@ -1,0 +1,11 @@
+{
+  "url": "https://api.github.com/repos/srl-ethz/Sensorized-Soft-Skin/git/trees/c08d4868a07e010759e7d26925d190eabac0f80a?recursive=1",
+  "resolved_url": "https://api.github.com/repos/srl-ethz/Sensorized-Soft-Skin/git/trees/c08d4868a07e010759e7d26925d190eabac0f80a?recursive=1",
+  "publisher": "ETH Zurich Soft Robotics Lab / skin authors",
+  "commit": "c08d4868a07e010759e7d26925d190eabac0f80a",
+  "retrieved_utc": "2026-12-01T05:53:09.784286+00:00",
+  "sha256": "96b26c036ac7b50d36ab1e3cfccbf30b027a3f6277fe3ca70df680560a70cd7e",
+  "cached_source": "assets/vendor/eth-sensorized-skin/repository-tree.json",
+  "license_scope": "Repository inventory for provenance/license review; no mold-CAD use license inferred.",
+  "adopted": false
+}

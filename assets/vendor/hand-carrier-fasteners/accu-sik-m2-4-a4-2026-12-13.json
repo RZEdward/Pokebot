@@ -1,0 +1,26 @@
+{
+  "manufacturer": "Accu",
+  "product_code": "SIK-M2-4-A4",
+  "source_url": "https://www.accu.co.uk/phillips-countersunk-screws/66047-SIK-M2-4-A4",
+  "datasheet_url": "https://www.accu.co.uk/api/product-datasheet?id=66047",
+  "accessed_date": "2026-12-13",
+  "local_pdf": "assets/vendor/hand-carrier-fasteners/accu-sik-m2-4-a4-2026-12-13.pdf",
+  "sha256": "5c5ea3209786ef198bba1c583e02b4dca6c41a9dd35d25a914fa906204406a67",
+  "thread": "M2x0.4",
+  "overall_length_mm": 4,
+  "head_diameter_max_mm": 3.8,
+  "head_diameter_min_mm": 3.5,
+  "head_height_mm": 1.2,
+  "countersink_angle_deg": 90,
+  "countersink_angle_tolerance_deg": [
+    0,
+    2
+  ],
+  "drive": "PH0",
+  "material": "A4 stainless",
+  "catalog_mass_per_100_kg": 0.014,
+  "nominal_mass_each_kg": 0.00014,
+  "mass_uncertainty": "No tolerance supplied; per-100 catalogue value is not a measured individual mass.",
+  "geometry_scope": "Supplier dimension-based outer envelope only; PH0 recess, thread helix, runout, fits and torque unmodelled. Primary page/PDF checked; no stock, quote, standard-wide conformity or tool-access qualification inferred.",
+  "license": "Supplier copyrighted technical reference; separate redistribution permission not identified."
+}

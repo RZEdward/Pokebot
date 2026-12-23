@@ -1,0 +1,21 @@
+{
+  "references": [
+    {
+      "path": "assets/vendor/materials/exolon-gp-2026-04.pdf",
+      "url": "https://www.exolongroup.com/index.php/fuseaction/download/lrn_file/mf0107_e_260410.pdf",
+      "retrieved_utc": "2026-11-22T09:33:34.704816+00:00",
+      "provenance": "Primary manufacturer reference; no redistribution license inferred.",
+      "downloaded": false,
+      "error": "ValueError: Non-PDF response"
+    },
+    {
+      "path": "assets/vendor/materials/wacker-silicone-film-7909-en.pdf",
+      "url": "https://www.wacker.com/h/en-cn/medias/7909-EN.pdf",
+      "retrieved_utc": "2026-11-22T09:33:38.602783+00:00",
+      "provenance": "Primary manufacturer reference; no redistribution license inferred.",
+      "sha256": "1edc125e9612908463cae8f6fcb05ac941890f94390fac23f176fd67cbf8f52a",
+      "bytes": 272458,
+      "downloaded": true
+    }
+  ]
+}

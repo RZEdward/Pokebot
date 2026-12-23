@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import math
+from datetime import UTC, datetime
 from pathlib import Path
 
 import imageio.v2 as imageio
@@ -15,6 +16,11 @@ import torch
 from stable_baselines3 import PPO
 
 from robot_twin.controllers import ankle_upright_pd_action
+from robot_twin.engineering.model_bundle import (
+    ModelBundleError,
+    checkpoint_bundle_identity,
+    verify_run_model_bundle,
+)
 from robot_twin.env import CONFIG_PATH, HumanoidBalanceEnv, load_config
 
 
@@ -74,7 +80,6 @@ def main():
         torch.set_num_interop_threads(1)
     except RuntimeError:
         pass
-    policy = PPO.load(a.model, device="cpu")
     config_path = a.config or (
         a.model.parent / "robot_config_snapshot.json"
         if (a.model.parent / "robot_config_snapshot.json").is_file()
@@ -86,23 +91,47 @@ def main():
         if run_manifest_path.is_file()
         else {}
     )
+    try:
+        bundled_model = verify_run_model_bundle(a.model.parent, run_manifest)
+    except (OSError, ModelBundleError) as exc:
+        ap.error(str(exc))
+    if (
+        bundled_model
+        and config_path.resolve() != (a.model.parent / "robot_config_snapshot.json").resolve()
+    ):
+        ap.error("Bundled checkpoints must be evaluated with their verified runtime config")
+    policy = PPO.load(a.model, device="cpu")
+    if getattr(policy, "pokebot_model_bundle", None) != checkpoint_bundle_identity(run_manifest):
+        ap.error("Checkpoint model bundle identity does not match its run")
     policy_mode = a.policy_mode or run_manifest.get("control_mode", "direct")
     if policy_mode not in ("direct", "ankle_pd_residual"):
         ap.error(f"Unsupported policy mode in run manifest: {policy_mode}")
     cfg = load_config(config_path)
-    baseline_settings = cfg.get(
-        "evaluation_baselines", load_config(CONFIG_PATH)["evaluation_baselines"]
+    motor_control = cfg.get("torque_position_control") is not None
+    controllers = (
+        ("neutral_hold", "ppo") if motor_control else ("neutral_hold", "ankle_upright_pd", "ppo")
     )
-    if "ankle_upright_pd" not in baseline_settings:
-        baseline_settings = load_config(CONFIG_PATH)["evaluation_baselines"]
+    if motor_control:
+        if (
+            policy_mode != "direct"
+            or a.residual_scale is not None
+            or a.record_controller not in controllers
+        ):
+            ap.error(
+                "Torque motor runs use direct actions and support neutral_hold and PPO evaluation"
+            )
+        baseline_settings = {}
     else:
-        baseline_settings = json.loads(json.dumps(baseline_settings))
+        baseline_settings = cfg.get("evaluation_baselines", {})
+        if "ankle_upright_pd" not in baseline_settings:
+            baseline_settings = load_config(CONFIG_PATH)["evaluation_baselines"]
     if a.residual_scale is not None:
         baseline_settings["ankle_upright_pd"]["residual_scale"] = a.residual_scale
     rows = []
     render_mode = "rgb_array" if a.output else "human" if a.live else None
     env = HumanoidBalanceEnv(config_path=config_path, render_mode=render_mode)
-    env.baseline_settings = baseline_settings["ankle_upright_pd"]
+    env.baseline_settings = baseline_settings.get("ankle_upright_pd")
+    policy_action_spans = env.action_spans.copy()
     conditions = list(cfg["surfaces"].items())
     mass_bounds = cfg["randomization"]["mass_scale"]
     if any(scale < mass_bounds[0] or scale > mass_bounds[1] for scale in a.mass_scales):
@@ -117,22 +146,31 @@ def main():
                 for episode in range(a.episodes):
                     env.randomize = False
                     seed = 2000 + idx * 10000 + mass_index * 1000 + episode
-                    for controller in ("neutral_hold", "ankle_upright_pd", "ppo"):
+                    for controller in controllers:
                         env.control_mode = policy_mode if controller == "ppo" else "direct"
+                        env.action_spans[:] = policy_action_spans
+                        if controller == "ankle_upright_pd":
+                            for ankle_joint_name in (
+                                *baseline_settings["ankle_upright_pd"]["pitch_ankle_joints"],
+                                *baseline_settings["ankle_upright_pd"]["roll_ankle_joints"],
+                            ):
+                                joint_index = env.joint_names.index(ankle_joint_name)
+                                env.action_spans[joint_index] = env.target_half_ranges[joint_index]
                         obs, _ = env.reset(seed=seed)
                         rng = env.np_random
-                        env.data.qpos[3:7] = env._tilt_quat(
-                            rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02)
-                        )
-                        env.data.qpos[0:2] = rng.uniform(-0.01, 0.01, size=2)
-                        for joint_index, (low, high) in enumerate(env.joint_ranges):
-                            qpos_id = env.qpos_ids[joint_index]
-                            env.data.qpos[qpos_id] = np.clip(
-                                env.data.qpos[qpos_id] + rng.uniform(-0.01, 0.01),
-                                low + 0.005,
-                                high - 0.005,
+                        if not motor_control:
+                            env.data.qpos[3:7] = env._tilt_quat(
+                                rng.uniform(-0.02, 0.02), rng.uniform(-0.02, 0.02)
                             )
-                        env.data.qvel[:] = rng.normal(0.0, 0.01, size=env.model.nv)
+                            env.data.qpos[0:2] = rng.uniform(-0.01, 0.01, size=2)
+                            for joint_index, (low, high) in enumerate(env.joint_ranges):
+                                qpos_id = env.qpos_ids[joint_index]
+                                env.data.qpos[qpos_id] = np.clip(
+                                    env.data.qpos[qpos_id] + rng.uniform(-0.01, 0.01),
+                                    low + 0.005,
+                                    high - 0.005,
+                                )
+                            env.data.qvel[:] = rng.normal(0.0, 0.01, size=env.model.nv)
                         # Apply held-out mass, contact and slope after the seeded reset.
                         distribution_bounds = cfg["randomization"][
                             "episode_mass_redistribution_scale"
@@ -165,7 +203,13 @@ def main():
                             * math.cos(math.radians(slope_y)),
                         ]
                         env.model.geom_solref[geom, 0] = math.sqrt(surface["compliance_m"] / 9.81)
+                        qpos = env.data.qpos.copy()
+                        qvel = env.data.qvel.copy()
                         mujoco.mj_setConst(env.model, env.data)
+                        # mj_setConst resets qpos/qvel to model defaults. Restore
+                        # this seeded reset, including nonzero neutral joint poses.
+                        env.data.qpos[:] = qpos
+                        env.data.qvel[:] = qvel
                         mujoco.mj_forward(env.model, env.data)
                         positive_body_masses = env.model.body_mass[env.model.body_mass > 0]
                         obs = env._obs()
@@ -223,7 +267,7 @@ def main():
         surface_metrics[name] = {}
         for mass_scale in a.mass_scales:
             surface_metrics[name][str(mass_scale)] = {}
-            for controller in ("neutral_hold", "ankle_upright_pd", "ppo"):
+            for controller in controllers:
                 samples = [
                     row
                     for row in rows
@@ -239,10 +283,28 @@ def main():
                     ),
                 }
     report = {
+        "created_utc": datetime.now(UTC).isoformat(),
         "controller": str(a.model.resolve()),
         "policy_mode": policy_mode,
         "robot_config": str(config_path.resolve()),
         "robot_config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
+        "evaluated_robot_model": str(env.model_path.resolve()),
+        "evaluated_robot_model_sha256": hashlib.sha256(env.model_path.read_bytes()).hexdigest(),
+        "training_robot_model_sha256": run_manifest.get("run_model_sha256"),
+        "policy_checkpoint_sha256": hashlib.sha256(a.model.read_bytes()).hexdigest(),
+        "training_config_snapshot_sha256": run_manifest.get("run_config_snapshot_sha256"),
+        "training_model_bundle_digest_sha256": run_manifest.get("model_bundle_digest_sha256"),
+        "validation_summary": {
+            key: env.validation[key]
+            for key in (
+                "nominal_mass_kg",
+                "neutral_com_m",
+                "camera_count",
+                "sensor_frame_count",
+                "max_sensor_frame_position_error_m",
+            )
+            if key in env.validation
+        },
         "mass_status": cfg["mass_authority"],
         "mass_cases_are_synthetic": True,
         "torch_threads": a.torch_threads,

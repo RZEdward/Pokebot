@@ -1,0 +1,11 @@
+{
+  "url": "https://v2-adv.leaphand.com/",
+  "resolved_url": "https://v2-adv.leaphand.com/",
+  "publisher": "LEAP Hand authors, Carnegie Mellon University",
+  "commit": null,
+  "retrieved_utc": "2026-11-28T07:11:40.951809+00:00",
+  "sha256": "4c740fa4b40500549e95d4647b2e3adf29d7a397133f5f8d2ed2bf84a35084b8",
+  "cached_source": "assets/vendor/leap-v2-advanced/project.html",
+  "license_scope": "Public technical reference; no general website redistribution license inferred.",
+  "adopted": false
+}

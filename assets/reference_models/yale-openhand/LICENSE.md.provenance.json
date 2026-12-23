@@ -1,0 +1,11 @@
+{
+  "url": "https://raw.githubusercontent.com/grablab/openhand-hardware/b10197dcd79e7bcfa92c6d5a0bfa479e6a789fba/LICENSE.md",
+  "resolved_url": "https://raw.githubusercontent.com/grablab/openhand-hardware/b10197dcd79e7bcfa92c6d5a0bfa479e6a789fba/LICENSE.md",
+  "publisher": "Yale GRAB Lab",
+  "commit": "b10197dcd79e7bcfa92c6d5a0bfa479e6a789fba",
+  "retrieved_utc": "2026-11-28T07:11:42.433511+00:00",
+  "sha256": "e9618dd5151bb7e4509bd7b075258546d727f1be81556e9b57900cf16affce9e",
+  "cached_source": "assets/reference_models/yale-openhand/LICENSE.md",
+  "license_scope": "CC BY-NC 3.0; retain attribution; reference comparison, not an adopted derivative.",
+  "adopted": false
+}

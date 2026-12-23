@@ -1,0 +1,11 @@
+# Paste this into Gemini
+
+Take over Pokebot in the local Windows worktree at `C:\Users\ross\Projects\Pokebot`. Read `docs/design/status/gemini-handover.md` and `docs/design/status/gemini-goal.md` first. Open the linked whole-body HTML review, engineering checkpoint, remaining work plan and evidence contract. If you only have chat access, tell me which local workspace access you need.
+
+The finish line is the faithful and serviceable 1.35 m Hitmonlee, with one matched editable FreeCAD and MuJoCo body, verified Isaac Sim articulation, reconciled physical properties and demonstrated early learned motion. Keep the original instructions about appearance, service and approval. Train only after I approve the integrated visual body and the engineering checks pass.
+
+Start from files and live processes. Both wider-hatch checks passed in the frozen terminal report listed in the handover. The Codex follow-up wrapper was stopped before rendering and assembly. Verify the frozen result and then run the provided follow-up script. Inspect the actual colour comparison and verify that the panel and motor can both come out with the clamp installed. If anything fails, show the exact interfering part, motion and result, then revise that part or move forward on a separate integration task while it runs. Deliver a combined review candidate on each completed milestone.
+
+Use the existing worktree, including untracked local CAD and evidence. Do not reset it or use a fresh clone as the source of truth. Retain the prior passing and failing receipts. Keep CAD workers below normal priority and avoid opening unnecessary GUI instances. If available, delegate bounded independent checks such as supplier facts and visual comparisons while retaining control of the shared assembly and acceptance decisions.
+
+I am switching because previous work moved too slowly through isolated trials. Use the remaining-work plan as a guide and make decisive progress in parallel where practical. Prioritise the physical shoulder closure, functional hand drives and service, then whole-body reconciliations. Use the existing rejected branches to skip repeated searches. Name a measurable outcome for each working session and show an actual saved file, rendered comparison or engineering result when you update me. Keep the scope intact even if a stage remains open.

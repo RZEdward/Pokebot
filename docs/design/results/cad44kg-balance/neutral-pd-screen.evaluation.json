@@ -1,0 +1,543 @@
+{
+  "created_utc": "2026-11-02T11:59:21.645328+00:00",
+  "controller": "C:\\Users\\ross\\Projects\\Pokebot\\runs\\cad39kg-balance-residual-100k-ak80-v1\\heldout5-policy.zip",
+  "policy_mode": "ankle_pd_residual",
+  "robot_config": "C:\\Users\\ross\\Projects\\Pokebot\\src\\robot_twin\\robot_config_candidate44kg.json",
+  "robot_config_sha256": "1d65cb891b01a5b31d0c16b939d83b600b21d31d4ff197325585fd4b16acc788",
+  "evaluated_robot_model": "C:\\Users\\ross\\Projects\\Pokebot\\src\\robot_twin\\models\\humanoid_28dof_candidate44kg.xml",
+  "evaluated_robot_model_sha256": "6072a3dbc8a53360be08e25cb02eaca7edf59f602243535dfcf4be924d089162",
+  "training_robot_model_sha256": "f1404e50b349c4eead1efff960a09a7a0ffbdb5323ec845f2c2408206c075797",
+  "policy_checkpoint_sha256": "d18b8aa540bbee820b87241dfa7bb0f09f2aac561ab9a64bc18865ddba80376d",
+  "training_config_snapshot_sha256": "39c5d2abedbf80eeb0516f4bfd914a73f58db0684e18aa2ccd454c492de3424c",
+  "validation_summary": {
+    "nominal_mass_kg": 44.28500002300001,
+    "neutral_com_m": [
+      0.0006357238910963654,
+      0.005699328863736729,
+      0.7721377081111193
+    ],
+    "camera_count": 8,
+    "sensor_frame_count": 12,
+    "max_sensor_frame_position_error_m": 2.220446049250313e-16
+  },
+  "mass_status": "COMPONENT_BUDGET_ESTIMATE_WITH_VENDOR_ACTUATORS_AND_CAD_SHELL_VOLUME",
+  "mass_cases_are_synthetic": true,
+  "torch_threads": 1,
+  "mass_scales_tested": [
+    0.99
+  ],
+  "episodes": [
+    {
+      "controller_type": "neutral_hold",
+      "policy_mode": "direct",
+      "surface": "nominal",
+      "episode": 0,
+      "seed": 2000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.0915622885470326,
+      "steps": 106,
+      "return": 481.8239584803575,
+      "fell": true,
+      "min_upright": 0.33231092413709473,
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ankle_upright_pd",
+      "policy_mode": "direct",
+      "surface": "nominal",
+      "episode": 0,
+      "seed": 2000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.0915622885470326,
+      "steps": 400,
+      "return": 1980.537900404972,
+      "fell": false,
+      "min_upright": 0.9597622778694248,
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ppo",
+      "policy_mode": "ankle_pd_residual",
+      "surface": "nominal",
+      "episode": 0,
+      "seed": 2000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.0915622885470326,
+      "steps": 372,
+      "return": 1779.1564263993141,
+      "fell": true,
+      "min_upright": 0.4382861574861865,
+      "surface_parameters": {
+        "friction": 0.9,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "neutral_hold",
+      "policy_mode": "direct",
+      "surface": "low_friction",
+      "episode": 0,
+      "seed": 12000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277001,
+      "mass_distribution_cv": 1.1506604176400785,
+      "steps": 126,
+      "return": 584.6317443202554,
+      "fell": true,
+      "min_upright": 0.34679920148694304,
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ankle_upright_pd",
+      "policy_mode": "direct",
+      "surface": "low_friction",
+      "episode": 0,
+      "seed": 12000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277001,
+      "mass_distribution_cv": 1.1506604176400785,
+      "steps": 352,
+      "return": 1656.9128333326144,
+      "fell": true,
+      "min_upright": 0.6297739130347775,
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ppo",
+      "policy_mode": "ankle_pd_residual",
+      "surface": "low_friction",
+      "episode": 0,
+      "seed": 12000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277001,
+      "mass_distribution_cv": 1.1506604176400785,
+      "steps": 394,
+      "return": 1876.984558530958,
+      "fell": true,
+      "min_upright": 0.41934504584677057,
+      "surface_parameters": {
+        "friction": 0.3,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "neutral_hold",
+      "policy_mode": "direct",
+      "surface": "medium_friction",
+      "episode": 0,
+      "seed": 22000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002276999,
+      "mass_distribution_cv": 1.1731321293628763,
+      "steps": 86,
+      "return": 383.735572533353,
+      "fell": true,
+      "min_upright": 0.32245070289427225,
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ankle_upright_pd",
+      "policy_mode": "direct",
+      "surface": "medium_friction",
+      "episode": 0,
+      "seed": 22000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002276999,
+      "mass_distribution_cv": 1.1731321293628763,
+      "steps": 400,
+      "return": 1956.8164165750177,
+      "fell": false,
+      "min_upright": 0.8849131801404743,
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ppo",
+      "policy_mode": "ankle_pd_residual",
+      "surface": "medium_friction",
+      "episode": 0,
+      "seed": 22000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002276999,
+      "mass_distribution_cv": 1.1731321293628763,
+      "steps": 400,
+      "return": 1924.5598642110958,
+      "fell": false,
+      "min_upright": 0.6342132428044542,
+      "surface_parameters": {
+        "friction": 0.55,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "neutral_hold",
+      "policy_mode": "direct",
+      "surface": "forward_slope",
+      "episode": 0,
+      "seed": 32000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1280039524925838,
+      "steps": 60,
+      "return": 253.75704109398322,
+      "fell": true,
+      "min_upright": 0.33601200781046425,
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ankle_upright_pd",
+      "policy_mode": "direct",
+      "surface": "forward_slope",
+      "episode": 0,
+      "seed": 32000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1280039524925838,
+      "steps": 400,
+      "return": 1988.8267966736926,
+      "fell": false,
+      "min_upright": 0.9962175553940683,
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ppo",
+      "policy_mode": "ankle_pd_residual",
+      "surface": "forward_slope",
+      "episode": 0,
+      "seed": 32000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1280039524925838,
+      "steps": 400,
+      "return": 1987.6769781547143,
+      "fell": false,
+      "min_upright": 0.9987271605829138,
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 5,
+        "slope_y_deg": 0,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "neutral_hold",
+      "policy_mode": "direct",
+      "surface": "lateral_slope",
+      "episode": 0,
+      "seed": 42000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1439821856087349,
+      "steps": 101,
+      "return": 443.5628691557784,
+      "fell": true,
+      "min_upright": 0.49950680567456907,
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ankle_upright_pd",
+      "policy_mode": "direct",
+      "surface": "lateral_slope",
+      "episode": 0,
+      "seed": 42000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1439821856087349,
+      "steps": 311,
+      "return": 1467.2894187286845,
+      "fell": true,
+      "min_upright": 0.6210805339864283,
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "ppo",
+      "policy_mode": "ankle_pd_residual",
+      "surface": "lateral_slope",
+      "episode": 0,
+      "seed": 42000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1439821856087349,
+      "steps": 269,
+      "return": 1266.0506382769538,
+      "fell": true,
+      "min_upright": 0.4875610949988273,
+      "surface_parameters": {
+        "friction": 0.8,
+        "slope_x_deg": 0,
+        "slope_y_deg": 5,
+        "compliance_m": 0.004
+      }
+    },
+    {
+      "controller_type": "neutral_hold",
+      "policy_mode": "direct",
+      "surface": "compliant_pad",
+      "episode": 0,
+      "seed": 52000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1808581778857214,
+      "steps": 86,
+      "return": 383.93719234483785,
+      "fell": true,
+      "min_upright": 0.3211023513926116,
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    },
+    {
+      "controller_type": "ankle_upright_pd",
+      "policy_mode": "direct",
+      "surface": "compliant_pad",
+      "episode": 0,
+      "seed": 52000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1808581778857214,
+      "steps": 400,
+      "return": 1955.0784167476543,
+      "fell": false,
+      "min_upright": 0.8747549108283007,
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    },
+    {
+      "controller_type": "ppo",
+      "policy_mode": "ankle_pd_residual",
+      "surface": "compliant_pad",
+      "episode": 0,
+      "seed": 52000,
+      "mass_scale": 0.99,
+      "mass_kg": 43.84215002277,
+      "mass_distribution_cv": 1.1808581778857214,
+      "steps": 400,
+      "return": 1932.4606033618809,
+      "fell": false,
+      "min_upright": 0.7455523917884468,
+      "surface_parameters": {
+        "friction": 0.7,
+        "slope_x_deg": 0,
+        "slope_y_deg": 0,
+        "compliance_m": 0.04
+      }
+    }
+  ],
+  "per_surface": {
+    "nominal": {
+      "0.99": {
+        "neutral_hold": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 2.12
+        },
+        "ankle_upright_pd": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        },
+        "ppo": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 7.44
+        }
+      }
+    },
+    "low_friction": {
+      "0.99": {
+        "neutral_hold": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 2.52
+        },
+        "ankle_upright_pd": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 7.04
+        },
+        "ppo": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 7.88
+        }
+      }
+    },
+    "medium_friction": {
+      "0.99": {
+        "neutral_hold": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 1.72
+        },
+        "ankle_upright_pd": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        },
+        "ppo": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        }
+      }
+    },
+    "forward_slope": {
+      "0.99": {
+        "neutral_hold": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 1.2
+        },
+        "ankle_upright_pd": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        },
+        "ppo": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        }
+      }
+    },
+    "lateral_slope": {
+      "0.99": {
+        "neutral_hold": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 2.02
+        },
+        "ankle_upright_pd": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 6.22
+        },
+        "ppo": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 5.38
+        }
+      }
+    },
+    "compliant_pad": {
+      "0.99": {
+        "neutral_hold": {
+          "episodes": 1,
+          "no_fall_fraction": 0.0,
+          "mean_survival_seconds": 1.72
+        },
+        "ankle_upright_pd": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        },
+        "ppo": {
+          "episodes": 1,
+          "no_fall_fraction": 1.0,
+          "mean_survival_seconds": 8.0
+        }
+      }
+    }
+  },
+  "controller_summary": {
+    "neutral_hold": {
+      "episodes": 6,
+      "no_fall_fraction": 0.0,
+      "mean_survival_seconds": 1.8833333333333335
+    },
+    "ankle_upright_pd": {
+      "episodes": 6,
+      "no_fall_fraction": 0.6666666666666666,
+      "mean_survival_seconds": 7.543333333333334
+    },
+    "ppo": {
+      "episodes": 6,
+      "no_fall_fraction": 0.5,
+      "mean_survival_seconds": 7.45
+    }
+  },
+  "baseline_parameters": {
+    "ankle_upright_pd": {
+      "proportional_gain": 2.0,
+      "angular_damping": 0.08,
+      "residual_scale": 0.1,
+      "pitch_ankle_joints": [
+        "left_ankle_pitch",
+        "right_ankle_pitch"
+      ],
+      "roll_ankle_joints": [
+        "left_ankle_roll",
+        "right_ankle_roll"
+      ],
+      "gravity_slope_feedforward": true,
+      "pitch_slope_feedforward_scale": 2.0,
+      "roll_slope_feedforward_scale": 1.0
+    }
+  },
+  "video": "C:\\Users\\ross\\Projects\\Pokebot\\docs\\design\\results\\cad44kg-balance\\neutral-pd-screen.mp4"
+}

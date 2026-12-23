@@ -1,0 +1,18 @@
+Part_ID,Category,Description,Material_or_Model,Qty,Unit_Mass_kg,Total_Mass_kg,Unit_Cost_USD,Total_Cost_USD,Supplier,Quote_Basis
+ACT-01,Actuators,,,4,1.42,5.68,325.0,1300.0,TBD,SPEC
+ACT-02,Actuators,,,8,0.88,7.04,250.0,2000.0,TBD,SPEC
+ACT-03,Actuators,,,4,0.405,1.62,228.0,912.0,TBD,SPEC
+ACT-04,Actuators,,,6,0.31,1.86,198.0,1188.0,TBD,SPEC
+ACT-05,Hands,,,8,0.023,0.184,50.0,400.0,TBD,SPEC
+PWR-01,Power,,,52,0.07,3.64,6.5,338.0,TBD,SPEC
+PWR-02,Power,,,1,0.65,0.65,240.0,240.0,TBD,SPEC
+PWR-03,Power,,,1,0.75,0.75,290.0,290.0,TBD,SPEC
+PWR-04,Power,,,3,0.14,0.42,55.0,165.0,TBD,SPEC
+STR-01,Structure & CNC,,,1,6.8,6.8,2600.0,2600.0,TBD,SPEC
+BRG-01,Bearings & Linkage,,,1,1.95,1.95,950.0,950.0,TBD,SPEC
+EXT-01,Exterior Armor,,,1,3.55,3.55,1350.0,1350.0,TBD,SPEC
+EXT-02,Compliant Sleeves & Pads,,,1,1.35,1.35,520.0,520.0,TBD,SPEC
+CMP-01,Compute & Comms,,,1,0.55,0.55,850.0,850.0,TBD,SPEC
+SEN-01,Sensors & Audio,,,1,0.65,0.65,680.0,680.0,TBD,SPEC
+WIR-01,Wiring & Cooling,,,1,1.1,1.1,420.0,420.0,TBD,SPEC
+RIG-01,Commissioning Rig (Off-Robot),,,1,0.0,0.0,500.0,500.0,TBD,SPEC

@@ -1,0 +1,111 @@
+{
+  "schema_version": "hitmonlee-v2-bom-cost-mass-1.0",
+  "recorded_utc": "2026-12-23",
+  "currency": "USD",
+  "shipping_regions": ["UK", "EU", "US", "Global"],
+  "contingency_pct": 15.0,
+  "line_items": [
+    {
+      "id": "ACT-01", "subsystem": "Actuators", "part": "RobStride RS-04 QDD (120 Nm peak, 9:1, 48V)",
+      "qty": 4, "unit_mass_kg": 1.42, "unit_cost_usd": 325.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["RobStride Direct", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "location": "Left/Right Hip Pitch & Knee"
+    },
+    {
+      "id": "ACT-02", "subsystem": "Actuators", "part": "RobStride RS-03 QDD (60 Nm peak, 9:1, 48V)",
+      "qty": 8, "unit_mass_kg": 0.88, "unit_cost_usd": 250.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["RobStride Direct", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "location": "Left/Right Hip Yaw, Hip Roll & Dual-Crank Ankles (4x)"
+    },
+    {
+      "id": "ACT-03", "subsystem": "Actuators", "part": "RobStride RS-02 QDD (17 Nm peak, 7.75:1, 48V)",
+      "qty": 4, "unit_mass_kg": 0.405, "unit_cost_usd": 228.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["RobStride Direct", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "location": "Left/Right Shoulder Pitch & Shoulder Roll (3rd Axis)"
+    },
+    {
+      "id": "ACT-04", "subsystem": "Actuators", "part": "RobStride RS-00 QDD (14 Nm peak, 10:1, 48V)",
+      "qty": 6, "unit_mass_kg": 0.310, "unit_cost_usd": 198.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["RobStride Direct", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "location": "Left/Right Shoulder Yaw, Elbow & Wrist Roll"
+    },
+    {
+      "id": "ACT-05", "subsystem": "Hands", "part": "ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears)",
+      "qty": 8, "unit_mass_kg": 0.023, "unit_cost_usd": 50.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["ROBOTIS Direct", "Trossen Robotics", "Generation Robots (EU)", "RobotShop (UK/EU)"], "lead_time_weeks": "1-2",
+      "location": "2x Forearm Convergence + 6x Wrist Digit Flexion (Full Fist Clench)"
+    },
+    {
+      "id": "PWR-01", "subsystem": "Power", "part": "Molicel INR-21700-P45B Cells (13S4P = 52 cells, 842 Wh)",
+      "qty": 52, "unit_mass_kg": 0.070, "unit_cost_usd": 6.50, "confidence": "CATALOG_LIST",
+      "suppliers": ["NKON (EU)", "Fogstar (UK)", "18650BatteryStore (US)"], "lead_time_weeks": "1-2",
+      "location": "Torso Z=1000 Rear-Pull Battery Cassette"
+    },
+    {
+      "id": "PWR-02", "subsystem": "Power", "part": "13S 120A Smart BMS + Nickel/Cell Holders + Fire-Retardant Pack Case + Charger",
+      "qty": 1, "unit_mass_kg": 0.65, "unit_cost_usd": 240.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["Jiabaida (JBD)", "Daly BMS", "Fogstar / NKON"], "lead_time_weeks": "2-3",
+      "location": "Battery Cassette Assembly"
+    },
+    {
+      "id": "PWR-03", "subsystem": "Power", "part": "48V PDB, Precharge Contactor, 150A Fuse, 57V OVP Brake Chopper + 2x100W Dump Resistors, Physical & RF E-Stop",
+      "qty": 1, "unit_mass_kg": 0.75, "unit_cost_usd": 290.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["Mouser", "DigiKey", "RS Components (UK/EU)", "JLCPCB PCBA"], "lead_time_weeks": "2-3",
+      "location": "Torso Rear Core Power Bay"
+    },
+    {
+      "id": "PWR-04", "subsystem": "Power", "part": "Isolated DC-DC Converters (48V->19V 5A, 48V->11.1V 8A, 48V->5V 6A)",
+      "qty": 3, "unit_mass_kg": 0.14, "unit_cost_usd": 55.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Mouser (Mean Well / Murata / Vicor)", "DigiKey", "RS Components"], "lead_time_weeks": "1-2",
+      "location": "Torso PDB Stack"
+    },
+    {
+      "id": "STR-01", "subsystem": "Structure & CNC", "part": "CNC 6061-T6 / 7075-T6 Internal Spine, Pelvis Bridge, Hip/Knee/Ankle/Shoulder/Elbow/Hand Hubs (Type-III Gunmetal Anodize)",
+      "qty": 1, "unit_mass_kg": 6.80, "unit_cost_usd": 2600.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["JLCCNC", "PCBWay CNC", "Xometry (UK/EU/US)", "Protolabs"], "lead_time_weeks": "2-4",
+      "location": "Primary Structural Frame & Exposed Anodized Joint Drums"
+    },
+    {
+      "id": "BRG-01", "subsystem": "Bearings & Linkage", "part": "Standardized Angular-Contact & Thin-Section Bearings, Ground Shafts, Aurora High-Misalignment Rod Ends, Pushrod Tubes, ISO A2-70 Fasteners & Brass Inserts",
+      "qty": 1, "unit_mass_kg": 1.95, "unit_cost_usd": 950.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["Misumi (UK/EU/US)", "Simply Bearings (UK)", "Accu.co.uk", "RS Components", "McMaster-Carr"], "lead_time_weeks": "1-3",
+      "location": "All Joints, Ankle Pushrods & Service Fasteners"
+    },
+    {
+      "id": "EXT-01", "subsystem": "Exterior Armor", "part": "Vapor-Smoothed MJF PA12 Armor Shells + 2K Satin-Bronze Metallic Coating (Torso, Pelvis, Pauldrons, Cuffs, Knee Caps, Palms, Fingers, Boots)",
+      "qty": 1, "unit_mass_kg": 3.55, "unit_cost_usd": 1350.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["JLCPCB 3D (MJF PA12)", "PCBWay 3D", "Sculpteo (EU)", "Xometry", "Local Automotive 2K Paint Shop"], "lead_time_weeks": "2-4",
+      "location": "Full Body Exterior Armor"
+    },
+    {
+      "id": "EXT-02", "subsystem": "Compliant Sleeves & Pads", "part": "SLS TPU 90A Charcoal Corrugated Limb/Waist Bellows + Smoked PC Eye Visor + Backlit Eye Optics + Shore 40A Grip Pads + Shore 65A Rubber Soles",
+      "qty": 1, "unit_mass_kg": 1.35, "unit_cost_usd": 520.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["JLCPCB / PCBWay (SLS TPU)", "Xometry", "Smooth-On Dragon Skin / Shore 40A", "RS Components"], "lead_time_weeks": "2-3",
+      "location": "Limb Bellows, Visor/Eyes, Hand Pads & Foot Soles"
+    },
+    {
+      "id": "CMP-01", "subsystem": "Compute & Comms", "part": "NVIDIA Jetson Orin NX 16GB + Carrier Board + 512GB NVMe + 4-ch CAN-FD Adapter + STM32 Safety Watchdog",
+      "qty": 1, "unit_mass_kg": 0.55, "unit_cost_usd": 850.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Seeed Studio (reComputer)", "Arrow", "Mouser", "The Pi Hut / Pimoroni (UK)"], "lead_time_weeks": "1-2",
+      "location": "Torso Rear Core Compute Bay"
+    },
+    {
+      "id": "SEN-01", "subsystem": "Sensors & Audio", "part": "Intel RealSense D435i (Near-Foot Depth) + 2x RPi Camera Mod 3 + Coax/350mm FFC + Isolated IMU (Xsens MTi-3/BNO085) + Crown Mics + 5W Speaker",
+      "qty": 1, "unit_mass_kg": 0.65, "unit_cost_usd": 680.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Intel RealSense / Mouser", "The Pi Hut (UK)", "DigiKey", "Seeed Studio"], "lead_time_weeks": "1-2",
+      "location": "Visor, Lower Chest Depth Window, Torso Core & Upper Crown"
+    },
+    {
+      "id": "WIR-01", "subsystem": "Wiring & Cooling", "part": "High-Flex Silicone Power/CAN Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x 40x20mm PWM Blowers, Gantry M8 Lifting Eye",
+      "qty": 1, "unit_mass_kg": 1.10, "unit_cost_usd": 420.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Mouser", "DigiKey", "RS Components (UK/EU)", "Farnell"], "lead_time_weeks": "1-2",
+      "location": "Whole-Body Cable Channels, Joint Heat Sinks & Torso Airflow Bay"
+    },
+    {
+      "id": "RIG-01", "subsystem": "Commissioning Rig (Off-Robot)", "part": "Overhead Safety Gantry Frame + Winch/Tether Harness + Single-Joint Bench Test Fixture",
+      "qty": 1, "unit_mass_kg": 0.0, "unit_cost_usd": 500.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["Misumi / Motedis (EU/UK 4040 Extrusion)", "RS Components", "Local Hardware"], "lead_time_weeks": "1-2",
+      "location": "Off-Robot Commissioning & Bring-Up Safety"
+    }
+  ]
+}

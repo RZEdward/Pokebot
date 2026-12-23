@@ -1,0 +1,159 @@
+{
+  "status": "INSPECTED_VENDOR_GEOMETRY_NOT_YET_PLACED_OR_QUALIFIED",
+  "freecad_version": [
+    "1",
+    "1",
+    "4",
+    "20260928 (Git shallow)",
+    "Unknown",
+    "2026/09/28 13:46:34",
+    "(HEAD detached at 4fd3bf320)",
+    "4fd3bf320d9566a27e60069fc8387448aaa3a094"
+  ],
+  "units": "FreeCAD STEP import coordinates; verify against vendor drawing before placement",
+  "models": [
+    {
+      "id": "AK80-64-KV80",
+      "archive": "assets/vendor/cubemars/AK80-64-KV80-2026-02.zip",
+      "archive_sha256": "8679c522af66c1870b5dfd67fd2e470a86af4d27f3faba45f09b45f957ab6776",
+      "step": "assets/vendor/cubemars/AK80-64-KV80-2026-02/ak80-64.stp",
+      "step_sha256": "dabe73fd22a27ed922bea0971b39ea8fd74de31cf45c495bee96945c63fc68ea",
+      "vendor_source": "https://www.cubemars.com/technical-support-and-software-download.html",
+      "imported_feature_count": 1,
+      "excluded_nonphysical_or_nested_shapes": 0,
+      "geometry_authority": "FINAL_FINITE_SURFACE_FEATURES_ONLY_NO_DATUMS_OR_NESTED_HISTORY",
+      "solid_count": 1,
+      "invalid_features": [],
+      "volume_mm3": 396665.6999463697,
+      "compound_bounds_mm": {
+        "x_mm": [
+          -61.9,
+          0.0
+        ],
+        "y_mm": [
+          -49.000000000000135,
+          49.0
+        ],
+        "z_mm": [
+          -49.0,
+          49.000000000000476
+        ]
+      }
+    },
+    {
+      "id": "AK60-39-V3-KV80",
+      "archive": "assets/vendor/cubemars/AK60-39-V3-KV80-2026-02.zip",
+      "archive_sha256": "84252ff987bdab330e90fbff717daaadcea69c9fa98f437cf5daee0f45682a66",
+      "step": "assets/vendor/cubemars/AK60-39-V3-KV80-2026-02/AK60-39 V3.0 KV80-3D.STEP",
+      "step_sha256": "89ad8a99fb8afcf77e1744912060aadd638382d32fb2c9bb7b88af2af28597f1",
+      "vendor_source": "https://www.cubemars.com/product/ak60-39-v3-0-kv80-robotic-actuator.html",
+      "imported_feature_count": 1,
+      "excluded_nonphysical_or_nested_shapes": 99,
+      "geometry_authority": "FINAL_FINITE_SURFACE_FEATURES_ONLY_NO_DATUMS_OR_NESTED_HISTORY",
+      "solid_count": 51,
+      "invalid_features": [
+        "AK60_39_KV80"
+      ],
+      "volume_mm3": 107626.7602962542,
+      "compound_bounds_mm": {
+        "x_mm": [
+          -39.500000000002906,
+          39.500000000001464
+        ],
+        "y_mm": [
+          -39.5000000000029,
+          39.500000000001464
+        ],
+        "z_mm": [
+          -29.000000000000146,
+          38.00000000000203
+        ]
+      }
+    },
+    {
+      "id": "AK45-36-V3-KV80",
+      "archive": "assets/vendor/cubemars/AK45-36-V3-KV80-2026-07.zip",
+      "archive_sha256": "5d018ba8378ba1c0e4d74ce4deaf117d3050a8b8e3a2c1021c84bdeb2619b92f",
+      "step": "assets/vendor/cubemars/AK45-36-V3-KV80-2026-07/AK45-36 V3.0 KV80.STEP",
+      "step_sha256": "e33b8cacb9bdbf7d1d6ded9409ea37a35b0aa7e3b9bb0bc5f286fd6333a56cfb",
+      "vendor_source": "https://www.cubemars.com/technical-support-and-software-download.html",
+      "imported_feature_count": 1,
+      "excluded_nonphysical_or_nested_shapes": 58,
+      "geometry_authority": "FINAL_FINITE_SURFACE_FEATURES_ONLY_NO_DATUMS_OR_NESTED_HISTORY",
+      "solid_count": 0,
+      "invalid_features": [],
+      "volume_mm3": 109756.34598833493,
+      "compound_bounds_mm": {
+        "x_mm": [
+          -27.500000000000053,
+          27.50000000000007
+        ],
+        "y_mm": [
+          -19.499999999999986,
+          36.99999999999999
+        ],
+        "z_mm": [
+          -27.500000000000064,
+          27.500000000000014
+        ]
+      }
+    },
+    {
+      "id": "AK45-10-V3-KV75",
+      "archive": "assets/vendor/cubemars/AK45-10-V3-KV75-2026-07.zip",
+      "archive_sha256": "7639ad40acc1c2d14217e7dd48f71ae9476ea2f1fec35298d0c3138652126e95",
+      "step": "assets/vendor/cubemars/AK45-10-V3-KV75-2026-07/AK45-10 V3.0 KV75.STEP",
+      "step_sha256": "648816d91710317a490d996942f334a58d03133309037629490a8cc3725fbc6e",
+      "vendor_source": "https://www.cubemars.com/technical-support-and-software-download.html",
+      "imported_feature_count": 1,
+      "excluded_nonphysical_or_nested_shapes": 46,
+      "geometry_authority": "FINAL_FINITE_SURFACE_FEATURES_ONLY_NO_DATUMS_OR_NESTED_HISTORY",
+      "solid_count": 0,
+      "invalid_features": [],
+      "volume_mm3": 81700.24968265786,
+      "compound_bounds_mm": {
+        "x_mm": [
+          -26.499999999999996,
+          26.500000000000018
+        ],
+        "y_mm": [
+          -12.499999999999982,
+          32.69999999999982
+        ],
+        "z_mm": [
+          -26.50000000000003,
+          26.500000000000014
+        ]
+      }
+    },
+    {
+      "id": "AK70-9-V3-KV60",
+      "archive": "assets/vendor/cubemars/AK70-9-V3-KV60-2026-08.zip",
+      "archive_sha256": "64c7fd41dda29e292b71feced488c59548714e4a612596d1d5b69b751e88a28a",
+      "step": "assets/vendor/cubemars/AK70-9-V3-KV60-2026-08/AK70-9 V3.0.STEP",
+      "step_sha256": "d63c7a7db37e62d1ae2fc771448d0d1ba67b204f09b591987179fdf5bc206fdf",
+      "vendor_source": "https://www.cubemars.com/technical-support-and-software-download.html",
+      "imported_feature_count": 1,
+      "excluded_nonphysical_or_nested_shapes": 75,
+      "geometry_authority": "FINAL_FINITE_SURFACE_FEATURES_ONLY_NO_DATUMS_OR_NESTED_HISTORY",
+      "solid_count": 0,
+      "invalid_features": [],
+      "volume_mm3": 269062.38138258527,
+      "compound_bounds_mm": {
+        "x_mm": [
+          -44.50000000000002,
+          44.50000000000002
+        ],
+        "y_mm": [
+          -9.499999999999005,
+          39.50000000000015
+        ],
+        "z_mm": [
+          -44.50000000000002,
+          44.50000000000002
+        ]
+      }
+    }
+  ],
+  "native_library": "design/cad/body-v2/vendor_actuator_library.FCStd"
+}
