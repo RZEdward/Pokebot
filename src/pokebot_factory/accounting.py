@@ -33,19 +33,19 @@ MATERIAL_DENSITY_KG_M3 = {
 def classify_part(stem: str) -> tuple[str, str, str, str, str]:
     """Return (material_code, process, finish, tolerance, supplier) for any factory part stem."""
     s = stem.lower()
+    if "visor" in s or "eyes" in s or "window" in s or "diffuser" in s:
+        return ("PC_GLOSS", "CNC / Cast Polycarbonate + LED Backlight", "Optical Gloss Black / Diffused White", "±0.15 mm", "PCBWay / Xometry")
     if "spine" in s or "bridge" in s or "clevis" in s or "rod" in s:
         return ("7075-T6", "CNC 5-Axis Machining (STEP)", "Clear/Hard Anodize Type-III", "±0.10 mm", "JLCPCB CNC / Xometry")
-    if "drum" in s or "crank" in s or "frame" in s or "joint" in s or "louver" in s:
+    if "drum" in s or "crank" in s or "frame" in s or "joint" in s or "louver" in s or "collar" in s or "shroud" in s:
         return ("6061-T6", "CNC Turning/Milling (STEP)", "Type-III Hard Anodize Dark Gunmetal", "±0.05 mm", "JLCPCB CNC / PCBWay")
-    if "lift" in s or "eye" in s:
+    if "lift" in s:
         return ("17-4PH_SS", "Forged / CNC Stainless (STEP)", "Passivated / Brushed", "±0.10 mm", "McMaster-Carr / Accu")
     if "bellows" in s:
-        return ("TPU_90A_SLS", "SLS 3D Print Flexible (STL/STEP)", "Dyed Charcoal Satin", "±0.35 mm", "JLCPCB / Xometry SLS")
-    if "visor" in s or "eyes" in s or "window" in s:
-        return ("PC_GLOSS", "CNC / Cast Polycarbonate + LED Backlight", "Optical Gloss Black / Diffused White", "±0.15 mm", "PCBWay / Xometry")
+        return ("TPU_90A_SLS", "SLS 3D Print Flexible (STL/3MF)", "Dyed Charcoal / Brushed Pewter Satin", "±0.35 mm", "JLCPCB / Xometry SLS")
     if "claw" in s:
         return ("6061-T6", "CNC / MJF + Brushed Chrome Finish", "Brushed Silver Chrome", "±0.20 mm", "JLCPCB / Xometry")
-    return ("PA12_MJF", "MJF 3D Print (STL/3MF)", "Bead-Blast + Satin Bronze 2K/Cerakote", "±0.30 mm", "JLCPCB / Xometry MJF")
+    return ("PA12_MJF", "MJF 3D Print (STL/3MF)", "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote", "±0.30 mm", "JLCPCB / Xometry MJF")
 
 
 def generate_accounting_pack(embodiment_dir: str | Path) -> dict[str, Any]:
@@ -68,12 +68,11 @@ def generate_accounting_pack(embodiment_dir: str | Path) -> dict[str, Any]:
             try:
                 m = trimesh.load(mesh_files[stem], force="mesh")
                 extents_mm = [round(float(x * 1000.0), 1) for x in m.extents]
-                # Hollow exterior MJF armor shells (2.8 mm nominal wall) are always shell-massed via surface area!
-                is_hollow_shell = mat == "PA12_MJF" and any(k in stem for k in ("torso", "pelvis", "foot", "pauldron"))
-                if is_hollow_shell or (mat == "PA12_MJF" and not m.is_watertight):
-                    vol_m3 = float(m.area) * 0.0028
+                # True watertight volume for hollowed shells & CNC solids; area*3.2mm fallback only if open mesh
+                if m.is_watertight and abs(float(m.volume)) > 1e-8:
+                    vol_m3 = float(abs(m.volume))
                 else:
-                    vol_m3 = float(abs(m.volume)) if m.is_watertight else float(m.area) * 0.003
+                    vol_m3 = float(m.area) * 0.0032
                 vol_cm3 = round(vol_m3 * 1e6, 2)
                 est_mass_g = round(vol_m3 * MATERIAL_DENSITY_KG_M3[mat] * 1000.0, 1)
             except Exception:

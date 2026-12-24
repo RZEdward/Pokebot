@@ -44,6 +44,11 @@ def build_collision_hulls(
         out_p = out_dir / f"{prefix}_hull_00.stl"
         m.convex_hull.export(out_p)
         return [out_p.name]
+    if len(m.faces) > 12000:
+        try:
+            m = m.simplify_quadric_decimation(face_count=10000)
+        except Exception:
+            pass
     mesh = coacd.Mesh(m.vertices, m.faces)
     parts = coacd.run_coacd(
         mesh,

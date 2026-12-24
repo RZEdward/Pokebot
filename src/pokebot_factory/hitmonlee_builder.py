@@ -30,10 +30,16 @@ from .cad_library import (
     make_bellows_sleeve,
     make_cnc_box_spine,
     make_curved_elbow_cuff_bronze,
+    make_discrete_foot_claws,
+    make_hip_armor_cap_bronze,
     make_hip_shroud_gunmetal,
     make_knee_guard,
+    make_pelvis_armor_bronze,
+    make_pelvis_clamshell_halves,
     make_robstride_drum,
+    make_sculpted_foot_boot_bronze,
     make_shoulder_collar_gunmetal,
+    make_shoulder_pauldron_bronze,
     make_torso_internal_chassis,
     make_u_notch_glowing_eyes,
 )
@@ -41,19 +47,20 @@ from .connectivity import check_zero_floating_connectivity
 from .schema import EmbodimentSpec, load_embodiment
 from .sculpt_ops import extract_hitmonlee_v2_hero_shells, mirror_mesh_y
 from .sim_compiler import audit_mujoco_bundle, build_collision_hulls
+from .urdf_export import compile_mjcf_to_urdf
 
 # Authoritative 1:1 Connected Standing Kinematic Constants (matched directly to Stage 2.5 cleaned 384-res master!)
 ANKLE_Z = 0.095
 KNEE_Z = 0.375
 HIP_Z = 0.655
 WAIST_Z = 0.775
-SHOULDER_Z = 1.075
+SHOULDER_Z = 1.080
 TORSO_TOP_Z = 1.350
 
 SHANK_LEN = KNEE_Z - ANKLE_Z      # 0.280 m
 THIGH_LEN = HIP_Z - KNEE_Z        # 0.280 m
 HIP_HALF_Y = 0.132                # nested tightly into sculpted pelvis hip arches (0.0 mm gap!)
-SHOULDER_HALF_Y = 0.252           # tucked cleanly via dark-gunmetal shoulder bridge collar (0.0 mm gap!)
+SHOULDER_HALF_Y = 0.254           # matched 1:1 to front_apose_locked.png shoulder dome center (0.0 mm gap via collar!)
 UPPER_ARM_LEN = 0.215
 FOREARM_LEN = 0.215
 
@@ -89,10 +96,15 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
         pelvis_z=HIP_Z,
         shoulder_z=SHOULDER_Z,
         shoulder_half_y=SHOULDER_HALF_Y,
+        hip_half_y=HIP_HALF_Y,
+        knee_z=KNEE_Z,
         ankle_z=ANKLE_Z,
     )
 
-    # --- Track A: Parametric CNC Skeleton (strictly internal!), Connected Collars, Bellows, Hands & Glowing U-Eyes ---
+    # --- Track A: Parametric CNC Skeleton + Precision B-Rep Mechanical Armor & End-Effectors ---
+    # Per zone_checklist_and_joinery.json: Torso monocoque + optics come from Track B Class-A Sculpt;
+    # ALL joint armor, mating rims, and end-effectors (pelvis, pauldrons, hips, elbows, knees,
+    # sculpted bronze foot boots + 3 curved talons, sleek 3-finger hands) are true B-Rep CAD!
     cad_parts: dict[str, bd.Part | bd.Compound] = {}
 
     # Actuator drums (RobStride RS-04, RS-03, RS-02, RS-00)
@@ -102,38 +114,56 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     cad_parts["rs00_drum_y"] = make_robstride_drum("RS-00", axis="Y")
     cad_parts["rs00_drum_z"] = make_robstride_drum("RS-00", axis="Z")
 
-    # Connected dark-gunmetal shoulder bridge collars & hip shrouds (ZERO air gaps!)
+    # Precision B-Rep mechanical exterior armor shells (smooth lofts + fillets, ZERO chopped AI planes!)
+    cad_parts["pelvis_armor_bronze"] = make_pelvis_armor_bronze(HIP_HALF_Y)
+    pel_front, pel_rear = make_pelvis_clamshell_halves(HIP_HALF_Y)
+    cad_parts["pelvis_front_clamshell"] = pel_front
+    cad_parts["pelvis_rear_clamshell"] = pel_rear
+    cad_parts["shoulder_pauldron_left"] = make_shoulder_pauldron_bronze("left")
+    cad_parts["shoulder_pauldron_right"] = make_shoulder_pauldron_bronze("right")
+    cad_parts["hip_armor_cap_left"] = make_hip_armor_cap_bronze("left")
+    cad_parts["hip_armor_cap_right"] = make_hip_armor_cap_bronze("right")
+    cad_parts["elbow_cuff_left"] = make_curved_elbow_cuff_bronze()
+    cad_parts["elbow_cuff_right"] = make_curved_elbow_cuff_bronze()
+    cad_parts["knee_guard_left"] = make_knee_guard()
+    cad_parts["knee_guard_right"] = make_knee_guard()
+
+    # Connected dark-gunmetal internal joint bridges (zero air gap between torso/pelvis and armor!)
     cad_parts["shoulder_collar_left"] = make_shoulder_collar_gunmetal("left")
     cad_parts["shoulder_collar_right"] = make_shoulder_collar_gunmetal("right")
     cad_parts["hip_shroud_gunmetal"] = make_hip_shroud_gunmetal()
 
-    # Flush nested structural waist bellows collar (Z_world = 0.715 .. 0.838 -> pelvis-local 0.060 .. 0.183, flush with 152 mm torso!)
+    # Tight athletic 5-rib dark corrugated waist collar matching front_apose_locked.png (Z=0.082..0.188 in pelvis-local!)
     cad_parts["waist_bellows"] = make_bellows_sleeve(
-        0.058, 0.184, r_inner=0.072, r_peak_bot=0.140, r_peak_top=0.152, n_ribs=5, rib_depth=0.0085
+        0.082, 0.188, r_inner=0.068, r_peak_bot=0.109, r_peak_top=0.118, n_ribs=5, rib_depth=0.0072
     )
 
-    # Legs — sleek internal CNC 7075-T6 spines (yoke_span=0.050 hidden inside RS-04 drums!), corrugated bellows, teardrop knee guard
+    # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows + dynamic rear dual-pushrod ankles
     cad_parts["thigh_spine_7075"] = make_cnc_box_spine(THIGH_LEN, 0.038, 0.032, 0.004, 0.048, 0.019, 0.008)
     cad_parts["shank_spine_7075"] = make_cnc_box_spine(SHANK_LEN, 0.036, 0.030, 0.004, 0.046, 0.019, 0.008)
-    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.044, THIGH_LEN - 0.046, 0.034, 0.056, 0.062, n_ribs=9, rib_depth=0.010)
-    cad_parts["shank_bellows"] = make_bellows_sleeve(0.032, SHANK_LEN - 0.046, 0.032, 0.052, 0.056, n_ribs=9, rib_depth=0.010)
-    cad_parts["knee_guard_bronze"] = make_knee_guard()
+    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.044, THIGH_LEN - 0.030, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
+    cad_parts["shank_bellows"] = make_bellows_sleeve(0.032, SHANK_LEN - 0.046, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
     cad_parts.update(make_ankle_components(SHANK_LEN))
+    # Sculpted B-Rep bronze foot boots + 3 bold curved CNC 6061-T6 brushed-chrome talons!
+    foot_boot = make_sculpted_foot_boot_bronze()
+    foot_claws = make_discrete_foot_claws()
+    cad_parts["foot_right_bronze"] = foot_boot
+    cad_parts["foot_left_bronze"] = foot_boot
+    cad_parts["foot_right_claws"] = foot_claws
+    cad_parts["foot_left_claws"] = foot_claws
 
-    # Arms — sleek internal CNC spines, corrugated bellows, curved bronze outer elbow armor sleeve!
+    # Arms — sleek internal CNC spines + corrugated bellows (elbow cuffs come from Track B Class-A sculpt!)
     cad_parts["upper_arm_spine_7075"] = make_cnc_box_spine(UPPER_ARM_LEN, 0.024, 0.020, 0.003, 0.036, 0.014, 0.0055)
     cad_parts["forearm_spine_7075"] = make_cnc_box_spine(FOREARM_LEN, 0.022, 0.018, 0.003, 0.034, 0.013, 0.0055)
     cad_parts["upper_arm_bellows"] = make_bellows_sleeve(0.030, UPPER_ARM_LEN - 0.034, 0.022, 0.038, 0.042, n_ribs=7, rib_depth=0.0075)
     cad_parts["forearm_bellows"] = make_bellows_sleeve(0.026, FOREARM_LEN - 0.038, 0.020, 0.035, 0.038, n_ribs=7, rib_depth=0.0075)
-    cad_parts["elbow_cuff_bronze"] = make_curved_elbow_cuff_bronze()
 
     # Active 3-finger mechanical hand parts (built for right hand; left hand mirrored!)
     cad_parts.update(make_active_3finger_hand_parts())
 
-    # Internal torso CNC chassis (7075-T6 spine, 13S4P rear-extractable battery, Jetson/OVP/blowers, waist D435i)
-    chassis = make_torso_internal_chassis(HIP_Z, WAIST_Z, SHOULDER_Z, TORSO_TOP_Z, HIP_HALF_Y, SHOULDER_HALF_Y)
-    # Remove duplicate external lifting eye because Stage 2.5 cleaned torso ALREADY sculpts the recessed D-ring cleanly
-    # (keep gantry_lifting_eye.step in CNC catalog for ordering, mount flush inside rear spine!)
+    # Internal torso CNC chassis + forged dark-gunmetal hinged lifting D-ring seated cleanly at exact rear dome X!
+    rear_x_lift = float(sculpt_info.get("rear_x_lift", -0.175))
+    chassis = make_torso_internal_chassis(HIP_Z, WAIST_Z, SHOULDER_Z, TORSO_TOP_Z, HIP_HALF_Y, SHOULDER_HALF_Y, rear_x_lift=rear_x_lift)
     cad_parts.update(chassis)
 
     # Glowing white U-eyes are now generated conformally on the sculpted visor inside sculpt_ops.py!
@@ -149,6 +179,20 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     for hname in ("hand_palm_bronze", "hand_palm_frame"):
         mirror_stl_y(mesh_dir / f"{hname}.stl", mesh_dir / f"{hname}_left.stl")
 
+    # Build combined foot_right_full / foot_left_full STLs for CoACD collision hulls & auto-compute exact sole_pad_box!
+    f_boot_m = trimesh.load(mesh_dir / "foot_right_bronze.stl", force="mesh")
+    f_claw_m = trimesh.load(mesh_dir / "foot_right_claws.stl", force="mesh")
+    f_full_r = trimesh.util.concatenate([f_boot_m, f_claw_m])
+    f_full_r.export(mesh_dir / "foot_right_full.stl")
+    mirror_mesh_y(f_full_r).export(mesh_dir / "foot_left_full.stl")
+    sculpt_info["sole_pad_box"] = {
+        "pos": [0.058, 0.0, round(-ANKLE_Z + 0.0045, 4)],
+        "half_size": [0.128, 0.068, 0.0045],
+        "toe_x": 0.195,
+        "heel_x": -0.068,
+        "sole_z": round(-ANKLE_Z, 4),
+    }
+
     return {
         "sculpt": sculpt_info,
         "n_step_parts": len(exported_steps),
@@ -156,8 +200,8 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     }
 
 
-def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
-    """Generate CoACD / convex hulls, emit 30-DOF MJCF + URDF, and enforce zero-floating & zero-collision gates."""
+def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Generate CoACD / convex hulls, emit 30-DOF MJCF + full 34-DOF URDF, and enforce zero-floating & zero-collision gates."""
     mesh_dir = spec.mesh_dir
     coll_dir = spec.collision_dir
     coll_dir.mkdir(parents=True, exist_ok=True)
@@ -166,7 +210,8 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
 
     hulls: dict[str, list[str]] = {}
     hulls["torso"] = build_collision_hulls(mesh_dir / "torso_monocoque_bronze.stl", coll_dir, "torso", single_hull=True)
-    hulls["pelvis"] = build_collision_hulls(mesh_dir / "pelvis_armor_bronze.stl", coll_dir, "pelvis", single_hull=True)
+    # CoACD 3-hull pelvis so U-crotch arch isn't bridged into thigh collision space!
+    hulls["pelvis"] = build_collision_hulls(mesh_dir / "pelvis_armor_bronze.stl", coll_dir, "pelvis", single_hull=False, max_hulls=3, threshold=0.14)
     hulls["thigh"] = build_collision_hulls(mesh_dir / "thigh_bellows.stl", coll_dir, "thigh", single_hull=True, offset=(0, 0, -THIGH_LEN))
     hulls["shank"] = build_collision_hulls(mesh_dir / "shank_bellows.stl", coll_dir, "shank", single_hull=True, offset=(0, 0, -SHANK_LEN))
     hulls["foot_r"] = build_collision_hulls(mesh_dir / "foot_right_full.stl", coll_dir, "foot_r", single_hull=False, max_hulls=4, threshold=0.14)
@@ -188,9 +233,12 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
             for i, h in enumerate(hulls[key])
         )
 
+    sp = sole_pad_box or {"pos": [0.030, 0.0, -0.0905], "half_size": [0.115, 0.064, 0.0045], "toe_x": 0.165, "heel_x": -0.095, "sole_z": -ANKLE_Z}
+
     def build_leg_xml(side: str) -> str:
         sy = 1.0 if side == "left" else -1.0
         fk = "foot_l" if side == "left" else "foot_r"
+        sp_y = -sp["pos"][1] if side == "left" else sp["pos"][1]
         return f"""
       <body name="{side}_hip_yaw_link" pos="0.010 {sy * HIP_HALF_Y:.4f} 0">
         <joint name="{side}_hip_yaw" type="hinge" axis="0 0 1" range="-25 25" damping="1.5" armature="0.030"/>
@@ -200,6 +248,7 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
           <joint name="{side}_hip_roll" type="hinge" axis="1 0 0" range="{-20 if side=='left' else -28} {28 if side=='left' else 20}" damping="1.8" armature="0.030"/>
           <inertial pos="0 0 0" mass="1.45" diaginertia="0.005 0.005 0.005"/>
           <geom name="{side}_hip_pitch_drum" type="mesh" mesh="vis_rs04_drum_y" material="gunmetal" contype="0" conaffinity="0"/>
+          <geom name="{side}_hip_armor_cap" type="mesh" mesh="vis_hip_armor_cap_{side}" material="bronze" contype="0" conaffinity="0"/>
           <body name="{side}_thigh" pos="0 0 0">
             <joint name="{side}_hip_pitch" type="hinge" axis="0 1 0" range="-120 40" damping="2.2" armature="0.045"/>
             <inertial pos="0 0 {-THIGH_LEN*0.5:.4f}" mass="3.25" diaginertia="0.028 0.028 0.007"/>
@@ -210,7 +259,7 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
             <body name="{side}_shank" pos="0 0 {-THIGH_LEN:.4f}">
               <joint name="{side}_knee" type="hinge" axis="0 1 0" range="0 135" damping="2.2" armature="0.045"/>
               <inertial pos="0 0 {-SHANK_LEN*0.5:.4f}" mass="2.95" diaginertia="0.024 0.024 0.006"/>
-              <geom name="{side}_knee_guard" type="mesh" mesh="vis_knee_guard_bronze" material="bronze" contype="0" conaffinity="0"/>
+              <geom name="{side}_knee_guard" type="mesh" mesh="vis_knee_guard_{side}" material="bronze" contype="0" conaffinity="0"/>
               <geom name="{side}_shank_spine" type="mesh" mesh="vis_shank_spine_7075" pos="0 0 {-SHANK_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
               <geom name="{side}_shank_bellows" type="mesh" mesh="vis_shank_bellows" pos="0 0 {-SHANK_LEN:.4f}" material="bellows" contype="0" conaffinity="0"/>
               <geom name="{side}_ankle_cranks" type="mesh" mesh="vis_ankle_collar_cranks" pos="0 0 {-SHANK_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
@@ -219,10 +268,12 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
                 <joint name="{side}_ankle_pitch" type="hinge" axis="0 1 0" range="-30 30" damping="1.4" armature="0.030"/>
                 <joint name="{side}_ankle_roll" type="hinge" axis="1 0 0" range="-20 20" damping="1.4" armature="0.030"/>
                 <inertial pos="0.025 0 -0.055" mass="1.55" diaginertia="0.007 0.011 0.013"/>
+                <site name="{side}_toe_site" pos="{sp['toe_x']:.4f} 0 {sp['sole_z']:.4f}" size="0.008"/>
+                <site name="{side}_heel_site" pos="{sp['heel_x']:.4f} 0 {sp['sole_z']:.4f}" size="0.008"/>
                 <geom name="{side}_ankle_clevis" type="mesh" mesh="vis_ankle_clevis" material="gunmetal" contype="0" conaffinity="0"/>
                 <geom name="{side}_foot_bronze" type="mesh" mesh="vis_foot_{side}_bronze" material="bronze" contype="0" conaffinity="0"/>
                 <geom name="{side}_foot_claws" type="mesh" mesh="vis_foot_{side}_claws" material="chrome" contype="0" conaffinity="0"/>
-                <geom name="{side}_rubber_sole_pad" type="box" pos="0.030 0 -0.092" size="0.112 0.060 0.005" friction="1.05 0.02 0.005" contype="1" conaffinity="1" group="3" rgba="0.1 0.8 0.3 0.0"/>
+                <geom name="{side}_rubber_sole_pad" type="box" pos="{sp['pos'][0]:.4f} {sp_y:.4f} {sp['pos'][2]:.4f}" size="{sp['half_size'][0]:.4f} {sp['half_size'][1]:.4f} {sp['half_size'][2]:.4f}" friction="1.05 0.02 0.005" contype="1" conaffinity="1" group="3" rgba="0.1 0.8 0.3 0.0"/>
 {col_geoms(fk, f"{side}_foot", pos="0 0 0.008")}
               </body>
             </body>
@@ -236,7 +287,7 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
         thumb_ax = "0 -1 0"
         palm_suf = "_left" if side == "left" else ""
         pk = "palm_l" if side == "left" else "palm_r"
-        p_in = -0.008 if side == "left" else 0.008
+        p_in = -0.009 if side == "left" else 0.009
         return f"""
         <body name="{side}_shoulder_pitch_link" pos="0.010 {sy * SHOULDER_HALF_Y:.4f} {SHOULDER_Z - WAIST_Z:.4f}">
           <joint name="{side}_shoulder_pitch" type="hinge" axis="0 1 0" range="-110 135" damping="0.7" armature="0.012"/>
@@ -257,10 +308,10 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
               <body name="{side}_forearm" pos="0 0 {-UPPER_ARM_LEN:.4f}">
                 <joint name="{side}_elbow" type="hinge" axis="0 1 0" range="-125 0" damping="0.5" armature="0.008"/>
                 <inertial pos="0 0 {-FOREARM_LEN*0.5:.4f}" mass="0.92" diaginertia="0.004 0.004 0.001"/>
-                <geom name="{side}_elbow_cuff" type="mesh" mesh="vis_elbow_cuff_bronze" material="bronze" contype="0" conaffinity="0"/>
+                <geom name="{side}_elbow_cuff" type="mesh" mesh="vis_elbow_cuff_{side}" material="bronze" contype="0" conaffinity="0"/>
                 <geom name="{side}_farm_spine" type="mesh" mesh="vis_forearm_spine_7075" pos="0 0 {-FOREARM_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
-                <geom name="{side}_farm_bellows" type="mesh" mesh="vis_forearm_bellows" pos="0 0 {-FOREARM_LEN:.4f}" material="bellows" contype="0" conaffinity="0"/>
-                <geom name="{side}_wrist_drum" type="mesh" mesh="vis_rs00_drum_z" pos="0 0 {-FOREARM_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
+                <geom name="{side}_farm_bellows" type="mesh" mesh="vis_forearm_bellows" pos="0 0 {-FOREARM_LEN:.4f}" material="silver_bellows" contype="0" conaffinity="0"/>
+                <geom name="{side}_wrist_drum" type="mesh" mesh="vis_rs00_drum_z" pos="0 0 {-FOREARM_LEN + 0.012:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms("farm", f"{side}_farm")}
                 <body name="{side}_hand" pos="0 0 {-FOREARM_LEN:.4f}">
                   <joint name="{side}_wrist_roll" type="hinge" axis="0 0 1" range="-90 90" damping="0.3" armature="0.008"/>
@@ -268,46 +319,46 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
                   <geom name="{side}_palm_bronze" type="mesh" mesh="vis_hand_palm_bronze{palm_suf}" material="bronze" contype="0" conaffinity="0"/>
                   <geom name="{side}_palm_frame" type="mesh" mesh="vis_hand_palm_frame{palm_suf}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms(pk, f"{side}_palm")}
-                  <body name="{side}_thumb_prox" pos="0.034 {p_in:.4f} -0.054">
+                  <body name="{side}_thumb_prox" pos="0.036 {p_in:.4f} -0.056">
                     <joint name="{side}_digit1_prox" type="hinge" axis="{thumb_ax}" range="0 95" damping="0.06" armature="0.002"/>
-                    <inertial pos="0 0 -0.017" mass="0.035" diaginertia="1e-5 1e-5 5e-6"/>
+                    <inertial pos="0 0 -0.021" mass="0.038" diaginertia="1e-5 1e-5 5e-6"/>
                     <geom name="{side}_d1p_b" type="mesh" mesh="vis_thumb_prox_bronze" material="bronze" contype="0" conaffinity="0"/>
                     <geom name="{side}_d1p_j" type="mesh" mesh="vis_thumb_prox_joint" material="gunmetal" contype="0" conaffinity="0"/>
-                    <geom name="{side}_d1p_col" type="capsule" fromto="0 0 -0.005 0 0 -0.030" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
-                    <body name="{side}_thumb_dist" pos="0 0 -0.034">
+                    <geom name="{side}_d1p_col" type="capsule" fromto="0 0 -0.005 0 0 -0.037" size="0.009" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                    <body name="{side}_thumb_dist" pos="0 0 -0.042">
                       <joint name="{side}_digit1_dist" type="hinge" axis="{thumb_ax}" range="0 95" damping="0.04" armature="0.002"/>
-                      <inertial pos="0 0 -0.015" mass="0.025" diaginertia="8e-6 8e-6 4e-6"/>
+                      <inertial pos="0 0 -0.018" mass="0.028" diaginertia="8e-6 8e-6 4e-6"/>
                       <geom name="{side}_d1d_b" type="mesh" mesh="vis_thumb_dist_bronze" material="bronze" contype="0" conaffinity="0"/>
                       <geom name="{side}_d1d_j" type="mesh" mesh="vis_thumb_dist_joint" material="gunmetal" contype="0" conaffinity="0"/>
-                      <geom name="{side}_d1d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.026" size="0.007" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                      <geom name="{side}_d1d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.031" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
                     </body>
                   </body>
-                  <body name="{side}_index_prox" pos="0.016 0 -0.078">
+                  <body name="{side}_index_prox" pos="0.020 0 -0.085">
                     <joint name="{side}_digit2_prox" type="hinge" axis="{curl_ax}" range="0 95" damping="0.06" armature="0.002"/>
-                    <inertial pos="0 0 -0.021" mass="0.040" diaginertia="1e-5 1e-5 5e-6"/>
+                    <inertial pos="0 0 -0.025" mass="0.044" diaginertia="1e-5 1e-5 5e-6"/>
                     <geom name="{side}_d2p_b" type="mesh" mesh="vis_finger_prox_bronze" material="bronze" contype="0" conaffinity="0"/>
                     <geom name="{side}_d2p_j" type="mesh" mesh="vis_finger_prox_joint" material="gunmetal" contype="0" conaffinity="0"/>
-                    <geom name="{side}_d2p_col" type="capsule" fromto="0 0 -0.005 0 0 -0.038" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
-                    <body name="{side}_index_dist" pos="0 0 -0.042">
+                    <geom name="{side}_d2p_col" type="capsule" fromto="0 0 -0.005 0 0 -0.044" size="0.009" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                    <body name="{side}_index_dist" pos="0 0 -0.050">
                       <joint name="{side}_digit2_dist" type="hinge" axis="{curl_ax}" range="0 95" damping="0.04" armature="0.002"/>
-                      <inertial pos="0 0 -0.018" mass="0.028" diaginertia="8e-6 8e-6 4e-6"/>
+                      <inertial pos="0 0 -0.022" mass="0.030" diaginertia="8e-6 8e-6 4e-6"/>
                       <geom name="{side}_d2d_b" type="mesh" mesh="vis_finger_dist_bronze" material="bronze" contype="0" conaffinity="0"/>
                       <geom name="{side}_d2d_j" type="mesh" mesh="vis_finger_dist_joint" material="gunmetal" contype="0" conaffinity="0"/>
-                      <geom name="{side}_d2d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.032" size="0.007" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                      <geom name="{side}_d2d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.038" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
                     </body>
                   </body>
-                  <body name="{side}_outer_prox" pos="-0.018 0 -0.078">
+                  <body name="{side}_outer_prox" pos="-0.020 0 -0.085">
                     <joint name="{side}_digit3_prox" type="hinge" axis="{curl_ax}" range="0 95" damping="0.06" armature="0.002"/>
-                    <inertial pos="0 0 -0.021" mass="0.040" diaginertia="1e-5 1e-5 5e-6"/>
+                    <inertial pos="0 0 -0.025" mass="0.044" diaginertia="1e-5 1e-5 5e-6"/>
                     <geom name="{side}_d3p_b" type="mesh" mesh="vis_finger_prox_bronze" material="bronze" contype="0" conaffinity="0"/>
                     <geom name="{side}_d3p_j" type="mesh" mesh="vis_finger_prox_joint" material="gunmetal" contype="0" conaffinity="0"/>
-                    <geom name="{side}_d3p_col" type="capsule" fromto="0 0 -0.005 0 0 -0.038" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
-                    <body name="{side}_outer_dist" pos="0 0 -0.042">
+                    <geom name="{side}_d3p_col" type="capsule" fromto="0 0 -0.005 0 0 -0.044" size="0.009" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                    <body name="{side}_outer_dist" pos="0 0 -0.050">
                       <joint name="{side}_digit3_dist" type="hinge" axis="{curl_ax}" range="0 95" damping="0.04" armature="0.002"/>
-                      <inertial pos="0 0 -0.018" mass="0.028" diaginertia="8e-6 8e-6 4e-6"/>
+                      <inertial pos="0 0 -0.022" mass="0.030" diaginertia="8e-6 8e-6 4e-6"/>
                       <geom name="{side}_d3d_b" type="mesh" mesh="vis_finger_dist_bronze" material="bronze" contype="0" conaffinity="0"/>
                       <geom name="{side}_d3d_j" type="mesh" mesh="vis_finger_dist_joint" material="gunmetal" contype="0" conaffinity="0"/>
-                      <geom name="{side}_d3d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.032" size="0.007" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                      <geom name="{side}_d3d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.038" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
                     </body>
                   </body>
                 </body>
@@ -385,9 +436,10 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
     <texture type="skybox" builtin="gradient" rgb1="0.88 0.91 0.96" rgb2="0.96 0.97 0.99" width="512" height="512"/>
     <texture name="grid_tex" type="2d" builtin="checker" rgb1="0.86 0.88 0.90" rgb2="0.74 0.77 0.80" width="512" height="512" mark="edge" markrgb="0.55 0.58 0.62"/>
     <material name="floor_grid" texture="grid_tex" texrepeat="24 24" texuniform="true" reflectance="0.08"/>
-    <material name="bronze" rgba="0.56 0.38 0.25 1" metallic="0.72" roughness="0.30"/>
-    <material name="gunmetal" rgba="0.14 0.15 0.17 1" metallic="0.75" roughness="0.28"/>
-    <material name="bellows" rgba="0.19 0.14 0.11 1" metallic="0.45" roughness="0.42"/>
+    <material name="bronze" rgba="0.34 0.21 0.14 1" metallic="0.72" roughness="0.34"/>
+    <material name="gunmetal" rgba="0.11 0.12 0.13 1" metallic="0.75" roughness="0.28"/>
+    <material name="bellows" rgba="0.14 0.13 0.12 1" metallic="0.48" roughness="0.38"/>
+    <material name="silver_bellows" rgba="0.56 0.58 0.62 1" metallic="0.82" roughness="0.28"/>
     <material name="chrome" rgba="0.86 0.88 0.91 1" metallic="0.92" roughness="0.16"/>
     <material name="visor_black" rgba="0.02 0.02 0.03 1" metallic="0.15" roughness="0.06"/>
     <material name="eye_white" rgba="0.98 0.99 1.0 1" emission="1.0" roughness="0.08"/>
@@ -416,6 +468,8 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
         <geom name="torso_elec" type="mesh" mesh="vis_electronics_stack" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_d435i" type="mesh" mesh="vis_realsense_d435i" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_shell" type="mesh" mesh="vis_torso_monocoque_bronze" material="bronze" contype="0" conaffinity="0"/>
+        <geom name="torso_lift_ring" type="mesh" mesh="vis_gantry_lifting_eye" material="gunmetal" contype="0" conaffinity="0"/>
+        <geom name="torso_vent_back" type="mesh" mesh="vis_rear_vent_backing" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_visor" type="mesh" mesh="vis_visor_gloss_black" material="visor_black" contype="0" conaffinity="0"/>
         <geom name="torso_eyes" type="mesh" mesh="vis_eyes_glowing_white" material="eye_white" contype="0" conaffinity="0"/>
 {col_geoms("torso", "torso")}
@@ -446,7 +500,7 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
     mjcf_path.write_text(mjcf, encoding="utf-8")
 
     urdf_path = spec.build_dir / "hitmonlee_v2_metallic.urdf"
-    urdf_path.write_text(_emit_hitmonlee_urdf(), encoding="utf-8")
+    urdf_info = compile_mjcf_to_urdf(mjcf_path, urdf_path)
 
     named_poses = {
         "standing": {
@@ -498,14 +552,15 @@ def compile_full_body_sim(spec: EmbodimentSpec) -> dict[str, Any]:
         },
     }
 
-    # HARD GATE 1: Zero-Floating Parent-Child Connectivity Gate!
-    conn = check_zero_floating_connectivity(mjcf_path, mesh_dir, standing_pose_deg=named_poses["standing"], max_gap_mm=4.0)
+    # HARD GATE 1: Zero-Floating Parent-Child + Armor-to-Host Connectivity Gate (<= 2.0 mm)!
+    conn = check_zero_floating_connectivity(mjcf_path, mesh_dir, standing_pose_deg=named_poses["standing"], max_gap_mm=2.0, max_armor_host_gap_mm=3.0)
     if not conn["passed"]:
-        raise RuntimeError(f"HARD ZERO-FLOATING GATE FAILED! Detached links: {conn['failures']}")
+        raise RuntimeError(f"HARD ZERO-FLOATING GATE FAILED! Detached links: {conn['failures']} | armor: {conn.get('armor_failures')}")
 
     # HARD GATE 2: 6-Pose Zero-Self-Collision & Gravity PD-Stand Audit!
     audit = audit_mujoco_bundle(mjcf_path, named_poses)
     audit["urdf_path"] = str(urdf_path)
+    audit["urdf_summary"] = urdf_info
     audit["connectivity_gate"] = conn
     return audit
 
@@ -565,7 +620,7 @@ def build_hitmonlee_v2(embodiment_dir: str | Path) -> dict[str, Any]:
     print(f"[Factory] Building {spec.robot_id} ({spec.height_m:.2f} m) — Connected Cycles Production Standard...")
     cad_report = build_all_cad_and_sculpt(spec)
     print(f"  Track A+B complete: {cad_report['n_step_parts']} CNC STEP parts + Stage 2.5 hero armor")
-    sim_report = compile_full_body_sim(spec)
+    sim_report = compile_full_body_sim(spec, sole_pad_box=cad_report["sculpt"].get("sole_pad_box"))
     cg = sim_report["connectivity_gate"]
     print(f"  ZERO-FLOATING GATE: passed={cg['passed']} ({cg['checked_pairs']} parent-child joint pairs verified!)")
     print(f"  Track C complete: mass={sim_report['total_mass_kg']} kg | poses_clean={sim_report['all_poses_clean']} | dynamic_stable={sim_report['dynamic_settle_stable']}")

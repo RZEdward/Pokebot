@@ -1,17 +1,17 @@
 # Pokebot — Mandatory Agent Operating Rules (`AGENTS.md`)
 
-This repository is a **151-Robot Hardware, CAD, Simulation & RL Production Factory** (`src/pokebot_factory/` + `src/robot_twin/`). Every AI agent (Antigravity/Gemini, Codex, Claude Code, Cursor, or subagents) MUST follow the rules in `.agents/rules/` before editing code, generating 3D assets, or presenting work to the user.
+This repository is a **151-Robot Hardware, CAD, Simulation & RL Production Factory** (`src/pokebot_factory/` + `src/robot_twin/`). Every AI agent (Antigravity/Gemini, Codex, Claude Code, Cursor, or subagents) MUST follow the rules in `.agents/rules/` and workflows in `.agents/workflows/` before editing code, generating 3D assets, or presenting work to the user.
 
 ## Non-Negotiable Rules (Read `.agents/rules/` in Full)
-1. **Visual Quality & Zero-Floating Gate** (`.agents/rules/01-visual-quality-gate.md`)
-   - Bar: *"Would Nintendo sell this? Would Ross spend $15k–$20k building it?"*
-   - **NEVER** hand-code sculpted/organic character armor out of raw Python primitives (`make_sphere`/`make_torus`).
-   - **NEVER** present a 3D build with floating/detached limbs — every parent–child joint MUST pass mathematical connectivity (`gap <= 0.0 mm`).
-   - **NEVER** render metallic robots in flat-gray EEVEE with no reflection dome — use **Blender Cycles + studio softbox reflections**.
-   - **ALWAYS** inspect every rendered image pixel-by-pixel before showing it and lead with flaws first.
+1. **Visual Quality, Buildability & Per-Zone Audit Gate** (`.agents/rules/01-visual-quality-gate.md`)
+   - Bar: *"Would Nintendo sell this? Would Ross spend $15k–$20k building it? Can a human with a hex key actually assemble it?"*
+   - **Mandatory Triage First:** Author `embodiments/<robot_id>/spec/zone_checklist_and_joinery.json` (see `.agents/workflows/physical-design-and-zone-audit.md`) deciding per zone what comes from the cleaned 3D sculpt vs. precision `build123d` B-Rep CAD, plus real mechanical fastening & bellows/clamshell joinery.
+   - **NEVER** chop an AI sculpt with flat planes to make feet, elbows, knees, hands, or pelvis rims — author mechanical joint armor & end-effectors as smooth, filleted B-Rep CAD with real mounting interfaces.
+   - **NEVER** sign off on global IoU alone — render and inspect the **Per-Zone Zoomed Cycles Audit Sheet** (`renders/zone_audit_sheet.png`) pixel-by-pixel across every zone and lead with flaws first.
+   - **NEVER** present floating/detached limbs (`connectivity.py` 100% PASS) or flat-gray EEVEE metallic renders (Cycles + studio softbox only).
 2. **Engineering, Safety & Training Lock** (`.agents/rules/02-engineering-and-safety.md`)
-   - `training_authority` is **strictly fail-closed (`false`)** until explicit user visual approval.
-   - Maintain real supplier-backed BOM, mass parity (`±2%`), `4g` FEA (`SF >= 2.0`), and `0` self-collisions across full ROM.
+   - `training_authority` is **strictly fail-closed (`false`)** until explicit user visual & assembly approval.
+   - Maintain real supplier-backed BOM, mass parity (`±2%`), `4g` FEA (`SF >= 2.0`), `41/41` B-Rep `.step` + watertight `.3mf`, and `0` self-collisions across full ROM.
    - Zero `tmp/` dependencies in active embodiments; never kill or touch the user's open FreeCAD GUI.
 3. **151-Robot Factory Architecture & Naming** (`.agents/rules/03-factory-architecture-and-naming.md`)
    - Keep `embodiments/<robot_id>/` self-contained and uniform across `#001..#151`.

@@ -81,7 +81,8 @@ def verify_supplier_imports(embodiment_dir: str | Path, export_3mf: bool = True,
         try:
             m = trimesh.load(mp, force="mesh")
             ext_mm = [round(float(x * 1000.0), 2) for x in m.extents]
-            ok = (len(m.faces) >= 4) and (float(m.area) > 0.0) and all(x > 0.0 for x in ext_mm)
+            is_wt = bool(m.is_watertight)
+            ok = (len(m.faces) >= 4) and (float(m.area) > 0.0) and all(x > 0.0 for x in ext_mm) and is_wt
             mat, proc, _, _, _ = classify_part(mp.stem)
             has_3mf = False
             if export_3mf and ok and mat in ("PA12_MJF", "TPU_90A_SLS", "PC_GLOSS", "6061-T6"):

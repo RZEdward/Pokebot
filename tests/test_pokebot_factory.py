@@ -48,6 +48,9 @@ def test_classify_part_routes_cnc_mjf_tpu_cleanly():
     assert classify_part("thigh_bellows")[0] == "TPU_90A_SLS"
     assert classify_part("torso_monocoque_bronze")[0] == "PA12_MJF"
     assert classify_part("visor_gloss_black")[0] == "PC_GLOSS"
+    # Regression guard: emissive eye lenses must never match 'eye' -> 17-4PH_SS!
+    assert classify_part("eyes_white_emissive")[0] == "PC_GLOSS"
+    assert classify_part("torso_lift_eye_ring")[0] == "17-4PH_SS"
 
 
 def test_compiled_hitmonlee_v2_mjcf_and_urdf_verified():
@@ -100,9 +103,15 @@ def test_zero_floating_connectivity_gate_passes_and_catches_detached_limb(tmp_pa
     assert ok_res["passed"] is True, f"Unexpected detached links: {ok_res['failures']}"
     assert ok_res["checked_pairs"] >= 30
 
-    # Negative regression test: deliberately float left shoulder 90 mm outward -> gate MUST HARD FAIL!
+    # Negative regression test: deliberately float left shoulder +110 mm outward -> gate MUST HARD FAIL!
+    import re
     xml_txt = mjcf.read_text(encoding="utf-8")
-    broken_xml = xml_txt.replace('name="left_shoulder_pitch_link" pos="0.010 0.2520', 'name="left_shoulder_pitch_link" pos="0.010 0.3420')
+    broken_xml = re.sub(
+        r'(name="left_shoulder_pitch_link"\s+pos="[-0-9.]+\s+)([-0-9.]+)',
+        lambda m: f"{m.group(1)}{float(m.group(2)) + 0.110:.4f}",
+        xml_txt,
+        count=1,
+    )
     assert broken_xml != xml_txt, "Failed to inject synthetic floating shoulder"
     broken_mjcf = HITMONLEE_DIR / "build" / "_tmp_floating_test.xml"
     try:
@@ -146,3 +155,66 @@ def test_hitmonlee_v2_twin_config_loads_in_balance_and_locomotion_envs():
     lobs, linfo = loco.reset(seed=0)
     assert lobs.shape[0] == obs.shape[0] + 5
     assert len(loco.joint_roles) >= 18
+
+
+def test_hollow_class_a_armor_shells_are_watertight():
+    import trimesh
+
+    mesh_dir = HITMONLEE_DIR / "build" / "meshes"
+    hero_shells = (
+        "torso_monocoque_bronze.stl",
+        "pelvis_armor_bronze.stl",
+        "shoulder_pauldron_left.stl",
+        "hip_armor_cap_left.stl",
+        "elbow_cuff_left.stl",
+        "knee_guard_left.stl",
+        "foot_left_bronze.stl",
+    )
+    for fname in hero_shells:
+        m = trimesh.load(mesh_dir / fname, force="mesh")
+        assert m.is_watertight, f"Armor shell not watertight: {fname}"
+        assert len(m.faces) <= 195_000, f"Armor shell exceeds MuJoCo 200k face cap: {fname} ({len(m.faces)})"
+        assert m.volume > 0.0, f"Zero volume shell: {fname}"
+
+
+def test_urdf_full_34_dof_and_mass_audit_passed():
+    import xml.etree.ElementTree as ET
+
+    urdf = HITMONLEE_DIR / "build" / "hitmonlee_v2_metallic.urdf"
+    root = ET.fromstring(urdf.read_text(encoding="utf-8"))
+    rev_joints = [j for j in root.findall("joint") if j.get("type") == "revolute"]
+    assert len(rev_joints) >= 34, f"Expected >= 34 revolute joints in URDF, got {len(rev_joints)}"
+
+    ma_p = HITMONLEE_DIR / "reports" / "mass_and_load_audit.json"
+    assert ma_p.exists(), "Missing mass_and_load_audit.json"
+    ma = json.loads(ma_p.read_text(encoding="utf-8"))
+    assert ma["passed"] is True
+    assert abs(ma["total_mass_delta_pct"]) <= 2.0
+    assert ma["com_inside_support_polygon"] is True
+    assert (HITMONLEE_DIR / "renders" / "weight_load_distribution.png").exists()
+
+
+def test_three_view_visual_fidelity_report_passes():
+    vf_p = HITMONLEE_DIR / "reports" / "visual_fidelity_report.json"
+    assert vf_p.exists(), "Missing visual_fidelity_report.json"
+    vf = json.loads(vf_p.read_text(encoding="utf-8"))
+    assert vf["whole_body_iou"] >= 0.85
+    assert vf["upper_body_iou"] >= 0.90
+    assert vf["side_torso_iou"] >= 0.85
+    assert vf["rear_iou"] >= 0.85
+    for fname in (
+        "overlay_3d_vs_locked_front.png",
+        "overlay_3d_vs_locked_side.png",
+        "overlay_3d_vs_locked_rear.png",
+    ):
+        assert (HITMONLEE_DIR / "renders" / fname).exists(), f"Missing overlay: {fname}"
+
+
+def test_assembly_and_joinery_zone_audit_passes():
+    from pokebot_factory.assembly_audit import run_assembly_and_joinery_audit
+
+    asm = run_assembly_and_joinery_audit(HITMONLEE_DIR)
+    assert asm["passed"] is True, f"Assembly/joinery audit failed: {asm['failures']}"
+    assert asm["zone_count"] >= 9
+    assert asm["sculpt_zone_count"] >= 1
+    assert asm["precision_cad_zone_count"] >= 6

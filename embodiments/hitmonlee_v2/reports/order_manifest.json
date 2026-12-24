@@ -75,9 +75,9 @@
     }
   },
   "manufactured_cad_summary": {
-    "total_parts": 52,
-    "step_cnc_ready_count": 40,
-    "stl_mesh_count": 52,
+    "total_parts": 62,
+    "step_cnc_ready_count": 54,
+    "stl_mesh_count": 62,
     "parts": [
       {
         "part_id": "ankle_clevis",
@@ -90,12 +90,12 @@
         "has_stl": true,
         "cad_file": "build/step/ankle_clevis.step",
         "bbox_mm": [
-          165.5,
-          100.0,
-          91.0
+          181.0,
+          96.0,
+          97.0
         ],
-        "est_volume_cm3": 388.2,
-        "est_unit_mass_g": 1090.8
+        "est_volume_cm3": 422.53,
+        "est_unit_mass_g": 1187.3
       },
       {
         "part_id": "ankle_collar_cranks",
@@ -108,12 +108,12 @@
         "has_stl": true,
         "cad_file": "build/step/ankle_collar_cranks.step",
         "bbox_mm": [
-          105.0,
-          90.0,
-          185.0
+          127.0,
+          100.0,
+          326.0
         ],
-        "est_volume_cm3": 74.9,
-        "est_unit_mass_g": 202.2
+        "est_volume_cm3": 664.14,
+        "est_unit_mass_g": 1793.2
       },
       {
         "part_id": "ankle_rod_long",
@@ -126,12 +126,12 @@
         "has_stl": true,
         "cad_file": "build/step/ankle_rod_long.step",
         "bbox_mm": [
-          17.0,
-          11.0,
-          212.0
+          20.0,
+          18.4,
+          290.0
         ],
-        "est_volume_cm3": 19.07,
-        "est_unit_mass_g": 53.6
+        "est_volume_cm3": 44.4,
+        "est_unit_mass_g": 124.8
       },
       {
         "part_id": "ankle_rod_short",
@@ -144,120 +144,138 @@
         "has_stl": true,
         "cad_file": "build/step/ankle_rod_short.step",
         "bbox_mm": [
-          17.0,
-          11.0,
-          167.0
+          20.0,
+          18.4,
+          290.0
         ],
-        "est_volume_cm3": 15.25,
-        "est_unit_mass_g": 42.9
+        "est_volume_cm3": 44.4,
+        "est_unit_mass_g": 124.8
       },
       {
         "part_id": "battery_pack_13s4p",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/battery_pack_13s4p.step",
         "bbox_mm": [
-          112.0,
-          148.0,
-          165.0
+          106.0,
+          142.0,
+          160.0
         ],
-        "est_volume_cm3": 2705.59,
-        "est_unit_mass_g": 2732.6
+        "est_volume_cm3": 2380.1,
+        "est_unit_mass_g": 2403.9
       },
       {
-        "part_id": "elbow_cuff_bronze",
+        "part_id": "elbow_cuff_left",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
-        "cad_file": "build/step/elbow_cuff_bronze.step",
+        "cad_file": "build/step/elbow_cuff_left.step",
         "bbox_mm": [
-          88.0,
-          88.0,
-          116.0
+          90.4,
+          88.1,
+          98.0
         ],
-        "est_volume_cm3": 136.94,
-        "est_unit_mass_g": 138.3
+        "est_volume_cm3": 182.46,
+        "est_unit_mass_g": 184.3
+      },
+      {
+        "part_id": "elbow_cuff_right",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/elbow_cuff_right.step",
+        "bbox_mm": [
+          90.4,
+          88.1,
+          98.0
+        ],
+        "est_volume_cm3": 182.46,
+        "est_unit_mass_g": 184.3
       },
       {
         "part_id": "electronics_stack",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/electronics_stack.step",
         "bbox_mm": [
-          199.5,
-          154.0,
-          180.0
+          171.5,
+          138.0,
+          169.0
         ],
-        "est_volume_cm3": 1271.42,
-        "est_unit_mass_g": 1284.1
+        "est_volume_cm3": 1190.9,
+        "est_unit_mass_g": 1202.8
       },
       {
         "part_id": "eye_led_diffuser_plate",
-        "material": "17-4PH_SS",
-        "process": "Forged / CNC Stainless (STEP)",
-        "finish": "Passivated / Brushed",
-        "tolerance": "\u00b10.10 mm",
-        "supplier": "McMaster-Carr / Accu",
+        "material": "PC_GLOSS",
+        "process": "CNC / Cast Polycarbonate + LED Backlight",
+        "finish": "Optical Gloss Black / Diffused White",
+        "tolerance": "\u00b10.15 mm",
+        "supplier": "PCBWay / Xometry",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/eye_led_diffuser_plate.step",
         "bbox_mm": [
           14.3,
-          196.2,
+          149.2,
           34.3
         ],
-        "est_volume_cm3": 9.23,
-        "est_unit_mass_g": 71.6
+        "est_volume_cm3": 9.24,
+        "est_unit_mass_g": 11.1
       },
       {
         "part_id": "eyes_glowing_white",
-        "material": "17-4PH_SS",
-        "process": "Forged / CNC Stainless (STEP)",
-        "finish": "Passivated / Brushed",
-        "tolerance": "\u00b10.10 mm",
-        "supplier": "McMaster-Carr / Accu",
+        "material": "PC_GLOSS",
+        "process": "CNC / Cast Polycarbonate + LED Backlight",
+        "finish": "Optical Gloss Black / Diffused White",
+        "tolerance": "\u00b10.15 mm",
+        "supplier": "PCBWay / Xometry",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/eyes_glowing_white.stl",
         "bbox_mm": [
-          16.7,
-          179.8,
-          34.5
+          21.2,
+          174.7,
+          45.8
         ],
-        "est_volume_cm3": 4.78,
-        "est_unit_mass_g": 37.0
+        "est_volume_cm3": 7.73,
+        "est_unit_mass_g": 9.3
       },
       {
         "part_id": "finger_dist_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/finger_dist_bronze.step",
         "bbox_mm": [
-          15.6,
-          13.7,
-          35.4
+          18.7,
+          14.7,
+          42.0
         ],
-        "est_volume_cm3": 5.94,
-        "est_unit_mass_g": 6.0
+        "est_volume_cm3": 7.54,
+        "est_unit_mass_g": 7.6
       },
       {
         "part_id": "finger_dist_joint",
@@ -270,30 +288,30 @@
         "has_stl": true,
         "cad_file": "build/step/finger_dist_joint.step",
         "bbox_mm": [
-          15.6,
-          13.4,
-          13.4
+          14.4,
+          11.6,
+          41.4
         ],
-        "est_volume_cm3": 2.22,
-        "est_unit_mass_g": 6.0
+        "est_volume_cm3": 2.74,
+        "est_unit_mass_g": 7.4
       },
       {
         "part_id": "finger_prox_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/finger_prox_bronze.step",
         "bbox_mm": [
-          19.0,
-          16.0,
-          37.0
+          21.9,
+          16.7,
+          44.0
         ],
-        "est_volume_cm3": 8.17,
-        "est_unit_mass_g": 8.3
+        "est_volume_cm3": 12.43,
+        "est_unit_mass_g": 12.6
       },
       {
         "part_id": "finger_prox_joint",
@@ -306,30 +324,30 @@
         "has_stl": true,
         "cad_file": "build/step/finger_prox_joint.step",
         "bbox_mm": [
-          17.5,
-          15.4,
-          57.4
+          16.4,
+          12.9,
+          62.9
         ],
-        "est_volume_cm3": 6.47,
-        "est_unit_mass_g": 17.5
+        "est_volume_cm3": 6.06,
+        "est_unit_mass_g": 16.4
       },
       {
         "part_id": "foot_left_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/foot_left_bronze.stl",
+        "cad_file": "build/step/foot_left_bronze.step",
         "bbox_mm": [
-          294.4,
-          197.3,
-          108.2
+          216.0,
+          182.4,
+          92.6
         ],
-        "est_volume_cm3": 368.28,
-        "est_unit_mass_g": 372.0
+        "est_volume_cm3": 1719.41,
+        "est_unit_mass_g": 1736.6
       },
       {
         "part_id": "foot_left_claws",
@@ -338,34 +356,34 @@
         "finish": "Brushed Silver Chrome",
         "tolerance": "\u00b10.20 mm",
         "supplier": "JLCPCB / Xometry",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/foot_left_claws.stl",
+        "cad_file": "build/step/foot_left_claws.step",
         "bbox_mm": [
-          76.2,
-          166.5,
-          57.3
+          96.6,
+          159.6,
+          47.7
         ],
-        "est_volume_cm3": 201.89,
-        "est_unit_mass_g": 545.1
+        "est_volume_cm3": 200.19,
+        "est_unit_mass_g": 540.5
       },
       {
         "part_id": "foot_right_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/foot_right_bronze.stl",
+        "cad_file": "build/step/foot_right_bronze.step",
         "bbox_mm": [
-          294.4,
-          197.3,
-          108.2
+          216.0,
+          182.4,
+          92.6
         ],
-        "est_volume_cm3": 368.28,
-        "est_unit_mass_g": 372.0
+        "est_volume_cm3": 1719.41,
+        "est_unit_mass_g": 1736.6
       },
       {
         "part_id": "foot_right_claws",
@@ -374,22 +392,22 @@
         "finish": "Brushed Silver Chrome",
         "tolerance": "\u00b10.20 mm",
         "supplier": "JLCPCB / Xometry",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/foot_right_claws.stl",
+        "cad_file": "build/step/foot_right_claws.step",
         "bbox_mm": [
-          76.2,
-          166.5,
-          57.3
+          96.6,
+          159.6,
+          47.7
         ],
-        "est_volume_cm3": 201.89,
-        "est_unit_mass_g": 545.1
+        "est_volume_cm3": 200.19,
+        "est_unit_mass_g": 540.5
       },
       {
         "part_id": "forearm_bellows",
         "material": "TPU_90A_SLS",
-        "process": "SLS 3D Print Flexible (STL/STEP)",
-        "finish": "Dyed Charcoal Satin",
+        "process": "SLS 3D Print Flexible (STL/3MF)",
+        "finish": "Dyed Charcoal / Brushed Pewter Satin",
         "tolerance": "\u00b10.35 mm",
         "supplier": "JLCPCB / Xometry SLS",
         "has_step": true,
@@ -400,8 +418,8 @@
           75.6,
           151.0
         ],
-        "est_volume_cm3": 337.04,
-        "est_unit_mass_g": 397.7
+        "est_volume_cm3": 346.38,
+        "est_unit_mass_g": 408.7
       },
       {
         "part_id": "forearm_spine_7075",
@@ -432,48 +450,48 @@
         "has_stl": true,
         "cad_file": "build/step/gantry_lifting_eye.step",
         "bbox_mm": [
-          73.5,
-          36.0,
-          51.0
+          32.4,
+          46.8,
+          60.0
         ],
-        "est_volume_cm3": 45.27,
-        "est_unit_mass_g": 350.8
+        "est_volume_cm3": 53.46,
+        "est_unit_mass_g": 414.3
       },
       {
         "part_id": "hand_palm_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/hand_palm_bronze.step",
         "bbox_mm": [
-          70.0,
-          70.0,
-          80.0
+          88.7,
+          80.8,
+          100.0
         ],
-        "est_volume_cm3": 194.81,
-        "est_unit_mass_g": 196.8
+        "est_volume_cm3": 331.63,
+        "est_unit_mass_g": 334.9
       },
       {
         "part_id": "hand_palm_bronze_left",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/hand_palm_bronze_left.stl",
         "bbox_mm": [
-          70.0,
-          70.0,
-          80.0
+          88.7,
+          80.8,
+          100.0
         ],
-        "est_volume_cm3": 194.81,
-        "est_unit_mass_g": 196.8
+        "est_volume_cm3": 331.63,
+        "est_unit_mass_g": 334.9
       },
       {
         "part_id": "hand_palm_frame",
@@ -486,12 +504,12 @@
         "has_stl": true,
         "cad_file": "build/step/hand_palm_frame.step",
         "bbox_mm": [
-          71.0,
-          21.5,
-          57.5
+          63.3,
+          15.8,
+          66.0
         ],
-        "est_volume_cm3": 59.88,
-        "est_unit_mass_g": 161.7
+        "est_volume_cm3": 33.55,
+        "est_unit_mass_g": 90.6
       },
       {
         "part_id": "hand_palm_frame_left",
@@ -504,66 +522,120 @@
         "has_stl": true,
         "cad_file": "build/meshes/hand_palm_frame_left.stl",
         "bbox_mm": [
-          71.0,
-          21.5,
-          57.5
+          63.3,
+          15.8,
+          66.0
         ],
-        "est_volume_cm3": 59.88,
-        "est_unit_mass_g": 161.7
+        "est_volume_cm3": 33.55,
+        "est_unit_mass_g": 90.6
+      },
+      {
+        "part_id": "hip_armor_cap_left",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/hip_armor_cap_left.step",
+        "bbox_mm": [
+          132.1,
+          91.6,
+          126.0
+        ],
+        "est_volume_cm3": 478.88,
+        "est_unit_mass_g": 483.7
+      },
+      {
+        "part_id": "hip_armor_cap_right",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/hip_armor_cap_right.step",
+        "bbox_mm": [
+          132.1,
+          91.6,
+          126.0
+        ],
+        "est_volume_cm3": 478.88,
+        "est_unit_mass_g": 483.7
       },
       {
         "part_id": "hip_shroud_gunmetal",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "material": "6061-T6",
+        "process": "CNC Turning/Milling (STEP)",
+        "finish": "Type-III Hard Anodize Dark Gunmetal",
+        "tolerance": "\u00b10.05 mm",
+        "supplier": "JLCPCB CNC / PCBWay",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/hip_shroud_gunmetal.step",
         "bbox_mm": [
           100.0,
-          100.0,
-          100.0
+          96.0,
+          103.0
         ],
-        "est_volume_cm3": 95.46,
-        "est_unit_mass_g": 96.4
+        "est_volume_cm3": 680.94,
+        "est_unit_mass_g": 1838.6
       },
       {
-        "part_id": "knee_guard_bronze",
+        "part_id": "knee_guard_left",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
-        "cad_file": "build/step/knee_guard_bronze.step",
+        "cad_file": "build/step/knee_guard_left.step",
         "bbox_mm": [
-          31.0,
-          87.4,
-          95.9
+          69.3,
+          99.1,
+          122.0
         ],
-        "est_volume_cm3": 85.16,
-        "est_unit_mass_g": 86.0
+        "est_volume_cm3": 235.47,
+        "est_unit_mass_g": 237.8
+      },
+      {
+        "part_id": "knee_guard_right",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/knee_guard_right.step",
+        "bbox_mm": [
+          69.3,
+          99.1,
+          122.0
+        ],
+        "est_volume_cm3": 235.47,
+        "est_unit_mass_g": 237.8
       },
       {
         "part_id": "pelvis_armor_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/pelvis_armor_bronze.stl",
+        "cad_file": "build/step/pelvis_armor_bronze.step",
         "bbox_mm": [
-          303.5,
-          236.0,
-          157.0
+          228.4,
+          268.0,
+          144.1
         ],
-        "est_volume_cm3": 732.32,
-        "est_unit_mass_g": 739.6
+        "est_volume_cm3": 2716.44,
+        "est_unit_mass_g": 2743.6
       },
       {
         "part_id": "pelvis_bridge_7075",
@@ -576,30 +648,84 @@
         "has_stl": true,
         "cad_file": "build/step/pelvis_bridge_7075.step",
         "bbox_mm": [
-          104.0,
-          259.0,
-          156.0
+          96.0,
+          270.0,
+          128.0
         ],
-        "est_volume_cm3": 1716.26,
-        "est_unit_mass_g": 4822.7
+        "est_volume_cm3": 824.31,
+        "est_unit_mass_g": 2316.3
+      },
+      {
+        "part_id": "pelvis_front_clamshell",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/pelvis_front_clamshell.step",
+        "bbox_mm": [
+          112.4,
+          268.0,
+          144.1
+        ],
+        "est_volume_cm3": 1378.98,
+        "est_unit_mass_g": 1392.8
+      },
+      {
+        "part_id": "pelvis_rear_clamshell",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/pelvis_rear_clamshell.step",
+        "bbox_mm": [
+          116.0,
+          268.0,
+          144.1
+        ],
+        "est_volume_cm3": 1337.6,
+        "est_unit_mass_g": 1351.0
       },
       {
         "part_id": "realsense_d435i",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/realsense_d435i.step",
         "bbox_mm": [
-          34.2,
-          88.0,
-          33.4
+          31.5,
+          84.0,
+          30.7
         ],
-        "est_volume_cm3": 54.91,
-        "est_unit_mass_g": 55.5
+        "est_volume_cm3": 44.35,
+        "est_unit_mass_g": 44.8
+      },
+      {
+        "part_id": "rear_vent_backing",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/rear_vent_backing.step",
+        "bbox_mm": [
+          10.0,
+          104.0,
+          64.0
+        ],
+        "est_volume_cm3": 66.56,
+        "est_unit_mass_g": 67.2
       },
       {
         "part_id": "rs00_drum_y",
@@ -616,7 +742,7 @@
           44.0,
           66.0
         ],
-        "est_volume_cm3": 128.29,
+        "est_volume_cm3": 128.3,
         "est_unit_mass_g": 346.4
       },
       {
@@ -634,7 +760,7 @@
           66.0,
           44.0
         ],
-        "est_volume_cm3": 128.29,
+        "est_volume_cm3": 128.3,
         "est_unit_mass_g": 346.4
       },
       {
@@ -652,7 +778,7 @@
           50.0,
           82.0
         ],
-        "est_volume_cm3": 230.84,
+        "est_volume_cm3": 230.86,
         "est_unit_mass_g": 623.3
       },
       {
@@ -670,7 +796,7 @@
           96.0,
           96.0
         ],
-        "est_volume_cm3": 375.09,
+        "est_volume_cm3": 375.12,
         "est_unit_mass_g": 1012.8
       },
       {
@@ -688,26 +814,26 @@
           70.0,
           108.0
         ],
-        "est_volume_cm3": 585.51,
-        "est_unit_mass_g": 1580.9
+        "est_volume_cm3": 585.55,
+        "est_unit_mass_g": 1581.0
       },
       {
         "part_id": "shank_bellows",
         "material": "TPU_90A_SLS",
-        "process": "SLS 3D Print Flexible (STL/STEP)",
-        "finish": "Dyed Charcoal Satin",
+        "process": "SLS 3D Print Flexible (STL/3MF)",
+        "finish": "Dyed Charcoal / Brushed Pewter Satin",
         "tolerance": "\u00b10.35 mm",
         "supplier": "JLCPCB / Xometry SLS",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/shank_bellows.step",
         "bbox_mm": [
-          111.5,
-          111.5,
+          111.3,
+          111.3,
           202.0
         ],
-        "est_volume_cm3": 921.05,
-        "est_unit_mass_g": 1086.8
+        "est_volume_cm3": 892.94,
+        "est_unit_mass_g": 1053.7
       },
       {
         "part_id": "shank_spine_7075",
@@ -724,98 +850,98 @@
           62.9,
           318.0
         ],
-        "est_volume_cm3": 194.74,
+        "est_volume_cm3": 194.75,
         "est_unit_mass_g": 547.2
       },
       {
         "part_id": "shoulder_collar_left",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "material": "6061-T6",
+        "process": "CNC Turning/Milling (STEP)",
+        "finish": "Type-III Hard Anodize Dark Gunmetal",
+        "tolerance": "\u00b10.05 mm",
+        "supplier": "JLCPCB CNC / PCBWay",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/shoulder_collar_left.step",
         "bbox_mm": [
-          96.0,
-          107.5,
-          96.0
+          112.0,
+          120.0,
+          112.0
         ],
-        "est_volume_cm3": 643.32,
-        "est_unit_mass_g": 649.7
+        "est_volume_cm3": 803.16,
+        "est_unit_mass_g": 2168.5
       },
       {
         "part_id": "shoulder_collar_right",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "material": "6061-T6",
+        "process": "CNC Turning/Milling (STEP)",
+        "finish": "Type-III Hard Anodize Dark Gunmetal",
+        "tolerance": "\u00b10.05 mm",
+        "supplier": "JLCPCB CNC / PCBWay",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/shoulder_collar_right.step",
         "bbox_mm": [
-          96.0,
-          107.5,
-          96.0
+          112.0,
+          120.0,
+          112.0
         ],
-        "est_volume_cm3": 643.32,
-        "est_unit_mass_g": 649.7
+        "est_volume_cm3": 803.16,
+        "est_unit_mass_g": 2168.5
       },
       {
         "part_id": "shoulder_pauldron_left",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/shoulder_pauldron_left.stl",
+        "cad_file": "build/step/shoulder_pauldron_left.step",
         "bbox_mm": [
-          173.6,
-          106.8,
-          161.2
+          114.0,
+          98.0,
+          130.0
         ],
-        "est_volume_cm3": 218.88,
-        "est_unit_mass_g": 221.1
+        "est_volume_cm3": 587.14,
+        "est_unit_mass_g": 593.0
       },
       {
         "part_id": "shoulder_pauldron_right",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/shoulder_pauldron_right.stl",
+        "cad_file": "build/step/shoulder_pauldron_right.step",
         "bbox_mm": [
-          173.6,
-          106.8,
-          161.2
+          114.0,
+          98.0,
+          130.0
         ],
-        "est_volume_cm3": 218.88,
-        "est_unit_mass_g": 221.1
+        "est_volume_cm3": 587.14,
+        "est_unit_mass_g": 593.0
       },
       {
         "part_id": "thigh_bellows",
         "material": "TPU_90A_SLS",
-        "process": "SLS 3D Print Flexible (STL/STEP)",
-        "finish": "Dyed Charcoal Satin",
+        "process": "SLS 3D Print Flexible (STL/3MF)",
+        "finish": "Dyed Charcoal / Brushed Pewter Satin",
         "tolerance": "\u00b10.35 mm",
         "supplier": "JLCPCB / Xometry SLS",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/thigh_bellows.step",
         "bbox_mm": [
-          123.3,
-          123.3,
-          190.0
+          123.1,
+          123.1,
+          206.0
         ],
-        "est_volume_cm3": 1099.95,
-        "est_unit_mass_g": 1297.9
+        "est_volume_cm3": 1195.66,
+        "est_unit_mass_g": 1410.9
       },
       {
         "part_id": "thigh_spine_7075",
@@ -832,26 +958,26 @@
           64.9,
           318.0
         ],
-        "est_volume_cm3": 205.82,
-        "est_unit_mass_g": 578.3
+        "est_volume_cm3": 205.83,
+        "est_unit_mass_g": 578.4
       },
       {
         "part_id": "thumb_dist_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/thumb_dist_bronze.step",
         "bbox_mm": [
-          14.7,
-          13.7,
-          29.6
+          18.6,
+          14.6,
+          34.0
         ],
-        "est_volume_cm3": 4.91,
-        "est_unit_mass_g": 5.0
+        "est_volume_cm3": 6.09,
+        "est_unit_mass_g": 6.2
       },
       {
         "part_id": "thumb_dist_joint",
@@ -864,30 +990,30 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_dist_joint.step",
         "bbox_mm": [
-          14.7,
-          13.4,
-          13.4
+          14.4,
+          11.6,
+          34.9
         ],
-        "est_volume_cm3": 2.09,
-        "est_unit_mass_g": 5.6
+        "est_volume_cm3": 2.52,
+        "est_unit_mass_g": 6.8
       },
       {
         "part_id": "thumb_prox_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/thumb_prox_bronze.step",
         "bbox_mm": [
-          18.0,
-          16.0,
-          29.9
+          21.9,
+          16.8,
+          36.3
         ],
-        "est_volume_cm3": 6.62,
-        "est_unit_mass_g": 6.7
+        "est_volume_cm3": 10.26,
+        "est_unit_mass_g": 10.4
       },
       {
         "part_id": "thumb_prox_joint",
@@ -900,30 +1026,84 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_prox_joint.step",
         "bbox_mm": [
-          16.6,
-          15.4,
-          49.4
+          16.4,
+          12.9,
+          54.9
         ],
-        "est_volume_cm3": 6.13,
-        "est_unit_mass_g": 16.6
+        "est_volume_cm3": 5.78,
+        "est_unit_mass_g": 15.6
+      },
+      {
+        "part_id": "torso_battery_hatch",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": false,
+        "has_stl": true,
+        "cad_file": "build/meshes/torso_battery_hatch.stl",
+        "bbox_mm": [
+          122.9,
+          172.0,
+          240.0
+        ],
+        "est_volume_cm3": 4432.54,
+        "est_unit_mass_g": 4476.9
+      },
+      {
+        "part_id": "torso_front_clamshell",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": false,
+        "has_stl": true,
+        "cad_file": "build/meshes/torso_front_clamshell.stl",
+        "bbox_mm": [
+          219.0,
+          400.3,
+          517.9
+        ],
+        "est_volume_cm3": 27586.46,
+        "est_unit_mass_g": 27862.3
       },
       {
         "part_id": "torso_monocoque_bronze",
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Bronze 2K/Cerakote",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/torso_monocoque_bronze.stl",
         "bbox_mm": [
-          462.5,
-          444.0,
-          542.0
+          401.9,
+          404.1,
+          517.9
         ],
-        "est_volume_cm3": 2363.12,
-        "est_unit_mass_g": 2386.8
+        "est_volume_cm3": 49135.15,
+        "est_unit_mass_g": 49626.5
+      },
+      {
+        "part_id": "torso_rear_clamshell",
+        "material": "PA12_MJF",
+        "process": "MJF 3D Print (STL/3MF)",
+        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "JLCPCB / Xometry MJF",
+        "has_step": false,
+        "has_stl": true,
+        "cad_file": "build/meshes/torso_rear_clamshell.stl",
+        "bbox_mm": [
+          177.8,
+          404.1,
+          517.0
+        ],
+        "est_volume_cm3": 17116.15,
+        "est_unit_mass_g": 17287.3
       },
       {
         "part_id": "torso_spine_7075",
@@ -937,17 +1117,17 @@
         "cad_file": "build/step/torso_spine_7075.step",
         "bbox_mm": [
           136.0,
-          444.0,
-          455.5
+          448.0,
+          460.5
         ],
-        "est_volume_cm3": 2559.94,
-        "est_unit_mass_g": 7193.4
+        "est_volume_cm3": 2581.07,
+        "est_unit_mass_g": 7252.8
       },
       {
         "part_id": "upper_arm_bellows",
         "material": "TPU_90A_SLS",
-        "process": "SLS 3D Print Flexible (STL/STEP)",
-        "finish": "Dyed Charcoal Satin",
+        "process": "SLS 3D Print Flexible (STL/3MF)",
+        "finish": "Dyed Charcoal / Brushed Pewter Satin",
         "tolerance": "\u00b10.35 mm",
         "supplier": "JLCPCB / Xometry SLS",
         "has_step": true,
@@ -958,8 +1138,8 @@
           83.4,
           151.0
         ],
-        "est_volume_cm3": 413.74,
-        "est_unit_mass_g": 488.2
+        "est_volume_cm3": 424.07,
+        "est_unit_mass_g": 500.4
       },
       {
         "part_id": "upper_arm_spine_7075",
@@ -976,7 +1156,7 @@
           52.9,
           243.0
         ],
-        "est_volume_cm3": 98.65,
+        "est_volume_cm3": 98.66,
         "est_unit_mass_g": 277.2
       },
       {
@@ -990,30 +1170,30 @@
         "has_stl": true,
         "cad_file": "build/meshes/visor_gloss_black.stl",
         "bbox_mm": [
-          76.0,
-          276.2,
-          69.7
+          79.6,
+          276.6,
+          81.5
         ],
-        "est_volume_cm3": 164.8,
-        "est_unit_mass_g": 197.8
+        "est_volume_cm3": 152.21,
+        "est_unit_mass_g": 182.7
       },
       {
         "part_id": "waist_bellows",
         "material": "TPU_90A_SLS",
-        "process": "SLS 3D Print Flexible (STL/STEP)",
-        "finish": "Dyed Charcoal Satin",
+        "process": "SLS 3D Print Flexible (STL/3MF)",
+        "finish": "Dyed Charcoal / Brushed Pewter Satin",
         "tolerance": "\u00b10.35 mm",
         "supplier": "JLCPCB / Xometry SLS",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/waist_bellows.step",
         "bbox_mm": [
-          301.6,
-          301.5,
-          126.0
+          234.2,
+          234.2,
+          106.0
         ],
-        "est_volume_cm3": 5973.05,
-        "est_unit_mass_g": 7048.2
+        "est_volume_cm3": 2541.86,
+        "est_unit_mass_g": 2999.4
       }
     ]
   },

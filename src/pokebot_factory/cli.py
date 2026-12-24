@@ -11,10 +11,16 @@ from pathlib import Path
 from PIL import Image
 
 from .accounting import generate_accounting_pack
+from .assembly_audit import run_assembly_and_joinery_audit
 from .blueprints import generate_blueprints
 from .dashboard import generate_visual_review_html
 from .hitmonlee_builder import build_hitmonlee_v2
 from .import_verify import verify_supplier_imports
+from .mass_audit import generate_mass_and_load_audit
+from .pipeline_guide import generate_pipeline_html
+from .twin_config import generate_twin_config
+from .visual_qa import generate_concept_overlay, run_exploded_animation
+from .zone_audit import run_zone_visual_audit
 from robot_twin.isaac_export import prepare_isaac_export_bundle
 
 
@@ -56,7 +62,7 @@ def stitch_review_sheets(render_dir: Path) -> list[Path]:
 def run_blender_studio(embodiment_dir: Path) -> list[Path]:
     blender = find_blender()
     studio_script = Path(__file__).resolve().parent / "render_studio.py"
-    cmd = [str(blender), "--background", "--python", str(studio_script), "--", str(embodiment_dir.resolve())]
+    cmd = [str(blender), "--background", "--python-exit-code", "1", "--python", str(studio_script), "--", str(embodiment_dir.resolve())]
     print(f"[Factory] Launching Blender Studio: {' '.join(cmd)}")
     subprocess.run(cmd, check=True)
     return stitch_review_sheets(embodiment_dir / "renders")
@@ -78,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
         summary = build_hitmonlee_v2(emb_dir)
         imp = verify_supplier_imports(emb_dir, export_3mf=True, build_fcstd=True)
         print(f"  Supplier import gate: passed={imp['passed']} | STEP={imp['step_summary']['valid']}/{imp['step_summary']['total']} | 3MF={imp['mesh_summary']['exported_3mf_mm_count']} | FreeCAD={imp['freecad_assembly'].get('passed')}")
+        asm = run_assembly_and_joinery_audit(emb_dir)
+        print(f"  Assembly & Joinery audit: passed={asm['passed']} | zones={asm['zone_count']} (sculpt={asm['sculpt_zone_count']}, cad={asm['precision_cad_zone_count']})")
         acct = generate_accounting_pack(emb_dir)
         print(f"  Accounting pack: {acct['bom_summary']['line_items']} BOM lines | ${acct['bom_summary']['base_cost_usd']:,.0f} base | {acct['manufactured_cad_summary']['step_cnc_ready_count']} STEP parts")
         bp = generate_blueprints(emb_dir)
@@ -86,10 +94,22 @@ def main(argv: list[str] | None = None) -> int:
         isaac_out = emb_dir / "build" / "isaac_usd_handoff"
         prepare_isaac_export_bundle(urdf_path, isaac_out)
         print(f"  Isaac Sim OpenUSD handoff bundle: {isaac_out}")
+        tc = generate_twin_config(emb_dir)
+        print(f"  MuJoCo twin config: {tc}")
+        ma = generate_mass_and_load_audit(emb_dir)
+        print(f"  Mass & Load Audit: passed={ma['passed']} | BOM={ma['bom_total_mass_kg']} kg vs Sim={ma['sim_total_mass_kg']} kg ({ma['total_mass_delta_pct']:+.2f}%) | COM Z={ma['standing_com_m'][2]:.3f} m ({ma['com_height_pct']}% H)")
         if not args.skip_render:
             run_blender_studio(emb_dir)
+            ov = generate_concept_overlay(emb_dir)
+            print(f"  Orthographic Visual QA: whole_iou={ov['whole_body_iou']:.3f} | upper={ov['upper_body_iou']:.3f} | lower={ov['lower_body_iou']:.3f} | passed={ov['passed']}")
+            za = run_zone_visual_audit(emb_dir, find_blender())
+            print(f"  Per-Zone Zoomed Visual Audit: {za['zone_count']} zones -> {za['poster_path']}")
+            run_exploded_animation(emb_dir, find_blender())
             html_out = generate_visual_review_html(emb_dir)
+            repo_root = emb_dir.parents[1]
+            pipe_html = generate_pipeline_html(emb_dir, repo_root / "docs" / "factory" / "physical-build-pipeline.html")
             print(f"  Visual review dashboard: {html_out}")
+            print(f"  Pipeline guide HTML: {pipe_html}")
     elif args.cmd == "render":
         run_blender_studio(emb_dir)
     return 0

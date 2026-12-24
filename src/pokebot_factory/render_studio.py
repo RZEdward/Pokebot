@@ -26,11 +26,11 @@ ANKLE_Z = 0.095
 KNEE_Z = 0.375
 HIP_Z = 0.655
 WAIST_Z = 0.775
-SHOULDER_Z = 1.075
+SHOULDER_Z = 1.080
 SHANK_LEN = KNEE_Z - ANKLE_Z
 THIGH_LEN = HIP_Z - KNEE_Z
 HIP_HALF_Y = 0.132
-SHOULDER_HALF_Y = 0.252
+SHOULDER_HALF_Y = 0.254
 UPPER_ARM_LEN = 0.215
 FOREARM_LEN = 0.215
 
@@ -54,8 +54,8 @@ def setup_cycles_studio(scene, samples: int = 36):
 
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg_cam = nt.nodes.new("ShaderNodeBackground")
-    bg_cam.inputs["Color"].default_value = (0.97, 0.97, 0.975, 1.0)
-    bg_cam.inputs["Strength"].default_value = 1.0
+    bg_cam.inputs["Color"].default_value = (1.0, 1.0, 1.0, 1.0)
+    bg_cam.inputs["Strength"].default_value = 7.5
 
     # Procedural softbox reflection dome seen by glossy/metallic rays (gives rich luxury automotive bronze reflections!)
     tc = nt.nodes.new("ShaderNodeTexCoord")
@@ -137,7 +137,8 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     # Concept chest Linear RGB = [0.202, 0.105, 0.063] (deep warm cocoa-bronze, NOT pale champagne!)
     m_bronze = make_pbr("SatinBronze", (0.215, 0.118, 0.072), 0.78, 0.34, alpha=0.18 if xray else 1.0, coat=0.10)
     m_gunmetal = make_pbr("DarkGunmetal", (0.042, 0.045, 0.050), 0.88, 0.26)
-    m_bellows = make_pbr("CharcoalBellows", (0.062, 0.056, 0.052), 0.74, 0.30, alpha=0.14 if xray else 1.0, coat=0.08)
+    m_bellows = make_pbr("BronzedGunmetalBellows", (0.095, 0.074, 0.060), 0.80, 0.27, alpha=0.14 if xray else 1.0, coat=0.10)
+    m_silver_bellows = make_pbr("SilverForearmBellows", (0.145, 0.152, 0.165), 0.86, 0.24, alpha=0.14 if xray else 1.0, coat=0.10)
     m_chrome = make_pbr("BrushedChrome", (0.82, 0.84, 0.88), 0.96, 0.14)
     # Internal CNC 7075-T6 skeleton: dark anodized in normal view so zero bare silver pokes out; bright cyan-blue in X-Ray!
     m_cnc = make_pbr("CNC7075_XRay", (0.12, 0.56, 0.95), 0.85, 0.22) if xray else make_pbr("CNC7075_Dark", (0.045, 0.048, 0.054), 0.88, 0.26)
@@ -162,6 +163,8 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     import_stl(mesh_dir, "torso_elec", "electronics_stack.stl", m_elec, torso)
     import_stl(mesh_dir, "torso_d435i", "realsense_d435i.stl", m_gunmetal, torso)
     import_stl(mesh_dir, "torso_shell", "torso_monocoque_bronze.stl", m_bronze, torso)
+    import_stl(mesh_dir, "torso_lift_ring", "gantry_lifting_eye.stl", m_rod, torso)
+    import_stl(mesh_dir, "torso_vent_back", "rear_vent_backing.stl", m_gunmetal, torso)
     import_stl(mesh_dir, "torso_visor", "visor_gloss_black.stl", m_visor, torso)
     import_stl(mesh_dir, "torso_eyes", "eyes_glowing_white.stl", m_eyes, torso)
 
@@ -175,13 +178,14 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         import_stl(mesh_dir, f"{side}_hip_shroud", "hip_shroud_gunmetal.stl", m_gunmetal, hip_yaw)
         hip_roll = make_empty(scene, f"{side}_hip_roll", hip_yaw)
         import_stl(mesh_dir, f"{side}_hip_p_drum", "rs04_drum_y.stl", m_gunmetal, hip_roll)
+        import_stl(mesh_dir, f"{side}_hip_armor_cap", f"hip_armor_cap_{side}.stl", m_bronze, hip_roll)
         thigh = make_empty(scene, f"{side}_hip_pitch", hip_roll)
         import_stl(mesh_dir, f"{side}_thigh_spine", "thigh_spine_7075.stl", m_cnc, thigh, (0, 0, -THIGH_LEN))
         import_stl(mesh_dir, f"{side}_thigh_bellows", "thigh_bellows.stl", m_bellows, thigh, (0, 0, -THIGH_LEN))
         import_stl(mesh_dir, f"{side}_knee_drum", "rs04_drum_y.stl", m_gunmetal, thigh, (0, 0, -THIGH_LEN))
 
         shank = make_empty(scene, f"{side}_knee", thigh, (0, 0, -THIGH_LEN))
-        import_stl(mesh_dir, f"{side}_knee_guard", "knee_guard_bronze.stl", m_bronze, shank)
+        import_stl(mesh_dir, f"{side}_knee_guard", f"knee_guard_{side}.stl", m_bronze, shank)
         import_stl(mesh_dir, f"{side}_shank_spine", "shank_spine_7075.stl", m_cnc, shank, (0, 0, -SHANK_LEN))
         import_stl(mesh_dir, f"{side}_shank_bellows", "shank_bellows.stl", m_bellows, shank, (0, 0, -SHANK_LEN))
         import_stl(mesh_dir, f"{side}_ankle_cranks", "ankle_collar_cranks.stl", m_gunmetal, shank, (0, 0, -SHANK_LEN))
@@ -191,10 +195,10 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         import_stl(mesh_dir, f"{side}_foot_bronze", f"foot_{side}_bronze.stl", m_bronze, foot)
         import_stl(mesh_dir, f"{side}_foot_claws", f"foot_{side}_claws.stl", m_chrome, foot)
 
-        for r_idx, (ry, zc, r_stl) in enumerate(((-0.032, 0.145, "ankle_rod_short.stl"), (0.032, 0.190, "ankle_rod_long.stl"))):
-            heel_anchor = make_empty(scene, f"{side}_heel_ball_{r_idx}", foot, (-0.052, ry, -0.005))
-            crank_tip = make_empty(scene, f"{side}_crank_tip_{r_idx}", shank, (-0.052, ry, zc - SHANK_LEN))
-            rod_obj = import_stl(mesh_dir, f"{side}_pushrod_{r_idx}", r_stl, m_rod, heel_anchor)
+        for r_idx, (ry, r_stl) in enumerate(((-0.030, "ankle_rod_short.stl"), (0.030, "ankle_rod_long.stl"))):
+            heel_anchor = make_empty(scene, f"{side}_heel_ball_{r_idx}", foot, (-0.064, ry, -0.014))
+            crank_tip = make_empty(scene, f"{side}_crank_tip_{r_idx}", shank, (-0.066, ry, -0.022))
+            rod_obj = import_stl(mesh_dir, f"{side}_pushrod_{r_idx}", r_stl, m_gunmetal, heel_anchor)
             pushrod_pairs.append((rod_obj, heel_anchor, crank_tip))
 
         joints[f"{side}_hip_yaw"] = hip_yaw
@@ -215,35 +219,35 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         import_stl(mesh_dir, f"{side}_elbow_drum", "rs00_drum_y.stl", m_gunmetal, uarm, (0, 0, -UPPER_ARM_LEN))
 
         farm = make_empty(scene, f"{side}_elbow", uarm, (0, 0, -UPPER_ARM_LEN))
-        import_stl(mesh_dir, f"{side}_elbow_cuff", "elbow_cuff_bronze.stl", m_bronze, farm)
+        import_stl(mesh_dir, f"{side}_elbow_cuff", f"elbow_cuff_{side}.stl", m_bronze, farm)
         import_stl(mesh_dir, f"{side}_farm_spine", "forearm_spine_7075.stl", m_cnc, farm, (0, 0, -FOREARM_LEN))
-        import_stl(mesh_dir, f"{side}_farm_bellows", "forearm_bellows.stl", m_bellows, farm, (0, 0, -FOREARM_LEN))
-        import_stl(mesh_dir, f"{side}_wrist_drum", "rs00_drum_z.stl", m_gunmetal, farm, (0, 0, -FOREARM_LEN))
+        import_stl(mesh_dir, f"{side}_farm_bellows", "forearm_bellows.stl", m_silver_bellows, farm, (0, 0, -FOREARM_LEN))
+        import_stl(mesh_dir, f"{side}_wrist_drum", "rs00_drum_z.stl", m_gunmetal, farm, (0, 0, -FOREARM_LEN + 0.012))
 
         hand = make_empty(scene, f"{side}_wrist", farm, (0, 0, -FOREARM_LEN))
         suf = "_left" if side == "left" else ""
         import_stl(mesh_dir, f"{side}_palm_b", f"hand_palm_bronze{suf}.stl", m_bronze, hand)
         import_stl(mesh_dir, f"{side}_palm_f", f"hand_palm_frame{suf}.stl", m_gunmetal, hand)
 
-        p_in = -0.008 if side == "left" else 0.008
-        d1p = make_empty(scene, f"{side}_d1p", hand, (0.034, p_in, -0.054))
+        p_in = -0.009 if side == "left" else 0.009
+        d1p = make_empty(scene, f"{side}_d1p", hand, (0.036, p_in, -0.056))
         import_stl(mesh_dir, f"{side}_d1p_b", "thumb_prox_bronze.stl", m_bronze, d1p)
         import_stl(mesh_dir, f"{side}_d1p_j", "thumb_prox_joint.stl", m_gunmetal, d1p)
-        d1d = make_empty(scene, f"{side}_d1d", d1p, (0, 0, -0.034))
+        d1d = make_empty(scene, f"{side}_d1d", d1p, (0, 0, -0.042))
         import_stl(mesh_dir, f"{side}_d1d_b", "thumb_dist_bronze.stl", m_bronze, d1d)
         import_stl(mesh_dir, f"{side}_d1d_j", "thumb_dist_joint.stl", m_gunmetal, d1d)
 
-        d2p = make_empty(scene, f"{side}_d2p", hand, (0.016, 0, -0.078))
+        d2p = make_empty(scene, f"{side}_d2p", hand, (0.020, 0, -0.085))
         import_stl(mesh_dir, f"{side}_d2p_b", "finger_prox_bronze.stl", m_bronze, d2p)
         import_stl(mesh_dir, f"{side}_d2p_j", "finger_prox_joint.stl", m_gunmetal, d2p)
-        d2d = make_empty(scene, f"{side}_d2d", d2p, (0, 0, -0.042))
+        d2d = make_empty(scene, f"{side}_d2d", d2p, (0, 0, -0.050))
         import_stl(mesh_dir, f"{side}_d2d_b", "finger_dist_bronze.stl", m_bronze, d2d)
         import_stl(mesh_dir, f"{side}_d2d_j", "finger_dist_joint.stl", m_gunmetal, d2d)
 
-        d3p = make_empty(scene, f"{side}_d3p", hand, (-0.018, 0, -0.078))
+        d3p = make_empty(scene, f"{side}_d3p", hand, (-0.020, 0, -0.085))
         import_stl(mesh_dir, f"{side}_d3p_b", "finger_prox_bronze.stl", m_bronze, d3p)
         import_stl(mesh_dir, f"{side}_d3p_j", "finger_prox_joint.stl", m_gunmetal, d3p)
-        d3d = make_empty(scene, f"{side}_d3d", d3p, (0, 0, -0.042))
+        d3d = make_empty(scene, f"{side}_d3d", d3p, (0, 0, -0.050))
         import_stl(mesh_dir, f"{side}_d3d_b", "finger_dist_bronze.stl", m_bronze, d3d)
         import_stl(mesh_dir, f"{side}_d3d_j", "finger_dist_joint.stl", m_gunmetal, d3d)
 
@@ -303,10 +307,15 @@ def apply_pose(joints, pushrod_pairs, pose: dict):
 
         cs = -1.0 if side == "left" else 1.0
         for d in ("d1p", "d1d"):
-            ang = math.radians(pose.get(f"{side}_{d}", 16.0))
-            joints[f"{side}_{d}"].rotation_euler = (cs * ang * 0.35, -ang, 0.0)
+            deg_v = float(pose.get(f"{side}_{d}", 20.0))
+            ang = math.radians(deg_v)
+            if deg_v < 45.0 and d == "d1p":
+                # Natural opposable athletic thumb abduction in relaxed A-pose matching front_apose_locked.png!
+                joints[f"{side}_{d}"].rotation_euler = (cs * math.radians(34.0), -math.radians(14.0), 0.0)
+            else:
+                joints[f"{side}_{d}"].rotation_euler = (cs * ang * 0.70, +ang * 0.50, 0.0)
         for d in ("d2p", "d2d", "d3p", "d3d"):
-            ang = math.radians(pose.get(f"{side}_{d}", 20.0))
+            ang = math.radians(pose.get(f"{side}_{d}", 26.0))
             joints[f"{side}_{d}"].rotation_euler = (cs * ang, 0.0, 0.0)
 
     bpy.context.view_layer.update()
@@ -334,11 +343,26 @@ def main():
 
     poses = {
         "standing": {
-            "_root_z": HIP_Z,
-            "left_shoulder_roll": 16.0, "right_shoulder_roll": -16.0,
+            "_root_z": HIP_Z - 0.003,
+            "left_hip_roll": 5.8, "right_hip_roll": -5.8,
+            "left_hip_yaw": 5.5, "right_hip_yaw": -5.5,
+            "left_ankle_roll": -5.8, "right_ankle_roll": 5.8,
+            "left_shoulder_roll": 18.0, "right_shoulder_roll": -18.0,
             "left_elbow": -10.0, "right_elbow": -10.0,
-            "left_d1p": 20.0, "left_d1d": 24.0, "left_d2p": 24.0, "left_d2d": 30.0, "left_d3p": 24.0, "left_d3d": 30.0,
-            "right_d1p": 20.0, "right_d1d": 24.0, "right_d2p": 24.0, "right_d2d": 30.0, "right_d3p": 24.0, "right_d3d": 30.0,
+            "left_wrist": -32.0, "right_wrist": 32.0,
+            "left_d1p": 42.0, "left_d1d": 44.0, "left_d2p": 42.0, "left_d2d": 46.0, "left_d3p": 42.0, "left_d3d": 46.0,
+            "right_d1p": 42.0, "right_d1d": 44.0, "right_d2p": 42.0, "right_d2d": 46.0, "right_d3p": 42.0, "right_d3d": 46.0,
+        },
+        "side_profile": {
+            "_root_z": HIP_Z - 0.004,
+            "left_hip_pitch": -6.0, "right_hip_pitch": -6.0,
+            "left_knee": 12.0, "right_knee": 12.0,
+            "left_ankle_pitch": -6.0, "right_ankle_pitch": -6.0,
+            "left_shoulder_roll": 4.0, "right_shoulder_roll": -4.0,
+            "left_shoulder_pitch": 4.0, "right_shoulder_pitch": 4.0,
+            "left_elbow": -22.0, "right_elbow": -22.0,
+            "left_d1p": 25.0, "left_d1d": 25.0, "left_d2p": 28.0, "left_d2d": 28.0, "left_d3p": 28.0, "left_d3d": 28.0,
+            "right_d1p": 25.0, "right_d1d": 25.0, "right_d2p": 28.0, "right_d2d": 28.0, "right_d3p": 28.0, "right_d3d": 28.0,
         },
         "crouch": {
             "_root_z": 0.46,
@@ -356,7 +380,7 @@ def main():
             "left_hip_pitch": -24.0, "left_knee": 28.0, "left_ankle_pitch": -4.0,
             "right_hip_pitch": 18.0, "right_knee": 26.0, "right_ankle_pitch": -16.0,
             "left_shoulder_pitch": 18.0, "right_shoulder_pitch": -22.0,
-            "left_shoulder_roll": 16.0, "right_shoulder_roll": -16.0,
+            "left_shoulder_roll": 18.0, "right_shoulder_roll": -18.0,
             "left_elbow": -25.0, "right_elbow": -35.0,
         },
         "martial_fist": {
@@ -380,17 +404,28 @@ def main():
 
     scene, cam, joints, pushrods = build_robot_scene(mesh_dir, xray=False)
 
-    # SHEET 1: 4-View Cycles Hero Turnaround
+    # SHEET 1: 4-View Cycles Hero Turnaround (true ortho Front, Side & Rear for exact 3-view 1:1 parity!)
     apply_pose(joints, pushrods, poses["standing"])
-    for fname, loc in (
-        ("s1_front.png", (3.55, 0.0, 0.68)),
-        ("s1_hero34.png", (2.75, -2.20, 0.72)),
-        ("s1_side.png", (0.0, -3.55, 0.68)),
-        ("s1_rear.png", (-3.55, 0.0, 0.68)),
-    ):
-        aim(cam, loc, (0.0, 0.0, 0.675))
-        scene.render.filepath = str(out_dir / fname)
-        bpy.ops.render.render(write_still=True)
+    cam.data.type = "ORTHO"
+    cam.data.ortho_scale = 1.48
+    aim(cam, (3.55, 0.0, 0.675), (0.0, 0.0, 0.675))
+    scene.render.filepath = str(out_dir / "s1_front.png")
+    bpy.ops.render.render(write_still=True)
+
+    aim(cam, (-3.55, 0.0, 0.675), (0.0, 0.0, 0.675))
+    scene.render.filepath = str(out_dir / "s1_rear.png")
+    bpy.ops.render.render(write_still=True)
+
+    apply_pose(joints, pushrods, poses["side_profile"])
+    aim(cam, (0.0, -3.55, 0.675), (0.0, 0.0, 0.675))
+    scene.render.filepath = str(out_dir / "s1_side.png")
+    bpy.ops.render.render(write_still=True)
+
+    apply_pose(joints, pushrods, poses["standing"])
+    cam.data.type = "PERSP"
+    aim(cam, (2.75, -2.20, 0.72), (0.0, 0.0, 0.675))
+    scene.render.filepath = str(out_dir / "s1_hero34.png")
+    bpy.ops.render.render(write_still=True)
 
     # SHEET 2: Full Articulation Proof in Cycles
     for fname, pkey, loc, tgt in (

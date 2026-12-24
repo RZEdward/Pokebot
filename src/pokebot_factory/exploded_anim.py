@@ -55,6 +55,8 @@ def _apply_explosion(t: float) -> None:
     shift("pelvis", 0.0, 0.0, 0.18, base)
     # Core Torso & Pelvis (CNC stays centered; Battery slides rear; Electronics forward; Bronze shell lifts up!)
     shift("torso_shell", 0.0, 0.0, 0.34, base)
+    shift("torso_lift_ring", -0.18, 0.0, 0.38, base)
+    shift("torso_vent_back", -0.20, 0.0, 0.24, base)
     shift("torso_visor", 0.22, 0.0, 0.34, base)
     shift("torso_eyes", 0.30, 0.0, 0.34, base)
     shift("torso_battery", -0.34, 0.0, 0.04, base)
@@ -79,6 +81,7 @@ def _apply_explosion(t: float) -> None:
         # Legs explode cleanly downward & outward by subsystem layer
         shift(f"{side}_hip_yaw", 0.0, sy * 0.10, -0.04, base)
         shift(f"{side}_hip_shroud", 0.0, sy * 0.08, 0.0, base)
+        shift(f"{side}_hip_armor_cap", 0.0, sy * 0.13, 0.03, base)
         shift(f"{side}_thigh_bellows", 0.0, sy * 0.09, 0.0, base)
         shift(f"{side}_knee", 0.0, 0.0, -0.06, base)
         shift(f"{side}_knee_guard", 0.14, 0.0, 0.0, base)

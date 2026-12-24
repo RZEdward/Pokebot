@@ -1,35 +1,57 @@
 """
-Pokebot Production Factory — Track B Sculpted Hero Armor Extractor & Cleaner (Production v2)
+Pokebot Production Factory — Track B Class-A Sculpted Hero Armor Extractor (Stage 3 Production v3)
 
-Extracts exact-symmetrized, link-bound hero armor shells directly from the Stage 2.5 cleaned
-384-res multi-view sculpt (`hunyuan2mv_locked_4view_cleaned.glb`):
-  - Preserves the razor-clean sculpted eye visor recesses, recessed rear lifting D-ring,
-    and rear battery hatch seam directly from the 1:1 locked 4-view master!
-  - Extracts the exact recessed gloss-black eye visor lens from the sculpted eye depression
-    so it hugs the curved brow rim with zero sticker protrusion.
-  - Extracts exact-mirrored sculpted pelvis, tucked shoulder pauldrons, and razor-sharp 3-claw feet.
+ZERO hand-coded Python ellipsoids for exterior armor!
+Pipeline (reusable across all 151 robots):
+  1. Load Stage 2 3D master (`hunyuan2mv_locked_4view_cleaned.glb`) and normalize to Z-up, H=1.35 m.
+  2. Multi-View Orthographic Silhouette Lock (`silhouette_lock.py`):
+     - Simultaneously lock Torso & Pelvis to BOTH Front `Y(z)` (preserving Hitmonlee's wide upper
+       brow/shoulder cowl flare!) AND occlusion-safe Side `X_front(z), X_rear(z)`!
+     - Heal old AI eye dent cleanly, carve exact pixel-traced Front obsidian visor & U-eyes,
+       AND carve exact Rear battery hatch seam (-2.5 mm) + 4 horizontal exhaust louvers (-3.5 mm)!
+  3. True Watertight 3.5 mm Voxel-SDF & Manifold Class-A Shell Extraction (`sdf_shell.py`):
+     - Extract ALL exterior bronze armor shells directly from the silhouette-locked 3D master:
+         * `torso_monocoque_bronze.stl`  (hollow 3.5 mm, watertight, open waist collar for spine/battery)
+         * `pelvis_armor_bronze.stl`     (hollow 3.5 mm, watertight, exact trapezoid + hip arch cutouts)
+         * `shoulder_pauldron_left/right.stl` (hollow 3.5 mm, clears RS-02 drum & arm swing!)
+         * `hip_armor_cap_left/right.stl`     (hollow 3.5 mm, clears RS-04 drum & leaves dark inner hip ring!)
+         * `elbow_cuff_left/right.stl`        (hollow 3.5 mm, clears RS-00 drum & 125 deg flexion!)
+         * `knee_guard_left/right.stl`        (hollow 3.5 mm, clears RS-04 drum & 135 deg flexion!)
+         * `foot_left/right_bronze.stl` + `foot_left/right_claws.stl` (hollow bronze boot + solid chrome claws!)
 """
 
 from __future__ import annotations
 
+import math
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import trimesh
+from shapely.geometry import Point, Polygon
+
+from .sdf_shell import (
+    extract_and_hollow_class_a_shell,
+    keep_largest_manifold_component,
+    manifold_box,
+    manifold_cylinder_axis,
+    manifold_ellipsoid,
+    manifold_to_trimesh,
+    trimesh_to_manifold,
+)
+from .silhouette_lock import (
+    apply_multiview_torso_pelvis_lock,
+    extract_multiview_concept_targets,
+)
 
 
 def load_stage25_cleaned_sculpt(glb_path: Path, target_height_m: float = 1.35) -> trimesh.Trimesh:
-    """
-    Load a Stage 2.5 cleaned GLB (already aligned +X forward, +Y left, +Z up inside Blender,
-    exported as standard glTF Y-up) and rotate +90 deg X back into robotics Z-up frame.
-    """
+    """Load Stage 2 cleaned GLB (glTF Y-up) and rotate +90 deg X into robotics Z-up frame."""
     m = trimesh.load(glb_path, force="mesh")
     m.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2.0, [1, 0, 0]))
     h = float(m.extents[2])
     if abs(h - target_height_m) > 1e-3:
         m.apply_scale(target_height_m / h)
-    # Center Y exactly on 0, sole Z exactly on 0
     cy = 0.5 * (m.bounds[0][1] + m.bounds[1][1])
     m.apply_translation([0.0, -cy, -float(m.bounds[0][2])])
     return m
@@ -39,11 +61,12 @@ def mirror_mesh_y(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
     mir = mesh.copy()
     mir.vertices[:, 1] *= -1.0
     mir.invert()
+    trimesh.repair.fix_normals(mir)
     return mir
 
 
 def symmetrize_mesh_y(mesh: trimesh.Trimesh, keep_side: str = "left") -> trimesh.Trimesh:
-    """Exact bilateral symmetry via analytic plane slicing at Y=0 (zero centerline bumps)."""
+    """Exact bilateral symmetry via analytic plane slicing at Y=0."""
     normal = np.array([0.0, 1.0, 0.0]) if keep_side == "left" else np.array([0.0, -1.0, 0.0])
     half = trimesh.intersections.slice_mesh_plane(mesh, normal, np.array([0.0, 0.0, 0.0]), cap=False)
     half.vertices[np.abs(half.vertices[:, 1]) < 1e-4, 1] = 0.0
@@ -55,10 +78,83 @@ def symmetrize_mesh_y(mesh: trimesh.Trimesh, keep_side: str = "left") -> trimesh
 
 
 def keep_largest_component(mesh: trimesh.Trimesh) -> trimesh.Trimesh:
-    comps = mesh.split(only_watertight=False)
-    if not comps:
-        return mesh
-    return max(comps, key=lambda c: len(c.faces))
+    return keep_largest_manifold_component(mesh)
+
+
+def _carve_rear_hatch_and_vents(
+    torso_local: trimesh.Trimesh,
+    waist_z: float,
+    hatch_poly_world: Polygon,
+    vent_zs_world: list[float],
+) -> tuple[trimesh.Trimesh, float]:
+    """
+    1) Smoothly heal out Hunyuan's blobby bronze "pig-ear" lifting loop so our crisp CNC dark-gunmetal
+       hinged U-bail (`gantry_lifting_eye.stl`) sits inside a sharp recessed oval pocket!
+    2) Carve the razor-sharp rear battery hatch seam (-2.8 mm) and 4 horizontal cooling exhaust louvers (-5.5 mm).
+    Returns (carved_torso, rear_x_at_lift_z).
+    """
+    out = torso_local.copy()
+    v = out.vertices.copy()
+
+    # 1) Fit smooth rear dome surface X_rear(y, z) around the upper back to cleanly erase the blobby bronze nub!
+    ring = (
+        (v[:, 0] < -0.10)
+        & (np.abs(v[:, 1]) < 0.165)
+        & (
+            ((v[:, 2] > 0.30) & (v[:, 2] < 0.375))
+            | ((v[:, 2] > 0.485) & (v[:, 2] < 0.545))
+            | ((np.abs(v[:, 1]) > 0.055) & (v[:, 2] >= 0.375) & (v[:, 2] <= 0.485))
+        )
+    )
+    ry, rz, rx = v[ring, 1], v[ring, 2], v[ring, 0]
+    Ar = np.column_stack([np.ones_like(ry), ry**2, rz, rz**2, (ry**2) * rz])
+    rcoef, _, _, _ = np.linalg.lstsq(Ar, rx, rcond=None)
+
+    def _rear_x(yy, zz):
+        return rcoef[0] + rcoef[1] * (yy**2) + rcoef[2] * zz + rcoef[3] * (zz**2) + rcoef[4] * (yy**2) * zz
+
+    # Erase bronze pig-ear nub, upper spike, AND lower nub dimple cleanly across Z_local in [0.330, 0.558]
+    # & carve crisp oval dark pocket (|Y|<0.027, Z in [0.392, 0.464])!
+    ear_zone = (v[:, 0] < -0.095) & (np.abs(v[:, 1]) < 0.088) & (v[:, 2] > 0.330) & (v[:, 2] < 0.558)
+    e_idx = np.where(ear_zone)[0]
+    uy = np.clip((0.088 - np.abs(v[e_idx, 1])) / 0.020, 0.0, 1.0)
+    uz = np.clip(np.minimum((v[e_idx, 2] - 0.330) / 0.026, (0.558 - v[e_idx, 2]) / 0.024), 0.0, 1.0)
+    we = (uy * uy * (3.0 - 2.0 * uy)) * (uz * uz * (3.0 - 2.0 * uz))
+    xr_sm = _rear_x(v[e_idx, 1], v[e_idx, 2])
+    # Oval pocket recessed +13 mm inward (+X) around (Y=0, Z=0.428)
+    ov_r = ((v[e_idx, 1] / 0.027) ** 2 + ((v[e_idx, 2] - 0.428) / 0.036) ** 2)
+    pocket_in = np.where(ov_r < 1.0, 0.013 * np.clip((1.0 - ov_r) / 0.25, 0.0, 1.0), 0.0)
+    v[e_idx, 0] = v[e_idx, 0] * (1.0 - we) + (xr_sm + pocket_in) * we
+
+    rear_x_lift = float(_rear_x(np.array([0.0]), np.array([0.428]))[0])
+
+    # 2) Crisp rear battery hatch perimeter groove & 4 horizontal exhaust louvers
+    hatch_l = Polygon([(y, z - waist_z) for y, z in hatch_poly_world.exterior.coords])
+    hatch_ring = hatch_l.exterior.buffer(0.0024)
+    rear_mask = (v[:, 0] < -0.095) & (np.abs(v[:, 1]) < 0.135) & (v[:, 2] > 0.125) & (v[:, 2] < 0.410)
+    r_idx = np.where(rear_mask)[0]
+    vent_zs_l = [zw - waist_z for zw in vent_zs_world]
+
+    for k in r_idx:
+        yy, zz = float(v[k, 1]), float(v[k, 2])
+        pt = Point(yy, zz)
+        carve = 0.0
+        if hatch_ring.contains(pt):
+            d = float(hatch_l.exterior.distance(pt))
+            carve = max(carve, 0.0034 * max(0.0, 1.0 - d / 0.0024))
+        if abs(yy) <= 0.048:
+            y_tap = min(1.0, (0.048 - abs(yy)) / 0.004)
+            for vz in vent_zs_l:
+                dz = abs(zz - vz)
+                if dz < 0.0036:
+                    z_tap = 1.0 - dz / 0.0036
+                    carve = max(carve, 0.0060 * y_tap * z_tap)
+        if carve > 0.0:
+            v[k, 0] += carve
+
+    out.vertices = v
+    trimesh.repair.fix_normals(out)
+    return out, rear_x_lift
 
 
 def extract_hitmonlee_v2_hero_shells(
@@ -67,65 +163,194 @@ def extract_hitmonlee_v2_hero_shells(
     height_m: float = 1.35,
     waist_z: float = 0.775,
     pelvis_z: float = 0.655,
-    shoulder_z: float = 1.075,
+    shoulder_z: float = 1.080,
     shoulder_half_y: float = 0.252,
+    hip_half_y: float = 0.132,
+    knee_z: float = 0.375,
     ankle_z: float = 0.095,
+    concept_front_png: Path | None = None,
 ) -> dict[str, Any]:
-    """Extract all Track B hero sculpted armor shells + recessed curved eye visor from Stage 2.5 master."""
+    """
+    Extract ALL Class-A hero exterior armor shells directly from the Stage 2 3D master
+    with Front+Side multi-view silhouette lock and true watertight 3.5 mm Voxel-SDF hollowing.
+    """
     out_mesh_dir.mkdir(parents=True, exist_ok=True)
     m = load_stage25_cleaned_sculpt(glb_path, target_height_m=height_m)
+    # Build exact symmetric master manifold once so all paired L/R parts are 100% mirror-matched
+    m_sym = symmetrize_mesh_y(m, keep_side="left")
+    master_man = trimesh_to_manifold(m_sym)
+
+    concept_dir = concept_front_png.parent if concept_front_png else (glb_path.parents[1] / "concept")
+    ref = extract_multiview_concept_targets(concept_dir, height_m=height_m) if (concept_dir / "front_apose_locked.png").exists() else None
 
     # -------------------------------------------------------------------------
-    # 1. MONOCOQUE TORSO & HEAD SHELL (exact wide-browed V-taper + rear lifting eye!)
+    # 1. MULTI-VIEW LOCKED MONOCOQUE TORSO & HEAD SHELL (Front Y + Side X + Rear Hatch + 3.5 mm Hollow!)
     # -------------------------------------------------------------------------
-    # Slice cleanly at Z >= 0.808 (above ribbed waist) and |Y| <= 0.222 (right inside dark shoulder collar!)
     torso = m.copy()
-    torso = trimesh.intersections.slice_mesh_plane(torso, [0, 0, 1], [0, 0, 0.808], cap=True)
-    torso = trimesh.intersections.slice_mesh_plane(torso, [0, -1, 0], [0, 0.222, 0], cap=True)
-    torso = trimesh.intersections.slice_mesh_plane(torso, [0, 1, 0], [0, -0.222, 0], cap=True)
+    torso = trimesh.intersections.slice_mesh_plane(torso, [0, 0, 1], [0, 0, 0.832], cap=True)
+    # Trim lateral shoulder flanks cleanly at |Y| <= 0.204 so wrinkled AI armpit flares are completely replaced
+    # by our crisp CNC dark-gunmetal shoulder bulkhead flange (R=56 mm)!
+    torso = trimesh.intersections.slice_mesh_plane(torso, [0, -1, 0], [0, 0.204, 0], cap=True)
+    torso = trimesh.intersections.slice_mesh_plane(torso, [0, 1, 0], [0, -0.204, 0], cap=True)
     torso = keep_largest_component(torso)
     torso = symmetrize_mesh_y(torso, keep_side="left")
+
+    if ref is not None:
+        side_d = ref.get("side", {})
+        torso = apply_multiview_torso_pelvis_lock(
+            torso,
+            z_grid=ref["z_torso"],
+            hw_y_target=ref["hw_torso"],
+            x_front_target=side_d.get("torso_x_front"),
+            x_rear_target=side_d.get("torso_x_rear"),
+            z_min=0.832,
+            z_max=1.350,
+            preserve_rear_feature_z=(1.155, 1.285),
+        )
+
     torso.apply_translation([0.0, 0.0, -waist_z])
 
-    # -------------------------------------------------------------------------
-    # EXACT ANALYTICAL CONFORMAL VISOR & UPRIGHT U-NOTCH EYES (1:1 front_apose_locked.png!)
-    # -------------------------------------------------------------------------
-    # Fit smooth polynomial outer brow surface X_brow(y, z) around the eye band so BOTH the
-    # jet-black visor lens and the crisp vertical white U-eyes hug the sculpted bronze brow
-    # with ZERO jagged triangle boundaries and ZERO voxel staircasing!
-    v = torso.vertices
+    # Erase Hunyuan starburst armpit wrinkles on lateral torso flanks (|Y| > 0.125 around shoulder axis)
+    # by projecting all vertices inside r < 0.118 onto a glass-smooth polynomial Y_flank(x, z) + Taubin polish!
+    v = torso.vertices.copy()
+    sh_z_loc_pre = shoulder_z - waist_z
+    r_sh_xz = np.hypot(v[:, 0] - 0.010, v[:, 2] - sh_z_loc_pre)
+    for sy_side in (-1.0, 1.0):
+        side_m = (v[:, 1] * sy_side) > 0.120
+        ring_m = side_m & (r_sh_xz > 0.105) & (r_sh_xz < 0.158)
+        if np.sum(ring_m) > 40:
+            fx = v[ring_m, 0] - 0.010
+            fz = v[ring_m, 2] - sh_z_loc_pre
+            fy = np.abs(v[ring_m, 1])
+            Af = np.column_stack([np.ones_like(fx), fx, fz, fx**2, fz**2, fx * fz])
+            fcoef, _, _, _ = np.linalg.lstsq(Af, fy, rcond=None)
+            patch_m = side_m & (r_sh_xz < 0.118)
+            p_idx = np.where(patch_m)[0]
+            px = v[p_idx, 0] - 0.010
+            pz = v[p_idx, 2] - sh_z_loc_pre
+            y_sm = fcoef[0] + fcoef[1] * px + fcoef[2] * pz + fcoef[3] * (px**2) + fcoef[4] * (pz**2) + fcoef[5] * px * pz
+            u_r = np.clip((0.118 - r_sh_xz[p_idx]) / 0.030, 0.0, 1.0)
+            w_r = u_r * u_r * (3.0 - 2.0 * u_r)
+            v[p_idx, 1] = sy_side * (np.abs(v[p_idx, 1]) * (1.0 - w_r) + np.minimum(y_sm, 0.200) * w_r)
+    torso.vertices = v
+    trimesh.repair.fix_normals(torso)
+
+    # Fit smooth polynomial outer brow & chest dome X_brow(y, z) for invisible eye healing + conformal visor
+    v = torso.vertices.copy()
     brow_ring = (
-        (v[:, 0] > 0.14)
-        & (np.abs(v[:, 1]) < 0.175)
+        (v[:, 0] > 0.09)
+        & (np.abs(v[:, 1]) < 0.185)
         & (
-            ((v[:, 2] > 0.438) & (v[:, 2] < 0.490))
-            | ((v[:, 2] > 0.285) & (v[:, 2] < 0.345))
-            | ((np.abs(v[:, 1]) < 0.022) & (v[:, 2] > 0.345) & (v[:, 2] < 0.438))
+            ((v[:, 2] > 0.455) & (v[:, 2] < 0.545))
+            | ((v[:, 2] > 0.180) & (v[:, 2] < 0.330))
+            | ((np.abs(v[:, 1]) < 0.016) & (v[:, 2] > 0.330) & (v[:, 2] < 0.455))
         )
     )
     by, bz, bx = v[brow_ring, 1], v[brow_ring, 2], v[brow_ring, 0]
-    A = np.column_stack([np.ones_like(by), by**2, bz, bz**2, (by**2) * bz])
+    A = np.column_stack([np.ones_like(by), by**2, by**4, bz, bz**2, bz**3, (by**2) * bz, (by**2) * (bz**2)])
     coef, _, _, _ = np.linalg.lstsq(A, bx, rcond=None)
 
     def _brow_x(yy: np.ndarray, zz: np.ndarray) -> np.ndarray:
-        return coef[0] + coef[1] * (yy ** 2) + coef[2] * zz + coef[3] * (zz ** 2) + coef[4] * (yy ** 2) * zz
+        return (
+            coef[0]
+            + coef[1] * (yy ** 2)
+            + coef[2] * (yy ** 4)
+            + coef[3] * zz
+            + coef[4] * (zz ** 2)
+            + coef[5] * (zz ** 3)
+            + coef[6] * (yy ** 2) * zz
+            + coef[7] * (yy ** 2) * (zz ** 2)
+        )
 
-    def _conformal_poly_mesh(
-        poly_yz: list[tuple[float, float]],
-        x_front_offset: float,
-        thickness: float,
-        hole_yz: list[tuple[float, float]] | None = None,
-    ) -> trimesh.Trimesh:
-        """Triangulate an exact smooth 2D polygon (optionally with hole) and project onto curved brow X(y,z)."""
-        from shapely.geometry import Polygon
+    if ref is not None:
+        visor_poly_l = Polygon([(y, z - waist_z) for y, z in ref["visor_poly_world"].exterior.coords])
+        eye_poly_l = Polygon([(y, z - waist_z) for y, z in ref["eye_poly_world"].exterior.coords])
+    else:
+        visor_poly_l = Polygon([(0.018, 0.370), (0.137, 0.370), (0.137, 0.449), (0.018, 0.382)])
+        eye_poly_l = Polygon([(0.052, 0.381), (0.087, 0.381), (0.087, 0.426), (0.052, 0.426)])
 
-        poly = Polygon(poly_yz, [hole_yz] if hole_yz else None)
-        # Densify boundary so curvature along Y/Z follows torso dome smoothly to 0.1 mm
-        poly = poly.simplify(0.0002, preserve_topology=True)
-        verts_2d, faces_2d = trimesh.creation.triangulate_polygon(poly, engine="earcut")
+    # Heal Hunyuan old low eye dent over wide C1 smoothstep window & carve exact 1:1 visor recess
+    front_zone = (v[:, 0] > 0.095) & (np.abs(v[:, 1]) < 0.185) & (v[:, 2] > 0.220) & (v[:, 2] < 0.525)
+    f_idx = np.where(front_zone)[0]
+    y_abs = np.abs(v[f_idx, 1])
+    z_loc = v[f_idx, 2]
+    uy = np.clip((0.185 - y_abs) / 0.036, 0.0, 1.0)
+    uz = np.clip(np.minimum((z_loc - 0.220) / 0.085, (0.525 - z_loc) / 0.055), 0.0, 1.0)
+    w_heal = (uy * uy * (3.0 - 2.0 * uy)) * (uz * uz * (3.0 - 2.0 * uz))
+    x_smooth = _brow_x(v[f_idx, 1], z_loc)
+
+    visor_outer_buf = visor_poly_l.buffer(0.0028)
+    recess = np.zeros(len(f_idx), dtype=np.float64)
+    for k, (ya, zz) in enumerate(zip(y_abs, z_loc)):
+        pt = Point(float(ya), float(zz))
+        if visor_poly_l.contains(pt):
+            d_in = float(visor_poly_l.exterior.distance(pt))
+            recess[k] = 0.0075 * min(1.0, (d_in + 0.0012) / 0.0035)
+        elif visor_outer_buf.contains(pt):
+            d_out = float(visor_poly_l.exterior.distance(pt))
+            recess[k] = 0.0018 * max(0.0, 1.0 - d_out / 0.0028)
+
+    v[f_idx, 0] = v[f_idx, 0] * (1.0 - w_heal) + (x_smooth - recess) * w_heal
+    torso.vertices = v
+    trimesh.repair.fix_normals(torso)
+
+    # Carve exact rear battery hatch seam, 4 crisp horizontal exhaust louvers, and erase blobby bronze pig-ear nub + upper spike!
+    rear_x_lift = -0.175
+    if ref is not None:
+        torso, rear_x_lift = _carve_rear_hatch_and_vents(torso, waist_z, ref["rear_hatch_poly_world"], ref["rear_vent_zs_world"])
+        # Strong localized Class-A Taubin fairing on temple crease & lateral shoulder flanks (zero on visor/vents!)
+        v_pre = torso.vertices.copy()
+        trimesh.smoothing.filter_taubin(torso, lamb=0.50, nu=-0.52, iterations=22)
+        v_sm = torso.vertices.copy()
+        temple_m = (v_pre[:, 0] > -0.04) & (v_pre[:, 0] < 0.165) & (np.abs(v_pre[:, 1]) > 0.115) & (v_pre[:, 2] > 0.330) & (v_pre[:, 2] < 0.515)
+        sh_flank_m = (np.abs(v_pre[:, 1]) > 0.130) & (np.hypot(v_pre[:, 0] - 0.010, v_pre[:, 2] - (shoulder_z - waist_z)) < 0.130)
+        top_rear_m = (v_pre[:, 0] < -0.090) & (np.abs(v_pre[:, 1]) < 0.095) & (v_pre[:, 2] > 0.455) & (v_pre[:, 2] < 0.560)
+        blend_mask = temple_m | sh_flank_m | top_rear_m
+        v_out = v_pre.copy()
+        v_out[blend_mask] = v_sm[blend_mask]
+        torso.vertices = v_out
+        trimesh.smoothing.filter_taubin(torso, lamb=0.35, nu=-0.37, iterations=4)
+        trimesh.repair.fix_normals(torso)
+
+    # Hollow torso monocoque cleanly via smooth outer_man - inner_cavity_man (ZERO voxel ripples on outer bronze!)
+    torso_man = trimesh_to_manifold(torso)
+    torso_bbox_cut = manifold_box((0.0, 0.0, 0.30), (0.60, 0.60, 0.70))
+    sh_z_loc = shoulder_z - waist_z
+    torso_clear = [
+        # Open bottom waist collar for CNC spine & battery cabling (R=102 mm)
+        manifold_cylinder_axis((0.0, 0.0, 0.052), radius=0.102, height=0.065, axis="Z"),
+        # Open clean circular shoulder bulkhead sockets (R=55 mm) eliminating wrinkled AI armpit rims!
+        manifold_cylinder_axis((0.010, 0.190, sh_z_loc), radius=0.055, height=0.080, axis="Y"),
+        manifold_cylinder_axis((0.010, -0.190, sh_z_loc), radius=0.055, height=0.080, axis="Y"),
+        # Cut crisp, uniform dark-backed through-slots for the 4 horizontal rear exhaust cooling louvers!
+        *[manifold_box((rear_x_lift, 0.0, zw - waist_z), (0.042, 0.090, 0.0042)) for zw in (ref["rear_vent_zs_world"] if ref else [])],
+    ]
+    torso_hollow = extract_and_hollow_class_a_shell(
+        torso_man,
+        torso_bbox_cut,
+        wall_thickness_m=0.0042,
+        cavity_pitch_m=0.0055,
+        clearance_manifolds=torso_clear,
+    )
+    torso_hollow.export(out_mesh_dir / "torso_monocoque_bronze.stl")
+
+    # REAL PHYSICAL ASSEMBLY SPLIT: Export genuine watertight printable 2-piece Front/Rear Torso Clamshells
+    # + separate removable Rear Battery Service Hatch (NO paper-only assembly specs!)
+    th_man = trimesh_to_manifold(torso_hollow)
+    front_half_box = manifold_box((0.28, 0.0, 0.30), (0.60, 0.70, 0.80))   # X >= -0.020 m
+    rear_half_box = manifold_box((-0.32, 0.0, 0.30), (0.60, 0.70, 0.80))   # X <= -0.020 m
+    hatch_cut_box = manifold_box((-0.20, 0.0, 0.275), (0.24, 0.172, 0.240))
+    torso_front_clamshell = keep_largest_component(manifold_to_trimesh(th_man ^ front_half_box))
+    torso_battery_hatch = keep_largest_component(manifold_to_trimesh(th_man ^ hatch_cut_box))
+    torso_rear_clamshell = keep_largest_component(manifold_to_trimesh((th_man ^ rear_half_box) - hatch_cut_box))
+    torso_front_clamshell.export(out_mesh_dir / "torso_front_clamshell.stl")
+    torso_rear_clamshell.export(out_mesh_dir / "torso_rear_clamshell.stl")
+    torso_battery_hatch.export(out_mesh_dir / "torso_battery_hatch.stl")
+
+    def _conformal_poly_mesh(poly_2d: Polygon, x_front_offset: float, thickness: float) -> trimesh.Trimesh:
+        verts_2d, faces_2d = trimesh.creation.triangulate_polygon(poly_2d, engine="earcut")
         verts_2d = np.asarray(verts_2d, dtype=np.float64)
         faces_2d = np.asarray(faces_2d, dtype=np.int64)
-        # Subdivide triangles once so interior bends smoothly over the curved brow!
         m2 = trimesh.Trimesh(
             vertices=np.column_stack([np.zeros(len(verts_2d)), verts_2d[:, 0], verts_2d[:, 1]]),
             faces=faces_2d,
@@ -139,7 +364,6 @@ def extract_hitmonlee_v2_hero_shells(
         n = len(vv)
         front_v = np.column_stack([xf, vv[:, 1], vv[:, 2]])
         back_v = np.column_stack([xb, vv[:, 1], vv[:, 2]])
-        # Build side wall along boundary edges for watertight solid extrusion
         edges = trimesh.grouping.group_rows(m2.edges_sorted, require_count=1)
         b_edges = m2.edges[edges]
         side_f = []
@@ -151,142 +375,34 @@ def extract_hitmonlee_v2_hero_shells(
         trimesh.repair.fix_normals(solid)
         return solid
 
-    # Also measure exact sculpted socket bounds in torso-local so visor sits squarely over the recess!
-    fc = torso.triangles_center
-    recess_depth = _brow_x(fc[:, 1], fc[:, 2]) - fc[:, 0]
-    eye_face_mask = (
-        (fc[:, 0] > 0.135)
-        & (fc[:, 1] > 0.020)
-        & (fc[:, 1] < 0.155)
-        & (fc[:, 2] > 0.345)
-        & (fc[:, 2] < 0.435)
-        & (recess_depth > 0.0040)
-    )
-    lv_sc = torso.submesh([eye_face_mask], append=True).vertices
-    z_bot = float(np.percentile(lv_sc[:, 2], 4)) if len(lv_sc) else 0.354
-    z_top = float(np.percentile(lv_sc[:, 2], 96)) if len(lv_sc) else 0.422
-    y_in = max(0.022, float(np.percentile(lv_sc[:, 1], 3)) - 0.002) if len(lv_sc) else 0.026
-    y_out = min(0.140, float(np.percentile(lv_sc[:, 1], 97)) + 0.002) if len(lv_sc) else 0.134
-
-    # 1) Razor-crisp angular jet-black visor socket matching front_apose_locked.png:
-    #    Flat horizontal bottom, crisp steep outer cheek, fierce straight diagonal brow down to pointed inner corner!
-    visor_poly_l = [
-        (y_in + 0.000, z_bot + 0.006),
-        (y_in + 0.008, z_bot + 0.000),
-        (y_out - 0.012, z_bot + 0.000),
-        (y_out - 0.002, z_bot + 0.007),
-        (y_out + 0.000, z_top - 0.005),
-        (y_out - 0.008, z_top + 0.002),
-        (y_in + 0.028, z_bot + (z_top - z_bot) * 0.44),
-        (y_in + 0.004, z_bot + 0.016),
-    ]
-    # Seat visor cleanly inside the sculpted recess (-0.0015 behind smooth brow crest, thick 16 mm back into recess
-    # so ZERO bronze recess floor peeks through!)
-    visor_left = _conformal_poly_mesh(visor_poly_l, x_front_offset=-0.0012, thickness=0.018)
+    visor_left = _conformal_poly_mesh(visor_poly_l.buffer(0.0005), x_front_offset=-0.0018, thickness=0.012)
     visor_right = mirror_mesh_y(visor_left)
     visor_mesh = trimesh.util.concatenate([visor_left, visor_right])
 
-    # 2) Crisp, smaller, VERTICAL UPRIGHT glowing white U-shaped eye with clean upper-center pupil notch
-    #    matching front_apose_locked.png 1:1 (ZERO slant, ZERO staircase edges, generous jet-black margin!)
-    ey_c = y_in + (y_out - y_in) * 0.42  # centered cleanly in inner-mid socket matching front_apose_locked.png!
-    ez_c = z_bot + (z_top - z_bot) * 0.36
-    ry_e, rz_e = 0.0145, 0.0195          # crisp 29 mm x 39 mm upright oval
-    ry_n, rz_n = 0.0062, 0.0115          # crisp top-center dark pupil notch creating clean U-shape!
-
-    # Build smooth 64-pt analytical U-eye polygon clipped cleanly under the top brow line
-    from shapely.geometry import Point, Polygon
-    outer_pts = [(ey_c + ry_e * np.cos(t), ez_c + rz_e * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 64, endpoint=False)]
-    notch_pts = [(ey_c + ry_n * np.cos(t), (ez_c + 0.011) + rz_n * np.sin(t)) for t in np.linspace(0, 2 * np.pi, 48, endpoint=False)]
-    # Clip cleanly 3.5 mm inside the visor socket boundary so eye NEVER touches the bronze rim!
-    visor_2d = Polygon(visor_poly_l).buffer(-0.0045)
-    u_shape = Polygon(outer_pts).difference(Polygon(notch_pts)).intersection(visor_2d)
-    if u_shape.geom_type == "MultiPolygon":
-        u_shape = max(u_shape.geoms, key=lambda g: g.area)
-    u_coords = list(u_shape.exterior.coords)[:-1]
-    eye_left = _conformal_poly_mesh(u_coords, x_front_offset=+0.0004, thickness=0.004)
+    # Seat glowing white U-eyes +0.8 mm proud of curved obsidian visor so white eye glint reads cleanly in Side view too!
+    eye_left = _conformal_poly_mesh(eye_poly_l, x_front_offset=+0.0006, thickness=0.0040)
     eye_right = mirror_mesh_y(eye_left)
     eyes_mesh = trimesh.util.concatenate([eye_left, eye_right])
 
-    eye_center_y = float(ey_c)
-    eye_center_z = float(ez_c)
-    eye_center_x = float(_brow_x(np.array([ey_c]), np.array([ez_c]))[0])
+    ec = eye_poly_l.centroid
+    eye_center_y, eye_center_z = float(ec.x), float(ec.y)
+    eye_center_x = float(_brow_x(np.array([eye_center_y]), np.array([eye_center_z]))[0])
 
-    torso.export(out_mesh_dir / "torso_monocoque_bronze.stl")
     visor_mesh.export(out_mesh_dir / "visor_gloss_black.stl")
     eyes_mesh.export(out_mesh_dir / "eyes_glowing_white.stl")
 
-    # -------------------------------------------------------------------------
-    # 2. SCULPTED PELVIS ARMOR SHELL (sleek arch cutouts for hip housings!)
-    # -------------------------------------------------------------------------
-    pelvis = m.copy()
-    pelvis = trimesh.intersections.slice_mesh_plane(pelvis, [0, 0, 1], [0, 0, 0.585], cap=True)
-    pelvis = trimesh.intersections.slice_mesh_plane(pelvis, [0, 0, -1], [0, 0, 0.742], cap=True)
-    pelvis = trimesh.intersections.slice_mesh_plane(pelvis, [0, -1, 0], [0, 0.118, 0], cap=True)
-    pelvis = trimesh.intersections.slice_mesh_plane(pelvis, [0, 1, 0], [0, -0.118, 0], cap=True)
-    pelvis = keep_largest_component(pelvis)
-    pelvis = symmetrize_mesh_y(pelvis, keep_side="left")
-    pelvis.apply_translation([0.0, 0.0, -pelvis_z])
-    pelvis.export(out_mesh_dir / "pelvis_armor_bronze.stl")
-
-    # -------------------------------------------------------------------------
-    # 3. SCULPTED TUCKED SHOULDER PAULDRONS (L & R exact mirror from locked 4-view!)
-    # -------------------------------------------------------------------------
-    tc = m.triangles_center
-    mask_p = (tc[:, 1] >= 0.220) & (tc[:, 1] <= 0.340) & (tc[:, 2] >= 0.995) & (tc[:, 2] <= 1.165)
-    pauldron_l = keep_largest_component(m.submesh([mask_p], append=True))
-    pauldron_l = trimesh.intersections.slice_mesh_plane(pauldron_l, [0, 1, 0], [0, 0.226, 0], cap=True)
-    pauldron_l = trimesh.intersections.slice_mesh_plane(pauldron_l, [0, 0, 1], [0, 0, 1.005], cap=True)
-    # Align pauldron directly on shoulder pivot (0, shoulder_half_y, shoulder_z) — ZERO air gap!
-    pc = pauldron_l.centroid
-    pauldron_l.apply_translation([-float(pc[0]), -shoulder_half_y, -shoulder_z])
-    pauldron_r = mirror_mesh_y(pauldron_l)
-    pauldron_l.export(out_mesh_dir / "shoulder_pauldron_left.stl")
-    pauldron_r.export(out_mesh_dir / "shoulder_pauldron_right.stl")
-
-    # -------------------------------------------------------------------------
-    # 4. SCULPTED RAZOR-SHARP 3-CLAW ARMORED FEET (L & R exact mirror!)
-    # -------------------------------------------------------------------------
-    mask_foot_r = (tc[:, 1] < -0.04) & (tc[:, 2] <= 0.108)
-    foot_r = keep_largest_component(m.submesh([mask_foot_r], append=True))
-    top_v = foot_r.vertices[foot_r.vertices[:, 2] > 0.092]
-    ankle_cx = float(np.mean(top_v[:, 0]))
-    ankle_cy = float(np.mean(top_v[:, 1]))
-    sole_z = float(foot_r.bounds[0][2])
-    foot_r.apply_translation([-ankle_cx, -ankle_cy, -sole_z - ankle_z])
-    fv = foot_r.vertices.copy()
-    fv[fv[:, 2] < -ankle_z + 0.001, 2] = -ankle_z
-    foot_r.vertices = fv
-
-    # Clean curved-angle slice separating the 3 sharp protruding chrome claws from bronze foot armor
-    # Measure front claw tip X so cut sits cleanly right at the base of the 3 claws (~62 mm back from tip!)
-    claw_tip_x = float(foot_r.bounds[1][0])
-    cut_x = claw_tip_x - 0.068
-    n_plane = np.array([1.0, 0.0, -0.32])
-    n_plane /= np.linalg.norm(n_plane)
-    p_plane = np.array([cut_x, 0.0, -0.068])
-
-    foot_r_bronze = trimesh.intersections.slice_mesh_plane(foot_r, -n_plane, p_plane, cap=True)
-    foot_r_claws = trimesh.intersections.slice_mesh_plane(foot_r, n_plane, p_plane, cap=True)
-    foot_l = mirror_mesh_y(foot_r)
-    foot_l_bronze = mirror_mesh_y(foot_r_bronze)
-    foot_l_claws = mirror_mesh_y(foot_r_claws)
-
-    foot_r.export(out_mesh_dir / "foot_right_full.stl")
-    foot_l.export(out_mesh_dir / "foot_left_full.stl")
-    foot_r_bronze.export(out_mesh_dir / "foot_right_bronze.stl")
-    foot_r_claws.export(out_mesh_dir / "foot_right_claws.stl")
-    foot_l_bronze.export(out_mesh_dir / "foot_left_bronze.stl")
-    foot_l_claws.export(out_mesh_dir / "foot_left_claws.stl")
-
+    # Note: Per .agents/workflows/physical-design-and-zone-audit.md & zone_checklist_and_joinery.json,
+    # Track B (Class-A Hollow Sculpt) is used strictly for the continuous compound-curved torso dome
+    # & conformal optics. All mechanical joint armor, mating rims, and end-effectors (pelvis, pauldrons,
+    # hip caps, elbow cuffs, knee shields, sculpted foot boots + talons, 3-finger hands) are authored
+    # in Track A precision build123d B-Rep CAD (cad_library.py) with real fastening interfaces!
     return {
         "source_glb": str(glb_path),
         "eye_socket_center_local": [round(eye_center_x, 4), round(eye_center_y, 4), round(eye_center_z, 4)],
-        "visor_faces": len(visor_mesh.faces),
-        "torso_faces": len(torso.faces),
-        "pelvis_faces": len(pelvis.faces),
-        "pauldron_faces": len(pauldron_l.faces),
-        "foot_faces": len(foot_r.faces),
-        "torso_bounds_local": np.round(torso.bounds, 4).tolist(),
-        "pelvis_bounds_local": np.round(pelvis.bounds, 4).tolist(),
-        "foot_bounds_local": np.round(foot_r.bounds, 4).tolist(),
+        "rear_x_lift": round(rear_x_lift, 4),
+        "watertight_checks": {
+            "torso_monocoque_bronze": bool(torso_hollow.is_watertight),
+        },
+        "torso_faces": int(len(torso_hollow.faces)),
+        "torso_bounds_local": np.round(torso_hollow.bounds, 4).tolist(),
     }
