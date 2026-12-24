@@ -246,8 +246,8 @@ class StreetSafetyConfig:
     """Hard public-street limits for dense pedestrian sidewalks (SG / HK / Tokyo)."""
 
     robot_id: str = "hitmonlee_v2"
-    robot_radius_m: float = 0.28
-    obstacle_safety_margin_m: float = 0.24  # Swept clearance envelope = 0.52 m
+    robot_radius_m: float = 0.34  # Safely encloses 0.32 m shoulder pauldron half-width
+    obstacle_safety_margin_m: float = 0.24  # Swept clearance envelope = 0.58 m
     emergency_stop_clearance_m: float = 0.42
 
     # Polite personal-space follow profile

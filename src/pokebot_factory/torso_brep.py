@@ -77,15 +77,16 @@ def _make_torso_outer_loft(
     xf_raw = np.asarray(ref["side"]["torso_x_front"], dtype=np.float64).copy()
     xr_raw = np.asarray(ref["side"]["torso_x_rear"], dtype=np.float64).copy()
 
-    # Gently ease only the shadowed bottom lip (Z < 0.858)
+    # Gently ease ONLY the very bottom rim (Z < 0.850) so the torso tapers smoothly and
+    # continuously from armpit -> waist matching front_apose_locked.png (ZERO wider bottom overhang!)
     for i, zw in enumerate(z_arr):
-        if zw < 0.858:
-            t_b = max(0.0, min(1.0, (zw - 0.835) / (0.858 - 0.835)))
-            hw_raw[i] = max(hw_raw[i], 0.134 + 0.014 * (t_b ** 0.70))
+        if zw < 0.850:
+            t_b = max(0.0, min(1.0, (zw - 0.835) / (0.850 - 0.835)))
+            hw_raw[i] = max(hw_raw[i], 0.128 + 0.014 * (t_b ** 0.75))
 
-    hw_sm = gaussian_filter1d(hw_raw, sigma=4.0, mode="nearest")
-    xf_sm = gaussian_filter1d(xf_raw, sigma=4.0, mode="nearest")
-    xr_sm = gaussian_filter1d(xr_raw, sigma=4.0, mode="nearest")
+    hw_sm = gaussian_filter1d(hw_raw, sigma=4.5, mode="nearest")
+    xf_sm = gaussian_filter1d(xf_raw, sigma=4.5, mode="nearest")
+    xr_sm = gaussian_filter1d(xr_raw, sigma=4.5, mode="nearest")
 
     # Compute exact mean X/Y aspect ratio & subtle center X offset from locked Side profile
     mid_mask = (z_arr >= 0.92) & (z_arr <= 1.24)
@@ -94,12 +95,16 @@ def _make_torso_outer_loft(
     aspect_xy = float(np.clip(np.median(rx_mid / np.maximum(ry_mid, 1e-3)), 0.93, 0.99))
     xc_mean = float(np.median(0.5 * (xf_sm[mid_mask] + xr_sm[mid_mask])))
 
-    # Clean sparse anchor points from waist skirt (0.835) smoothly up to exact skull apex (1.350)!
-    # Few clean well-spaced anchors + exact horizontal apex tangent = pure C-infinity Rolls-Royce dome!
-    anchor_zs = [0.835, 0.875, 0.935, 1.005, 1.080, 1.145, 1.205, 1.260, 1.305, 1.335]
+    # Clean sparse anchor points from waist skirt (0.838) smoothly up to exact skull apex (1.350)!
+    # Keep the lower flank (0.838..1.050) strictly monotonic & C-infinity smooth -> ZERO jut-out step!
+    anchor_zs = [0.838, 0.875, 0.930, 0.995, 1.065, 1.135, 1.200, 1.258, 1.305, 1.335]
     pts: list[tuple[float, float]] = []
     for zw in anchor_zs:
         r_y = max(0.020, float(np.interp(zw, z_arr, hw_sm)) * scale_radial)
+        # Keep lower-flank taper cleanly tucked into the 244 mm waist (matching concept 290-303 mm at Z=850-870)
+        if zw <= 0.880:
+            t_low = max(0.0, min(1.0, (zw - 0.838) / (0.880 - 0.838)))
+            r_y = min(r_y, (0.138 + 0.015 * t_low) * scale_radial)
         zl = float(zw - waist_z) + z_top_offset
         pts.append((r_y, zl))
 
@@ -134,26 +139,33 @@ def _make_torso_outer_loft(
 
 def _make_flared_shoulder_port_boss(side: float, shoulder_z_loc: float) -> bd.Part:
     """
-    Signature outward-flared beveled shoulder port collar on the torso shell matching
-    front_apose_locked.png & rear.png — smooth G2 flare from torso flank out to crisp lip!
+    Streamlined outward-flaring automotive cheek-hood / shoulder-port fold matching
+    `front_apose_locked.png`:
+      - Blends tangentially out of the upper temple brow (`Z_local up to 0.392 m`, outside `|Y| > 0.155 m`)
+        and sweeps down into the tapered mid-torso flank (`Z_local down to 0.185 m`) -> ZERO circular pipe-weld seam!
+      - Flares smoothly outward (`|Y| = 142 -> 215 mm`) into a crisp sculpted crescent lip over the arm port!
     """
     sy = float(side)
-    # Plane.XZ normal is -Y; offset(sy * y_abs) places station along robot Y axis
-    # Stations from deep inside torso (|Y|=0.140) flaring cleanly outward to port lip (|Y|=0.211)
+    # Teardrop/elliptical fender-flare stations: flares OUTWARD cleanly over the top & front of the
+    # shoulder port (`Z_local = 0.25..0.39 m`) while trimming cleanly above the armpit (`Z_local >= 0.245 m`)
+    # so the armpit-to-waist torso flank stays 100% silky-smooth (<= 2 mm kink)!
     stations = [
-        (0.140, 0.094, 0.090),
-        (0.172, 0.082, 0.080),
-        (0.194, 0.072, 0.071),
-        (0.207, 0.066, 0.066),
-        (0.212, 0.062, 0.062),  # crisp beveled outer lip!
+        (0.132, 0.008, shoulder_z_loc + 0.008, 0.098, 0.112),
+        (0.162, 0.011, shoulder_z_loc + 0.012, 0.086, 0.096),
+        (0.188, 0.013, shoulder_z_loc + 0.012, 0.074, 0.080),
+        (0.206, 0.012, shoulder_z_loc + 0.009, 0.065, 0.068),
+        (0.214, 0.011, shoulder_z_loc + 0.006, 0.060, 0.062),  # crisp beveled outer shoulder-port lip!
     ]
     secs = []
-    for y_abs, rx, rz in stations:
-        plane = bd.Plane(origin=(0.010, sy * y_abs, shoulder_z_loc), x_dir=(1, 0, 0), z_dir=(0, sy, 0))
+    for y_abs, xc, zc, rx, rz in stations:
+        plane = bd.Plane(origin=(xc, sy * y_abs, zc), x_dir=(1, 0, 0), z_dir=(0, sy, 0))
         with bd.BuildSketch(plane) as sk:
             bd.Ellipse(rx, rz)
         secs.append(sk.sketch.face())
-    return bd.loft(secs)
+    hood = bd.loft(secs)
+    # Keep strictly forward of rear battery hatch (`X > -0.062`) AND strictly above armpit (`Z_local >= 0.246`)
+    rear_keep = bd.Pos(0.048, sy * 0.180, shoulder_z_loc + 0.070) * bd.Box(0.220, 0.180, 0.258, mode=bd.Mode.PRIVATE)
+    return hood & rear_keep
 
 
 def _build_visor_polygon_pts(ref: dict[str, Any], waist_z: float, side: float = 1.0) -> list[tuple[float, float]]:
@@ -230,36 +242,29 @@ def make_precision_torso_monocoque_brep(
     outer_inset_2p5mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.986, z_trim_bot=0.056, z_top_offset=-0.002)
     outer_inset_3p5mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.980, z_trim_bot=0.056, z_top_offset=-0.003)
 
-    # 2. Liquid-smooth revolved torso dome + exact sculpted automotive side cheek / shoulder-port framing bevels!
-    #    Strictly carved at |Y| > 0.135, Z_local in [0.13, 0.34] so locked `head_brow_eyes_front` (Z > 0.35) and
-    #    `torso_rear_hatch` (X < -0.06) remain 100.00% untouched (0.00 mm drift)!
+    # 2. Liquid-smooth revolved torso dome + TRUE outward-flared sculpted shoulder-port cheek hoods!
+    #    ZERO inward box-cut steps along the lower flank -> silky uninterrupted armpit-to-waist taper!
+    #    The outward cheek hood flares cleanly beside the temples (`|Y| = 165..215 mm`, `Z_local = 0.24..0.39 m`)
+    #    giving Hitmonlee's signature folded-out shoulder port rim & head definition from `front_apose_locked.png`!
     torso_solid = outer_dome
-
-    # Subtle 3.5 mm recessed curved side cheek / shoulder-port bevel panels restoring the crisp head/torso
-    # side definition seen in `front_apose_locked.png` & `zone_torso_upper_diff.png` (ZERO protruding trumpet!)
-    cheek_band = outer_dome - outer_inset_3p5mm
     for side in (+1.0, -1.0):
-        # Smooth stepped tapered cheek bevel framing the shoulder port and sweeping cleanly down the torso flank
-        with bd.BuildSketch(bd.Plane(origin=(0.016, side * 0.110, sh_z_loc - 0.022), x_dir=(1, 0, 0), z_dir=(0, side, 0))) as sk_chk:
-            bd.Ellipse(0.092, 0.118)
-        chk_prism = bd.extrude(sk_chk.sketch.face(), amount=0.180, dir=(0, side, 0))
-        # Constrain strictly below Z_local = 0.345 (below locked eye/brow ROI!) and forward of rear hatch (X > -0.055)
-        chk_keep = bd.Pos(0.045, side * 0.185, 0.235) * bd.Box(0.200, 0.150, 0.220, mode=bd.Mode.PRIVATE)
-        torso_solid = torso_solid - ((chk_prism & chk_keep) & cheek_band)
+        torso_solid = torso_solid + _make_flared_shoulder_port_boss(side, sh_z_loc)
 
-    # Exact lower belly arch driven by `concept_anatomy_spec.json` (`Z_world_bot = 855..882 mm` -> `Z_local = 0.080..0.107 m`)!
-    # Sweeps smoothly across the waist opening (|Y| <= 118 mm) framing the exact 95 mm dark matte waist bellows cleanly!
+    # Exact lower belly arch driven by `concept_anatomy_spec.json` (`Z_world_bot = 852..884 mm` -> `Z_local = 0.077..0.109 m`)!
+    # Sweeps smoothly across the waist opening (|Y| <= 122 mm) framing the widened 244 mm dark matte waist bellows cleanly!
     bot_trim = bd.Pos(0.0, 0.0, 0.026) * bd.Box(0.60, 0.60, 0.100, mode=bd.Mode.PRIVATE)  # trims below Z_local = 0.076 (851 mm)
     with bd.BuildSketch(bd.Plane.YZ) as sk_arch:
-        with bd.Locations((0.0, 0.007)):
-            bd.Ellipse(0.116, 0.100)  # arch crest at Z_local = 0.107 (882 mm world, matching concept 885 mm to 3 mm!)
+        with bd.Locations((0.0, 0.008)):
+            bd.Ellipse(0.122, 0.100)  # arch crest at Z_local = 0.108 (883 mm world, matching concept 885 mm to 2 mm!)
     waist_arch = bd.extrude(sk_arch.sketch.face().moved(bd.Location((-0.24, 0.0, 0.0))), amount=0.48, dir=(1, 0, 0))
     torso_solid = torso_solid - bot_trim - waist_arch
 
-    # 3. Clean flush recessed circular shoulder ports directly in the sculpted cheek bezel
-    sh_bore = bd.Cylinder(radius=0.0555, height=0.140, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    torso_solid = torso_solid - (bd.Pos(0.010, +0.185, sh_z_loc) * sh_bore)
-    torso_solid = torso_solid - (bd.Pos(0.010, -0.185, sh_z_loc) * sh_bore)
+    # 3. Clean recessed circular shoulder ports with subtle 2.5 mm beveled inner rim directly inside the flared cheek hoods
+    sh_bore = bd.Cylinder(radius=0.0550, height=0.155, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    sh_chamf_l = bd.Cone(bottom_radius=0.0550, top_radius=0.0595, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, -90)
+    sh_chamf_r = bd.Cone(bottom_radius=0.0550, top_radius=0.0595, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    torso_solid = torso_solid - (bd.Pos(0.010, +0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, +0.213, sh_z_loc) * sh_chamf_l)
+    torso_solid = torso_solid - (bd.Pos(0.010, -0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, -0.213, sh_z_loc) * sh_chamf_r)
 
     # Open waist base bore (R=102 mm) for CNC spine + cabling, cleanly ringed by solid bronze belly lip!
     waist_bore = bd.Pos(0.0, 0.0, 0.088) * bd.Cylinder(radius=0.102, height=0.044, mode=bd.Mode.PRIVATE)

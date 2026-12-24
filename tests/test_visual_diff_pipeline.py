@@ -210,3 +210,124 @@ def test_3d_spatial_roi_zone_locks_pass_unchanged_and_catch_drift(tmp_path: Path
     mesh_moved.export(stl_p)
     res_bad = verify_zone_locks(emb)
     assert not res_bad["passed"] and res_bad["results"][0]["p99_drift_mm"] > 4.0
+
+
+def test_trunk_flank_kink_and_waist_width_detector():
+    """Height-relative 1D flank check catches asymmetric 5 mm jut-out steps & narrow waists across #001..#151."""
+    from pokebot_factory.concept_scanner import CANVAS_H, CANVAS_W, CENTER_COL, z_m_to_row
+    from pokebot_factory.visual_diff_gate import _check_trunk_flank_and_waist
+
+    H = 1.35
+    c_fg = np.zeros((CANVAS_H, CANVAS_W), dtype=bool)
+    c_mat = np.zeros((CANVAS_H, CANVAS_W), dtype=np.int32)
+    # Build smooth linear torso taper + 240 mm waist
+    for r in range(z_m_to_row(1.15, H), z_m_to_row(0.76, H)):
+        # Row increases downward; z decreases linearly
+        frac_z = (z_m_to_row(0.0, H) - r) / float(z_m_to_row(0.0, H) - z_m_to_row(H, H))
+        if frac_z >= 0.635:
+            hw_px = int(round(128 + (frac_z - 0.635) * 450))
+            c_fg[r, CENTER_COL - hw_px : CENTER_COL + hw_px + 1] = True
+            c_mat[r, CENTER_COL - hw_px : CENTER_COL + hw_px + 1] = 1
+        else:
+            hw_px = 107  # ~240 mm waist
+            c_fg[r, CENTER_COL - hw_px : CENTER_COL + hw_px + 1] = True
+            c_mat[r, CENTER_COL - hw_px : CENTER_COL + hw_px + 1] = 2
+
+    # Identical -> PASS
+    ok = _check_trunk_flank_and_waist(c_fg, c_fg.copy(), c_mat, c_mat.copy(), H)
+    assert ok["passed"] and ok["cad_flank_kink_mm"] < 2.0
+
+    # Asymmetric 8 px (~9 mm) sudden step on RIGHT flank only -> MUST FAIL!
+    r_kink = c_fg.copy()
+    r_mat_k = c_mat.copy()
+    r_step = z_m_to_row(0.95, H)
+    r_kink[r_step : r_step + 40, CENTER_COL : CENTER_COL + 165] = True
+    r_mat_k[r_step : r_step + 40, CENTER_COL : CENTER_COL + 165] = 1
+    bad_kink = _check_trunk_flank_and_waist(c_fg, r_kink, c_mat, r_mat_k, H)
+    assert not bad_kink["passed"] and any("flank_kink" in f for f in bad_kink["failures"])
+
+    # Pinched 24 mm narrower waist -> MUST FAIL!
+    r_narrow = c_fg.copy()
+    r_mat_n = c_mat.copy()
+    r_w0, r_w1 = z_m_to_row(0.85, H), z_m_to_row(0.78, H)
+    r_narrow[r_w0:r_w1, :] = False
+    r_narrow[r_w0:r_w1, CENTER_COL - 92 : CENTER_COL + 93] = True
+    r_mat_n[r_w0:r_w1, :] = 0
+    r_mat_n[r_w0:r_w1, CENTER_COL - 92 : CENTER_COL + 93] = 2
+    bad_waist = _check_trunk_flank_and_waist(c_fg, r_narrow, c_mat, r_mat_n, H)
+    assert not bad_waist["passed"] and any("waist_width" in f for f in bad_waist["failures"])
+
+    # Split-center creature (empty centerline) -> cleanly returns not_applicable instead of crashing
+    empty_fg = np.zeros_like(c_fg)
+    na = _check_trunk_flank_and_waist(empty_fg, empty_fg, np.zeros_like(c_mat), np.zeros_like(c_mat), H)
+    assert na["passed"] and na["status"] == "not_applicable_split_center"
+
+
+def test_fail_closed_checkpoint_gate_blocks_red_and_stale_reports(tmp_path: Path):
+    """verify_embodiment_checkpoint() MUST fail closed on unwaived red zones OR stale STL timestamps."""
+    import json, os, time
+    from pokebot_factory.checkpoint_gate import verify_embodiment_checkpoint
+
+    emb = tmp_path / "bot_gate"
+    (emb / "build" / "meshes").mkdir(parents=True)
+    (emb / "reports").mkdir(parents=True)
+    (emb / "spec").mkdir(parents=True)
+    stl_p = emb / "build" / "meshes" / "body.stl"
+    trimesh.creation.box(extents=[0.1, 0.1, 0.1]).export(stl_p)
+    (emb / "build" / "build_manifest.json").write_text(json.dumps({"connectivity": {"passed": True}}), encoding="utf-8")
+    (emb / "reports" / "dfm_clearance_audit.json").write_text(json.dumps({"passed": True, "failures": []}), encoding="utf-8")
+
+    # 1) Red visual_diff_gate -> MUST block!
+    (emb / "reports" / "visual_diff_gate.json").write_text(json.dumps({
+        "passed": False,
+        "landmarks_passed": True,
+        "flank_and_waist_check": {"passed": True, "failures": []},
+        "zones": [{"zone_id": "feet_claws", "passed": False, "failure_reasons": ["material_iou=0.41 < 0.72"]}],
+    }), encoding="utf-8")
+    st_red = verify_embodiment_checkpoint(emb)
+    assert not st_red["ready_for_human_review"] and st_red["blocking_failure_count"] >= 1
+
+    # 2) Green reports -> MUST pass!
+    (emb / "reports" / "visual_diff_gate.json").write_text(json.dumps({
+        "passed": True,
+        "landmarks_passed": True,
+        "flank_and_waist_check": {"passed": True, "failures": []},
+        "zones": [{"zone_id": "feet_claws", "passed": True, "failure_reasons": []}],
+    }), encoding="utf-8")
+    st_ok = verify_embodiment_checkpoint(emb)
+    assert st_ok["ready_for_human_review"]
+
+    # 3) Touch STL 5 seconds into the future -> STALE reports MUST block!
+    future_t = time.time() + 10.0
+    os.utime(stl_p, (future_t, future_t))
+    st_stale = verify_embodiment_checkpoint(emb)
+    assert not st_stale["ready_for_human_review"] and any("STALE" in f for f in st_stale["blocking_failures"])
+
+
+def test_wet_puddle_priority_overrides_high_friction_sole_in_mujoco(tmp_path: Path):
+    """Verify priority='1' FrictionPatchSpec prevents sole_pad (mu=1.05) from overriding wet puddles (mu=0.38)."""
+    import mujoco
+    from pokebot_training.scan_to_arena import ArenaBlueprint, FrictionPatchSpec, compile_blueprint_to_mjcf
+
+    mini_bot = tmp_path / "bot.xml"
+    mini_bot.write_text(
+        '<mujoco><worldbody><geom name="floor" type="plane" size="5 5 0.1" friction="0.95 0.01 0.002"/>'
+        '<body name="foot" pos="0 0 0.03"><freejoint/><inertial pos="0 0 0" mass="1" diaginertia="0.01 0.01 0.01"/>'
+        '<geom name="sole_pad" type="box" size="0.05 0.05 0.02" friction="1.05 0.02 0.005" contype="1" conaffinity="1"/></body></worldbody></mujoco>',
+        encoding="utf-8",
+    )
+    bp = ArenaBlueprint(
+        name="puddle_test",
+        friction_patches=[FrictionPatchSpec("puddle", x=0.0, y=0.0, length_x=2.0, width_y=2.0, surface_type="wet_tile", friction=0.38)],
+    )
+    out_xml = tmp_path / "puddle.xml"
+    compile_blueprint_to_mjcf(bp, mini_bot, out_xml)
+    model = mujoco.MjModel.from_xml_path(str(out_xml))
+    data = mujoco.MjData(model)
+    for _ in range(30):
+        mujoco.mj_step(model, data)
+    assert data.ncon > 0
+    # Contact with wet puddle MUST use mu=0.38, NOT sole_pad's 1.05!
+    puddle_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "puddle")
+    puddle_frics = [float(data.contact[i].friction[0]) for i in range(data.ncon) if puddle_id in (data.contact[i].geom1, data.contact[i].geom2)]
+    assert puddle_frics and abs(puddle_frics[0] - 0.38) < 1e-3, f"Expected mu=0.38 on wet puddle, got {puddle_frics}"

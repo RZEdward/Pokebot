@@ -95,9 +95,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
         "eye_socket_center_local": torso_brep_info["eye_socket_center_local"],
         "rear_x_lift": torso_brep_info["rear_x_lift"],
         "sole_pad_box": {
-            "pos": [0.024, 0.0, -0.0905],
-            "half_size": [0.098, 0.056, 0.0045],
-            "toe_x": 0.155,
+            "pos": [0.028, 0.0, -0.0905],
+            "half_size": [0.106, 0.074, 0.0045],
+            "toe_x": 0.185,
             "heel_x": -0.068,
             "sole_z": -ANKLE_Z,
         },
@@ -133,9 +133,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     cad_parts["shoulder_collar_right"] = make_shoulder_collar_gunmetal("right")
     cad_parts["hip_shroud_gunmetal"] = make_hip_shroud_gunmetal()
 
-    # Exact scanned 5-rib dark matte waist collar starting cleanly AT pelvis top rim (Z_pelvis=0.128 -> 783..887 mm world!)
+    # Exact scanned 5-rib dark matte waist collar matching concept width (242..250 mm full width, Z=783..887 mm world!)
     cad_parts["waist_bellows"] = make_bellows_sleeve(
-        0.128, 0.232, r_inner=0.072, r_peak_bot=0.108, r_peak_top=0.117, n_ribs=5, rib_depth=0.0062
+        0.128, 0.232, r_inner=0.072, r_peak_bot=0.120, r_peak_top=0.125, n_ribs=5, rib_depth=0.0075
     )
 
     # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows + dynamic rear dual-pushrod ankles
@@ -187,8 +187,8 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     mirror_mesh_y(f_full_r).export(mesh_dir / "foot_left_full.stl")
     sculpt_info["sole_pad_box"] = {
         "pos": [0.056, 0.0, round(-ANKLE_Z + 0.0045, 4)],
-        "half_size": [0.124, 0.062, 0.0045],
-        "toe_x": 0.184,
+        "half_size": [0.128, 0.078, 0.0045],
+        "toe_x": 0.188,
         "heel_x": -0.068,
         "sole_z": round(-ANKLE_Z, 4),
     }
@@ -462,7 +462,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
 {col_geoms("pelvis", "pelvis")}
       <body name="torso" pos="0 0 {WAIST_Z - HIP_Z:.4f}">
         <inertial pos="-0.005 0 0.25" mass="7.80" diaginertia="0.165 0.145 0.095"/>
-        <camera name="camera_d435i" pos="0.12 0 0.02" xyaxes="0 -1 0 0.47 0 0.88"/>
+        <camera name="camera_d435i" pos="0.156 0 0.090" xyaxes="0 -1 0 0.44 0 0.90"/>
         <geom name="torso_spine" type="mesh" mesh="vis_torso_spine_7075" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_battery" type="mesh" mesh="vis_battery_pack_13s4p" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_elec" type="mesh" mesh="vis_electronics_stack" material="gunmetal" contype="0" conaffinity="0"/>

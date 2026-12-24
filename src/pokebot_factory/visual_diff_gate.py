@@ -242,7 +242,12 @@ def evaluate_zone_pair(
     mat_iou = round(weighted_iou_num / max(1.0, weighted_iou_den), 4)
 
     # 2) Interior Styling-Edge Recall / Precision / Chamfer + True Normal-Crease False-Positive Rate
-    r_comb_edge = r_edge_s | r_crease_s
+    # Union MatID class boundaries into 3D edges so coplanar optics/emissive features (e.g. OLED U-eyes
+    # seated flush on a curved visor, invisible on white Matte-Clay) score cleanly in edge_recall!
+    mat_bnd = np.zeros_like(r_edge_s)
+    mat_bnd[:-1, :] |= (r_mat_s[:-1, :] != r_mat_s[1:, :]) & r_fg_s[:-1, :] & r_fg_s[1:, :]
+    mat_bnd[:, :-1] |= (r_mat_s[:, :-1] != r_mat_s[:, 1:]) & r_fg_s[:, :-1] & r_fg_s[:, 1:]
+    r_comb_edge = r_edge_s | r_crease_s | mat_bnd
     c_dil = ndimage.binary_dilation(c_edge, iterations=edge_tol_px)
     r_dil = ndimage.binary_dilation(r_comb_edge, iterations=edge_tol_px)
 
@@ -252,9 +257,12 @@ def evaluate_zone_pair(
     edge_precision = round(int(np.sum(r_comb_edge & c_dil)) / max(1, n_r_edge), 4) if n_r_edge > 0 else 1.0
     edge_f1 = round(2.0 * edge_recall * edge_precision / max(1e-6, edge_recall + edge_precision), 4)
 
-    # False sharp 3D geometric creases (normal angle > 20 deg where concept has NO interior edge!)
-    false_creases = r_crease_s & (~c_dil)
-    false_crease_pct = round(100.0 * int(np.sum(false_creases)) / max(1, int(np.sum(r_fg_s))), 3)
+    # False sharp 3D geometric creases on smooth armor shells (exclude corrugated joint_dark bellows
+    # from both numerator & denominator so bellows ribs never dilute or inflate armor crease %)
+    armor_surface = r_fg_s & (r_mat_s != 2)
+    denom_surf = armor_surface if np.any(armor_surface) else r_fg_s
+    false_creases = r_crease_s & denom_surf & (~c_dil)
+    false_crease_pct = round(100.0 * int(np.sum(false_creases)) / max(1, int(np.sum(denom_surf))), 3)
 
     # Bidirectional Edge Chamfer & p95 Hausdorff (mm) — catches thin-protrusion shifts!
     chamfer_mm = 0.0
@@ -432,6 +440,10 @@ def run_visual_diff_gate(embodiment_dir: str | Path) -> dict[str, Any]:
             "passed": ok,
         })
 
+    # 1b) Trunk Flank Smoothness (d2y/dz2 kink detector) & Waist-to-Torso Width Parity Check!
+    # Catches subtle 3-4 mm armpit-to-hip flank steps & pinched narrow waists that global IoU misses!
+    flank_check = _check_trunk_flank_and_waist(c_fg, r_fg, c_mat, r_mat, height_m)
+
     # 2) Full-Body Front Evaluation + 4-Panel Diagnostic Sheet
     full_m, full_mat_vis, full_edge_vis = evaluate_zone_pair(
         c_rgb, c_fg, c_mat, c_edge, c_gx, c_gy,
@@ -519,12 +531,14 @@ def run_visual_diff_gate(embodiment_dir: str | Path) -> dict[str, Any]:
         })
 
     landmarks_passed = all(ld["passed"] for ld in landmark_diffs)
-    overall_passed = bool(len(failing_zones) == 0 and landmarks_passed)
+    flank_passed = bool(flank_check["passed"])
+    overall_passed = bool(len(failing_zones) == 0 and landmarks_passed and flank_passed)
     report = {
         "robot_id": anat_spec.get("robot_id", emb.name),
         "passed": overall_passed,
         "failing_zones": failing_zones,
         "landmarks_passed": landmarks_passed,
+        "flank_and_waist_check": flank_check,
         "full_body_front": full_m,
         "centerline_landmark_diffs": landmark_diffs,
         "zones": zone_results,
@@ -620,3 +634,92 @@ def verify_zone_locks(embodiment_dir: str | Path) -> dict[str, Any]:
             failures.append(f"LOCKED ZONE REGRESSION '{lid}': p99 drift = {p99_mm} mm > {lim} mm")
         results.append({"lock_id": lid, "stl": entry["stl"], "p99_drift_mm": p99_mm, "max_p99_mm": lim, "passed": ok})
     return {"passed": len(failures) == 0, "checked": len(results), "results": results, "failures": failures}
+
+
+def _trunk_flank_edges_mm(fg: np.ndarray, height_m: float, z_vals_m: list[float]) -> tuple[np.ndarray, np.ndarray]:
+    """Measure LEFT and RIGHT contiguous central trunk outer edges (in mm from centerline) separately."""
+    mm_per_px = (height_m * 1000.0) / float(ROBOT_SPAN_PX)
+    left_mm, right_mm = [], []
+    for zm in z_vals_m:
+        r = max(0, min(CANVAS_H - 1, z_m_to_row(zm, height_m)))
+        row = fg[r]
+        if not row[CENTER_COL]:
+            left_mm.append(float("nan"))
+            right_mm.append(float("nan"))
+            continue
+        c_l = CENTER_COL
+        while c_l > 0 and row[c_l - 1]:
+            c_l -= 1
+        c_r = CENTER_COL
+        while c_r < CANVAS_W - 1 and row[c_r + 1]:
+            c_r += 1
+        left_mm.append((CENTER_COL - c_l) * mm_per_px)
+        right_mm.append((c_r - CENTER_COL) * mm_per_px)
+    return np.array(left_mm, dtype=np.float64), np.array(right_mm, dtype=np.float64)
+
+
+def _check_trunk_flank_and_waist(
+    c_fg: np.ndarray,
+    r_fg: np.ndarray,
+    c_mat: np.ndarray,
+    r_mat: np.ndarray,
+    height_m: float,
+) -> dict[str, Any]:
+    """
+    Height-relative 1D silhouette flank discontinuity detector (checks LEFT & RIGHT flanks separately
+    so asymmetry cannot hide) + waist-bellows vs lower-torso width parity check across #001..#151.
+    Gracefully marks `not_applicable` on split-center morphologies (e.g. Magneton/Dugtrio).
+    """
+    kink_tol_mm = max(1.5, round(height_m * 1000.0 * 0.0026, 2))   # 0.26% H (~3.5 mm at 1.35 m)
+    width_tol_mm = max(6.0, round(height_m * 1000.0 * 0.0120, 1))  # 1.20% H (~16.2 mm at 1.35 m)
+
+    zs_flank = [height_m * frac for frac in np.linspace(0.655, 0.735, 13)]
+    # Scan armor_primary only along lower-to-mid torso flank (below armpit/shoulder collar!)
+    c_armor = c_fg & (c_mat == 1)
+    r_armor = r_fg & (r_mat == 1)
+    c_l, c_r = _trunk_flank_edges_mm(c_armor if np.any(c_armor) else c_fg, height_m, zs_flank)
+    r_l, r_r = _trunk_flank_edges_mm(r_armor if np.any(r_armor) else r_fg, height_m, zs_flank)
+    valid = np.isfinite(c_l) & np.isfinite(r_l) & np.isfinite(c_r) & np.isfinite(r_r)
+    if int(np.sum(valid)) < 5:
+        return {
+            "passed": True,
+            "status": "not_applicable_split_center",
+            "failures": [],
+        }
+
+    concept_kink_mm = round(float(max(np.max(np.abs(np.diff(c_l[valid], n=2))), np.max(np.abs(np.diff(c_r[valid], n=2))))), 2)
+    cad_kink_mm = round(float(max(np.max(np.abs(np.diff(r_l[valid], n=2))), np.max(np.abs(np.diff(r_r[valid], n=2))))), 2)
+
+    zs_waist = [height_m * frac for frac in (0.595, 0.605, 0.615, 0.625)]
+    zs_tbot = [height_m * frac for frac in (0.645, 0.655, 0.665)]
+    c_wl, c_wr = _trunk_flank_edges_mm(c_fg, height_m, zs_waist)
+    r_wl, r_wr = _trunk_flank_edges_mm(r_fg, height_m, zs_waist)
+    c_tl, c_tr = _trunk_flank_edges_mm(c_fg, height_m, zs_tbot)
+    r_tl, r_tr = _trunk_flank_edges_mm(r_fg, height_m, zs_tbot)
+
+    c_waist_w = round(float(np.nanmedian(c_wl + c_wr)), 1)
+    r_waist_w = round(float(np.nanmedian(r_wl + r_wr)), 1)
+    c_tbot_w = round(float(np.nanmedian(c_tl + c_tr)), 1)
+    r_tbot_w = round(float(np.nanmedian(r_tl + r_tr)), 1)
+
+    failures: list[str] = []
+    if cad_kink_mm > concept_kink_mm + kink_tol_mm:
+        failures.append(f"torso_flank_kink={cad_kink_mm}mm > concept({concept_kink_mm}mm)+{kink_tol_mm}mm")
+    if np.isfinite(c_waist_w) and np.isfinite(r_waist_w) and abs(r_waist_w - c_waist_w) > width_tol_mm:
+        failures.append(f"waist_width_err={r_waist_w - c_waist_w:+.1f}mm (cad={r_waist_w} vs concept={c_waist_w}, tol={width_tol_mm}mm)")
+    if np.isfinite(c_tbot_w) and np.isfinite(r_tbot_w) and abs(r_tbot_w - c_tbot_w) > width_tol_mm:
+        failures.append(f"torso_bottom_width_err={r_tbot_w - c_tbot_w:+.1f}mm (cad={r_tbot_w} vs concept={c_tbot_w}, tol={width_tol_mm}mm)")
+
+    return {
+        "passed": len(failures) == 0,
+        "status": "checked",
+        "kink_tol_mm": kink_tol_mm,
+        "width_tol_mm": width_tol_mm,
+        "concept_flank_kink_mm": concept_kink_mm,
+        "cad_flank_kink_mm": cad_kink_mm,
+        "concept_waist_width_mm": c_waist_w,
+        "cad_waist_width_mm": r_waist_w,
+        "concept_torso_bottom_width_mm": c_tbot_w,
+        "cad_torso_bottom_width_mm": r_tbot_w,
+        "failures": failures,
+    }

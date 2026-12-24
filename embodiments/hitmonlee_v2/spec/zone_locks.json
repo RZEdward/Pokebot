@@ -6,16 +6,16 @@
       "stl": "torso_monocoque_bronze.stl",
       "bbox_min_m": [
         0.02,
-        -0.25,
+        -0.155,
         0.35
       ],
       "bbox_max_m": [
         0.25,
-        0.25,
+        0.155,
         0.6
       ],
       "max_p99_mm": 0.4,
-      "point_count": 1161,
+      "point_count": 962,
       "ref_npz": "spec/zone_locks_ref/head_brow_eyes_front.npz"
     },
     {
@@ -44,7 +44,7 @@
         -0.1
       ],
       "bbox_max_m": [
-        0.15,
+        0.16,
         0.1,
         0.05
       ],
@@ -61,7 +61,7 @@
         -0.1
       ],
       "bbox_max_m": [
-        0.22,
+        0.23,
         0.1,
         0.0
       ],

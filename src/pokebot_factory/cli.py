@@ -13,6 +13,7 @@ from PIL import Image
 from .accounting import generate_accounting_pack
 from .assembly_audit import run_assembly_and_joinery_audit
 from .blueprints import generate_blueprints
+from .checkpoint_gate import verify_embodiment_checkpoint
 from .concept_scanner import scan_concept_pack
 from .dashboard import generate_visual_review_html
 from .dfm_audit import generate_fastener_schedule_and_manual
@@ -87,6 +88,8 @@ def main(argv: list[str] | None = None) -> int:
     p_prev = sub.add_parser("preview-zone", help="Fast ~20s single-zone orthographic preview (Cycles + MatID + Normal)")
     p_prev.add_argument("embodiment_dir", type=Path)
     p_prev.add_argument("--zone", required=True)
+    p_chk = sub.add_parser("verify-checkpoint", help="Fail-closed hard checkpoint gate across Visual Diff, Zone Locks, DFM & Connectivity")
+    p_chk.add_argument("embodiment_dir", type=Path)
 
     args = parser.parse_args(argv)
     emb_dir = args.embodiment_dir.resolve()
@@ -109,6 +112,13 @@ def main(argv: list[str] | None = None) -> int:
         ortho_script = Path(__file__).resolve().parent / "render_ortho_passes.py"
         subprocess.run([str(find_blender()), "--background", "--python-exit-code", "1", "--python", str(ortho_script), "--", str(emb_dir), "--zone", args.zone], check=True)
         return 0
+
+    if args.cmd == "verify-checkpoint":
+        st = verify_embodiment_checkpoint(emb_dir)
+        print(f"  [Checkpoint Gate] {st['verdict']} | failures={st['blocking_failure_count']} | sha256={st['fingerprint']['sha256'][:12]}")
+        for fl in st["blocking_failures"]:
+            print(f"    - BLOCKING: {fl}")
+        return 0 if st["ready_for_human_review"] else 1
 
     if args.cmd == "build":
         summary = build_hitmonlee_v2(emb_dir)

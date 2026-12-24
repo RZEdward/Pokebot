@@ -346,7 +346,7 @@ def segment_materials_lch(
                 frac_armor = float(np.sum(dil & armor_mask[r0:r1, c0:c1])) / n_border
                 frac_visor = float(np.sum(dil & visor_mask[r0:r1, c0:c1])) / n_border
                 mean_c = float(np.mean(C[r0:r1, c0:c1][comp]))
-                if (frac_armor >= 0.65 and frac_visor < 0.10) or (frac_armor >= 0.45 and frac_visor < 0.05 and mean_c >= 5.0):
+                if (frac_armor >= 0.50 and frac_visor < 0.10) or (frac_armor >= 0.38 and frac_visor < 0.05 and mean_c >= 4.0):
                     mat_map[r0:r1, c0:c1][comp] = armor_ids[0]
 
             # Repair narrow dark specular crevices (< 8 px wide) embedded strictly inside colored armor

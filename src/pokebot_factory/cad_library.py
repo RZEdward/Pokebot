@@ -228,59 +228,67 @@ def _rounded_armor_face(
     return sk.sketch.face()
 
 
-def make_knee_guard(r_inner: float = 0.055, thickness: float = 0.012, half_width: float = 0.053) -> bd.Part:
+def make_knee_guard(r_inner: float = 0.055, thickness: float = 0.012, half_width: float = 0.055) -> bd.Part:
     """
-    Smooth-faced automotive satin-bronze knee shield matching `zone_knees_shanks_diff.png` Panel 1:
-      - Wide, continuous gently-convex front plate (ZERO center vertex -> ZERO vertical center ridge!)
-      - Two clean beveled side cheeks wrapping smoothly back to the circular dark side pivot cap
-      - Driven by `concept_anatomy_spec.json`: Z_world = 331..437 mm (centered 385 mm), width = 106 mm
+    Sculpted 3-facet armored satin-bronze knee shield matching `front_apose_locked.png`:
+      - Smooth, gently-convex central shield face (ZERO ugly vertical center split!)
+      - Crisp beveled side cheek wings & machined ridge transitions (`|Y| ≈ 26 mm`) that catch studio
+        highlights cleanly before sweeping back around the circular dark side pivot cap!
+      - Distinct sculpted upper brow bevel & tapered armored lower shield chin (ZERO blank bar-of-soap oval!)
     """
-    def shield_section(z: float, x_back: float, x_crest: float, hy: float) -> bd.Face:
-        # Smooth continuous wide-fronted automotive shield using a gentle circular/spline front arc
-        # flanked by two sleek beveled cheeks (no sharp center vertex -> 0% false vertical ridge!)
-        y_flat = hy * 0.56
-        x_shoulder = x_crest - 0.0045
-        x_cheek = x_back + 0.48 * (x_crest - x_back)
-        pts_front = [
-            (x_cheek, -hy * 0.94),
-            (x_shoulder, -y_flat),
-            (x_crest - 0.0010, -y_flat * 0.48),
+    def faceted_shield_section(z: float, x_back: float, x_crest: float, hy: float, ridge_frac: float = 0.48) -> bd.Face:
+        # 3-facet automotive armor profile: smooth gently-crowned center shield between ±y_ridge,
+        # breaking cleanly at two crisp machined side ridges into SOLID >=7 mm thick angled side cheek wings!
+        y_r = hy * ridge_frac
+        x_r = x_crest - 0.0038
+        # Keep x_w >= 0.056 (strictly proud of inner R=48.5 mm knee drum bore -> ZERO side-wall slits or blow-through!)
+        x_w = max(0.056, x_back + 0.64 * (x_crest - x_back))
+        pts_ctr = [
+            (x_r, -y_r),
+            (x_crest - 0.0008, -y_r * 0.45),
             (x_crest, 0.0),
-            (x_crest - 0.0010, +y_flat * 0.48),
-            (x_shoulder, +y_flat),
-            (x_cheek, +hy * 0.94),
+            (x_crest - 0.0008, +y_r * 0.45),
+            (x_r, +y_r),
         ]
         with bd.BuildSketch(bd.Plane.XY.offset(z)) as sk:
             with bd.BuildLine():
-                bd.Line((x_back, -hy), pts_front[0])
-                bd.Spline(*pts_front)
-                bd.Line(pts_front[-1], (x_back, +hy))
+                bd.Line((x_back, -hy), (x_w, -hy * 0.90))
+                bd.Line((x_w, -hy * 0.90), pts_ctr[0])
+                bd.Spline(*pts_ctr)
+                bd.Line(pts_ctr[-1], (x_w, +hy * 0.90))
+                bd.Line((x_w, +hy * 0.90), (x_back, +hy))
                 bd.Line((x_back, +hy), (x_back, -hy))
             bd.make_face()
+            try:
+                ridge_verts = [v for v in sk.vertices() if v.X > x_w - 0.002 and abs(v.Y) > y_r * 0.8]
+                if ridge_verts:
+                    bd.fillet(ridge_verts, radius=0.0024)
+            except Exception:
+                pass
         return sk.sketch.face()
 
     stations = [
-        (-0.046, 0.008, 0.062, 0.034),  # sculpted lower brow cleanly proud of R=47mm knee drum (ZERO black lower-cheek tooth!)
-        (-0.030, 0.006, 0.071, 0.049),
-        (-0.004, 0.004, 0.075, 0.053),  # wide smooth central automotive face (106 mm wide, Z_world = 371..402 mm)
-        ( 0.024, 0.004, 0.075, 0.053),
-        ( 0.046, 0.008, 0.069, 0.047),
-        ( 0.062, 0.012, 0.058, 0.032),  # sculpted upper brow (Z_world = 437 mm)
+        (-0.048, 0.007, 0.064, 0.032, 0.42),  # tapered armored lower shield chin proud of R=47mm drum!
+        (-0.032, 0.005, 0.073, 0.048, 0.46),  # lower cheek flare
+        (-0.004, 0.004, 0.078, 0.055, 0.48),  # wide 110 mm faceted main armor face
+        ( 0.026, 0.004, 0.078, 0.055, 0.50),  # broad upper shield face
+        ( 0.046, 0.007, 0.073, 0.050, 0.52),  # crisp upper brow ridge shoulder!
+        ( 0.058, 0.011, 0.064, 0.040, 0.50),  # beveled upper crown chamfer
+        ( 0.065, 0.015, 0.056, 0.028, 0.44),  # top crest
     ]
-    shield = bd.loft([shield_section(*st) for st in stations])
+    shield = bd.loft([faceted_shield_section(*st) for st in stations])
 
     with bd.BuildPart() as bp:
         bd.insert(shield)
-        # Clean rear vertical trim strictly forward of X = +0.006 (ZERO bronze sliver on dark pivot cap during 100 deg crouch!)
         with bd.Locations((-0.056, 0.0, 0.008)):
             bd.Box(0.124, 0.18, 0.18, mode=bd.Mode.SUBTRACT)
-        knee_cyl = bd.Cylinder(radius=0.0535, height=0.088, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        # 48.5 mm inner drum bore (1.5 mm clearance over R=47 mm knee yoke) keeps >=7 mm solid side-wing walls -> ZERO slits!
+        knee_cyl = bd.Cylinder(radius=0.0485, height=0.088, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         bd.insert(knee_cyl, mode=bd.Mode.SUBTRACT)
-        # Crisp concentric circular cutout (R = 40.5 mm) framing the R = 37 mm dark side pivot cap cleanly!
         pivot_frame = bd.Cylinder(radius=0.0405, height=0.136, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         bd.insert(pivot_frame, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((0.0, 0.0, -0.044)):
-            bd.Cylinder(radius=0.046, height=0.064, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0.0, 0.0, -0.046)):
+            bd.Cylinder(radius=0.0450, height=0.060, mode=bd.Mode.SUBTRACT)
     return bp.part
 
 
@@ -329,7 +337,7 @@ def make_pelvis_armor_bronze(hip_half_y: float = 0.132) -> bd.Part:
 
     with bd.BuildPart() as bp:
         bd.insert(body + top_bevel)
-        hip_cyl = bd.Cylinder(radius=0.062, height=0.128, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        hip_cyl = bd.Cylinder(radius=0.0588, height=0.128, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         for sy in (-1, 1):
             bd.insert(bd.Pos(0.010, sy * (hip_half_y + 0.022), -0.002) * hip_cyl, mode=bd.Mode.SUBTRACT)
         # Clean 6.5 mm thin-walled PA12 interior cavity (0% clash with pelvis_bridge_7075, ZERO rear wall breakthrough!)
@@ -356,16 +364,16 @@ def make_shoulder_collar_gunmetal(side: str = "left") -> bd.Part:
     with real RS-02 actuator clearance bore (0% solid clash, lightweight 4.0 mm aerospace wall!).
     """
     sy = 1.0 if side == "left" else -1.0
-    cyl_main = bd.Cylinder(radius=0.043, height=0.106, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    cyl_main = bd.Cylinder(radius=0.043, height=0.116, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     ring_rib = bd.Cylinder(radius=0.048, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    torso_flange = bd.Cylinder(radius=0.056, height=0.012, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    torso_flange = bd.Cylinder(radius=0.058, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     # Hollow cable/bearing through-bore (R=38.5 mm -> 4.5 mm wall) + exact RS-02 drum pocket (R=42.2 mm, L=44 mm) -> ZERO RS-02 clash!
-    cable_bore = bd.Cylinder(radius=0.0385, height=0.160, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    cable_bore = bd.Cylinder(radius=0.0385, height=0.170, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     rs02_pocket = bd.Cylinder(radius=0.0422, height=0.044, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     with bd.BuildPart() as bp:
-        bd.insert(bd.Pos(0.0, -sy * 0.029, 0.0) * cyl_main)
-        bd.insert(bd.Pos(0.0, -sy * 0.036, 0.0) * ring_rib)
-        bd.insert(bd.Pos(0.0, -sy * 0.054, 0.0) * torso_flange)
+        bd.insert(bd.Pos(0.0, -sy * 0.033, 0.0) * cyl_main)
+        bd.insert(bd.Pos(0.0, -sy * 0.038, 0.0) * ring_rib)
+        bd.insert(bd.Pos(0.0, -sy * 0.060, 0.0) * torso_flange)
         with bd.Locations((0.0, 0.0, -0.028)):
             bd.Cylinder(radius=0.038, height=0.052)
         bd.insert(bd.Pos(0.0, -sy * 0.029, 0.0) * cable_bore, mode=bd.Mode.SUBTRACT)
@@ -523,13 +531,13 @@ def make_ankle_components(shank_len: float = 0.280) -> dict[str, bd.Part]:
     """
     boss_y = bd.Cylinder(radius=0.011, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     with bd.BuildPart() as bp_collar_cranks:
-        # Machined lightweight dark-gunmetal stepped ankle collar sealing bottom of shin bellows into flat boot deck
-        with bd.Locations((0, 0, 0.018)):
-            bd.Cylinder(radius=0.046, height=0.034)
-            bd.Cylinder(radius=0.041, height=0.042, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((0, 0, 0.005)):
-            bd.Cylinder(radius=0.048, height=0.010)
-            bd.Cylinder(radius=0.041, height=0.014, mode=bd.Mode.SUBTRACT)
+        # Low-profile recessed dark-gunmetal ankle collar tucked cleanly inside the raised bronze boot crown!
+        with bd.Locations((0, 0, 0.012)):
+            bd.Cylinder(radius=0.045, height=0.020)
+            bd.Cylinder(radius=0.0405, height=0.028, mode=bd.Mode.SUBTRACT)
+        with bd.Locations((0, 0, 0.004)):
+            bd.Cylinder(radius=0.046, height=0.008)
+            bd.Cylinder(radius=0.0405, height=0.012, mode=bd.Mode.SUBTRACT)
 
         # Hollowed lightweight knee yoke ring + twin 5 mm recessed concentric side pivot caps (R=37 mm, Y=±0.036..±0.0415)
         # Completely covers the RS-04 bolt-hole pit with 100% identical exterior & -78% machined aluminum mass!
@@ -602,79 +610,77 @@ def make_ankle_components(shank_len: float = 0.280) -> dict[str, bd.Part]:
 
 def make_sculpted_foot_boot_bronze() -> bd.Part:
     """
-    Sleek automotive-sculpted satin-bronze Hitmonlee V2 foot boot matching zone_feet_claws.png Panel 1:
-      - Sleek compact 138-140 mm width (half_y <= 0.069 m — matches front_apose_locked.png 1:1 while 42 mm sleeker than old 180 mm duck paddle!)
-      - Smooth G2 automotive lofted cross-sections (RectangleRounded with crisp industrial 14 mm corner radii -> flat angled instep deck,
-        smoothly rounded bevel chines, vertical lower skirt, flat-topped ankle deck, ZERO PS1 low-poly origami heel!)
-      - Flat-faced chamfered circular ankle pivot side disks on both flanks (ZERO grazing shading bruises!)
-      - 3 crisp individual arched bronze toe-socket hoods at Y = 0, ±0.041 m stopping safely 13 mm above sole
-      - Bottom structural cavity seating cleanly over 76 mm 7075-T6 ankle_clevis + 4x M5 sole bolting
+    Wide, muscular, flared satin-bronze Hitmonlee V2 foot boot matched 1:1 to `front_apose_locked.png`
+    & `concept_anatomy_spec.json` (`168..178 mm` forefoot + circular ankle hub bosses):
+      - Graceful raised sculpted ankle crown (+18 mm) sweeping smoothly down a flared, curved instep
+        from a neat 112 mm heel out to a bold 168 mm flared forefoot (matching concept 178 mm w/ hubs!)
+      - Pronounced chamfered circular ankle pivot hub disks on both flanks (visible cleanly in Front view!)
+      - 3 bold arched bronze toe-socket hoods at Y = 0, ±0.053 m (`R_outer=26.5 mm, R_bore=21.8 mm`)
+      - Hollowed lightweight PA12 structural boot shell seating cleanly over 7075-T6 `ankle_clevis`
     Built in foot-local frame: ankle center (0, 0, 0), sole bottom Z = -0.092 m, toes along +X.
     """
-    def smooth_boot_section(x: float, half_y: float, z_bot: float, z_top: float, corner_r: float = 0.015) -> bd.Face:
-        h = max(0.016, z_top - z_bot)
-        w = max(0.024, 2.0 * half_y)
-        r = min(corner_r, w * 0.42, h * 0.44)
+    def smooth_boot_section(x: float, half_y: float, z_bot: float, z_top: float, corner_r: float = 0.018) -> bd.Face:
+        h = max(0.018, z_top - z_bot)
+        w = max(0.028, 2.0 * half_y)
+        r = min(corner_r, w * 0.42, h * 0.45)
         with bd.BuildSketch(bd.Plane.YZ.offset(x)) as sk:
             with bd.Locations((0.0, 0.5 * (z_bot + z_top))):
                 bd.RectangleRounded(w, h, radius=r)
         return sk.sketch.face()
 
-    # Smooth sculpted automotive loft: gracefully RAISED sculpted ankle dome (+16 mm crown around ankle collar!)
-    # sweeping sleekly down the curved instep to the 3 snug arched toe hoods (matches zone_feet_claws.png Panel 1!)
     boot_stations = [
-        (-0.068, 0.042, -0.090, -0.042, 0.018),  # smooth rounded muscular heel
-        (-0.056, 0.056, -0.092, -0.010, 0.018),  # sweeping rear heel rise
-        (-0.032, 0.061, -0.092, +0.008, 0.018),  # rising rear ankle cowl!
-        ( 0.000, 0.063, -0.092, +0.016, 0.018),  # RAISED sculpted ankle crown (+18 mm higher than old flat tabletop!)
-        ( 0.032, 0.065, -0.092, +0.006, 0.017),  # graceful arched upper instep sweep
-        ( 0.066, 0.067, -0.092, -0.018, 0.016),  # sculpted sloping midfoot bridge
-        ( 0.096, 0.069, -0.092, -0.042, 0.015),  # sleek forefoot brow (138 mm wide!)
-        ( 0.116, 0.068, -0.092, -0.054, 0.012),  # crisp toe-hood brow line
-        ( 0.125, 0.062, -0.092, -0.072, 0.009),  # solid 20 mm lower front toe plinth (ZERO thin floor flaps!)
+        (-0.068, 0.044, -0.090, -0.040, 0.018),  # smooth rounded muscular heel
+        (-0.056, 0.058, -0.092, -0.008, 0.020),  # rear heel rise
+        (-0.032, 0.066, -0.092, +0.010, 0.020),  # rising rear ankle cowl
+        ( 0.000, 0.070, -0.092, +0.018, 0.020),  # RAISED sculpted ankle crown (+18 mm!)
+        ( 0.034, 0.075, -0.092, +0.008, 0.020),  # sweeping arched upper instep flaring smoothly outward
+        ( 0.068, 0.081, -0.092, -0.016, 0.018),  # broad muscular midfoot dome
+        ( 0.098, 0.085, -0.092, -0.038, 0.017),  # wide 170 mm flared forefoot brow matching concept 1:1!
+        ( 0.120, 0.084, -0.092, -0.052, 0.014),  # bold toe-hood brow line
+        ( 0.130, 0.076, -0.092, -0.072, 0.010),  # solid 20 mm lower front toe plinth
     ]
     part = bd.loft([smooth_boot_section(*st) for st in boot_stations])
 
-    # 3 crisp individual arched bronze toe-socket hoods at Y = 0, ±0.041 m stopping safely at Z = -0.079 (13 mm above sole!)
-    # Use R = 0.0215 (> 0.041/2 = 0.0205) so adjacent hoods overlap cleanly by 2 mm -> ZERO tangent non-manifold edge -> 100% watertight STL!
-    floor_keepout = bd.Pos(0.115, 0.0, -0.109) * bd.Box(0.120, 0.180, 0.060, mode=bd.Mode.PRIVATE)  # Z <= -0.079
-    hood_outer_cyl = bd.Cylinder(radius=0.0215, height=0.036, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
-    hood_front_chamf = bd.Cone(bottom_radius=0.0215, top_radius=0.0190, height=0.004, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
-    hood_inner_bore = bd.Cylinder(radius=0.0168, height=0.044, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
-    for y_hood, x_shift in ((0.0, 0.004), (0.041, 0.0), (-0.041, 0.0)):
-        hood_body = (bd.Pos(0.109 + x_shift, y_hood, -0.072) * hood_outer_cyl) + (
-            bd.Pos(0.129 + x_shift, y_hood, -0.072) * hood_front_chamf
+    # 3 bold individual arched bronze toe-socket hoods at Y = 0, ±0.052 m stopping safely at Z = -0.079 (13 mm above sole!)
+    # R_outer = 0.0268 (> 0.052/2 = 0.026) -> adjacent hoods overlap cleanly by 1.6 mm -> 100% watertight STL!
+    floor_keepout = bd.Pos(0.120, 0.0, -0.109) * bd.Box(0.140, 0.220, 0.060, mode=bd.Mode.PRIVATE)  # Z <= -0.079
+    hood_outer_cyl = bd.Cylinder(radius=0.0268, height=0.042, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+    hood_front_chamf = bd.Cone(bottom_radius=0.0268, top_radius=0.0238, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+    hood_inner_bore = bd.Cylinder(radius=0.0218, height=0.052, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+    for y_hood, x_shift in ((0.0, 0.006), (0.052, 0.0), (-0.052, 0.0)):
+        hood_body = (bd.Pos(0.112 + x_shift, y_hood, -0.069) * hood_outer_cyl) + (
+            bd.Pos(0.135 + x_shift, y_hood, -0.069) * hood_front_chamf
         )
         part = part + (hood_body - floor_keepout)
-    for y_hood, x_shift in ((0.0, 0.004), (0.041, 0.0), (-0.041, 0.0)):
-        part = part - ((bd.Pos(0.117 + x_shift, y_hood, -0.072) * hood_inner_bore) - floor_keepout)
+    for y_hood, x_shift in ((0.0, 0.006), (0.052, 0.0), (-0.052, 0.0)):
+        part = part - ((bd.Pos(0.121 + x_shift, y_hood, -0.069) * hood_inner_bore) - floor_keepout)
 
-    # Flat-faced chamfered circular ankle pivot side disks on both flanks (ZERO grazing shading bruise!)
+    # Pronounced rounded circular ankle hub bosses seated higher & cleanly blended into foot flanks!
     for sy in (-1, 1):
-        disk_base = bd.Cylinder(radius=0.0235, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        disk_chamf = bd.Cone(bottom_radius=0.0235, top_radius=0.0210, height=0.003, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        disk_groove_o = bd.Cylinder(radius=0.0190, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        disk_groove_i = bd.Cylinder(radius=0.0150, height=0.006, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_base = bd.Cylinder(radius=0.0245, height=0.020, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_chamf = bd.Cone(bottom_radius=0.0245, top_radius=0.0205, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_groove_o = bd.Cylinder(radius=0.0185, height=0.0040, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_groove_i = bd.Cylinder(radius=0.0145, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         ring_cut = disk_groove_o - disk_groove_i
-        part = part + (bd.Pos(-0.004, sy * 0.059, -0.048) * disk_base)
+        part = part + (bd.Pos(-0.012, sy * 0.068, -0.036) * disk_base)
         if sy > 0:
-            part = part + (bd.Pos(-0.004, sy * 0.0655, -0.048) * disk_chamf.rotate(bd.Axis.Z, 180))
+            part = part + (bd.Pos(-0.012, sy * 0.078, -0.036) * disk_chamf.rotate(bd.Axis.Z, 180))
         else:
-            part = part + (bd.Pos(-0.004, sy * 0.0655, -0.048) * disk_chamf)
-        part = part - (bd.Pos(-0.004, sy * 0.0662, -0.048) * ring_cut)
+            part = part + (bd.Pos(-0.012, sy * 0.078, -0.036) * disk_chamf)
+        part = part - (bd.Pos(-0.012, sy * 0.0792, -0.036) * ring_cut)
 
-    # Clean top ankle bore (R=45 mm, raised cleanly through the +16 mm sculpted ankle cowl!)
-    part = part - (bd.Pos(0.0, 0.0, +0.004) * bd.Cylinder(radius=0.045, height=0.068, mode=bd.Mode.PRIVATE))
+    # Clean top ankle bore (R=45 mm, raised cleanly through the +18 mm sculpted ankle cowl!)
+    part = part - (bd.Pos(0.0, 0.0, +0.005) * bd.Cylinder(radius=0.045, height=0.070, mode=bd.Mode.PRIVATE))
     for sy in (-1, 1):
         part = part - (bd.Pos(-0.054, sy * 0.030, -0.018) * bd.Box(0.034, 0.018, 0.042, mode=bd.Mode.PRIVATE))
-    # Real hollowed lightweight PA12 boot shell (~400 g per boot, >= 4.5 mm structural wall, 0% ankle_clevis clash!)
+    # Real hollowed lightweight PA12 boot shell (~480 g per boot, >= 5 mm structural wall, 0% ankle_clevis clash!)
     inner_boot_stations = [
-        (-0.058, 0.044, -0.086, -0.018, 0.014),
-        (-0.030, 0.053, -0.086, -0.002, 0.014),
-        ( 0.000, 0.056, -0.086, +0.005, 0.014),
-        ( 0.032, 0.058, -0.086, -0.004, 0.013),
-        ( 0.066, 0.059, -0.086, -0.026, 0.012),
-        ( 0.094, 0.058, -0.086, -0.048, 0.010),
+        (-0.058, 0.046, -0.086, -0.016, 0.015),
+        (-0.030, 0.056, -0.086, +0.000, 0.015),
+        ( 0.000, 0.061, -0.086, +0.007, 0.015),
+        ( 0.034, 0.066, -0.086, -0.002, 0.014),
+        ( 0.068, 0.071, -0.086, -0.024, 0.013),
+        ( 0.096, 0.072, -0.086, -0.045, 0.011),
     ]
     boot_inner_shell = bd.loft([smooth_boot_section(*st) for st in inner_boot_stations])
     part = part - boot_inner_shell
@@ -685,24 +691,25 @@ def make_sculpted_foot_boot_bronze() -> bd.Part:
 
 def make_discrete_foot_claws() -> bd.Part:
     """
-    3 sleek, muscular, tightly-grouped CNC 6061-T6 brushed-titanium talons matching zone_feet_claws.png Panel 1:
-      - Snugly seated inside the 3 individual arched bronze toe-socket hoods at Y = 0, ±0.041 m (minimal sleek splay ±6.5 deg!)
-      - Smooth muscular arched-ellipse beak profile filling each toe hood cleanly (ZERO hollow gap or skinny paper-triangle look!)
-      - Graceful downward parabolic taper to rounded metallic tip at Z = -0.090 m
+    3 bold, wide, forward-projecting CNC 6061-T6 brushed-titanium talons matching `front_apose_locked.png`:
+      - Snugly seated inside the 3 bold arched bronze toe hoods at Y = 0, ±0.052 m (R=21.5 mm inside R=21.8 mm bore!)
+      - Bold 43 mm base diameter projecting ~68 mm proudly out of each toe hood with graceful arched taper
+        and athletic outward splay (±12 mm) to a crisp 4.2 mm rounded metallic tip at Z = -0.090 m!
     """
-    def one_talon(y_root: float, x_root: float, tip_y_splay: float, length: float, ry_root: float = 0.0165, rz_root: float = 0.0166) -> bd.Part:
-        n_sec = 12
+    def one_talon(y_root: float, x_root: float, tip_y_splay: float, length: float, ry_root: float = 0.0215, rz_root: float = 0.0212) -> bd.Part:
+        n_sec = 14
         sections = []
         for i in range(n_sec + 1):
             t = i / n_sec
             x = t * length
-            # Hold FULL coaxial snug radius (R=16.5 mm inside R=16.8 mm bronze toe hood!) all the way through
-            # the hood mouth (t <= 0.32 -> ZERO dark hollow ring gap!), then smoothly curve, splay & taper!
-            u = max(0.0, (t - 0.32) / 0.68)
+            # Hold FULL coaxial snug radius through the bronze hood mouth (t <= 0.30 -> ZERO dark ring gap!),
+            # then sweep cleanly forward, gently arched downward, and flare outward to bold muscular talon tips!
+            u = max(0.0, (t - 0.30) / 0.70)
             y_ctr = tip_y_splay * (u ** 1.35)
-            z_ctr = -0.072 - 0.017 * (u ** 1.25)
-            ry = max(0.0032, ry_root * (1.0 - 0.80 * (u ** 1.35)))
-            rz = max(0.0032, rz_root * (1.0 - 0.82 * (u ** 1.35)))
+            # Graceful arched downward talon curve (curved dorsal spine + grounded tip at Z=-0.089 -> NOT a straight lathe cone!)
+            z_ctr = -0.068 - 0.020 * (u ** 1.65) + 0.0035 * math.sin(math.pi * u)
+            ry = max(0.0038, ry_root * (1.0 - 0.82 * (u ** 1.38)))
+            rz = max(0.0036, rz_root * (1.0 - 0.83 * (u ** 1.48)))
             with bd.BuildSketch(bd.Plane.YZ.offset(x)) as sk:
                 with bd.Locations((y_ctr, z_ctr)):
                     bd.Ellipse(ry, rz)
@@ -710,9 +717,9 @@ def make_discrete_foot_claws() -> bd.Part:
         claw = bd.loft(sections)
         return bd.Pos(x_root, y_root, 0.0) * claw
 
-    c_mid = one_talon( 0.0,   0.106,  0.000, length=0.079, ry_root=0.0166, rz_root=0.0167)
-    c_l   = one_talon( 0.041, 0.102, +0.005, length=0.074, ry_root=0.0165, rz_root=0.0166)
-    c_r   = one_talon(-0.041, 0.102, -0.005, length=0.074, ry_root=0.0165, rz_root=0.0166)
+    c_mid = one_talon( 0.0,   0.108,  0.000, length=0.105, ry_root=0.0215, rz_root=0.0213)
+    c_l   = one_talon( 0.052, 0.103, +0.015, length=0.098, ry_root=0.0214, rz_root=0.0212)
+    c_r   = one_talon(-0.052, 0.103, -0.015, length=0.098, ry_root=0.0214, rz_root=0.0212)
     return bd.Compound(children=[c_mid, c_l, c_r])
 
 
@@ -746,13 +753,13 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
         return sk.sketch.face()
 
     palm_stations = [
-        ( 0.014, 0.000,  0.000, 0.0355, 0.0338, 0.000),  # sleek FLUSH wrist gauntlet collar matching R=34mm forearm bellows (ZERO bulge & ZERO groove breakthrough!)
-        ( 0.000, 0.000,  0.000, 0.0365, 0.0340, 0.001),
-        (-0.014, 0.002, -0.001, 0.0390, 0.0300, 0.003),  # graceful wrist-to-hand flare
-        (-0.038, 0.004, -0.005, 0.0418, 0.0245, 0.004),  # sculpted anatomical metacarpal dome!
-        (-0.062, 0.003, -0.005, 0.0405, 0.0210, 0.004),  # sleek curved knuckle shield
-        (-0.078, 0.001, -0.004, 0.0350, 0.0170, 0.002),  # tapered athletic knuckle brow
-        (-0.086, 0.000, -0.003, 0.0265, 0.0125, 0.001),
+        ( 0.014, 0.000,  0.000, 0.0360, 0.0342, 0.000),  # sleek FLUSH wrist gauntlet collar matching R=34mm forearm bellows
+        ( 0.000, 0.000,  0.000, 0.0375, 0.0345, 0.001),
+        (-0.014, 0.002, -0.001, 0.0415, 0.0315, 0.003),  # muscular wrist-to-gauntlet flare
+        (-0.038, 0.004, -0.005, 0.0445, 0.0268, 0.005),  # broad sculpted armored metacarpal dome!
+        (-0.062, 0.003, -0.005, 0.0432, 0.0235, 0.004),  # wide armored knuckle shield
+        (-0.078, 0.001, -0.004, 0.0380, 0.0195, 0.002),  # strong athletic knuckle brow
+        (-0.086, 0.000, -0.003, 0.0300, 0.0150, 0.001),
     ]
     palm_outer = bd.loft([ergonomic_palm_section(*st) for st in palm_stations])
 
@@ -767,12 +774,7 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
         bd.Pos(0.0, 0.0, +0.008) * bd.Box(0.110, 0.110, 0.0018, mode=bd.Mode.PRIVATE)
         - palm_inset
     )
-    # Continuous curved cylindrical arc panel seam strictly on dorsal back-of-hand (Y < -0.018 -> ZERO side sliver!)
-    arc_o = bd.Pos(0.048, -0.025, -0.058) * bd.Cylinder(radius=0.045, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    arc_i = bd.Pos(0.048, -0.025, -0.058) * bd.Cylinder(radius=0.0432, height=0.022, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    thumb_seam_arc = (arc_o - arc_i) & (bd.Pos(0.016, -0.028, -0.042) * bd.Box(0.036, 0.018, 0.058, mode=bd.Mode.PRIVATE)) - palm_inset
-
-    # Smooth contoured palmar scoop + full wrist actuator bore (R=29.5 mm keeps >=4 mm wall under cuff grooves!) + stepped hand_palm_frame pocket
+    # Glass-smooth dorsal gauntlet (removed stray thumb_seam_arc slivers!) + clean wrist cuff grooves & palmar scoop
     palmar_scoop = bd.Pos(0.0, 0.039, -0.062) * bd.Cylinder(radius=0.033, height=0.140, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
     wrist_bore = bd.Pos(0.0, 0.0, 0.012) * bd.Cylinder(radius=0.0295, height=0.024, mode=bd.Mode.PRIVATE)
     pin_clear = bd.Cylinder(radius=0.0054, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
@@ -782,7 +784,7 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
         frame_pocket = frame_pocket + (bd.Pos(fx, -0.005, -0.084) * pin_clear)
     frame_pocket = frame_pocket + (bd.Pos(0.024, -0.0065, -0.054) * bd.Box(0.014, 0.0105, 0.016, mode=bd.Mode.PRIVATE))
     frame_pocket = frame_pocket + (bd.Pos(0.030, -0.004, -0.056) * bd.Cylinder(radius=0.0053, height=0.015, mode=bd.Mode.PRIVATE))
-    palm_bronze = palm_outer - wrist_groove1 - wrist_groove2 - thumb_seam_arc - palmar_scoop - wrist_bore - frame_pocket
+    palm_bronze = palm_outer - wrist_groove1 - wrist_groove2 - palmar_scoop - wrist_bore - frame_pocket
 
     # 100% WATERTIGHT unified dark-gunmetal inner palm core strictly recessed inside Y in [-0.014, -0.001] (ZERO palmar poke-through!)
     palm_core = bd.Pos(0.0, -0.008, -0.048) * bd.Box(0.042, 0.011, 0.050, mode=bd.Mode.PRIVATE)
@@ -794,51 +796,42 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
     palm_frame = palm_frame + (bd.Pos(0.024, -0.007, -0.054) * bd.Box(0.012, 0.009, 0.014, mode=bd.Mode.PRIVATE))
     palm_frame = palm_frame + (bd.Pos(0.030, -0.004, -0.056) * bd.Cylinder(radius=0.0048, height=0.014, mode=bd.Mode.PRIVATE))
 
-    # Chunky, meaty armored bronze phalanges (matching zone_hands_wrists_diff.png Panel 1 — NOT skinny skeletal sticks!)
+    # Sculpted ergonomic armored mechanical phalanges with visible dark cylindrical knuckle drums (ZERO blocky bricks!)
     def make_sleek_armored_phalanx(length: float, width: float, depth: float, tapered_tip: bool = False) -> tuple[bd.Part, bd.Part]:
-        knuckle = bd.Cylinder(radius=depth * 0.28, height=width * 0.68, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+        knuckle = bd.Cylinder(radius=depth * 0.42, height=width * 0.84, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
         if tapered_tip:
             st = [
-                (+0.002, width * 0.46, depth * 0.45),
-                (-length * 0.22, width * 0.51, depth * 0.49),
-                (-length * 0.58, width * 0.46, depth * 0.44),
-                (-length * 0.85, width * 0.35, depth * 0.32),
-                (-length * 1.00, width * 0.18, depth * 0.17),
+                (-0.003, width * 0.45, depth * 0.44),
+                (-length * 0.24, width * 0.50, depth * 0.48),
+                (-length * 0.62, width * 0.45, depth * 0.43),
+                (-length * 0.88, width * 0.35, depth * 0.33),
+                (-length * 1.00, width * 0.22, depth * 0.20),
             ]
         else:
             st = [
-                (+0.002, width * 0.46, depth * 0.45),
-                (-length * 0.20, width * 0.52, depth * 0.50),
-                (-length * 0.52, width * 0.52, depth * 0.50),
-                (-length * 0.84, width * 0.49, depth * 0.47),
-                (-length * 0.99, width * 0.44, depth * 0.42),
+                (-0.003, width * 0.45, depth * 0.44),
+                (-length * 0.22, width * 0.52, depth * 0.50),
+                (-length * 0.55, width * 0.51, depth * 0.49),
+                (-length * 0.84, width * 0.47, depth * 0.45),
+                (-length * 0.94, width * 0.41, depth * 0.39),  # 3 mm chamfered recess exposing cylindrical dark knuckle drum cleanly!
             ]
         f_secs = []
         for z, rx, ry in st:
-            with bd.BuildSketch(bd.Plane.XY.offset(z)) as sk:
-                with bd.Locations((0.0, -depth * 0.04)):
-                    bd.Ellipse(rx, ry)
-            f_secs.append(sk.sketch.face())
+            f_secs.append(_rounded_armor_face(bd.Plane.XY.offset(z), 0.0, -depth * 0.04, rx, ry, corner_ratio=0.72))
         seg = bd.loft(f_secs)
 
-        # Subtle recessed armor ring mid-phalanx + fuller palmar wrap hiding internal black joint core cleanly!
-        if not tapered_tip:
-            gr_o = bd.Pos(0.0, -depth * 0.04, -length * 0.50) * bd.Cylinder(radius=max(width, depth) * 0.75, height=0.0014, mode=bd.Mode.PRIVATE)
-            gr_i = bd.Pos(0.0, -depth * 0.04, -length * 0.50) * bd.Cylinder(radius=min(width, depth) * 0.44, height=0.0030, mode=bd.Mode.PRIVATE)
-            seg = seg - (gr_o - gr_i)
-
-        cut_in = bd.Pos(0.0, depth * 0.36 + 0.012, -length * 0.5) * bd.Box(width * 1.6, 0.024, length * 1.3, mode=bd.Mode.PRIVATE)
+        cut_in = bd.Pos(0.0, depth * 0.38 + 0.012, -length * 0.5) * bd.Box(width * 1.6, 0.024, length * 1.3, mode=bd.Mode.PRIVATE)
         armor = seg - cut_in
 
-        joint = knuckle + (bd.Pos(0.0, depth * 0.16, -length * 0.48) * bd.Box(width * 0.44, depth * 0.18, length * 0.62, mode=bd.Mode.PRIVATE))
+        joint = knuckle + (bd.Pos(0.0, depth * 0.14, -length * 0.48) * bd.Box(width * 0.52, depth * 0.24, length * 0.68, mode=bd.Mode.PRIVATE))
         if not tapered_tip:
             joint = joint + (bd.Pos(0, 0, -length) * knuckle)
         return armor, joint
 
-    prox_armor, prox_joint = make_sleek_armored_phalanx(0.050, 0.0255, 0.0235, tapered_tip=False)
-    dist_armor, dist_joint = make_sleek_armored_phalanx(0.044, 0.0225, 0.0205, tapered_tip=True)
-    thumb_prox_a, thumb_prox_j = make_sleek_armored_phalanx(0.044, 0.0260, 0.0240, tapered_tip=False)
-    thumb_dist_a, thumb_dist_j = make_sleek_armored_phalanx(0.038, 0.0225, 0.0210, tapered_tip=True)
+    prox_armor, prox_joint = make_sleek_armored_phalanx(0.049, 0.0290, 0.0255, tapered_tip=False)
+    dist_armor, dist_joint = make_sleek_armored_phalanx(0.042, 0.0260, 0.0235, tapered_tip=True)
+    thumb_prox_a, thumb_prox_j = make_sleek_armored_phalanx(0.044, 0.0295, 0.0260, tapered_tip=False)
+    thumb_dist_a, thumb_dist_j = make_sleek_armored_phalanx(0.038, 0.0260, 0.0235, tapered_tip=True)
 
     return {
         "hand_palm_bronze": palm_bronze,
@@ -856,19 +849,24 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
 
 def make_shoulder_pauldron_bronze(side: str = "left") -> bd.Part:
     """
-    Taut architectural satin-bronze shoulder pauldron matching zone_shoulders_collars.png Panel 1:
-      - Sleek taut dome (R_max = 0.053 m) with crisp 2.5 mm beveled bottom cuff lip
-      - Perpendicular flat-faced stepped circular outer pivot bezel + recessed ring (ZERO knife-cut jagged rim!)
+    Broad, smoothly-rounded spherical-dome satin-bronze shoulder deltoid matching `front_apose_locked.png`:
+      - Generous rounded dome (`rx=58 mm, ry=58 mm`) — ZERO tall narrow pill or boxy vertical slice!
+      - Smooth curved cylindrical/spherical inner collar wrap hugging the dark shoulder bridge organically
+        (replaces raw flat guillotine Box cut!)
+      - Softly rolled lower cuff rim transitioning cleanly into the upper-arm bellows + flush lateral hub accent
     """
     sy = 1.0 if side == "left" else -1.0
+    # Broad, spherical, full-bodied deltoid dome (`rx=60 mm, ry=62 mm`, compact height `Z=-0.044..+0.068`)
+    # matching `front_apose_locked.png` rounded shoulders (ZERO narrow pill, ZERO boxy vertical slice, ZERO floating puck!)
     stations = [
-        (-0.047, sy * 0.005, 0.0445, 0.0445),  # crisp beveled bottom cuff lip!
-        (-0.042, sy * 0.005, 0.0485, 0.0485),
-        (-0.020, sy * 0.005, 0.0520, 0.0515),
-        ( 0.010, sy * 0.005, 0.0530, 0.0525),  # taut architectural shoulder crest (R_max = 0.053 m)
-        ( 0.040, sy * 0.004, 0.0485, 0.0480),
-        ( 0.064, sy * 0.003, 0.0355, 0.0350),
-        ( 0.078, sy * 0.002, 0.0170, 0.0170),
+        (-0.048, sy * 0.001, 0.0420, 0.0425),  # snugly seated lower cuff rim meeting upper-arm bellows cleanly!
+        (-0.036, sy * 0.003, 0.0510, 0.0520),
+        (-0.016, sy * 0.004, 0.0580, 0.0595),
+        ( 0.008, sy * 0.004, 0.0605, 0.0620),  # broad full-bodied spherical deltoid dome!
+        ( 0.032, sy * 0.003, 0.0565, 0.0575),
+        ( 0.052, sy * 0.002, 0.0440, 0.0445),
+        ( 0.064, sy * 0.001, 0.0245, 0.0245),
+        ( 0.068, sy * 0.000, 0.0080, 0.0080),  # smooth rounded spherical crown!
     ]
     secs = []
     for z, yc, rx, ry in stations:
@@ -877,29 +875,22 @@ def make_shoulder_pauldron_bronze(side: str = "left") -> bd.Part:
                 bd.Ellipse(rx, ry)
         secs.append(sk.sketch.face())
     dome = bd.loft(secs)
+    # Build curved inner relief OUTSIDE BuildPart so build123d NEVER auto-adds it!
+    inner_relief = bd.Pos(0.0, -sy * 0.072, 0.004) * bd.Cylinder(
+        radius=0.056, height=0.160, mode=bd.Mode.PRIVATE
+    ).rotate(bd.Axis.Y, 90)
+    inner_box_back = bd.Pos(0.0, -sy * 0.106, 0.004) * bd.Box(0.16, 0.10, 0.22, mode=bd.Mode.PRIVATE)
+    # Clean INTEGRATED flush lateral circular ring groove carved directly INTO the dome wall (ZERO floating cap!)
+    ring_out = bd.Cylinder(radius=0.0215, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    ring_in = bd.Cylinder(radius=0.0175, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    ring_groove = ring_out - ring_in
+    drum_cut = bd.Cylinder(radius=0.0422, height=0.058, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    arm_bore = bd.Pos(0.0, 0.0, -0.028) * bd.Cylinder(radius=0.0380, height=0.062, mode=bd.Mode.PRIVATE)
 
-    with bd.BuildPart() as bp:
-        bd.insert(dome)
-        with bd.Locations((0.0, -sy * 0.086, 0.014)):
-            bd.Box(0.16, 0.100, 0.22, mode=bd.Mode.SUBTRACT)
-        # Perpendicular flat-faced circular outer pivot bezel pad -> ZERO grazing knife-cut jagged rim!
-        bezel_pad = bd.Cylinder(radius=0.0225, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        bezel_chamf = bd.Cone(bottom_radius=0.0225, top_radius=0.0200, height=0.003, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        med_groove = bd.Cylinder(radius=0.0180, height=0.009, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        med_cap = bd.Cylinder(radius=0.0140, height=0.011, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        bd.insert(bd.Pos(0.0, sy * 0.051, 0.010) * bezel_pad)
-        if sy > 0:
-            bd.insert(bd.Pos(0.0, sy * 0.0595, 0.010) * bezel_chamf.rotate(bd.Axis.Z, 180))
-        else:
-            bd.insert(bd.Pos(0.0, sy * 0.0595, 0.010) * bezel_chamf)
-        bd.insert(bd.Pos(0.0, sy * 0.0585, 0.010) * med_groove, mode=bd.Mode.SUBTRACT)
-        bd.insert(bd.Pos(0.0, sy * 0.055, 0.010) * med_cap)
-
-        drum_cut = bd.Cylinder(radius=0.0420, height=0.056, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        bd.insert(bd.Pos(0.0, 0.0, 0.004) * drum_cut, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((0.0, 0.0, -0.028)):
-            bd.Cylinder(radius=0.0375, height=0.062, mode=bd.Mode.SUBTRACT)
-    return bp.part
+    part = dome - inner_relief - inner_box_back
+    part = part - (bd.Pos(0.0, sy * 0.0635, 0.008) * ring_groove)
+    part = part - (bd.Pos(0.0, 0.0, 0.004) * drum_cut) - arm_bore
+    return part
 
 
 def make_torso_internal_chassis(
@@ -932,13 +923,13 @@ def make_torso_internal_chassis(
         with bd.Locations((0.004, 0.0, h_waist * 0.5 + 0.008)):
             bd.Cylinder(radius=0.045, height=max(0.030, h_waist - 0.016))
             bd.Cylinder(radius=0.039, height=max(0.030, h_waist - 0.004), mode=bd.Mode.SUBTRACT)
-        hip_spindle = bd.Cylinder(radius=0.020, height=0.048, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        hip_bore = bd.Cylinder(radius=0.015, height=0.058, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        hip_spindle = bd.Cylinder(radius=0.020, height=0.064, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        hip_bore = bd.Cylinder(radius=0.015, height=0.074, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         hip_shoulder = bd.Cylinder(radius=0.024, height=0.008, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         for sy in (-1, 1):
-            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.042), 0.018) * hip_spindle)
+            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.036), 0.018) * hip_spindle)
             bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.052), 0.018) * hip_shoulder)
-            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.042), 0.018) * hip_bore, mode=bd.Mode.SUBTRACT)
+            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.036), 0.018) * hip_bore, mode=bd.Mode.SUBTRACT)
 
     # 2) SINGLE CONNECTED aerospace-pocketed 7075-T6 Torso Spine (~1.35 kg CNC, SF > 3.0 at 4g, 0% battery/electronics clash,
     #    continuous 1-solid load path from waist flange seated flush on pelvis bridge at Z=0.000 -> truss rails -> hollow crossbar -> crown arch -> M8 lifting lug!)
@@ -1015,10 +1006,11 @@ def make_torso_internal_chassis(
         with bd.Locations((rear_x_lift + 0.036, 0.0, 0.193)):
             bd.Box(0.010, 0.096, 0.068)
 
-    # 6) Flush Intel RealSense D435i downward-tilted depth camera tucked cleanly inside lower torso bay
+    # 6) Flush Intel RealSense D435i downward-tilted depth camera seated cleanly in lower chest viewport
+    #    (strictly proud of widened 249 mm waist_bellows so 0/9 FOV rays are occluded!)
     with bd.BuildPart() as bp_cam:
-        cam_body = bd.Box(0.024, 0.084, 0.022, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 28)
-        bd.insert(bd.Pos(0.092, 0.0, 0.024) * cam_body)
+        cam_body = bd.Box(0.024, 0.084, 0.022, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 26)
+        bd.insert(bd.Pos(0.136, 0.0, 0.090) * cam_body)
 
     return {
         "pelvis_bridge_7075": bp_pelvis.part,

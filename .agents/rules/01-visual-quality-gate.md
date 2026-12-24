@@ -41,12 +41,15 @@ Binary silhouette IoU is blind to internal material shifts (e.g., over-exposed w
    - Log EVERY intentional physical/DFM departure in `spec/concept_deviations.json`. Zero undocumented visual drift!
 2. **Stage 2.5 Ground-Truth Ortho Passes + 4-Signal Perceptual Diff (`cli visual-diff` -> `reports/visual_diff_gate.json` + `renders/diff_sheets/*.png`):**
    - Render Blender RGBA **Flat Material-ID**, **World-Space Normal**, and **Matte-Clay Diffuse** passes (immune to Cycles specular reflection artifacts) using one shared `spec/canonical_pose.json`.
-   - Enforce per-zone: **Material-Class IoU**, **World-Normal Geometric Crease Detector** (`false_crease_pct`), **Matte-Clay Interior Edge Recall/Precision/Chamfer**, and **Centerline Landmark Tolerances**.
+   - Enforce per-zone: **Material-Class IoU**, **World-Normal Geometric Crease Detector** (`false_crease_pct`), **Matte-Clay Interior Edge Recall/Precision/Chamfer**, **Centerline Landmark Tolerances**, and **1D Trunk Flank-Smoothness (`d²y/dz²` kink) + Waist-to-Torso Width Parity** (catches subtle 3–4 mm side steps and pinched waists that area IoU misses).
+   - **Hard-Stop Enforcement:** NEVER present a physical embodiment as ready for visual sign-off or pivot to RL/arenas while `visual_diff_gate.json` reports failing targeted body zones or flank/waist mismatches unless every remaining difference is explicitly logged in `spec/concept_deviations.json`.
    - Use **Rigid Trunk alignment (`±2 mm`)** on trunk/waist/pelvis zones so vertical shifts can never hide; use **Articulated local alignment** on limbs while reporting BOTH local fidelity and global drift.
 3. **Hard 3D Spatial-ROI Regression Locks (`spec/zone_locks.json`) + Fast Single-Zone Preview (`cli preview-zone`):**
    - Freeze approved exterior surfaces via deterministic 3D Spatial-ROI `p99` Chamfer locks (`<= 0.40 mm`), so editing one zone or pocketing internal DFM mass can NEVER silently break a locked exterior surface.
    - NEVER perform wholesale primitive swaps (e.g., replacing a sculpted torso with a plain `revolve()` or a smooth knee arc with a `Polyline`) without passing `verify_zone_locks()` and `visual_diff_gate`.
-4. **Two-Pass Stateless Blind Challenger Protocol:**
-   - NEVER ask a reused challenger *"did it regress from Round N?"* — spawn a **fresh stateless challenger** with zero prior-round history.
-   - **Pass 1 (Blind Visual):** High-resolution zoomed Cycles + Hero 3/4 turnaround ONLY (no heatmaps/metrics).
-   - **Pass 2 (Heatmap Adjudication):** Per-zone 4-panel diff strips (`Concept | 3D | Material Diff | Edge/Crease Diff`) classifying every remaining Red/Blue cluster (`TRUE_DEFECT`, `APPROVED_DFM_DEVIATION`, or `METRIC_ARTIFACT`).
+4. **4-Specialist Stateless Challenger Panel (`.agents/workflows/challenger-panel.md`):**
+   - NEVER ask a reused challenger *"did it regress from Round N?"* — spawn **4 fresh stateless challengers** with zero prior-round history:
+     1. **Human Silhouette & Industrial Design Critic** (visuals ONLY — no heatmaps/IoU — hunts top 3–5 human-eye flaws, flank smoothness, armor faceting, proportions, and finish).
+     2. **Perceptual Diff & Metric Adjudicator** (classifies every Red/Blue cluster as `TRUE_DEFECT`, `APPROVED_DFM_DEVIATION`, or `METRIC_ARTIFACT` and audits metric blindspots).
+     3. **Workbench DFM & Hardware Realism Challenger** (verifies bolt access, `0%` solid clashes, native-mm STEPs, mass parity, and `4g` structural safety).
+     4. **Downstream Sim-to-Real, Control & Companion OS Challenger** (questions alignment with MuJoCo contact soles, full-ROM self-collision, D435i/LiDAR FOV, lighting, and zero-liar-terrain city arenas).

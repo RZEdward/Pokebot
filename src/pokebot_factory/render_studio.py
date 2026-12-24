@@ -150,8 +150,8 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     m_rod = make_pbr("PushrodSteel", (0.50, 0.53, 0.58), 0.94, 0.18)
     m_batt = make_pbr("BatteryPack", (0.88, 0.32, 0.10) if xray else (0.045, 0.048, 0.052), 0.45, 0.32)
     m_elec = make_pbr("Electronics", (0.14, 0.78, 0.36) if xray else (0.045, 0.052, 0.052), 0.55, 0.30)
-    # Deep smoked polycarbonate curved visor lens (subtle studio glass specular without washing out grey)
-    m_visor = make_pbr("ObsidianBlackVisor", (0.007, 0.008, 0.011), 0.0, 0.11, coat=0.45, spec=0.35)
+    # Deep smoked polycarbonate curved visor lens (rich deep obsidian without softbox white-glare washout)
+    m_visor = make_pbr("ObsidianBlackVisor", (0.007, 0.008, 0.011), 0.0, 0.14, coat=0.12, spec=0.22)
     # Crisp cool-white OLED eye glow matching front_apose_locked.png (subtle cool blue-white, not blown-out flat white)
     m_eyes = make_pbr("GlowingWhiteEyes", (0.88, 0.93, 1.0), 0.0, 0.08, emission=2.3)
 

@@ -7,7 +7,7 @@ This repository is a **151-Robot Hardware, CAD, Simulation & RL Production Facto
    - Bar: *"Would Nintendo sell this? Would Ross spend $15k–$20k building it? Can a human with a hex key actually assemble it?"*
    - **Mandatory Triage First:** Author `embodiments/<robot_id>/spec/zone_checklist_and_joinery.json` (see `.agents/workflows/physical-design-and-zone-audit.md`) deciding per zone what comes from the cleaned 3D sculpt vs. precision `build123d` B-Rep CAD, plus real mechanical fastening & bellows/clamshell joinery.
    - **NEVER** chop an AI sculpt with flat planes to make feet, elbows, knees, hands, or pelvis rims — author mechanical joint armor & end-effectors as smooth, filleted B-Rep CAD with real mounting interfaces.
-   - **NEVER** sign off on global IoU alone — render and inspect the **Per-Zone Zoomed Cycles Audit Sheet** (`renders/zone_audit_sheet.png`) pixel-by-pixel across every zone and lead with flaws first.
+   - **NEVER** sign off on global IoU alone — render and inspect the **Per-Zone Zoomed Cycles Audit Sheet** (`renders/zone_audit_sheet.png`) pixel-by-pixel across every zone, pass `pokebot-factory verify-checkpoint`, and run the **4-Specialist Stateless Adversarial Challenger Panel** (`.agents/workflows/challenger-panel.md`: Human Visual Critic, Diff Adjudicator, DFM Hardware Challenger, and Downstream Sim-to-Real Challenger) leading with flaws first.
    - **NEVER** present floating/detached limbs (`connectivity.py` 100% PASS) or flat-gray EEVEE metallic renders (Cycles + studio softbox only).
 2. **Engineering, Safety & Training Lock** (`.agents/rules/02-engineering-and-safety.md`)
    - `training_authority` is **strictly fail-closed (`false`)** until explicit user visual & assembly approval.

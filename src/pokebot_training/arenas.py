@@ -119,6 +119,7 @@ def compile_arena_xml(
             size="0.85 1.10 0.0012",
             rgba="0.18 0.34 0.48 0.88",
             friction=f"{cfg.wet_tile_friction:.3f} 0.006 0.001",
+            priority="1",
             contype="1",
             conaffinity="1",
         )

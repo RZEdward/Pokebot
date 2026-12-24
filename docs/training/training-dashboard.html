@@ -137,9 +137,33 @@
         </div></div>
   <div class="card"><h3>Motion Evaluation Keyframes</h3><img src="../../embodiments/hitmonlee_v2/reports/videos/motion_keyframes_strip.png" style="width:100%;border-radius:10px;margin-top:8px;"/></div>
   
-        <h2>4.5 Curated MuJoCo Arena Library (Foundation + Singapore / HK / Tokyo / Dojo)</h2>
+        <h2>4.5 Two-Tier City Arena Architecture (Fast MuJoCo PBR Physics vs. Photorealistic Cycles Replay &amp; Real Scan Import)</h2>
+        <div class="grid2" style="margin-bottom:16px;">
+          <div class="card">
+            <h3>Tier A — Fast CPU Physics + PBR Textures (MuJoCo)</h3>
+            <p class="muted">500 Hz physics / 50 Hz RL on any laptop CPU. All 7 Foundation &amp; City/Dojo presets use 2D PBR textures matching physical friction 1:1 (slate pavers, wet puddles, concrete slopes, Tenji tactile blocks, lit vending machines, bamboo scaffolding, woven tatami).</p>
+          </div>
+          <div class="card">
+            <h3>Tier B — Photorealistic Cycles Replay &amp; Real LiDAR/Photo Scan Import</h3>
+            <p class="muted">Offline Blender Cycles hero replay (<code>photoreal_arena.py</code>) + upgraded <code>scan_3d_to_arena()</code> (preserves decimated <code>&lt;=20k</code>-face visual mesh &amp; embedded textures over <code>&lt;hfield&gt;</code> collision) + <code>street_photo_to_arena()</code> (projects perspective-rectified ground texture &amp; street backdrop directly from real photos), scaling directly to Isaac Sim RTX.</p>
+          </div>
+        </div>
+        
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <h3>Tier B — Photorealistic Cycles Hero Replay / Showcase (Singapore • Hong Kong • Tokyo)</h3>
+            <span class="badge ok">BLENDER CYCLES + AgX</span>
+          </div>
+          <p class="muted">Cinema-grade Blender Cycles path-traced replay showing Hitmonlee V2 inside rain-slicked Singapore Marina Bay, sloped Hong Kong Mid-Levels with bamboo scaffolding &amp; MTR stairs, and wet neon Tokyo Shibuya backstreets. Used for visual deployment replay &amp; stakeholder validation — paired with real Polycam/iPhone LiDAR <code>.glb/.obj/.ply</code> scan imports (visual mesh + embedded textures preserved over 16-bit <code>&lt;hfield&gt;</code> physics) and future Isaac Sim RTX vision.</p>
+          <img src="city_arenas_photoreal_cycles.png" style="width:100%;border-radius:10px;margin-top:8px;"/>
+        </div>
+        
         <div class="card">
-          <p class="muted">7 ready-to-train &amp; demo MuJoCo arenas built with <code>ArenaBlueprint</code> (Tier 1 Foundation RL benchmarks + Tier 2 Singapore Marina Bay Rain, Hong Kong Central/Mid-Levels, Tokyo Shibuya Backstreet &amp; Indigo Plateau Martial Dojo) plus 4 Scan-to-Arena converters (2D schematics, 3D iPhone LiDAR <code>&lt;hfield&gt;</code>, street photos).</p>
+          <div class="card-head">
+            <h3>Tier A — Fast 500 Hz CPU MuJoCo Physics + 1:1 Friction-Matched 2D PBR Textures</h3>
+            <span class="badge ok">7 PRESET ARENAS</span>
+          </div>
+          <p class="muted">Real-time CPU-native MuJoCo arenas wired with high-res <code>&lt;texture type="2d"&gt;</code> PBR materials (<code>docs/training/textures/*.png</code>) with strict zero-liar-terrain parity: glossy puddle &amp; wet-tile textures appear strictly on physical <code>μ=0.38–0.44</code> low-friction pads, and yellow Tenji braille blocks strictly on the 14 mm tactile curb strip.</p>
           <img src="arenas_gallery.png" style="width:100%;border-radius:10px;margin-top:8px;"/>
         </div>
 
@@ -153,7 +177,11 @@
 # 2. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
 .venv\Scripts\python.exe -m pokebot_training.cli demo embodiments/hitmonlee_v2 --arena sidewalk_obstacles --seed 777
 
-# 3. Launch TensorBoard live telemetry curves during PPO training
+# 3. Rebuild all 7 PBR-textured MuJoCo arenas + render Photorealistic Cycles City Showcase
+.venv\Scripts\python.exe -m pokebot_training.cli build-presets embodiments/hitmonlee_v2
+.venv\Scripts\python.exe -m pokebot_training.cli render-photoreal-cities embodiments/hitmonlee_v2
+
+# 4. Launch TensorBoard live telemetry curves during PPO training
 .venv\Scripts\tensorboard.exe --logdir embodiments/hitmonlee_v2/reports/telemetry/tb</pre>
   </div>
 </div>

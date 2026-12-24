@@ -1,0 +1,115 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "evaluated_at_utc": "2026-12-24T19:24:10.052208+00:00",
+  "ready_for_human_review": false,
+  "verdict": "BLOCKED \u2014 FAILING GATES MUST BE FIXED",
+  "fingerprint": {
+    "sha256": "19fe72477777656bb1a0b60a089758d2d5dac950d6e6399bce53bcea09cdebd6",
+    "file_count": 69
+  },
+  "blocking_failure_count": 5,
+  "blocking_failures": [
+    "visual_diff_gate [waist_pelvis]: material_iou=0.587 < 0.76; material_mismatch=22.0% > 18%",
+    "visual_diff_gate [shoulders_arms]: material_iou=0.406 < 0.76; material_mismatch=35.5% > 18%",
+    "visual_diff_gate [hands_wrists]: material_iou=0.229 < 0.76; material_mismatch=52.8% > 18%; false_3d_creases=4.37% > 2.2%; missing_concept_edges (recall=0.423 < 0.45)",
+    "visual_diff_gate [knees_shanks]: material_iou=0.597 < 0.76; material_mismatch=20.9% > 18%",
+    "visual_diff_gate [feet_claws]: material_iou=0.438 < 0.72; material_mismatch=34.2% > 18%; false_3d_creases=9.88% > 2.2%"
+  ],
+  "waivers_applied": [],
+  "checks": {
+    "visual_diff_gate": {
+      "passed": false,
+      "fresh": true,
+      "landmarks_passed": true,
+      "flank_and_waist_passed": true,
+      "unwaived_failing_zones": [
+        {
+          "zone_id": "waist_pelvis",
+          "reasons": [
+            "material_iou=0.587 < 0.76",
+            "material_mismatch=22.0% > 18%"
+          ]
+        },
+        {
+          "zone_id": "shoulders_arms",
+          "reasons": [
+            "material_iou=0.406 < 0.76",
+            "material_mismatch=35.5% > 18%"
+          ]
+        },
+        {
+          "zone_id": "hands_wrists",
+          "reasons": [
+            "material_iou=0.229 < 0.76",
+            "material_mismatch=52.8% > 18%",
+            "false_3d_creases=4.37% > 2.2%",
+            "missing_concept_edges (recall=0.423 < 0.45)"
+          ]
+        },
+        {
+          "zone_id": "knees_shanks",
+          "reasons": [
+            "material_iou=0.597 < 0.76",
+            "material_mismatch=20.9% > 18%"
+          ]
+        },
+        {
+          "zone_id": "feet_claws",
+          "reasons": [
+            "material_iou=0.438 < 0.72",
+            "material_mismatch=34.2% > 18%",
+            "false_3d_creases=9.88% > 2.2%"
+          ]
+        }
+      ],
+      "full_silhouette_iou": 0.8692,
+      "full_material_iou": 0.5865
+    },
+    "zone_locks": {
+      "passed": true,
+      "checked": 4,
+      "results": [
+        {
+          "lock_id": "head_brow_eyes_front",
+          "stl": "torso_monocoque_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "torso_rear_hatch",
+          "stl": "torso_monocoque_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "foot_left_boot",
+          "stl": "foot_left_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "foot_left_claws",
+          "stl": "foot_left_claws.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        }
+      ],
+      "failures": []
+    },
+    "dfm_clearance_audit": {
+      "passed": true,
+      "fresh": true,
+      "failures": []
+    },
+    "connectivity": {
+      "passed": true
+    },
+    "mass_and_load_audit": {
+      "passed": true
+    }
+  }
+}

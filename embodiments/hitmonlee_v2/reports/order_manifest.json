@@ -113,13 +113,13 @@
         "has_stl": true,
         "cad_file": "build/step/ankle_collar_cranks.step",
         "bbox_mm": [
-          125.0,
-          96.0,
+          124.0,
+          92.0,
           325.0
         ],
-        "est_volume_cm3": 268.1,
-        "est_unit_mass_g": 723.9,
-        "est_total_mass_g": 1447.8
+        "est_volume_cm3": 243.25,
+        "est_unit_mass_g": 656.8,
+        "est_total_mass_g": 1313.6
       },
       {
         "part_id": "ankle_rod_long",
@@ -281,13 +281,13 @@
         "has_stl": true,
         "cad_file": "build/step/eyes_glowing_white.step",
         "bbox_mm": [
-          28.4,
+          27.4,
           174.7,
           45.7
         ],
-        "est_volume_cm3": 4.47,
-        "est_unit_mass_g": 5.4,
-        "est_total_mass_g": 5.4
+        "est_volume_cm3": 4.4,
+        "est_unit_mass_g": 5.3,
+        "est_total_mass_g": 5.3
       },
       {
         "part_id": "finger_dist_bronze",
@@ -302,13 +302,13 @@
         "has_stl": true,
         "cad_file": "build/step/finger_dist_bronze.step",
         "bbox_mm": [
-          23.0,
-          18.2,
-          46.0
+          26.1,
+          21.2,
+          39.0
         ],
-        "est_volume_cm3": 12.47,
-        "est_unit_mass_g": 12.6,
-        "est_total_mass_g": 50.4
+        "est_volume_cm3": 15.82,
+        "est_unit_mass_g": 16.0,
+        "est_total_mass_g": 64.0
       },
       {
         "part_id": "finger_dist_joint",
@@ -323,13 +323,13 @@
         "has_stl": true,
         "cad_file": "build/step/finger_dist_joint.step",
         "bbox_mm": [
-          15.3,
-          11.5,
-          40.5
+          21.8,
+          19.7,
+          44.3
         ],
-        "est_volume_cm3": 2.58,
-        "est_unit_mass_g": 7.0,
-        "est_total_mass_g": 28.0
+        "est_volume_cm3": 8.61,
+        "est_unit_mass_g": 23.3,
+        "est_total_mass_g": 93.2
       },
       {
         "part_id": "finger_prox_bronze",
@@ -344,13 +344,13 @@
         "has_stl": true,
         "cad_file": "build/step/finger_prox_bronze.step",
         "bbox_mm": [
-          26.7,
-          21.2,
-          51.5
+          30.4,
+          23.6,
+          43.1
         ],
-        "est_volume_cm3": 22.57,
-        "est_unit_mass_g": 22.8,
-        "est_total_mass_g": 91.2
+        "est_volume_cm3": 26.43,
+        "est_unit_mass_g": 26.7,
+        "est_total_mass_g": 106.8
       },
       {
         "part_id": "finger_prox_joint",
@@ -365,13 +365,13 @@
         "has_stl": true,
         "cad_file": "build/step/finger_prox_joint.step",
         "bbox_mm": [
-          17.3,
-          13.2,
-          63.2
+          24.4,
+          21.4,
+          70.4
         ],
-        "est_volume_cm3": 6.19,
-        "est_unit_mass_g": 16.7,
-        "est_total_mass_g": 66.8
+        "est_volume_cm3": 20.24,
+        "est_unit_mass_g": 54.7,
+        "est_total_mass_g": 218.8
       },
       {
         "part_id": "foot_left_bronze",
@@ -386,13 +386,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_left_bronze.step",
         "bbox_mm": [
-          203.0,
-          138.3,
-          108.1
+          211.3,
+          170.7,
+          110.1
         ],
-        "est_volume_cm3": 508.57,
-        "est_unit_mass_g": 513.7,
-        "est_total_mass_g": 513.7
+        "est_volume_cm3": 676.69,
+        "est_unit_mass_g": 683.5,
+        "est_total_mass_g": 683.5
       },
       {
         "part_id": "foot_left_claws",
@@ -407,13 +407,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_left_claws.step",
         "bbox_mm": [
-          83.0,
-          115.1,
-          37.0
+          110.0,
+          146.8,
+          45.3
         ],
-        "est_volume_cm3": 127.62,
-        "est_unit_mass_g": 344.6,
-        "est_total_mass_g": 344.6
+        "est_volume_cm3": 278.54,
+        "est_unit_mass_g": 752.1,
+        "est_total_mass_g": 752.1
       },
       {
         "part_id": "foot_right_bronze",
@@ -428,13 +428,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_right_bronze.step",
         "bbox_mm": [
-          203.0,
-          138.3,
-          108.1
+          211.3,
+          170.7,
+          110.1
         ],
-        "est_volume_cm3": 508.57,
-        "est_unit_mass_g": 513.7,
-        "est_total_mass_g": 513.7
+        "est_volume_cm3": 676.69,
+        "est_unit_mass_g": 683.5,
+        "est_total_mass_g": 683.5
       },
       {
         "part_id": "foot_right_claws",
@@ -449,13 +449,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_right_claws.step",
         "bbox_mm": [
-          83.0,
-          115.1,
-          37.0
+          110.0,
+          146.8,
+          45.3
         ],
-        "est_volume_cm3": 127.62,
-        "est_unit_mass_g": 344.6,
-        "est_total_mass_g": 344.6
+        "est_volume_cm3": 278.54,
+        "est_unit_mass_g": 752.1,
+        "est_total_mass_g": 752.1
       },
       {
         "part_id": "forearm_bellows",
@@ -533,13 +533,13 @@
         "has_stl": true,
         "cad_file": "build/step/hand_palm_bronze.step",
         "bbox_mm": [
-          83.9,
-          69.9,
+          89.1,
+          71.8,
           100.0
         ],
-        "est_volume_cm3": 264.22,
-        "est_unit_mass_g": 266.9,
-        "est_total_mass_g": 266.9
+        "est_volume_cm3": 302.85,
+        "est_unit_mass_g": 305.9,
+        "est_total_mass_g": 305.9
       },
       {
         "part_id": "hand_palm_bronze_left",
@@ -554,13 +554,13 @@
         "has_stl": true,
         "cad_file": "build/step/hand_palm_bronze_left.step",
         "bbox_mm": [
-          83.9,
-          69.9,
+          89.1,
+          71.8,
           100.0
         ],
-        "est_volume_cm3": 264.22,
-        "est_unit_mass_g": 266.9,
-        "est_total_mass_g": 266.9
+        "est_volume_cm3": 302.85,
+        "est_unit_mass_g": 305.9,
+        "est_total_mass_g": 305.9
       },
       {
         "part_id": "hand_palm_frame",
@@ -680,13 +680,13 @@
         "has_stl": true,
         "cad_file": "build/step/knee_guard_left.step",
         "bbox_mm": [
-          69.2,
-          100.7,
-          108.0
+          72.4,
+          104.8,
+          113.0
         ],
-        "est_volume_cm3": 245.13,
-        "est_unit_mass_g": 247.6,
-        "est_total_mass_g": 247.6
+        "est_volume_cm3": 337.08,
+        "est_unit_mass_g": 340.5,
+        "est_total_mass_g": 340.5
       },
       {
         "part_id": "knee_guard_right",
@@ -701,13 +701,13 @@
         "has_stl": true,
         "cad_file": "build/step/knee_guard_right.step",
         "bbox_mm": [
-          69.2,
-          100.7,
-          108.0
+          72.4,
+          104.8,
+          113.0
         ],
-        "est_volume_cm3": 245.13,
-        "est_unit_mass_g": 247.6,
-        "est_total_mass_g": 247.6
+        "est_volume_cm3": 337.08,
+        "est_unit_mass_g": 340.5,
+        "est_total_mass_g": 340.5
       },
       {
         "part_id": "pelvis_armor_bronze",
@@ -723,11 +723,11 @@
         "cad_file": "build/step/pelvis_armor_bronze.step",
         "bbox_mm": [
           232.0,
-          286.0,
+          286.1,
           162.5
         ],
-        "est_volume_cm3": 1158.74,
-        "est_unit_mass_g": 1170.3,
+        "est_volume_cm3": 1165.34,
+        "est_unit_mass_g": 1177.0,
         "est_total_mass_g": 0.0
       },
       {
@@ -744,12 +744,12 @@
         "cad_file": "build/step/pelvis_bridge_7075.step",
         "bbox_mm": [
           90.0,
-          228.0,
+          256.0,
           126.0
         ],
-        "est_volume_cm3": 268.45,
-        "est_unit_mass_g": 754.3,
-        "est_total_mass_g": 754.3
+        "est_volume_cm3": 286.04,
+        "est_unit_mass_g": 803.8,
+        "est_total_mass_g": 803.8
       },
       {
         "part_id": "pelvis_front_clamshell",
@@ -765,12 +765,12 @@
         "cad_file": "build/step/pelvis_front_clamshell.step",
         "bbox_mm": [
           113.0,
-          285.9,
+          286.0,
           162.5
         ],
-        "est_volume_cm3": 570.95,
-        "est_unit_mass_g": 576.7,
-        "est_total_mass_g": 576.7
+        "est_volume_cm3": 574.28,
+        "est_unit_mass_g": 580.0,
+        "est_total_mass_g": 580.0
       },
       {
         "part_id": "pelvis_rear_clamshell",
@@ -789,9 +789,9 @@
           286.1,
           162.5
         ],
-        "est_volume_cm3": 587.76,
-        "est_unit_mass_g": 593.6,
-        "est_total_mass_g": 593.6
+        "est_volume_cm3": 591.03,
+        "est_unit_mass_g": 596.9,
+        "est_total_mass_g": 596.9
       },
       {
         "part_id": "realsense_d435i",
@@ -806,9 +806,9 @@
         "has_stl": true,
         "cad_file": "build/step/realsense_d435i.step",
         "bbox_mm": [
-          31.5,
+          31.2,
           84.0,
-          30.7
+          30.3
         ],
         "est_volume_cm3": 44.35,
         "est_unit_mass_g": 0.0,
@@ -995,13 +995,13 @@
         "has_stl": true,
         "cad_file": "build/step/shoulder_collar_left.step",
         "bbox_mm": [
-          112.0,
-          120.0,
-          112.0
+          116.0,
+          129.0,
+          116.0
         ],
-        "est_volume_cm3": 162.15,
-        "est_unit_mass_g": 437.8,
-        "est_total_mass_g": 437.8
+        "est_volume_cm3": 211.0,
+        "est_unit_mass_g": 569.7,
+        "est_total_mass_g": 569.7
       },
       {
         "part_id": "shoulder_collar_right",
@@ -1016,13 +1016,13 @@
         "has_stl": true,
         "cad_file": "build/step/shoulder_collar_right.step",
         "bbox_mm": [
-          112.0,
-          120.0,
-          112.0
+          116.0,
+          129.0,
+          116.0
         ],
-        "est_volume_cm3": 162.15,
-        "est_unit_mass_g": 437.8,
-        "est_total_mass_g": 437.8
+        "est_volume_cm3": 211.0,
+        "est_unit_mass_g": 569.7,
+        "est_total_mass_g": 569.7
       },
       {
         "part_id": "shoulder_pauldron_left",
@@ -1037,13 +1037,13 @@
         "has_stl": true,
         "cad_file": "build/step/shoulder_pauldron_left.step",
         "bbox_mm": [
-          106.0,
-          97.0,
-          125.0
+          121.0,
+          110.2,
+          116.0
         ],
-        "est_volume_cm3": 460.23,
-        "est_unit_mass_g": 464.8,
-        "est_total_mass_g": 464.8
+        "est_volume_cm3": 477.44,
+        "est_unit_mass_g": 482.2,
+        "est_total_mass_g": 482.2
       },
       {
         "part_id": "shoulder_pauldron_right",
@@ -1058,13 +1058,13 @@
         "has_stl": true,
         "cad_file": "build/step/shoulder_pauldron_right.step",
         "bbox_mm": [
-          106.0,
-          97.0,
-          125.0
+          121.0,
+          110.2,
+          116.0
         ],
-        "est_volume_cm3": 460.22,
-        "est_unit_mass_g": 464.8,
-        "est_total_mass_g": 464.8
+        "est_volume_cm3": 477.41,
+        "est_unit_mass_g": 482.2,
+        "est_total_mass_g": 482.2
       },
       {
         "part_id": "thigh_bellows",
@@ -1121,13 +1121,13 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_dist_bronze.step",
         "bbox_mm": [
-          23.0,
-          18.7,
-          40.0
+          26.1,
+          21.2,
+          35.0
         ],
-        "est_volume_cm3": 11.13,
-        "est_unit_mass_g": 11.2,
-        "est_total_mass_g": 22.4
+        "est_volume_cm3": 14.18,
+        "est_unit_mass_g": 14.3,
+        "est_total_mass_g": 28.6
       },
       {
         "part_id": "thumb_dist_joint",
@@ -1142,13 +1142,13 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_dist_joint.step",
         "bbox_mm": [
-          15.3,
-          11.8,
-          35.9
+          21.8,
+          19.7,
+          41.0
         ],
-        "est_volume_cm3": 2.54,
-        "est_unit_mass_g": 6.9,
-        "est_total_mass_g": 13.8
+        "est_volume_cm3": 8.36,
+        "est_unit_mass_g": 22.6,
+        "est_total_mass_g": 45.2
       },
       {
         "part_id": "thumb_prox_bronze",
@@ -1163,13 +1163,13 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_prox_bronze.step",
         "bbox_mm": [
-          27.3,
-          21.7,
-          45.6
+          31.0,
+          24.0,
+          38.4
         ],
-        "est_volume_cm3": 20.77,
-        "est_unit_mass_g": 21.0,
-        "est_total_mass_g": 42.0
+        "est_volume_cm3": 24.43,
+        "est_unit_mass_g": 24.7,
+        "est_total_mass_g": 49.4
       },
       {
         "part_id": "thumb_prox_joint",
@@ -1184,13 +1184,13 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_prox_joint.step",
         "bbox_mm": [
-          17.7,
-          13.4,
-          57.4
+          24.8,
+          21.8,
+          65.8
         ],
-        "est_volume_cm3": 6.36,
-        "est_unit_mass_g": 17.2,
-        "est_total_mass_g": 34.4
+        "est_volume_cm3": 20.84,
+        "est_unit_mass_g": 56.3,
+        "est_total_mass_g": 112.6
       },
       {
         "part_id": "torso_battery_hatch",
@@ -1205,13 +1205,13 @@
         "has_stl": true,
         "cad_file": "build/step/torso_battery_hatch.step",
         "bbox_mm": [
-          53.0,
+          53.1,
           200.0,
           266.0
         ],
-        "est_volume_cm3": 191.69,
-        "est_unit_mass_g": 193.6,
-        "est_total_mass_g": 193.6
+        "est_volume_cm3": 191.48,
+        "est_unit_mass_g": 193.4,
+        "est_total_mass_g": 193.4
       },
       {
         "part_id": "torso_front_clamshell",
@@ -1226,13 +1226,13 @@
         "has_stl": true,
         "cad_file": "build/step/torso_front_clamshell.step",
         "bbox_mm": [
-          223.7,
-          415.6,
+          223.3,
+          428.0,
           499.0
         ],
-        "est_volume_cm3": 1397.24,
-        "est_unit_mass_g": 1411.2,
-        "est_total_mass_g": 1411.2
+        "est_volume_cm3": 1582.92,
+        "est_unit_mass_g": 1598.7,
+        "est_total_mass_g": 1598.7
       },
       {
         "part_id": "torso_monocoque_bronze",
@@ -1247,12 +1247,12 @@
         "has_stl": true,
         "cad_file": "build/step/torso_monocoque_bronze.step",
         "bbox_mm": [
-          405.7,
-          415.6,
+          404.8,
+          428.0,
           499.0
         ],
-        "est_volume_cm3": 2448.23,
-        "est_unit_mass_g": 2472.7,
+        "est_volume_cm3": 2677.67,
+        "est_unit_mass_g": 2704.4,
         "est_total_mass_g": 0.0
       },
       {
@@ -1268,13 +1268,13 @@
         "has_stl": true,
         "cad_file": "build/step/torso_rear_clamshell.step",
         "bbox_mm": [
-          169.7,
-          414.3,
+          169.4,
+          428.0,
           498.5
         ],
-        "est_volume_cm3": 858.8,
-        "est_unit_mass_g": 867.4,
-        "est_total_mass_g": 867.4
+        "est_volume_cm3": 902.87,
+        "est_unit_mass_g": 911.9,
+        "est_total_mass_g": 911.9
       },
       {
         "part_id": "torso_spine_7075",
@@ -1352,13 +1352,13 @@
         "has_stl": true,
         "cad_file": "build/step/visor_gloss_black.step",
         "bbox_mm": [
-          102.0,
+          100.7,
           276.6,
           81.1
         ],
-        "est_volume_cm3": 90.72,
-        "est_unit_mass_g": 108.9,
-        "est_total_mass_g": 108.9
+        "est_volume_cm3": 89.76,
+        "est_unit_mass_g": 107.7,
+        "est_total_mass_g": 107.7
       },
       {
         "part_id": "waist_bellows",
@@ -1373,13 +1373,13 @@
         "has_stl": true,
         "cad_file": "build/step/waist_bellows.step",
         "bbox_mm": [
-          232.2,
-          232.2,
+          249.0,
+          249.0,
           104.0
         ],
-        "est_volume_cm3": 128.33,
-        "est_unit_mass_g": 151.4,
-        "est_total_mass_g": 151.4
+        "est_volume_cm3": 139.48,
+        "est_unit_mass_g": 164.6,
+        "est_total_mass_g": 164.6
       }
     ]
   },

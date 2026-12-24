@@ -117,6 +117,12 @@ class CurbSpec:
     yaw_deg: float = 0.0
     friction: float = 0.90
     rgba: tuple[float, float, float, float] = (0.54, 0.56, 0.60, 1.0)
+    texture_path: str | None = None
+    texrepeat: tuple[float, float] = (1.0, 1.0)
+    reflectance: float = 0.0
+    specular: float = 0.22
+    shininess: float = 0.30
+    emission: float = 0.0
 
 
 @dataclass
@@ -131,6 +137,9 @@ class StaircaseSpec:
     yaw_deg: float = 0.0
     friction: float = 0.92
     rgba: tuple[float, float, float, float] = (0.50, 0.53, 0.58, 1.0)
+    texture_path: str | None = None
+    texrepeat: tuple[float, float] = (1.0, 1.0)
+    reflectance: float = 0.0
 
 
 @dataclass
@@ -146,6 +155,9 @@ class RampSpec:
     yaw_deg: float = 0.0
     friction: float = 0.90
     rgba: tuple[float, float, float, float] = (0.44, 0.48, 0.54, 1.0)
+    texture_path: str | None = None
+    texrepeat: tuple[float, float] = (1.0, 1.0)
+    reflectance: float = 0.0
 
 
 @dataclass
@@ -162,6 +174,11 @@ class FrictionPatchSpec:
     yaw_deg: float = 0.0
     thickness_m: float = 0.0024
     rgba: tuple[float, float, float, float] | None = None
+    texture_path: str | None = None
+    texrepeat: tuple[float, float] = (1.0, 1.0)
+    reflectance: float = 0.0
+    specular: float = 0.25
+    shininess: float = 0.35
 
     def resolved_friction(self) -> tuple[float, float, float]:
         preset = SURFACE_PRESETS.get(self.surface_type, SURFACE_PRESETS["wet_tile"])
@@ -191,6 +208,15 @@ class ObstacleSpec:
     yaw_deg: float = 0.0
     kind: str = "bollard"
     rgba: tuple[float, float, float, float] | None = None
+    texture_path: str | None = None
+    texrepeat: tuple[float, float] = (1.0, 1.0)
+    reflectance: float = 0.0
+    specular: float = 0.26
+    shininess: float = 0.35
+    emission: float = 0.0
+    collidable: bool = True
+    z_offset_m: float = 0.0
+    pitch_deg: float = 0.0
 
     def resolved_rgba(self) -> tuple[float, float, float, float]:
         if self.rgba is not None:
@@ -222,6 +248,10 @@ class HeightfieldSpec:
     center_y_m: float = 0.0
     friction: float = 0.90
     rgba: tuple[float, float, float, float] = (0.58, 0.60, 0.63, 1.0)
+    texture_path: str | None = None
+    texrepeat: tuple[float, float] = (1.0, 1.0)
+    reflectance: float = 0.0
+    visual_alpha: float = 1.0
 
 
 @dataclass
@@ -242,6 +272,23 @@ class ArenaBlueprint:
     uwb_speed_m_s: float = 0.85
     heightfield: HeightfieldSpec | None = None
     notes: list[str] = field(default_factory=list)
+    # Optional photorealistic / PBR visual styling & projected scan/photo assets
+    floor_texture_path: str | None = None
+    floor_texrepeat: tuple[float, float] = (16.0, 16.0)
+    floor_reflectance: float = 0.03
+    floor_rgba: tuple[float, float, float, float] | None = None
+    skybox_rgb1: tuple[float, float, float] | None = None
+    skybox_rgb2: tuple[float, float, float] | None = None
+    haze_rgba: tuple[float, float, float, float] | None = None
+    camera_pos: tuple[float, float, float] | None = None
+    camera_xyaxes: tuple[float, float, float, float, float, float] | None = None
+    visual_mesh_path: str | None = None
+    visual_mesh_texture_path: str | None = None
+    ground_texture_path: str | None = None
+    ground_texture_bounds_xy: tuple[float, float, float, float] | None = None
+    backdrop_image_path: str | None = None
+    backdrop_pos: tuple[float, float, float] | None = None
+    backdrop_size_wh: tuple[float, float] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -260,30 +307,42 @@ class ArenaBlueprint:
         def _t2(v: Any) -> tuple[float, float]:
             return (float(v[0]), float(v[1]))
 
+        def _t3(v: Any) -> tuple[float, float, float]:
+            return (float(v[0]), float(v[1]), float(v[2]))
+
         def _t4(v: Any) -> tuple[float, float, float, float]:
             return (float(v[0]), float(v[1]), float(v[2]), float(v[3]))
 
+        def _t6(v: Any) -> tuple[float, float, float, float, float, float]:
+            return (float(v[0]), float(v[1]), float(v[2]), float(v[3]), float(v[4]), float(v[5]))
+
+        def _norm_tex(d: dict[str, Any]) -> dict[str, Any]:
+            out = dict(d)
+            if "texrepeat" in out and out["texrepeat"] is not None:
+                out["texrepeat"] = _t2(out["texrepeat"])
+            return out
+
         curbs = [
-            CurbSpec(**{**c, "rgba": _t4(c["rgba"])} if "rgba" in c else c)
+            CurbSpec(**_norm_tex({**c, "rgba": _t4(c["rgba"])} if "rgba" in c else c))
             for c in raw.get("curbs", [])
         ]
         stairs = [
-            StaircaseSpec(**{**s, "rgba": _t4(s["rgba"])} if "rgba" in s else s)
+            StaircaseSpec(**_norm_tex({**s, "rgba": _t4(s["rgba"])} if "rgba" in s else s))
             for s in raw.get("stairs", [])
         ]
         ramps = [
-            RampSpec(**{**r, "rgba": _t4(r["rgba"])} if "rgba" in r else r)
+            RampSpec(**_norm_tex({**r, "rgba": _t4(r["rgba"])} if "rgba" in r else r))
             for r in raw.get("ramps", [])
         ]
         patches = [
             FrictionPatchSpec(
-                **{**p, "rgba": _t4(p["rgba"]) if p.get("rgba") is not None else None}
+                **_norm_tex({**p, "rgba": _t4(p["rgba"]) if p.get("rgba") is not None else None})
             )
             for p in raw.get("friction_patches", [])
         ]
         obstacles = [
             ObstacleSpec(
-                **{**o, "rgba": _t4(o["rgba"]) if o.get("rgba") is not None else None}
+                **_norm_tex({**o, "rgba": _t4(o["rgba"]) if o.get("rgba") is not None else None})
             )
             for o in raw.get("obstacles", [])
         ]
@@ -300,9 +359,7 @@ class ArenaBlueprint:
         hf_raw = raw.get("heightfield")
         hf = (
             HeightfieldSpec(
-                **{**hf_raw, "rgba": _t4(hf_raw["rgba"])}
-                if "rgba" in hf_raw
-                else hf_raw
+                **_norm_tex({**hf_raw, "rgba": _t4(hf_raw["rgba"])} if "rgba" in hf_raw else hf_raw)
             )
             if hf_raw is not None
             else None
@@ -324,6 +381,22 @@ class ArenaBlueprint:
             uwb_speed_m_s=float(raw.get("uwb_speed_m_s", 0.85)),
             heightfield=hf,
             notes=[str(n) for n in raw.get("notes", [])],
+            floor_texture_path=raw.get("floor_texture_path"),
+            floor_texrepeat=_t2(raw["floor_texrepeat"]) if raw.get("floor_texrepeat") is not None else (16.0, 16.0),
+            floor_reflectance=float(raw.get("floor_reflectance", 0.03)),
+            floor_rgba=_t4(raw["floor_rgba"]) if raw.get("floor_rgba") is not None else None,
+            skybox_rgb1=_t3(raw["skybox_rgb1"]) if raw.get("skybox_rgb1") is not None else None,
+            skybox_rgb2=_t3(raw["skybox_rgb2"]) if raw.get("skybox_rgb2") is not None else None,
+            haze_rgba=_t4(raw["haze_rgba"]) if raw.get("haze_rgba") is not None else None,
+            camera_pos=_t3(raw["camera_pos"]) if raw.get("camera_pos") is not None else None,
+            camera_xyaxes=_t6(raw["camera_xyaxes"]) if raw.get("camera_xyaxes") is not None else None,
+            visual_mesh_path=raw.get("visual_mesh_path"),
+            visual_mesh_texture_path=raw.get("visual_mesh_texture_path"),
+            ground_texture_path=raw.get("ground_texture_path"),
+            ground_texture_bounds_xy=_t4(raw["ground_texture_bounds_xy"]) if raw.get("ground_texture_bounds_xy") is not None else None,
+            backdrop_image_path=raw.get("backdrop_image_path"),
+            backdrop_pos=_t3(raw["backdrop_pos"]) if raw.get("backdrop_pos") is not None else None,
+            backdrop_size_wh=_t2(raw["backdrop_size_wh"]) if raw.get("backdrop_size_wh") is not None else None,
         )
 
     @classmethod
@@ -455,6 +528,14 @@ def _sample_polyline_trajectory(
 # Path 1: Blueprint -> MuJoCo MJCF Compiler & Dynamic Stepper
 # ---------------------------------------------------------------------------
 
+def _rel_asset_path(target: str | Path, dst_dir: Path) -> str:
+    src_p = Path(target).resolve()
+    try:
+        return src_p.relative_to(dst_dir.resolve()).as_posix()
+    except ValueError:
+        return src_p.as_posix()
+
+
 def compile_blueprint_to_mjcf(
     blueprint: ArenaBlueprint | dict[str, Any] | str | Path,
     robot_mjcf_path: str | Path,
@@ -490,24 +571,139 @@ def compile_blueprint_to_mjcf(
         asset_el = ET.Element("asset")
         root.insert(0, asset_el)
 
+    tex_cache: dict[str, str] = {}
+    mat_cache: dict[tuple[Any, ...], str] = {}
+    textures_added = 0
+    materials_added = 0
+    geoms_added = 0
+
+    def _ensure_texture_2d(tex_path: str | Path) -> str:
+        nonlocal textures_added
+        rel = _rel_asset_path(tex_path, dst.parent)
+        if rel not in tex_cache:
+            tname = f"arena_tex_{len(tex_cache):03d}"
+            _add_el(
+                asset_el,
+                "texture",
+                name=tname,
+                type="2d",
+                file=rel,
+            )
+            tex_cache[rel] = tname
+            textures_added += 1
+        return tex_cache[rel]
+
+    def _ensure_material(
+        tex_path: str | Path,
+        *,
+        texrepeat: tuple[float, float] = (1.0, 1.0),
+        texuniform: bool = False,
+        reflectance: float = 0.0,
+        specular: float = 0.22,
+        shininess: float = 0.32,
+        emission: float = 0.0,
+        rgba: tuple[float, float, float, float] = (1.0, 1.0, 1.0, 1.0),
+    ) -> str:
+        nonlocal materials_added
+        tname = _ensure_texture_2d(tex_path)
+        key = (
+            tname,
+            round(float(texrepeat[0]), 3),
+            round(float(texrepeat[1]), 3),
+            bool(texuniform),
+            round(float(reflectance), 3),
+            round(float(specular), 3),
+            round(float(shininess), 3),
+            round(float(emission), 3),
+            tuple(round(float(c), 3) for c in rgba),
+        )
+        if key not in mat_cache:
+            mname = f"arena_mat_{len(mat_cache):03d}"
+            _add_el(
+                asset_el,
+                "material",
+                name=mname,
+                texture=tname,
+                texrepeat=f"{texrepeat[0]:.3f} {texrepeat[1]:.3f}",
+                texuniform="true" if texuniform else "false",
+                reflectance=f"{reflectance:.3f}",
+                specular=f"{specular:.3f}",
+                shininess=f"{shininess:.3f}",
+                emission=f"{emission:.3f}",
+                rgba=_fmt_rgba(rgba),
+            )
+            mat_cache[key] = mname
+            materials_added += 1
+        return mat_cache[key]
+
+    # Optional themed skybox & atmospheric haze (eliminates washed-out white void in city/dojo arenas)
+    if bp.skybox_rgb1 is not None and bp.skybox_rgb2 is not None:
+        sky_el = asset_el.find("texture[@type='skybox']")
+        r1 = f"{bp.skybox_rgb1[0]:.3f} {bp.skybox_rgb1[1]:.3f} {bp.skybox_rgb1[2]:.3f}"
+        r2 = f"{bp.skybox_rgb2[0]:.3f} {bp.skybox_rgb2[1]:.3f} {bp.skybox_rgb2[2]:.3f}"
+        if sky_el is not None:
+            sky_el.set("rgb1", r1)
+            sky_el.set("rgb2", r2)
+        else:
+            _add_el(asset_el, "texture", type="skybox", builtin="gradient", rgb1=r1, rgb2=r2, width="512", height="512")
+
+    if bp.haze_rgba is not None:
+        vis_el = root.find("visual")
+        if vis_el is None:
+            vis_el = ET.Element("visual")
+            root.insert(0, vis_el)
+        rgba_el = vis_el.find("rgba")
+        if rgba_el is None:
+            rgba_el = _add_el(vis_el, "rgba")
+        rgba_el.set("haze", _fmt_rgba(bp.haze_rgba))
+
+    # Tone down harsh overhead white specular glare on base lights when themed textures are active
+    if bp.floor_texture_path is not None or bp.skybox_rgb1 is not None:
+        for l_idx, light_el in enumerate(worldbody.findall("light")):
+            if l_idx == 0:
+                light_el.set("specular", "0.14 0.14 0.14")
+                light_el.set("diffuse", "0.78 0.76 0.74")
+
     # Base floor plane: preserve or create; keep flush at z=0 (or z=-0.002 under heightfield)
     floor_el = worldbody.find("geom[@name='floor']")
     floor_fric = f"{bp.floor_friction:.3f} 0.010 0.002"
+    floor_mat_name: str | None = None
+    if bp.floor_texture_path is not None and Path(bp.floor_texture_path).exists():
+        floor_mat_name = _ensure_material(
+            bp.floor_texture_path,
+            texrepeat=bp.floor_texrepeat,
+            texuniform=True,
+            reflectance=bp.floor_reflectance,
+            specular=0.14,
+            shininess=0.22,
+            rgba=bp.floor_rgba or (1.0, 1.0, 1.0, 1.0),
+        )
+
     if floor_el is not None:
         floor_el.set("friction", floor_fric)
         if bp.heightfield is not None:
             floor_el.set("pos", "0 0 -0.002")
+        if floor_mat_name is not None:
+            floor_el.set("material", floor_mat_name)
+            if "rgba" in floor_el.attrib:
+                del floor_el.attrib["rgba"]
+        elif bp.floor_rgba is not None:
+            if "material" in floor_el.attrib:
+                del floor_el.attrib["material"]
+            floor_el.set("rgba", _fmt_rgba(bp.floor_rgba))
     else:
-        _add_el(
-            worldbody,
-            "geom",
-            name="floor",
-            type="plane",
-            pos="0 0 -0.002" if bp.heightfield is not None else "0 0 0",
-            size="30 30 0.1",
-            friction=floor_fric,
-            rgba="0.82 0.84 0.87 1.0",
-        )
+        fl_attrs: dict[str, str] = {
+            "name": "floor",
+            "type": "plane",
+            "pos": "0 0 -0.002" if bp.heightfield is not None else "0 0 0",
+            "size": "30 30 0.1",
+            "friction": floor_fric,
+        }
+        if floor_mat_name is not None:
+            fl_attrs["material"] = floor_mat_name
+        else:
+            fl_attrs["rgba"] = _fmt_rgba(bp.floor_rgba or (0.82, 0.84, 0.87, 1.0))
+        _add_el(worldbody, "geom", **fl_attrs)
 
     # Optionally reposition root freejoint body to blueprint.spawn_xy while preserving standing Z
     if reposition_robot and (abs(bp.spawn_xy[0]) > 1e-6 or abs(bp.spawn_xy[1]) > 1e-6):
@@ -523,11 +719,7 @@ def compile_blueprint_to_mjcf(
     # Optional <hfield> elevation terrain (from 3D street scan or custom heightfield)
     if bp.heightfield is not None:
         hf = bp.heightfield
-        hf_src = Path(hf.png_path).resolve()
-        try:
-            hf_rel = hf_src.relative_to(dst.parent.resolve()).as_posix()
-        except ValueError:
-            hf_rel = hf_src.as_posix()
+        hf_rel = _rel_asset_path(hf.png_path, dst.parent)
         rx = max(0.25, 0.5 * hf.extent_x_m)
         ry = max(0.25, 0.5 * hf.extent_y_m)
         z_top = max(1e-3, hf.max_height_m)
@@ -539,35 +731,135 @@ def compile_blueprint_to_mjcf(
             file=hf_rel,
             size=f"{rx:.4f} {ry:.4f} {z_top:.4f} {z_base:.4f}",
         )
+        hf_attrs: dict[str, str] = {
+            "name": f"{hf.name}_geom",
+            "type": "hfield",
+            "hfield": hf.name,
+            "pos": f"{hf.center_x_m:.4f} {hf.center_y_m:.4f} 0.0000",
+            "friction": f"{hf.friction:.3f} 0.010 0.002",
+            "contype": "1",
+            "conaffinity": "1",
+        }
+        if hf.texture_path is not None and Path(hf.texture_path).exists() and hf.visual_alpha > 0.01:
+            hf_attrs["material"] = _ensure_material(
+                hf.texture_path,
+                texrepeat=hf.texrepeat,
+                reflectance=hf.reflectance,
+                rgba=(1.0, 1.0, 1.0, hf.visual_alpha),
+            )
+        else:
+            hf_rgba = (hf.rgba[0], hf.rgba[1], hf.rgba[2], hf.rgba[3] * hf.visual_alpha)
+            hf_attrs["rgba"] = _fmt_rgba(hf_rgba)
+        _add_el(worldbody, "geom", **hf_attrs)
+        geoms_added += 1
+
+    # Optional preserved visual mesh + embedded texture from 3D scan (non-colliding visual overlay!)
+    if bp.visual_mesh_path is not None and Path(bp.visual_mesh_path).exists():
+        mesh_rel = _rel_asset_path(bp.visual_mesh_path, dst.parent)
+        _add_el(asset_el, "mesh", name="arena_scan_visual_mesh", file=mesh_rel)
+        vm_attrs: dict[str, str] = {
+            "name": "arena_scan_visual_geom",
+            "type": "mesh",
+            "mesh": "arena_scan_visual_mesh",
+            "pos": "0 0 0.001",
+            "contype": "0",
+            "conaffinity": "0",
+        }
+        if bp.visual_mesh_texture_path is not None and Path(bp.visual_mesh_texture_path).exists():
+            vm_attrs["material"] = _ensure_material(
+                bp.visual_mesh_texture_path,
+                texrepeat=(1.0, 1.0),
+                reflectance=0.04,
+                specular=0.18,
+                shininess=0.28,
+            )
+        else:
+            vm_attrs["rgba"] = "0.72 0.74 0.76 1.0"
+        _add_el(worldbody, "geom", **vm_attrs)
+        geoms_added += 1
+
+    # Optional perspective-rectified ground texture overlay (from `street_photo_to_arena`)
+    if (
+        bp.ground_texture_path is not None
+        and Path(bp.ground_texture_path).exists()
+        and bp.ground_texture_bounds_xy is not None
+    ):
+        gxmin, gxmax, gymin, gymax = bp.ground_texture_bounds_xy
+        gcx = 0.5 * (gxmin + gxmax)
+        gcy = 0.5 * (gymin + gymax)
+        glx = max(0.2, gxmax - gxmin)
+        gwy = max(0.2, gymax - gymin)
+        g_mat = _ensure_material(
+            bp.ground_texture_path,
+            texrepeat=(1.0, 1.0),
+            reflectance=0.05,
+            specular=0.18,
+            shininess=0.25,
+        )
         _add_el(
             worldbody,
             "geom",
-            name=f"{hf.name}_geom",
-            type="hfield",
-            hfield=hf.name,
-            pos=f"{hf.center_x_m:.4f} {hf.center_y_m:.4f} 0.0000",
-            friction=f"{hf.friction:.3f} 0.010 0.002",
-            rgba=_fmt_rgba(hf.rgba),
-            contype="1",
-            conaffinity="1",
+            name="photo_rectified_ground",
+            type="box",
+            pos=f"{gcx:.4f} {gcy:.4f} 0.0005",
+            size=f"{0.5 * glx:.4f} {0.5 * gwy:.4f} 0.0005",
+            material=g_mat,
+            contype="0",
+            conaffinity="0",
         )
+        geoms_added += 1
+
+    # Optional street backdrop image plane (from `street_photo_to_arena`)
+    if bp.backdrop_image_path is not None and Path(bp.backdrop_image_path).exists():
+        bx, by, bz = bp.backdrop_pos or (bp.bounds_xy[1], 0.0, 2.2)
+        bw, bh = bp.backdrop_size_wh or (max(4.0, bp.bounds_xy[3] - bp.bounds_xy[2] + 2.0), 4.4)
+        b_mat = _ensure_material(
+            bp.backdrop_image_path,
+            texrepeat=(1.0, 1.0),
+            reflectance=0.0,
+            specular=0.04,
+            shininess=0.10,
+            emission=0.28,
+        )
+        _add_el(
+            worldbody,
+            "geom",
+            name="photo_street_backdrop",
+            type="box",
+            pos=f"{bx:.4f} {by:.4f} {bz:.4f}",
+            size=f"0.015 {0.5 * bw:.4f} {0.5 * bh:.4f}",
+            material=b_mat,
+            contype="0",
+            conaffinity="0",
+        )
+        geoms_added += 1
 
     # Curbs
     for idx, curb in enumerate(bp.curbs):
         hz = max(0.002, 0.5 * curb.height_z)
-        _add_el(
-            worldbody,
-            "geom",
-            name=curb.name or f"arena_curb_{idx:02d}",
-            type="box",
-            pos=f"{curb.x:.4f} {curb.y:.4f} {hz:.4f}",
-            quat=_quat_from_yaw_pitch(curb.yaw_deg, 0.0),
-            size=f"{max(0.01, 0.5 * curb.length_x):.4f} {max(0.01, 0.5 * curb.width_y):.4f} {hz:.4f}",
-            friction=f"{curb.friction:.3f} 0.010 0.002",
-            rgba=_fmt_rgba(curb.rgba),
-            contype="1",
-            conaffinity="1",
-        )
+        attrs: dict[str, str] = {
+            "name": curb.name or f"arena_curb_{idx:02d}",
+            "type": "box",
+            "pos": f"{curb.x:.4f} {curb.y:.4f} {hz:.4f}",
+            "quat": _quat_from_yaw_pitch(curb.yaw_deg, 0.0),
+            "size": f"{max(0.01, 0.5 * curb.length_x):.4f} {max(0.01, 0.5 * curb.width_y):.4f} {hz:.4f}",
+            "friction": f"{curb.friction:.3f} 0.010 0.002",
+            "contype": "1",
+            "conaffinity": "1",
+        }
+        if curb.texture_path is not None and Path(curb.texture_path).exists():
+            attrs["material"] = _ensure_material(
+                curb.texture_path,
+                texrepeat=curb.texrepeat,
+                reflectance=curb.reflectance,
+                specular=curb.specular,
+                shininess=curb.shininess,
+                emission=curb.emission,
+            )
+        else:
+            attrs["rgba"] = _fmt_rgba(curb.rgba)
+        _add_el(worldbody, "geom", **attrs)
+        geoms_added += 1
 
     # Multi-step staircases (solid risers from z=0 to avoid snagging under floating steps)
     stair_step_count = 0
@@ -576,91 +868,117 @@ def compile_blueprint_to_mjcf(
         dx, dy = math.cos(yaw_rad), math.sin(yaw_rad)
         quat = _quat_from_yaw_pitch(st.yaw_deg, 0.0)
         base_name = st.name or f"arena_stairs_{s_idx:02d}"
+        st_mat = (
+            _ensure_material(st.texture_path, texrepeat=st.texrepeat, reflectance=st.reflectance)
+            if (st.texture_path is not None and Path(st.texture_path).exists())
+            else None
+        )
         for k in range(max(1, int(st.n_steps))):
             step_h = (k + 1) * st.riser_m
             dist = (k + 0.5) * st.tread_m
             cx = st.start_x + dist * dx
             cy = st.start_y + dist * dy
-            _add_el(
-                worldbody,
-                "geom",
-                name=f"{base_name}_step_{k:02d}",
-                type="box",
-                pos=f"{cx:.4f} {cy:.4f} {0.5 * step_h:.4f}",
-                quat=quat,
-                size=f"{max(0.02, 0.5 * st.tread_m):.4f} {max(0.05, 0.5 * st.width_m):.4f} {0.5 * step_h:.4f}",
-                friction=f"{st.friction:.3f} 0.010 0.002",
-                rgba=_fmt_rgba(st.rgba),
-                contype="1",
-                conaffinity="1",
-            )
+            s_attrs: dict[str, str] = {
+                "name": f"{base_name}_step_{k:02d}",
+                "type": "box",
+                "pos": f"{cx:.4f} {cy:.4f} {0.5 * step_h:.4f}",
+                "quat": quat,
+                "size": f"{max(0.02, 0.5 * st.tread_m):.4f} {max(0.05, 0.5 * st.width_m):.4f} {0.5 * step_h:.4f}",
+                "friction": f"{st.friction:.3f} 0.010 0.002",
+                "contype": "1",
+                "conaffinity": "1",
+            }
+            if st_mat is not None:
+                s_attrs["material"] = st_mat
+            else:
+                s_attrs["rgba"] = _fmt_rgba(st.rgba)
+            _add_el(worldbody, "geom", **s_attrs)
             stair_step_count += 1
+            geoms_added += 1
 
     # Sloped ramps (positive slope_deg tilts upward along local +X -> pitch = -slope_deg around +Y)
     for r_idx, rp in enumerate(bp.ramps):
         slope_rad = math.radians(abs(rp.slope_deg))
         cz = rp.base_z + 0.5 * rp.length_m * math.sin(slope_rad) + 0.5 * rp.thickness_m * math.cos(slope_rad)
-        _add_el(
-            worldbody,
-            "geom",
-            name=rp.name or f"arena_ramp_{r_idx:02d}",
-            type="box",
-            pos=f"{rp.x:.4f} {rp.y:.4f} {cz:.4f}",
-            quat=_quat_from_yaw_pitch(rp.yaw_deg, -rp.slope_deg),
-            size=f"{max(0.05, 0.5 * rp.length_m):.4f} {max(0.05, 0.5 * rp.width_m):.4f} {max(0.005, 0.5 * rp.thickness_m):.4f}",
-            friction=f"{rp.friction:.3f} 0.010 0.002",
-            rgba=_fmt_rgba(rp.rgba),
-            contype="1",
-            conaffinity="1",
-        )
+        r_attrs: dict[str, str] = {
+            "name": rp.name or f"arena_ramp_{r_idx:02d}",
+            "type": "box",
+            "pos": f"{rp.x:.4f} {rp.y:.4f} {cz:.4f}",
+            "quat": _quat_from_yaw_pitch(rp.yaw_deg, -rp.slope_deg),
+            "size": f"{max(0.05, 0.5 * rp.length_m):.4f} {max(0.05, 0.5 * rp.width_m):.4f} {max(0.005, 0.5 * rp.thickness_m):.4f}",
+            "friction": f"{rp.friction:.3f} 0.010 0.002",
+            "contype": "1",
+            "conaffinity": "1",
+        }
+        if rp.texture_path is not None and Path(rp.texture_path).exists():
+            r_attrs["material"] = _ensure_material(rp.texture_path, texrepeat=rp.texrepeat, reflectance=rp.reflectance)
+        else:
+            r_attrs["rgba"] = _fmt_rgba(rp.rgba)
+        _add_el(worldbody, "geom", **r_attrs)
+        geoms_added += 1
 
-    # Surface friction patches (wet tiles, puddles, grass, gravel)
+    # Surface friction patches (wet tiles, puddles, grass, gravel, textured roads)
     for p_idx, fp in enumerate(bp.friction_patches):
         mu_s, mu_t, mu_r = fp.resolved_friction()
         hz = max(0.0008, 0.5 * fp.thickness_m)
-        _add_el(
-            worldbody,
-            "geom",
-            name=fp.name or f"arena_patch_{p_idx:02d}",
-            type="box",
-            pos=f"{fp.x:.4f} {fp.y:.4f} {hz:.4f}",
-            quat=_quat_from_yaw_pitch(fp.yaw_deg, 0.0),
-            size=f"{max(0.04, 0.5 * fp.length_x):.4f} {max(0.04, 0.5 * fp.width_y):.4f} {hz:.4f}",
-            friction=f"{mu_s:.3f} {mu_t:.4f} {mu_r:.4f}",
-            rgba=_fmt_rgba(fp.resolved_rgba()),
-            contype="1",
-            conaffinity="1",
-        )
-
-    # Static obstacles (cylinders & oriented boxes)
-    for o_idx, ob in enumerate(bp.obstacles):
-        hz = max(0.05, 0.5 * ob.height_z)
-        oname = ob.name or f"arena_obstacle_{o_idx:02d}"
-        if ob.shape == "cylinder":
-            _add_el(
-                worldbody,
-                "geom",
-                name=oname,
-                type="cylinder",
-                pos=f"{ob.x:.4f} {ob.y:.4f} {hz:.4f}",
-                size=f"{max(0.03, ob.radius_m):.4f} {hz:.4f}",
-                rgba=_fmt_rgba(ob.resolved_rgba()),
-                contype="1",
-                conaffinity="1",
+        p_attrs: dict[str, str] = {
+            "name": fp.name or f"arena_patch_{p_idx:02d}",
+            "type": "box",
+            "pos": f"{fp.x:.4f} {fp.y:.4f} {hz:.4f}",
+            "quat": _quat_from_yaw_pitch(fp.yaw_deg, 0.0),
+            "size": f"{max(0.04, 0.5 * fp.length_x):.4f} {max(0.04, 0.5 * fp.width_y):.4f} {hz:.4f}",
+            "friction": f"{mu_s:.3f} {mu_t:.4f} {mu_r:.4f}",
+            "priority": "1",
+            "contype": "1",
+            "conaffinity": "1",
+        }
+        if fp.texture_path is not None and Path(fp.texture_path).exists():
+            p_attrs["material"] = _ensure_material(
+                fp.texture_path,
+                texrepeat=fp.texrepeat,
+                reflectance=fp.reflectance,
+                specular=fp.specular,
+                shininess=fp.shininess,
             )
         else:
-            _add_el(
-                worldbody,
-                "geom",
-                name=oname,
-                type="box",
-                pos=f"{ob.x:.4f} {ob.y:.4f} {hz:.4f}",
-                quat=_quat_from_yaw_pitch(ob.yaw_deg, 0.0),
-                size=f"{max(0.03, 0.5 * ob.length_x):.4f} {max(0.03, 0.5 * ob.width_y):.4f} {hz:.4f}",
-                rgba=_fmt_rgba(ob.resolved_rgba()),
-                contype="1",
-                conaffinity="1",
+            p_attrs["rgba"] = _fmt_rgba(fp.resolved_rgba())
+        _add_el(worldbody, "geom", **p_attrs)
+        geoms_added += 1
+
+    # Static obstacles & decorative street props (cylinders & oriented boxes)
+    for o_idx, ob in enumerate(bp.obstacles):
+        hz = max(0.02, 0.5 * ob.height_z)
+        oname = ob.name or f"arena_obstacle_{o_idx:02d}"
+        c_flag = "1" if ob.collidable else "0"
+        o_attrs: dict[str, str] = {
+            "name": oname,
+            "pos": f"{ob.x:.4f} {ob.y:.4f} {ob.z_offset_m + hz:.4f}",
+            "contype": c_flag,
+            "conaffinity": c_flag,
+        }
+        if ob.shape == "cylinder":
+            o_attrs["type"] = "cylinder"
+            o_attrs["size"] = f"{max(0.015, ob.radius_m):.4f} {hz:.4f}"
+            if abs(ob.yaw_deg) > 1e-4 or abs(ob.pitch_deg) > 1e-4:
+                o_attrs["quat"] = _quat_from_yaw_pitch(ob.yaw_deg, ob.pitch_deg)
+        else:
+            o_attrs["type"] = "box"
+            o_attrs["quat"] = _quat_from_yaw_pitch(ob.yaw_deg, ob.pitch_deg)
+            o_attrs["size"] = f"{max(0.015, 0.5 * ob.length_x):.4f} {max(0.015, 0.5 * ob.width_y):.4f} {hz:.4f}"
+
+        if ob.texture_path is not None and Path(ob.texture_path).exists():
+            o_attrs["material"] = _ensure_material(
+                ob.texture_path,
+                texrepeat=ob.texrepeat,
+                reflectance=ob.reflectance,
+                specular=ob.specular,
+                shininess=ob.shininess,
+                emission=ob.emission,
             )
+        else:
+            o_attrs["rgba"] = _fmt_rgba(ob.resolved_rgba())
+        _add_el(worldbody, "geom", **o_attrs)
+        geoms_added += 1
 
     # Dynamic moving pedestrians (`mocap` bodies driven via `step_arena_dynamics`)
     for d_idx, ped in enumerate(bp.pedestrians):
@@ -745,19 +1063,33 @@ def compile_blueprint_to_mjcf(
                 conaffinity="0",
             )
 
-    # Auto-framed bird's-eye camera covering `bounds_xy`
+    # Auto-framed bird's-eye camera covering `bounds_xy` (or custom cinematic framing)
     xmin, xmax, ymin, ymax = bp.bounds_xy
     cx = 0.5 * (xmin + xmax)
     cy = 0.5 * (ymin + ymax)
     span = max(xmax - xmin, ymax - ymin, 4.0)
-    if worldbody.find("camera[@name='arena_birdseye']") is None:
+    cam_pos_str = (
+        f"{bp.camera_pos[0]:.3f} {bp.camera_pos[1]:.3f} {bp.camera_pos[2]:.3f}"
+        if bp.camera_pos is not None
+        else f"{cx:.3f} {cy - 0.85 * span:.3f} {0.72 * span:.3f}"
+    )
+    cam_axes_str = (
+        " ".join(f"{v:.4f}" for v in bp.camera_xyaxes)
+        if bp.camera_xyaxes is not None
+        else "1 0 0 0 0.62 0.78"
+    )
+    existing_cam = worldbody.find("camera[@name='arena_birdseye']")
+    if existing_cam is None:
         _add_el(
             worldbody,
             "camera",
             name="arena_birdseye",
-            pos=f"{cx:.3f} {cy - 0.85 * span:.3f} {0.72 * span:.3f}",
-            xyaxes="1 0 0 0 0.62 0.78",
+            pos=cam_pos_str,
+            xyaxes=cam_axes_str,
         )
+    else:
+        existing_cam.set("pos", cam_pos_str)
+        existing_cam.set("xyaxes", cam_axes_str)
 
     tree.write(dst, encoding="utf-8", xml_declaration=False)
     return {
@@ -773,6 +1105,12 @@ def compile_blueprint_to_mjcf(
         "pedestrians_count": len(bp.pedestrians),
         "uwb_waypoints_count": len(bp.uwb_waypoints_xy),
         "has_heightfield": bp.heightfield is not None,
+        "textures_added": textures_added,
+        "materials_added": materials_added,
+        "geoms_added": geoms_added,
+        "has_visual_mesh": bp.visual_mesh_path is not None and Path(bp.visual_mesh_path).exists(),
+        "has_ground_texture": bp.ground_texture_path is not None and Path(bp.ground_texture_path).exists(),
+        "has_backdrop": bp.backdrop_image_path is not None and Path(bp.backdrop_image_path).exists(),
     }
 
 
@@ -1363,8 +1701,205 @@ def _fit_and_level_ground_plane(
         "ground_tilt_deg": round(tilt_deg, 3),
         "inlier_fraction": round(float(np.mean(inlier_mask)), 4),
         "ground_z_offset_m": round(ground_z0, 4),
+        "_R": R,
+        "_ground_z0": ground_z0,
     }
     return leveled, diag
+
+
+def _extract_embedded_texture_image(mesh: trimesh.Trimesh) -> Image.Image | None:
+    """Extract embedded texture image from a trimesh PBRMaterial / SimpleMaterial if present."""
+    vis = getattr(mesh, "visual", None)
+    if vis is None:
+        return None
+    mat = getattr(vis, "material", None)
+    if mat is None:
+        return None
+    for attr in ("image", "baseColorTexture"):
+        img = getattr(mat, attr, None)
+        if img is not None:
+            try:
+                if isinstance(img, Image.Image):
+                    return img.convert("RGB")
+                if isinstance(img, np.ndarray):
+                    return Image.fromarray(img).convert("RGB")
+            except Exception:
+                continue
+    return None
+
+
+def _decimate_trimesh(mesh: trimesh.Trimesh, max_faces: int) -> trimesh.Trimesh:
+    """Decimate a Trimesh cleanly to `<= max_faces` while preserving geometry (fast CPU fallback)."""
+    if len(mesh.faces) <= max_faces or max_faces < 4:
+        return mesh
+    # 1. Try trimesh's quadric decimation if fast_simplification is installed
+    try:
+        dec = mesh.simplify_quadric_decimation(face_count=int(max_faces))
+        if isinstance(dec, trimesh.Trimesh) and 4 <= len(dec.faces) <= max_faces:
+            return dec
+    except Exception:
+        pass
+    # 2. Deterministic vertex-grid quantization clustering fallback (zero external deps, preserves silhouette!)
+    verts = np.asarray(mesh.vertices, dtype=np.float64)
+    faces = np.asarray(mesh.faces, dtype=np.int64)
+    vmin, vmax = verts.min(axis=0), verts.max(axis=0)
+    span = np.maximum(vmax - vmin, 1e-6)
+    ratio = math.sqrt(max_faces / max(float(len(faces)), 1.0))
+    bins = max(12, int(round(64 * ratio)))
+    q = np.floor(((verts - vmin) / span) * bins).astype(np.int64)
+    _, uniq_idx, inv = np.unique(q, axis=0, return_index=True, return_inverse=True)
+    new_faces = inv[faces]
+    valid = (new_faces[:, 0] != new_faces[:, 1]) & (new_faces[:, 1] != new_faces[:, 2]) & (new_faces[:, 0] != new_faces[:, 2])
+    new_faces = new_faces[valid]
+    if len(new_faces) > max_faces:
+        stride = max(1, int(math.ceil(len(new_faces) / float(max_faces))))
+        new_faces = new_faces[::stride]
+    if len(new_faces) < 4:
+        stride = max(1, int(math.ceil(len(faces) / float(max_faces))))
+        return trimesh.Trimesh(vertices=verts, faces=faces[::stride], process=False)
+    new_verts = verts[uniq_idx]
+    return trimesh.Trimesh(vertices=new_verts, faces=new_faces, process=False)
+
+
+def _write_visual_obj_with_uvs(
+    verts: np.ndarray,
+    faces: np.ndarray,
+    uvs: np.ndarray | None,
+    out_obj: Path,
+) -> Path:
+    """Write a clean Wavefront OBJ with `v`, optional `vt`, and `f` indices compatible with MuJoCo."""
+    lines: list[str] = ["# Pokebot leveled 3D scan visual mesh\n"]
+    for v in verts:
+        lines.append(f"v {v[0]:.6f} {v[1]:.6f} {v[2]:.6f}\n")
+    has_uv = uvs is not None and len(uvs) == len(verts)
+    if has_uv:
+        for uv in uvs:  # type: ignore[union-attr]
+            lines.append(f"vt {float(uv[0]):.6f} {float(uv[1]):.6f}\n")
+        for f in faces:
+            a, b, c = int(f[0]) + 1, int(f[1]) + 1, int(f[2]) + 1
+            lines.append(f"f {a}/{a} {b}/{b} {c}/{c}\n")
+    else:
+        for f in faces:
+            a, b, c = int(f[0]) + 1, int(f[1]) + 1, int(f[2]) + 1
+            lines.append(f"f {a} {b} {c}\n")
+    out_obj.write_text("".join(lines), encoding="utf-8")
+    return out_obj
+
+
+def _export_leveled_visual_mesh_and_texture(
+    scan_path: Path,
+    R: np.ndarray,
+    ground_z0: float,
+    out_dir: Path,
+    arena_name: str,
+    *,
+    max_visual_faces: int = 20_000,
+) -> tuple[str | None, str | None, int]:
+    """
+    Preserve the real visual mesh + embedded texture (or baked vertex colors) from a `.glb`/`.obj`/`.ply` scan,
+    transformed by the exact ground-leveling rotation `(R, ground_z0)` and decimated to `<= max_visual_faces`.
+    Returns `(visual_obj_path, visual_tex_path, face_count)`.
+    """
+    loaded = trimesh.load(str(scan_path), force=None)
+    meshes: list[trimesh.Trimesh] = []
+    if isinstance(loaded, trimesh.Scene):
+        for g in loaded.dump():
+            if isinstance(g, trimesh.Trimesh) and len(g.faces) > 0:
+                meshes.append(g)
+    elif isinstance(loaded, trimesh.Trimesh) and len(loaded.faces) > 0:
+        meshes.append(loaded)
+
+    if not meshes:
+        return (None, None, 0)
+
+    # Prefer keeping texture/UV from the largest textured sub-mesh if multiple meshes exist
+    tex_img: Image.Image | None = None
+    best_mesh: trimesh.Trimesh | None = None
+    for m in sorted(meshes, key=lambda mm: len(mm.faces), reverse=True):
+        img = _extract_embedded_texture_image(m)
+        if img is not None:
+            tex_img = img
+            best_mesh = m
+            break
+
+    if best_mesh is not None and len(meshes) == 1:
+        vis_mesh = best_mesh.copy()
+    elif len(meshes) == 1:
+        vis_mesh = meshes[0].copy()
+    else:
+        vis_mesh = trimesh.util.concatenate(meshes)
+        if tex_img is None:
+            tex_img = _extract_embedded_texture_image(vis_mesh)
+
+    # Preserve original UVs or vertex colors before decimation
+    orig_uv = getattr(getattr(vis_mesh, "visual", None), "uv", None)
+    has_orig_uv = orig_uv is not None and len(orig_uv) == len(vis_mesh.vertices)
+
+    orig_vcolors = None
+    if tex_img is None and getattr(vis_mesh, "visual", None) is not None:
+        vc = getattr(vis_mesh.visual, "vertex_colors", None)
+        if vc is not None and len(vc) == len(vis_mesh.vertices):
+            vc_arr = np.asarray(vc, dtype=np.uint8)[:, :3]
+            if float(vc_arr.std()) > 3.0:
+                orig_vcolors = vc_arr
+
+    # Apply exact ground-leveling transform
+    leveled_verts = np.asarray(vis_mesh.vertices, dtype=np.float64) @ R.T
+    leveled_verts[:, 2] -= ground_z0
+    vis_mesh = trimesh.Trimesh(vertices=leveled_verts, faces=np.asarray(vis_mesh.faces, dtype=np.int64), process=False)
+
+    # Decimate if needed so MuJoCo stays fast
+    was_decimated = len(vis_mesh.faces) > max_visual_faces
+    if was_decimated:
+        vis_mesh = _decimate_trimesh(vis_mesh, max_visual_faces)
+
+    verts = np.asarray(vis_mesh.vertices, dtype=np.float64)
+    faces = np.asarray(vis_mesh.faces, dtype=np.int64)
+    if len(faces) == 0:
+        return (None, None, 0)
+
+    uvs: np.ndarray | None = None
+    tex_out_path: str | None = None
+
+    if tex_img is not None:
+        tex_p = out_dir / f"{arena_name}_visual_tex.png"
+        tex_img.save(tex_p, format="PNG")
+        tex_out_path = str(tex_p)
+        if has_orig_uv and not was_decimated:
+            uvs = np.asarray(orig_uv, dtype=np.float64)
+        else:
+            # Planar XY projection fallback when decimation changed vertex indexing
+            xmin, ymin = float(verts[:, 0].min()), float(verts[:, 1].min())
+            dx = max(float(verts[:, 0].max()) - xmin, 1e-4)
+            dy = max(float(verts[:, 1].max()) - ymin, 1e-4)
+            uvs = np.column_stack([(verts[:, 0] - xmin) / dx, (verts[:, 1] - ymin) / dy])
+    elif orig_vcolors is not None:
+        # Bake top-down vertex colors into a 512x512 RGB texture + planar UVs so MuJoCo displays real scan colors
+        tex_res = 512
+        xmin, ymin = float(leveled_verts[:, 0].min()), float(leveled_verts[:, 1].min())
+        dx = max(float(leveled_verts[:, 0].max()) - xmin, 1e-4)
+        dy = max(float(leveled_verts[:, 1].max()) - ymin, 1e-4)
+        u_all = np.clip((leveled_verts[:, 0] - xmin) / dx, 0.0, 1.0)
+        v_all = np.clip((leveled_verts[:, 1] - ymin) / dy, 0.0, 1.0)
+        cols = np.clip(np.round(u_all * (tex_res - 1)).astype(np.int32), 0, tex_res - 1)
+        rows = np.clip(np.round((1.0 - v_all) * (tex_res - 1)).astype(np.int32), 0, tex_res - 1)
+        baked = np.zeros((tex_res, tex_res, 3), dtype=np.uint8)
+        hit = np.zeros((tex_res, tex_res), dtype=bool)
+        baked[rows, cols] = orig_vcolors
+        hit[rows, cols] = True
+        if np.any(hit) and not np.all(hit):
+            _, nearest = ndimage.distance_transform_edt(~hit, return_indices=True)
+            baked = baked[nearest[0], nearest[1]]
+        tex_p = out_dir / f"{arena_name}_visual_tex.png"
+        Image.fromarray(baked, mode="RGB").save(tex_p, format="PNG")
+        tex_out_path = str(tex_p)
+        uvs = np.column_stack([
+            np.clip((verts[:, 0] - xmin) / dx, 0.0, 1.0),
+            np.clip((verts[:, 1] - ymin) / dy, 0.0, 1.0),
+        ])
+
+    obj_p = _write_visual_obj_with_uvs(verts, faces, uvs, out_dir / f"{arena_name}_visual.obj")
+    return (str(obj_p), tex_out_path, int(len(faces)))
 
 
 def _resolve_obstacle_overlaps(obstacles: list[ObstacleSpec], min_gap_m: float = 0.02) -> list[ObstacleSpec]:
@@ -1401,6 +1936,8 @@ def scan_3d_to_arena(
     ransac_iters: int = 220,
     ransac_inlier_tol_m: float = 0.025,
     max_points: int = 120_000,
+    preserve_visual_mesh: bool = True,
+    max_visual_faces: int = 20_000,
     seed: int = 42,
     render_preview: bool = True,
 ) -> dict[str, Any]:
@@ -1410,19 +1947,37 @@ def scan_3d_to_arena(
       1. Automatic RANSAC + SVD ground-plane leveling (`Z = 0` sidewalk)
       2. Low terrain (`0 <= Z <= low_terrain_max_z_m`, curbs/ramps/uneven paving) -> 16-bit MuJoCo `<hfield>` PNG
       3. Tall structures (`Z > obstacle_min_z_m`, bollards/walls/trees/poles) -> clean non-overlapping geoms
-      4. Saves `ArenaBlueprint` JSON + compiled MuJoCo XML + top-down elevation/obstacle preview PNG.
+      4. Preserves the leveled visual mesh (decimated `<= max_visual_faces`) + embedded texture / vertex colors
+         as a non-colliding overlay alongside `<hfield>` collision physics.
+      5. Saves `ArenaBlueprint` JSON + compiled MuJoCo XML + top-down elevation/obstacle preview PNG.
     """
     src_p = Path(scan_path).resolve()
     out_p = Path(out_dir).resolve()
     out_p.mkdir(parents=True, exist_ok=True)
 
     raw_pts = _load_scan_points(src_p, max_points=max_points, seed=seed)
-    pts, plane_diag = _fit_and_level_ground_plane(
+    pts, plane_diag_full = _fit_and_level_ground_plane(
         raw_pts,
         ransac_iters=ransac_iters,
         inlier_tol_m=ransac_inlier_tol_m,
         seed=seed,
     )
+    level_R = plane_diag_full.pop("_R")
+    level_z0 = float(plane_diag_full.pop("_ground_z0"))
+    plane_diag = plane_diag_full
+
+    visual_mesh_obj: str | None = None
+    visual_tex_png: str | None = None
+    visual_faces = 0
+    if preserve_visual_mesh:
+        visual_mesh_obj, visual_tex_png, visual_faces = _export_leveled_visual_mesh_and_texture(
+            src_p,
+            level_R,
+            level_z0,
+            out_p,
+            arena_name,
+            max_visual_faces=max_visual_faces,
+        )
 
     xmin, ymin = float(pts[:, 0].min()), float(pts[:, 1].min())
     xmax, ymax = float(pts[:, 0].max()), float(pts[:, 1].max())
@@ -1477,6 +2032,7 @@ def scan_3d_to_arena(
         center_x_m=round(cx_grid, 4),
         center_y_m=round(cy_grid, 4),
         friction=0.90,
+        visual_alpha=0.0 if (visual_mesh_obj is not None and visual_tex_png is not None) else 1.0,
     )
 
     # 2. Cluster taller vertical structures (Z > obstacle_min_z_m) into clean obstacle geoms
@@ -1542,10 +2098,15 @@ def scan_3d_to_arena(
         bounds_xy=(round(xmin, 3), round(xmax, 3), round(ymin, 3), round(ymax, 3)),
         obstacles=obstacles,
         heightfield=hf_spec,
+        visual_mesh_path=visual_mesh_obj,
+        visual_mesh_texture_path=visual_tex_png,
         notes=[
             f"Converted from 3D scan '{src_p.name}' ({len(pts)} sampled points).",
             f"Ground plane leveled: tilt={plane_diag['ground_tilt_deg']:.2f} deg, inliers={plane_diag['inlier_fraction']*100:.1f}%.",
             f"Exported 16-bit MuJoCo <hfield> ({nx}x{ny}, max_z={max_height_m:.3f} m) + {len(obstacles)} vertical obstacle geoms (Z > {obstacle_min_z_m:.2f} m).",
+            f"Preserved leveled visual mesh ({visual_faces} faces, textured={visual_tex_png is not None}) over collision <hfield>."
+            if visual_mesh_obj is not None
+            else "Point-cloud only scan (no mesh faces to preserve visually).",
         ],
     )
 
@@ -1594,11 +2155,81 @@ def scan_3d_to_arena(
         "blueprint": bp,
         "blueprint_json": str(bp_json),
         "hfield_png": str(hfield_png),
+        "visual_mesh_obj": visual_mesh_obj,
+        "visual_mesh_texture_png": visual_tex_png,
+        "visual_mesh_faces": visual_faces,
         "arena_xml": arena_xml_path,
         "preview_png": preview_png_path,
         "plane_fit": plane_diag,
         "compile_meta": compile_meta,
     }
+
+
+def _solve_perspective_coeffs(
+    dst_quad: list[tuple[float, float]],
+    src_quad: list[tuple[float, float]],
+) -> tuple[float, ...]:
+    """Solve 8-DOF homography mapping destination pixel coords `(x, y)` -> source image coords `(u, v)`."""
+    matrix = []
+    rhs = []
+    for (x, y), (u, v) in zip(dst_quad, src_quad):
+        matrix.append([x, y, 1.0, 0.0, 0.0, 0.0, -u * x, -u * y])
+        matrix.append([0.0, 0.0, 0.0, x, y, 1.0, -v * x, -v * y])
+        rhs.extend([u, v])
+    coeffs = np.linalg.solve(np.asarray(matrix, dtype=np.float64), np.asarray(rhs, dtype=np.float64))
+    return tuple(float(c) for c in coeffs)
+
+
+def _extract_photo_ground_and_backdrop(
+    rgb: np.ndarray,
+    left_c: int,
+    right_c: int,
+    r_lo: int,
+    r_hi: int,
+    out_dir: Path,
+    arena_name: str,
+) -> tuple[Path, Path]:
+    """
+    Project the lower-half sidewalk trapezoid from `rgb` into a top-down perspective-rectified
+    512x512 ground texture PNG AND export a crisp 512x320 street horizon backdrop PNG.
+    """
+    h, w, _ = rgb.shape
+    src_img = Image.fromarray(rgb, mode="RGB")
+
+    # Trapezoid on lower-half sidewalk (narrower near horizon r_lo, wider at bottom r_hi)
+    span_bot = max(16.0, float(right_c - left_c))
+    mid_x = 0.5 * (left_c + right_c)
+    top_half = max(8.0, 0.36 * span_bot)
+    bot_half = min(0.49 * w, max(12.0, 0.52 * span_bot))
+
+    x_tl = float(np.clip(mid_x - top_half, 0.0, w - 2.0))
+    x_tr = float(np.clip(mid_x + top_half, x_tl + 2.0, w - 1.0))
+    x_bl = float(np.clip(mid_x - bot_half, 0.0, w - 2.0))
+    x_br = float(np.clip(mid_x + bot_half, x_bl + 2.0, w - 1.0))
+    y_top = float(np.clip(r_lo, 0, h - 4))
+    y_bot = float(np.clip(r_hi, y_top + 3.0, h - 1.0))
+
+    tex_sz = 512
+    # Map rectified square (x=+forward right, y=+left top) -> photo trapezoid
+    dst_quad = [(0.0, 0.0), (float(tex_sz), 0.0), (float(tex_sz), float(tex_sz)), (0.0, float(tex_sz))]
+    # Orient so +X (right in MuJoCo box UV) goes from near (bottom) -> far (top) cleanly
+    src_quad = [(x_bl, y_bot), (x_tl, y_top), (x_tr, y_top), (x_br, y_bot)]
+    coeffs = _solve_perspective_coeffs(dst_quad, src_quad)
+    rectified = src_img.transform(
+        (tex_sz, tex_sz),
+        Image.Transform.PERSPECTIVE,
+        coeffs,
+        resample=Image.Resampling.BICUBIC,
+    )
+    ground_tex_p = out_dir / f"{arena_name}_ground_tex.png"
+    rectified.save(ground_tex_p, format="PNG")
+
+    # Street backdrop: upper ~78% horizon + buildings/sky from the supplied street photo
+    crop_h = max(32, int(round(h * 0.78)))
+    backdrop = src_img.crop((0, 0, w, crop_h)).resize((512, 320), Image.Resampling.LANCZOS)
+    backdrop_p = out_dir / f"{arena_name}_backdrop.png"
+    backdrop.save(backdrop_p, format="PNG")
+    return ground_tex_p, backdrop_p
 
 
 # ---------------------------------------------------------------------------
@@ -1797,6 +2428,17 @@ def street_photo_to_arena(
         (round(corridor_length_m - 0.8, 2), 0.0),
     ]
 
+    # 5. Extract perspective-rectified ground pavement texture + horizon backdrop directly from photo
+    ground_tex_p, backdrop_p = _extract_photo_ground_and_backdrop(
+        rgb,
+        left_c=left_c,
+        right_c=right_c,
+        r_lo=r_lo,
+        r_hi=r_hi,
+        out_dir=out_p,
+        arena_name=arena_name,
+    )
+
     depth_mode_note = (
         "Metric depth supplied via custom `depth_estimator` callback (Depth-Anything / Metric3D hook active)."
         if depth_map is not None
@@ -1812,9 +2454,15 @@ def street_photo_to_arena(
         friction_patches=friction_patches,
         obstacles=obstacles,
         uwb_waypoints_xy=uwb_waypoints,
+        ground_texture_path=str(ground_tex_p),
+        ground_texture_bounds_xy=(0.0, round(corridor_length_m, 3), round(-half_w, 3), round(half_w, 3)),
+        backdrop_image_path=str(backdrop_p),
+        backdrop_pos=(round(corridor_length_m + 0.4, 3), 0.0, 2.2),
+        backdrop_size_wh=(round(corridor_width_m + 2.6, 3), 4.4),
         notes=[
             f"Parametric '{city_preset}' layout proxy extracted from '{img_p.name}' ({w}x{h} px).",
             f"Estimated sidewalk corridor width={corridor_width_m:.2f} m (lower-frame span={corridor_frac*100:.0f}%), poles={len(obstacles)}, specular wetness={wet_fraction*100:.1f}%.",
+            f"Projected perspective-rectified ground texture ({ground_tex_p.name}) + street backdrop ({backdrop_p.name}) directly from photo.",
             depth_mode_note,
         ],
     )
@@ -1859,6 +2507,8 @@ def street_photo_to_arena(
         "blueprint_json": str(bp_json),
         "arena_xml": arena_xml_path,
         "verification_png": preview_png_path,
+        "ground_texture_png": str(ground_tex_p),
+        "backdrop_png": str(backdrop_p),
         "analysis": {
             "corridor_width_m": corridor_width_m,
             "corridor_span_fraction": round(corridor_frac, 4),

@@ -966,9 +966,9 @@
           "fg_pixels": 68578,
           "width_mm": 420.8,
           "material_ratios": {
-            "armor_primary": 0.8075,
+            "armor_primary": 0.808,
             "joint_dark": 0.058,
-            "metal_bright": 0.0207,
+            "metal_bright": 0.0202,
             "visor_black": 0.0929,
             "emissive_white": 0.0209
           }
@@ -983,9 +983,9 @@
           "fg_pixels": 103846,
           "width_mm": 459.0,
           "material_ratios": {
-            "armor_primary": 0.8058,
+            "armor_primary": 0.806,
             "joint_dark": 0.142,
-            "metal_bright": 0.0099,
+            "metal_bright": 0.0097,
             "visor_black": 0.0408,
             "emissive_white": 0.0016
           }
@@ -1000,9 +1000,9 @@
           "fg_pixels": 64253,
           "width_mm": 369.0,
           "material_ratios": {
-            "armor_primary": 0.5496,
-            "joint_dark": 0.3953,
-            "metal_bright": 0.0551,
+            "armor_primary": 0.5501,
+            "joint_dark": 0.3949,
+            "metal_bright": 0.055,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -1017,9 +1017,9 @@
           "fg_pixels": 29770,
           "width_mm": 190.1,
           "material_ratios": {
-            "armor_primary": 0.4832,
-            "joint_dark": 0.3728,
-            "metal_bright": 0.1027,
+            "armor_primary": 0.4977,
+            "joint_dark": 0.3697,
+            "metal_bright": 0.0913,
             "visor_black": 0.0411,
             "emissive_white": 0.0001
           }
@@ -1034,9 +1034,9 @@
           "fg_pixels": 12671,
           "width_mm": 130.5,
           "material_ratios": {
-            "armor_primary": 0.4531,
-            "joint_dark": 0.289,
-            "metal_bright": 0.2579,
+            "armor_primary": 0.4558,
+            "joint_dark": 0.287,
+            "metal_bright": 0.2572,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -1051,9 +1051,9 @@
           "fg_pixels": 17313,
           "width_mm": 128.2,
           "material_ratios": {
-            "armor_primary": 0.4756,
-            "joint_dark": 0.4545,
-            "metal_bright": 0.0699,
+            "armor_primary": 0.4852,
+            "joint_dark": 0.4495,
+            "metal_bright": 0.0653,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -1068,9 +1068,9 @@
           "fg_pixels": 18592,
           "width_mm": 196.9,
           "material_ratios": {
-            "armor_primary": 0.5767,
-            "joint_dark": 0.2046,
-            "metal_bright": 0.2188,
+            "armor_primary": 0.5822,
+            "joint_dark": 0.2036,
+            "metal_bright": 0.2142,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -1086,7 +1086,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "metal_bright": 0.0675
+            "armor_primary": 0.036,
+            "metal_bright": 0.0315
           }
         },
         {
@@ -1098,7 +1099,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "metal_bright": 0.1631
+            "armor_primary": 0.0833,
+            "metal_bright": 0.0799
           }
         },
         {
@@ -1110,9 +1112,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0023,
+            "armor_primary": 0.117,
             "joint_dark": 0.0011,
-            "metal_bright": 0.216
+            "metal_bright": 0.1013
           }
         },
         {
@@ -1124,9 +1126,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0146,
-            "joint_dark": 0.0923,
-            "metal_bright": 0.2171
+            "armor_primary": 0.1283,
+            "joint_dark": 0.0855,
+            "metal_bright": 0.1103
           }
         },
         {
@@ -1138,9 +1140,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0304,
-            "joint_dark": 0.1474,
-            "metal_bright": 0.1755
+            "armor_primary": 0.1226,
+            "joint_dark": 0.144,
+            "metal_bright": 0.0866
           }
         },
         {
@@ -1152,9 +1154,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0383,
-            "joint_dark": 0.1361,
-            "metal_bright": 0.1834
+            "armor_primary": 0.135,
+            "joint_dark": 0.1316,
+            "metal_bright": 0.0911
           }
         },
         {
@@ -1166,9 +1168,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0495,
-            "joint_dark": 0.1215,
-            "metal_bright": 0.1913
+            "armor_primary": 0.1485,
+            "joint_dark": 0.117,
+            "metal_bright": 0.0968
           }
         },
         {
@@ -1180,9 +1182,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.063,
-            "joint_dark": 0.1046,
-            "metal_bright": 0.1969
+            "armor_primary": 0.162,
+            "joint_dark": 0.1024,
+            "metal_bright": 0.1001
           }
         },
         {
@@ -1194,9 +1196,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0833,
-            "joint_dark": 0.0855,
-            "metal_bright": 0.1969
+            "armor_primary": 0.1811,
+            "joint_dark": 0.0844,
+            "metal_bright": 0.1001
           }
         },
         {
@@ -1208,9 +1210,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1035,
+            "armor_primary": 0.2014,
             "joint_dark": 0.0653,
-            "metal_bright": 0.198
+            "metal_bright": 0.1001
           }
         },
         {
@@ -1222,9 +1224,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1395,
-            "joint_dark": 0.0473,
-            "metal_bright": 0.1823
+            "armor_primary": 0.2306,
+            "joint_dark": 0.045,
+            "metal_bright": 0.0934
           }
         },
         {
@@ -1236,9 +1238,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1789,
-            "joint_dark": 0.0439,
-            "metal_bright": 0.1463
+            "armor_primary": 0.2565,
+            "joint_dark": 0.0383,
+            "metal_bright": 0.0743
           }
         },
         {
@@ -1250,9 +1252,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.2779,
-            "joint_dark": 0.0731,
-            "metal_bright": 0.027
+            "armor_primary": 0.288,
+            "joint_dark": 0.0675,
+            "metal_bright": 0.0225
           }
         },
         {
@@ -1440,9 +1442,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0495,
-            "joint_dark": 0.1946,
-            "metal_bright": 0.0023
+            "armor_primary": 0.0529,
+            "joint_dark": 0.1935
           }
         },
         {
@@ -1454,9 +1455,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0101,
-            "joint_dark": 0.1924,
-            "metal_bright": 0.0214
+            "armor_primary": 0.0259,
+            "joint_dark": 0.1879,
+            "metal_bright": 0.0101
           }
         },
         {
@@ -1468,9 +1469,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0045,
-            "joint_dark": 0.1789,
-            "metal_bright": 0.0124
+            "armor_primary": 0.0146,
+            "joint_dark": 0.1755,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -1482,9 +1483,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0394,
-            "joint_dark": 0.1339,
-            "metal_bright": 0.0113
+            "armor_primary": 0.0439,
+            "joint_dark": 0.135,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -1496,9 +1497,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0236,
-            "joint_dark": 0.1238,
-            "metal_bright": 0.0371
+            "armor_primary": 0.0281,
+            "joint_dark": 0.1226,
+            "metal_bright": 0.0338
           }
         },
         {
@@ -1524,9 +1525,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0113,
+            "armor_primary": 0.0124,
             "joint_dark": 0.1766,
-            "metal_bright": 0.0236
+            "metal_bright": 0.0225
           }
         },
         {
@@ -1578,8 +1579,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.027,
-            "joint_dark": 0.162,
+            "armor_primary": 0.0281,
+            "joint_dark": 0.1609,
             "metal_bright": 0.027
           }
         },
@@ -1592,8 +1593,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0293,
-            "joint_dark": 0.1586,
+            "armor_primary": 0.0326,
+            "joint_dark": 0.1553,
             "metal_bright": 0.0203
           }
         },
@@ -1606,8 +1607,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0709,
-            "joint_dark": 0.1103,
+            "armor_primary": 0.072,
+            "joint_dark": 0.1091,
             "metal_bright": 0.018
           }
         },
@@ -1634,8 +1635,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0709,
-            "joint_dark": 0.1339
+            "armor_primary": 0.072,
+            "joint_dark": 0.1328
           }
         },
         {
@@ -1647,9 +1648,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0686,
-            "joint_dark": 0.1451,
-            "metal_bright": 0.0023
+            "armor_primary": 0.099,
+            "joint_dark": 0.117
           }
         },
         {
@@ -1661,9 +1661,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0945,
-            "joint_dark": 0.0889,
-            "metal_bright": 0.0349
+            "armor_primary": 0.1283,
+            "joint_dark": 0.0731,
+            "metal_bright": 0.0169
           }
         },
         {
@@ -1675,8 +1675,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0574,
-            "joint_dark": 0.1485,
+            "armor_primary": 0.0641,
+            "joint_dark": 0.1418,
             "metal_bright": 0.0113
           }
         },
@@ -1689,9 +1689,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1125,
-            "joint_dark": 0.0844,
-            "metal_bright": 0.0146
+            "armor_primary": 0.1238,
+            "joint_dark": 0.081,
+            "metal_bright": 0.0068
           }
         },
         {
@@ -1703,9 +1703,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0596,
-            "joint_dark": 0.1406,
-            "metal_bright": 0.0023
+            "armor_primary": 0.0675,
+            "joint_dark": 0.135
           }
         },
         {
@@ -1717,9 +1716,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.018,
-            "joint_dark": 0.1901,
-            "metal_bright": 0.0034
+            "armor_primary": 0.0236,
+            "joint_dark": 0.1856,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -1731,9 +1730,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0529,
-            "joint_dark": 0.1328,
-            "metal_bright": 0.0326
+            "armor_primary": 0.0574,
+            "joint_dark": 0.1316,
+            "metal_bright": 0.0293
           }
         },
         {
@@ -1745,8 +1744,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1035,
-            "joint_dark": 0.0934,
+            "armor_primary": 0.1058,
+            "joint_dark": 0.0911,
             "metal_bright": 0.0225
           }
         },
@@ -1759,9 +1758,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.036,
-            "joint_dark": 0.153,
-            "metal_bright": 0.0281
+            "armor_primary": 0.054,
+            "joint_dark": 0.1485,
+            "metal_bright": 0.0146
           }
         },
         {
@@ -1773,9 +1772,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0135,
-            "joint_dark": 0.171,
-            "metal_bright": 0.0225
+            "armor_primary": 0.0338,
+            "joint_dark": 0.1688,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -1787,8 +1786,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.009,
-            "joint_dark": 0.1901
+            "armor_primary": 0.0113,
+            "joint_dark": 0.1879
           }
         },
         {
@@ -1814,9 +1813,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0158,
-            "joint_dark": 0.1834,
-            "metal_bright": 0.0203
+            "armor_primary": 0.0281,
+            "joint_dark": 0.1733,
+            "metal_bright": 0.018
           }
         },
         {
@@ -1828,9 +1827,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0518,
-            "joint_dark": 0.135,
-            "metal_bright": 0.0338
+            "armor_primary": 0.0619,
+            "joint_dark": 0.1294,
+            "metal_bright": 0.0293
           }
         },
         {
@@ -1842,9 +1841,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.036,
+            "armor_primary": 0.0416,
             "joint_dark": 0.1586,
-            "metal_bright": 0.0225
+            "metal_bright": 0.0169
           }
         },
         {
@@ -1912,9 +1911,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0844,
-            "joint_dark": 0.1069,
-            "metal_bright": 0.0304
+            "armor_primary": 0.0878,
+            "joint_dark": 0.1058,
+            "metal_bright": 0.0281
           }
         },
         {
@@ -1940,8 +1939,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0203,
-            "joint_dark": 0.1733,
+            "armor_primary": 0.0214,
+            "joint_dark": 0.1721,
             "metal_bright": 0.0191
           }
         },
@@ -1981,8 +1980,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0821,
-            "joint_dark": 0.1159,
+            "armor_primary": 0.0833,
+            "joint_dark": 0.1148,
             "metal_bright": 0.0248
           }
         },
@@ -1995,8 +1994,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1328,
-            "joint_dark": 0.0754,
+            "armor_primary": 0.1339,
+            "joint_dark": 0.0743,
             "metal_bright": 0.0158
           }
         },
@@ -2009,9 +2008,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1631,
-            "joint_dark": 0.0473,
-            "metal_bright": 0.009
+            "armor_primary": 0.1744,
+            "joint_dark": 0.0428,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -2023,9 +2022,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.171,
-            "joint_dark": 0.0326,
-            "metal_bright": 0.0056
+            "armor_primary": 0.1755,
+            "joint_dark": 0.0304,
+            "metal_bright": 0.0034
           }
         },
         {
@@ -2037,8 +2036,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1823,
-            "joint_dark": 0.027
+            "armor_primary": 0.1845,
+            "joint_dark": 0.0248
           }
         },
         {
@@ -2050,8 +2049,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.189,
-            "joint_dark": 0.0191,
+            "armor_primary": 0.1901,
+            "joint_dark": 0.018,
             "metal_bright": 0.0045
           }
         },
@@ -2064,9 +2063,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.2036,
+            "armor_primary": 0.207,
             "joint_dark": 0.0023,
-            "metal_bright": 0.0079
+            "metal_bright": 0.0045
           }
         },
         {
@@ -2078,8 +2077,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.2025,
-            "joint_dark": 0.0191,
+            "armor_primary": 0.2036,
+            "joint_dark": 0.018,
             "metal_bright": 0.0079
           }
         },
@@ -2161,8 +2160,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.2081,
-            "joint_dark": 0.0259,
+            "armor_primary": 0.2093,
+            "joint_dark": 0.0248,
             "metal_bright": 0.0113
           }
         },
@@ -2231,9 +2230,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1328,
+            "armor_primary": 0.135,
             "joint_dark": 0.0506,
-            "metal_bright": 0.0225
+            "metal_bright": 0.0203
           }
         },
         {
@@ -2245,9 +2244,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0765,
-            "joint_dark": 0.0653,
-            "metal_bright": 0.0596
+            "armor_primary": 0.0799,
+            "joint_dark": 0.0641,
+            "metal_bright": 0.0574
           }
         },
         {
@@ -2259,9 +2258,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0608,
+            "armor_primary": 0.0664,
             "joint_dark": 0.1046,
-            "metal_bright": 0.0484
+            "metal_bright": 0.0428
           }
         },
         {
@@ -2287,9 +2286,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0293,
-            "joint_dark": 0.1541,
-            "metal_bright": 0.0248
+            "armor_primary": 0.0405,
+            "joint_dark": 0.1508,
+            "metal_bright": 0.0169
           }
         },
         {
@@ -2301,9 +2300,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0248,
-            "joint_dark": 0.1249,
-            "metal_bright": 0.0608
+            "armor_primary": 0.0281,
+            "joint_dark": 0.1238,
+            "metal_bright": 0.0585
           }
         },
         {
@@ -2329,9 +2328,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0349,
-            "joint_dark": 0.1654,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0383,
+            "joint_dark": 0.1643,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -2343,9 +2342,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0259,
-            "joint_dark": 0.1823,
-            "metal_bright": 0.0056
+            "armor_primary": 0.0338,
+            "joint_dark": 0.1778,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -2357,9 +2356,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0169,
-            "joint_dark": 0.1721,
-            "metal_bright": 0.0191
+            "armor_primary": 0.0281,
+            "joint_dark": 0.1631,
+            "metal_bright": 0.0169
           }
         },
         {
@@ -2371,8 +2370,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0304,
-            "joint_dark": 0.1631,
+            "armor_primary": 0.0371,
+            "joint_dark": 0.1564,
             "metal_bright": 0.0135
           }
         },
@@ -2385,9 +2384,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0383,
-            "joint_dark": 0.1001,
-            "metal_bright": 0.072
+            "armor_primary": 0.0439,
+            "joint_dark": 0.0968,
+            "metal_bright": 0.0698
           }
         },
         {
@@ -2399,8 +2398,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.018,
-            "joint_dark": 0.1406,
+            "armor_primary": 0.0191,
+            "joint_dark": 0.1395,
             "metal_bright": 0.0506
           }
         },
@@ -2413,9 +2412,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0349,
-            "joint_dark": 0.1654,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0473,
+            "joint_dark": 0.1564,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -2427,9 +2426,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0383,
+            "armor_primary": 0.0428,
             "joint_dark": 0.162,
-            "metal_bright": 0.0101
+            "metal_bright": 0.0056
           }
         },
         {
@@ -2441,9 +2440,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0203,
-            "joint_dark": 0.1845,
-            "metal_bright": 0.0034
+            "armor_primary": 0.0236,
+            "joint_dark": 0.1845
           }
         },
         {
@@ -2455,9 +2453,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0439,
-            "joint_dark": 0.1733,
-            "metal_bright": 0.0158
+            "armor_primary": 0.0596,
+            "joint_dark": 0.1631,
+            "metal_bright": 0.0101
           }
         },
         {
@@ -2469,9 +2467,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0923,
-            "joint_dark": 0.1181,
-            "metal_bright": 0.0371
+            "armor_primary": 0.1001,
+            "joint_dark": 0.1136,
+            "metal_bright": 0.0338
           }
         },
         {
@@ -2483,8 +2481,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0844,
-            "joint_dark": 0.1575,
+            "armor_primary": 0.0911,
+            "joint_dark": 0.1508,
             "metal_bright": 0.0574
           }
         },
@@ -2497,9 +2495,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.108,
-            "joint_dark": 0.1946,
-            "metal_bright": 0.0101
+            "armor_primary": 0.1136,
+            "joint_dark": 0.1935,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -2511,9 +2509,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1496,
-            "joint_dark": 0.1755,
-            "metal_bright": 0.0124
+            "armor_primary": 0.162,
+            "joint_dark": 0.1733,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -2525,8 +2523,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1395,
-            "joint_dark": 0.1958,
+            "armor_primary": 0.1451,
+            "joint_dark": 0.1901,
             "metal_bright": 0.0023
           }
         },
@@ -2539,9 +2537,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1283,
-            "joint_dark": 0.1958,
-            "metal_bright": 0.009
+            "armor_primary": 0.1451,
+            "joint_dark": 0.1856,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -2553,9 +2551,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1294,
-            "joint_dark": 0.1699,
-            "metal_bright": 0.0349
+            "armor_primary": 0.1328,
+            "joint_dark": 0.1688,
+            "metal_bright": 0.0326
           }
         },
         {
@@ -2567,9 +2565,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.108,
+            "armor_primary": 0.1114,
             "joint_dark": 0.1429,
-            "metal_bright": 0.0754
+            "metal_bright": 0.072
           }
         },
         {
@@ -2581,8 +2579,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1193,
-            "joint_dark": 0.1654,
+            "armor_primary": 0.1204,
+            "joint_dark": 0.1643,
             "metal_bright": 0.0383
           }
         },
@@ -2609,8 +2607,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1024,
-            "joint_dark": 0.2149,
+            "armor_primary": 0.1035,
+            "joint_dark": 0.2138,
             "metal_bright": 0.0034
           }
         },
@@ -2637,8 +2635,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1305,
-            "joint_dark": 0.1463,
+            "armor_primary": 0.1328,
+            "joint_dark": 0.144,
             "metal_bright": 0.0236
           }
         },
@@ -2651,9 +2649,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1125,
-            "joint_dark": 0.1204,
-            "metal_bright": 0.072
+            "armor_primary": 0.1159,
+            "joint_dark": 0.1193,
+            "metal_bright": 0.0698
           }
         },
         {
@@ -2665,8 +2663,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1249,
-            "joint_dark": 0.162,
+            "armor_primary": 0.126,
+            "joint_dark": 0.1609,
             "metal_bright": 0.0641
           }
         },
@@ -2679,9 +2677,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.126,
+            "armor_primary": 0.1294,
             "joint_dark": 0.2104,
-            "metal_bright": 0.0349
+            "metal_bright": 0.0315
           }
         },
         {
@@ -2707,8 +2705,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1271,
-            "joint_dark": 0.2464,
+            "armor_primary": 0.1283,
+            "joint_dark": 0.2453,
             "metal_bright": 0.0214
           }
         },
@@ -2721,8 +2719,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1091,
-            "joint_dark": 0.2374,
+            "armor_primary": 0.1103,
+            "joint_dark": 0.2363,
             "metal_bright": 0.0506
           }
         },
@@ -2735,8 +2733,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1024,
-            "joint_dark": 0.2543,
+            "armor_primary": 0.1035,
+            "joint_dark": 0.2531,
             "metal_bright": 0.0574
           }
         },
@@ -2749,9 +2747,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1215,
-            "joint_dark": 0.1969,
-            "metal_bright": 0.1035
+            "armor_primary": 0.126,
+            "joint_dark": 0.1946,
+            "metal_bright": 0.1013
           }
         },
         {
@@ -2833,8 +2831,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3409,
-            "joint_dark": 0.1395,
+            "armor_primary": 0.3431,
+            "joint_dark": 0.1373,
             "metal_bright": 0.081
           }
         },
@@ -2875,9 +2873,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3319,
-            "joint_dark": 0.117,
-            "metal_bright": 0.0878
+            "armor_primary": 0.3341,
+            "joint_dark": 0.1159,
+            "metal_bright": 0.0866
           }
         },
         {
@@ -2959,8 +2957,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2216,
-            "joint_dark": 0.2194,
+            "armor_primary": 0.2239,
+            "joint_dark": 0.2171,
             "metal_bright": 0.0698
           }
         },
@@ -3029,8 +3027,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2081,
-            "joint_dark": 0.0776,
+            "armor_primary": 0.2093,
+            "joint_dark": 0.0765,
             "metal_bright": 0.2036
           }
         },
@@ -3044,8 +3042,8 @@
           "center_mat": "armor_primary",
           "mat_widths_m": {
             "armor_primary": 0.2261,
-            "joint_dark": 0.1361,
-            "metal_bright": 0.117
+            "joint_dark": 0.1373,
+            "metal_bright": 0.1159
           }
         },
         {
@@ -3057,8 +3055,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2171,
-            "joint_dark": 0.1733,
+            "armor_primary": 0.2194,
+            "joint_dark": 0.171,
             "metal_bright": 0.0878
           }
         },
@@ -3421,9 +3419,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2486,
-            "joint_dark": 0.189,
-            "metal_bright": 0.0765
+            "armor_primary": 0.2509,
+            "joint_dark": 0.1879,
+            "metal_bright": 0.0754
           }
         },
         {
@@ -3435,8 +3433,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2351,
-            "joint_dark": 0.1946,
+            "armor_primary": 0.2363,
+            "joint_dark": 0.1935,
             "metal_bright": 0.09
           }
         },
@@ -3463,8 +3461,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2295,
-            "joint_dark": 0.2633,
+            "armor_primary": 0.2318,
+            "joint_dark": 0.261,
             "metal_bright": 0.0349
           }
         },
@@ -3561,9 +3559,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3364,
+            "armor_primary": 0.3386,
             "joint_dark": 0.1429,
-            "metal_bright": 0.0461
+            "metal_bright": 0.0439
           }
         },
         {
@@ -3575,8 +3573,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3454,
-            "joint_dark": 0.1485,
+            "armor_primary": 0.3465,
+            "joint_dark": 0.1474,
             "metal_bright": 0.0214
           }
         },
@@ -3603,9 +3601,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3578,
-            "joint_dark": 0.1091,
-            "metal_bright": 0.0473
+            "armor_primary": 0.36,
+            "joint_dark": 0.108,
+            "metal_bright": 0.0461
           }
         },
         {
@@ -3617,9 +3615,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.351,
+            "armor_primary": 0.3555,
             "joint_dark": 0.1103,
-            "metal_bright": 0.036
+            "metal_bright": 0.0315
           }
         },
         {
@@ -3631,9 +3629,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.342,
+            "armor_primary": 0.3488,
             "joint_dark": 0.1418,
-            "metal_bright": 0.018
+            "metal_bright": 0.0113
           }
         },
         {
@@ -3645,9 +3643,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3454,
-            "joint_dark": 0.1249,
-            "metal_bright": 0.018
+            "armor_primary": 0.3488,
+            "joint_dark": 0.1238,
+            "metal_bright": 0.0158
           }
         },
         {
@@ -3659,9 +3657,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3724,
-            "joint_dark": 0.0866,
-            "metal_bright": 0.0439
+            "armor_primary": 0.3836,
+            "joint_dark": 0.0855,
+            "metal_bright": 0.0338
           }
         },
         {
@@ -3673,9 +3671,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3848,
+            "armor_primary": 0.3949,
             "joint_dark": 0.0979,
-            "metal_bright": 0.0293
+            "metal_bright": 0.0191
           }
         },
         {
@@ -3687,9 +3685,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.36,
-            "joint_dark": 0.1474,
-            "metal_bright": 0.0068
+            "armor_primary": 0.3656,
+            "joint_dark": 0.144,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -3701,9 +3699,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3578,
-            "joint_dark": 0.1283,
-            "metal_bright": 0.0203
+            "armor_primary": 0.3623,
+            "joint_dark": 0.126,
+            "metal_bright": 0.018
           }
         },
         {
@@ -3729,8 +3727,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3803,
-            "joint_dark": 0.1249,
+            "armor_primary": 0.3859,
+            "joint_dark": 0.1193,
             "metal_bright": 0.0169
           }
         },
@@ -3757,9 +3755,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3578,
-            "joint_dark": 0.1339,
-            "metal_bright": 0.0203
+            "armor_primary": 0.3611,
+            "joint_dark": 0.1328,
+            "metal_bright": 0.018
           }
         },
         {
@@ -3771,9 +3769,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3713,
-            "joint_dark": 0.1114,
-            "metal_bright": 0.0461
+            "armor_primary": 0.3848,
+            "joint_dark": 0.1091,
+            "metal_bright": 0.0349
           }
         },
         {
@@ -3785,9 +3783,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3679,
+            "armor_primary": 0.3769,
             "joint_dark": 0.1406,
-            "metal_bright": 0.0248
+            "metal_bright": 0.0158
           }
         },
         {
@@ -3799,8 +3797,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3634,
-            "joint_dark": 0.1665
+            "armor_primary": 0.3656,
+            "joint_dark": 0.1643
           }
         },
         {
@@ -3812,9 +3810,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3758,
-            "joint_dark": 0.126,
-            "metal_bright": 0.0315
+            "armor_primary": 0.3836,
+            "joint_dark": 0.1226,
+            "metal_bright": 0.027
           }
         },
         {
@@ -3826,9 +3824,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3859,
+            "armor_primary": 0.396,
             "joint_dark": 0.1103,
-            "metal_bright": 0.0416
+            "metal_bright": 0.0315
           }
         },
         {
@@ -3840,9 +3838,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4028,
-            "joint_dark": 0.1249,
-            "metal_bright": 0.0169
+            "armor_primary": 0.4118,
+            "joint_dark": 0.1238,
+            "metal_bright": 0.009
           }
         },
         {
@@ -3854,8 +3852,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3859,
-            "joint_dark": 0.1508,
+            "armor_primary": 0.3881,
+            "joint_dark": 0.1485,
             "metal_bright": 0.0011
           }
         },
@@ -3868,9 +3866,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.378,
+            "armor_primary": 0.387,
             "joint_dark": 0.135,
-            "metal_bright": 0.0293
+            "metal_bright": 0.0203
           }
         },
         {
@@ -3882,9 +3880,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3949,
+            "armor_primary": 0.405,
             "joint_dark": 0.1193,
-            "metal_bright": 0.0281
+            "metal_bright": 0.018
           }
         },
         {
@@ -3896,9 +3894,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3859,
-            "joint_dark": 0.1463,
-            "metal_bright": 0.0124
+            "armor_primary": 0.3938,
+            "joint_dark": 0.1429,
+            "metal_bright": 0.0079
           }
         },
         {
@@ -3924,9 +3922,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3769,
+            "armor_primary": 0.3791,
             "joint_dark": 0.1395,
-            "metal_bright": 0.045
+            "metal_bright": 0.0428
           }
         },
         {
@@ -3938,9 +3936,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4084,
-            "joint_dark": 0.1148,
-            "metal_bright": 0.0416
+            "armor_primary": 0.4106,
+            "joint_dark": 0.1136,
+            "metal_bright": 0.0405
           }
         },
         {
@@ -3966,9 +3964,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.5378,
-            "joint_dark": 0.0495,
-            "metal_bright": 0.0248
+            "armor_primary": 0.5411,
+            "joint_dark": 0.0484,
+            "metal_bright": 0.0225
           }
         },
         {
@@ -4350,11 +4348,11 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2768,
+            "armor_primary": 0.2779,
             "joint_dark": 0.0506,
             "metal_bright": 0.0135,
             "visor_black": 0.0866,
-            "emissive_white": 0.0641
+            "emissive_white": 0.063
           }
         },
         {
@@ -4414,9 +4412,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.243,
-            "joint_dark": 0.0506,
-            "metal_bright": 0.0124,
+            "armor_primary": 0.2453,
+            "joint_dark": 0.0529,
+            "metal_bright": 0.0079,
             "visor_black": 0.0698,
             "emissive_white": 0.027
           }
@@ -4430,9 +4428,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2453,
+            "armor_primary": 0.2498,
             "joint_dark": 0.0349,
-            "metal_bright": 0.027,
+            "metal_bright": 0.0225,
             "visor_black": 0.0765,
             "emissive_white": 0.0045
           }
@@ -5238,8 +5236,8 @@
         {
           "material": "joint_dark",
           "z_bot_mm": 450.0,
-          "z_top_mm": 475.0,
-          "height_mm": 25.0,
+          "z_top_mm": 465.0,
+          "height_mm": 15.0,
           "max_trunk_w_mm": 117.0,
           "min_trunk_w_mm": 111.4,
           "trunk_profile_mm": [
@@ -5258,14 +5256,6 @@
             [
               465.0,
               111.4
-            ],
-            [
-              470.0,
-              111.4
-            ],
-            [
-              475.0,
-              115.9
             ]
           ]
         },
@@ -6157,9 +6147,9 @@
           "fg_pixels": 68475,
           "width_mm": 407.3,
           "material_ratios": {
-            "armor_primary": 0.8421,
+            "armor_primary": 0.8422,
             "joint_dark": 0.0355,
-            "metal_bright": 0.0241,
+            "metal_bright": 0.024,
             "visor_black": 0.0675,
             "emissive_white": 0.0308
           }
@@ -6174,9 +6164,9 @@
           "fg_pixels": 96460,
           "width_mm": 397.1,
           "material_ratios": {
-            "armor_primary": 0.8095,
-            "joint_dark": 0.1314,
-            "metal_bright": 0.0229,
+            "armor_primary": 0.8139,
+            "joint_dark": 0.1303,
+            "metal_bright": 0.0196,
             "visor_black": 0.0327,
             "emissive_white": 0.0035
           }
@@ -6191,9 +6181,9 @@
           "fg_pixels": 50377,
           "width_mm": 277.9,
           "material_ratios": {
-            "armor_primary": 0.618,
-            "joint_dark": 0.2806,
-            "metal_bright": 0.1014,
+            "armor_primary": 0.6198,
+            "joint_dark": 0.2801,
+            "metal_bright": 0.1001,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -6225,9 +6215,9 @@
           "fg_pixels": 10234,
           "width_mm": 105.8,
           "material_ratios": {
-            "armor_primary": 0.7675,
-            "joint_dark": 0.1991,
-            "metal_bright": 0.0333,
+            "armor_primary": 0.7734,
+            "joint_dark": 0.197,
+            "metal_bright": 0.0296,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -6594,9 +6584,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.1339,
-            "joint_dark": 0.0664,
-            "metal_bright": 0.0225
+            "armor_primary": 0.144,
+            "joint_dark": 0.0641,
+            "metal_bright": 0.0146
           }
         },
         {
@@ -6608,8 +6598,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.1238,
-            "joint_dark": 0.0619,
+            "armor_primary": 0.1271,
+            "joint_dark": 0.0585,
             "metal_bright": 0.0135
           }
         },
@@ -6762,8 +6752,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0596,
-            "joint_dark": 0.054,
+            "armor_primary": 0.0608,
+            "joint_dark": 0.0529,
             "metal_bright": 0.027
           }
         },
@@ -6776,9 +6766,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0304,
+            "armor_primary": 0.0326,
             "joint_dark": 0.0866,
-            "metal_bright": 0.0225
+            "metal_bright": 0.0203
           }
         },
         {
@@ -6790,8 +6780,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0428,
-            "joint_dark": 0.0776,
+            "armor_primary": 0.0439,
+            "joint_dark": 0.0765,
             "metal_bright": 0.0191
           }
         },
@@ -6818,9 +6808,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0236,
-            "joint_dark": 0.0878,
-            "metal_bright": 0.0304
+            "armor_primary": 0.027,
+            "joint_dark": 0.0855,
+            "metal_bright": 0.0293
           }
         },
         {
@@ -6832,8 +6822,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0259,
-            "joint_dark": 0.0821,
+            "armor_primary": 0.027,
+            "joint_dark": 0.081,
             "metal_bright": 0.0338
           }
         },
@@ -6846,9 +6836,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0383,
+            "armor_primary": 0.0394,
             "joint_dark": 0.0821,
-            "metal_bright": 0.0191
+            "metal_bright": 0.018
           }
         },
         {
@@ -6860,9 +6850,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.036,
+            "armor_primary": 0.0383,
             "joint_dark": 0.0844,
-            "metal_bright": 0.0169
+            "metal_bright": 0.0146
           }
         },
         {
@@ -6874,9 +6864,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.027,
+            "armor_primary": 0.0281,
             "joint_dark": 0.0968,
-            "metal_bright": 0.0135
+            "metal_bright": 0.0124
           }
         },
         {
@@ -6985,9 +6975,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.009,
+            "armor_primary": 0.0124,
             "joint_dark": 0.1114,
-            "metal_bright": 0.0214
+            "metal_bright": 0.018
           }
         },
         {
@@ -7054,9 +7044,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0169,
-            "joint_dark": 0.108,
-            "metal_bright": 0.0203
+            "armor_primary": 0.0281,
+            "joint_dark": 0.1024,
+            "metal_bright": 0.0146
           }
         },
         {
@@ -7096,8 +7086,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.009,
-            "joint_dark": 0.1283,
+            "armor_primary": 0.0113,
+            "joint_dark": 0.126,
             "metal_bright": 0.0135
           }
         },
@@ -7404,8 +7394,8 @@
           "center_mat": "joint_dark",
           "mat_widths_m": {
             "armor_primary": 0.0248,
-            "joint_dark": 0.0968,
-            "metal_bright": 0.0068
+            "joint_dark": 0.0979,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -7417,9 +7407,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0236,
-            "joint_dark": 0.0945,
-            "metal_bright": 0.009
+            "armor_primary": 0.0383,
+            "joint_dark": 0.0889
           }
         },
         {
@@ -7431,9 +7420,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0214,
-            "joint_dark": 0.0968,
-            "metal_bright": 0.0023
+            "armor_primary": 0.0236,
+            "joint_dark": 0.0968
           }
         },
         {
@@ -7445,9 +7433,9 @@
           "center_mat_id": 3,
           "center_mat": "metal_bright",
           "mat_widths_m": {
-            "armor_primary": 0.018,
-            "joint_dark": 0.0709,
-            "metal_bright": 0.0281
+            "armor_primary": 0.036,
+            "joint_dark": 0.0619,
+            "metal_bright": 0.0191
           }
         },
         {
@@ -7459,9 +7447,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0304,
-            "joint_dark": 0.0619,
-            "metal_bright": 0.0236
+            "armor_primary": 0.0349,
+            "joint_dark": 0.0596,
+            "metal_bright": 0.0214
           }
         },
         {
@@ -7473,9 +7461,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0214,
-            "joint_dark": 0.0878,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0248,
+            "joint_dark": 0.0866,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -7487,9 +7475,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0191,
-            "joint_dark": 0.0923,
-            "metal_bright": 0.0056
+            "armor_primary": 0.0236,
+            "joint_dark": 0.0911,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -7501,9 +7489,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0146,
-            "joint_dark": 0.0923,
-            "metal_bright": 0.0045
+            "armor_primary": 0.0191,
+            "joint_dark": 0.0923
           }
         },
         {
@@ -7512,12 +7499,11 @@
           "right_m": 0.0495,
           "total_w_m": 0.1114,
           "trunk_w_m": 0.1114,
-          "center_mat_id": 2,
-          "center_mat": "joint_dark",
+          "center_mat_id": 1,
+          "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0293,
-            "joint_dark": 0.0799,
-            "metal_bright": 0.0023
+            "armor_primary": 0.0416,
+            "joint_dark": 0.0698
           }
         },
         {
@@ -7529,9 +7515,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0495,
+            "armor_primary": 0.0518,
             "joint_dark": 0.054,
-            "metal_bright": 0.0124
+            "metal_bright": 0.0101
           }
         },
         {
@@ -7557,8 +7543,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0169,
-            "joint_dark": 0.0956
+            "armor_primary": 0.0203,
+            "joint_dark": 0.0923
           }
         },
         {
@@ -7583,9 +7569,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0101,
-            "joint_dark": 0.0945,
-            "metal_bright": 0.0034
+            "armor_primary": 0.0146,
+            "joint_dark": 0.0934
           }
         },
         {
@@ -7597,9 +7582,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0293,
-            "joint_dark": 0.081,
-            "metal_bright": 0.0068
+            "armor_primary": 0.036,
+            "joint_dark": 0.081
           }
         },
         {
@@ -7611,9 +7595,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0473,
-            "joint_dark": 0.0641,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0619,
+            "joint_dark": 0.0574
           }
         },
         {
@@ -7625,9 +7608,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0731,
-            "joint_dark": 0.0439,
-            "metal_bright": 0.0158
+            "armor_primary": 0.081,
+            "joint_dark": 0.0383,
+            "metal_bright": 0.0135
           }
         },
         {
@@ -7639,9 +7622,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.072,
-            "joint_dark": 0.0641,
-            "metal_bright": 0.0034
+            "armor_primary": 0.0821,
+            "joint_dark": 0.0574
           }
         },
         {
@@ -7653,9 +7635,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0889,
-            "joint_dark": 0.0461,
-            "metal_bright": 0.009
+            "armor_primary": 0.0956,
+            "joint_dark": 0.0439,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -7667,9 +7649,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.0776,
+            "armor_primary": 0.0833,
             "joint_dark": 0.0574,
-            "metal_bright": 0.009
+            "metal_bright": 0.0034
           }
         },
         {
@@ -7681,9 +7663,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.045,
+            "armor_primary": 0.0551,
             "joint_dark": 0.0923,
-            "metal_bright": 0.0113
+            "metal_bright": 0.0011
           }
         },
         {
@@ -7695,9 +7677,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0709,
-            "joint_dark": 0.0743,
-            "metal_bright": 0.0045
+            "armor_primary": 0.0844,
+            "joint_dark": 0.0653
           }
         },
         {
@@ -7709,9 +7690,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.1013,
-            "joint_dark": 0.0315,
-            "metal_bright": 0.0203
+            "armor_primary": 0.1226,
+            "joint_dark": 0.027,
+            "metal_bright": 0.0034
           }
         },
         {
@@ -7723,9 +7704,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.072,
-            "joint_dark": 0.0653,
-            "metal_bright": 0.0124
+            "armor_primary": 0.0754,
+            "joint_dark": 0.0641,
+            "metal_bright": 0.0101
           }
         },
         {
@@ -7737,8 +7718,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.063,
-            "joint_dark": 0.081,
+            "armor_primary": 0.0641,
+            "joint_dark": 0.0799,
             "metal_bright": 0.009
           }
         },
@@ -7849,8 +7830,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.117,
-            "joint_dark": 0.0461,
+            "armor_primary": 0.1181,
+            "joint_dark": 0.045,
             "metal_bright": 0.0068
           }
         },
@@ -7877,8 +7858,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.1215,
-            "joint_dark": 0.0461,
+            "armor_primary": 0.1226,
+            "joint_dark": 0.045,
             "metal_bright": 0.0034
           }
         },
@@ -7891,9 +7872,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.1215,
-            "joint_dark": 0.0214,
-            "metal_bright": 0.0293
+            "armor_primary": 0.126,
+            "joint_dark": 0.0191,
+            "metal_bright": 0.027
           }
         },
         {
@@ -7919,9 +7900,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.144,
-            "joint_dark": 0.0236,
-            "metal_bright": 0.0023
+            "armor_primary": 0.1463,
+            "joint_dark": 0.0236
           }
         },
         {
@@ -7933,9 +7913,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.153,
-            "joint_dark": 0.0124,
-            "metal_bright": 0.0056
+            "armor_primary": 0.1586,
+            "joint_dark": 0.0124
           }
         },
         {
@@ -7947,9 +7926,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.1541,
-            "joint_dark": 0.0113,
-            "metal_bright": 0.0011
+            "armor_primary": 0.1564,
+            "joint_dark": 0.0101
           }
         },
         {
@@ -8585,9 +8563,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2295,
-            "joint_dark": 0.0214,
-            "metal_bright": 0.0023
+            "armor_primary": 0.2329,
+            "joint_dark": 0.0203
           }
         },
         {
@@ -8599,9 +8576,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2396,
-            "joint_dark": 0.0113,
-            "metal_bright": 0.0023
+            "armor_primary": 0.2419,
+            "joint_dark": 0.0113
           }
         },
         {
@@ -8788,9 +8764,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2801,
+            "armor_primary": 0.288,
             "joint_dark": 0.0495,
-            "metal_bright": 0.0124
+            "metal_bright": 0.0045
           }
         },
         {
@@ -8802,9 +8778,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.27,
-            "joint_dark": 0.0506,
-            "metal_bright": 0.027
+            "armor_primary": 0.2801,
+            "joint_dark": 0.0484,
+            "metal_bright": 0.0191
           }
         },
         {
@@ -8830,9 +8806,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2801,
-            "joint_dark": 0.0619,
-            "metal_bright": 0.009
+            "armor_primary": 0.2891,
+            "joint_dark": 0.0585,
+            "metal_bright": 0.0034
           }
         },
         {
@@ -8844,9 +8820,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2948,
-            "joint_dark": 0.0439,
-            "metal_bright": 0.0146
+            "armor_primary": 0.3083,
+            "joint_dark": 0.0383,
+            "metal_bright": 0.0068
           }
         },
         {
@@ -8858,8 +8834,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.288,
-            "joint_dark": 0.063,
+            "armor_primary": 0.2903,
+            "joint_dark": 0.0608,
             "metal_bright": 0.009
           }
         },
@@ -8886,9 +8862,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3094,
-            "joint_dark": 0.045,
-            "metal_bright": 0.009
+            "armor_primary": 0.3195,
+            "joint_dark": 0.0439
           }
         },
         {
@@ -8900,9 +8875,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3038,
-            "joint_dark": 0.0394,
-            "metal_bright": 0.0214
+            "armor_primary": 0.3139,
+            "joint_dark": 0.0383,
+            "metal_bright": 0.0124
           }
         },
         {
@@ -8941,9 +8916,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3308,
-            "joint_dark": 0.0293,
-            "metal_bright": 0.0135
+            "armor_primary": 0.3409,
+            "joint_dark": 0.027,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -8955,9 +8930,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3116,
+            "armor_primary": 0.3195,
             "joint_dark": 0.0326,
-            "metal_bright": 0.0304
+            "metal_bright": 0.0225
           }
         },
         {
@@ -8969,8 +8944,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.306,
-            "joint_dark": 0.0574,
+            "armor_primary": 0.3071,
+            "joint_dark": 0.0563,
             "metal_bright": 0.0135
           }
         },
@@ -8983,9 +8958,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3116,
-            "joint_dark": 0.0619,
-            "metal_bright": 0.0056
+            "armor_primary": 0.3195,
+            "joint_dark": 0.0596
           }
         },
         {
@@ -8997,8 +8971,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3589,
-            "joint_dark": 0.0203
+            "armor_primary": 0.3634,
+            "joint_dark": 0.0158
           }
         },
         {
@@ -9052,9 +9026,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.3341,
-            "joint_dark": 0.0473,
-            "metal_bright": 0.0068
+            "armor_primary": 0.342,
+            "joint_dark": 0.0461
           }
         },
         {
@@ -9066,9 +9039,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2948,
-            "joint_dark": 0.0686,
-            "metal_bright": 0.0259
+            "armor_primary": 0.3038,
+            "joint_dark": 0.0653,
+            "metal_bright": 0.0203
           }
         },
         {
@@ -10677,9 +10650,9 @@
           "fg_pixels": 66353,
           "width_mm": 374.6,
           "material_ratios": {
-            "armor_primary": 0.5592,
-            "joint_dark": 0.3879,
-            "metal_bright": 0.0529,
+            "armor_primary": 0.5672,
+            "joint_dark": 0.3872,
+            "metal_bright": 0.0457,
             "visor_black": 0.0,
             "emissive_white": 0.0
           }
@@ -10695,9 +10668,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.135,
-            "joint_dark": 0.036,
-            "metal_bright": 0.009
+            "armor_primary": 0.1654,
+            "joint_dark": 0.0124,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -10709,9 +10682,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.2453,
-            "joint_dark": 0.0124,
-            "metal_bright": 0.0045
+            "armor_primary": 0.2576,
+            "joint_dark": 0.0045
           }
         },
         {
@@ -10750,8 +10722,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.3206,
-            "joint_dark": 0.009
+            "armor_primary": 0.3218,
+            "joint_dark": 0.0079
           }
         },
         {
@@ -11032,8 +11004,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0068,
-            "joint_dark": 0.1294,
+            "armor_primary": 0.0079,
+            "joint_dark": 0.1283,
             "metal_bright": 0.0529
           }
         },
@@ -11046,9 +11018,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0011,
+            "armor_primary": 0.009,
             "joint_dark": 0.1294,
-            "metal_bright": 0.0551
+            "metal_bright": 0.0473
           }
         },
         {
@@ -11074,9 +11046,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0056,
-            "joint_dark": 0.1418,
-            "metal_bright": 0.0574
+            "armor_primary": 0.0124,
+            "joint_dark": 0.1395,
+            "metal_bright": 0.0529
           }
         },
         {
@@ -11088,8 +11060,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0191,
-            "joint_dark": 0.1046,
+            "armor_primary": 0.0203,
+            "joint_dark": 0.1035,
             "metal_bright": 0.09
           }
         },
@@ -11143,8 +11115,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0101,
-            "joint_dark": 0.162,
+            "armor_primary": 0.0124,
+            "joint_dark": 0.1598,
             "metal_bright": 0.045
           }
         },
@@ -11157,8 +11129,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "joint_dark": 0.1631,
-            "metal_bright": 0.0416
+            "joint_dark": 0.1643,
+            "metal_bright": 0.0405
           }
         },
         {
@@ -11212,9 +11184,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0709,
-            "joint_dark": 0.1069,
-            "metal_bright": 0.0416
+            "armor_primary": 0.0776,
+            "joint_dark": 0.1058,
+            "metal_bright": 0.036
           }
         },
         {
@@ -11226,9 +11198,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0878,
-            "joint_dark": 0.0956,
-            "metal_bright": 0.0405
+            "armor_primary": 0.0934,
+            "joint_dark": 0.0923,
+            "metal_bright": 0.0383
           }
         },
         {
@@ -11240,8 +11212,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0293,
-            "joint_dark": 0.153,
+            "armor_primary": 0.0315,
+            "joint_dark": 0.1508,
             "metal_bright": 0.0383
           }
         },
@@ -11254,9 +11226,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0394,
-            "joint_dark": 0.1271,
-            "metal_bright": 0.0405
+            "armor_primary": 0.0495,
+            "joint_dark": 0.1193,
+            "metal_bright": 0.0383
           }
         },
         {
@@ -11268,9 +11240,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0248,
-            "joint_dark": 0.1328,
-            "metal_bright": 0.0416
+            "armor_primary": 0.0293,
+            "joint_dark": 0.1305,
+            "metal_bright": 0.0394
           }
         },
         {
@@ -11296,9 +11268,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0596,
+            "armor_primary": 0.0619,
             "joint_dark": 0.1215,
-            "metal_bright": 0.0405
+            "metal_bright": 0.0383
           }
         },
         {
@@ -11310,8 +11282,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1035,
-            "joint_dark": 0.0878,
+            "armor_primary": 0.1046,
+            "joint_dark": 0.0866,
             "metal_bright": 0.0338
           }
         },
@@ -11324,9 +11296,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0326,
-            "joint_dark": 0.1541,
-            "metal_bright": 0.036
+            "armor_primary": 0.036,
+            "joint_dark": 0.153,
+            "metal_bright": 0.0338
           }
         },
         {
@@ -11352,8 +11324,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.009,
-            "joint_dark": 0.18,
+            "armor_primary": 0.0135,
+            "joint_dark": 0.1755,
             "metal_bright": 0.0113
           }
         },
@@ -11366,9 +11338,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0484,
-            "joint_dark": 0.1553,
-            "metal_bright": 0.0034
+            "armor_primary": 0.0518,
+            "joint_dark": 0.153,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -11380,9 +11352,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0563,
-            "joint_dark": 0.1564,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0596,
+            "joint_dark": 0.1553,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -11394,9 +11366,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0709,
-            "joint_dark": 0.1418,
-            "metal_bright": 0.0146
+            "armor_primary": 0.0866,
+            "joint_dark": 0.1384,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -11408,8 +11380,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0158,
-            "joint_dark": 0.2048
+            "armor_primary": 0.018,
+            "joint_dark": 0.2025
           }
         },
         {
@@ -11435,8 +11407,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0101,
-            "joint_dark": 0.1845,
+            "armor_primary": 0.0113,
+            "joint_dark": 0.1834,
             "metal_bright": 0.0068
           }
         },
@@ -11463,9 +11435,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0428,
-            "joint_dark": 0.1699,
-            "metal_bright": 0.0056
+            "armor_primary": 0.0506,
+            "joint_dark": 0.1665,
+            "metal_bright": 0.0011
           }
         },
         {
@@ -11477,9 +11449,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0709,
-            "joint_dark": 0.1418,
-            "metal_bright": 0.0146
+            "armor_primary": 0.0956,
+            "joint_dark": 0.1283,
+            "metal_bright": 0.0034
           }
         },
         {
@@ -11491,9 +11463,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.027,
-            "joint_dark": 0.1901,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0349,
+            "joint_dark": 0.1879,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -11505,8 +11477,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0135,
-            "joint_dark": 0.1946
+            "armor_primary": 0.0146,
+            "joint_dark": 0.1935
           }
         },
         {
@@ -11518,9 +11490,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0113,
-            "joint_dark": 0.18,
-            "metal_bright": 0.0101
+            "armor_primary": 0.0146,
+            "joint_dark": 0.1789,
+            "metal_bright": 0.0079
           }
         },
         {
@@ -11546,9 +11518,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0439,
-            "joint_dark": 0.1721,
-            "metal_bright": 0.0068
+            "armor_primary": 0.0518,
+            "joint_dark": 0.1699,
+            "metal_bright": 0.0011
           }
         },
         {
@@ -11560,9 +11532,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.027,
-            "joint_dark": 0.1586,
-            "metal_bright": 0.0428
+            "armor_primary": 0.0405,
+            "joint_dark": 0.1541,
+            "metal_bright": 0.0338
           }
         },
         {
@@ -11574,9 +11546,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0236,
-            "joint_dark": 0.1879,
-            "metal_bright": 0.0101
+            "armor_primary": 0.0338,
+            "joint_dark": 0.1845,
+            "metal_bright": 0.0034
           }
         },
         {
@@ -11602,8 +11574,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0068,
-            "joint_dark": 0.1699,
+            "armor_primary": 0.009,
+            "joint_dark": 0.1676,
             "metal_bright": 0.0326
           }
         },
@@ -11791,8 +11763,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0011,
-            "joint_dark": 0.1958,
+            "armor_primary": 0.0023,
+            "joint_dark": 0.1946,
             "metal_bright": 0.0259
           }
         },
@@ -11805,8 +11777,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0011,
-            "joint_dark": 0.2003,
+            "armor_primary": 0.0023,
+            "joint_dark": 0.1991,
             "metal_bright": 0.0068
           }
         },
@@ -11819,9 +11791,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0023,
-            "joint_dark": 0.1991,
-            "metal_bright": 0.0079
+            "armor_primary": 0.0068,
+            "joint_dark": 0.198,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -11833,9 +11805,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0158,
-            "joint_dark": 0.1868,
-            "metal_bright": 0.0135
+            "armor_primary": 0.0293,
+            "joint_dark": 0.1823,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -11847,8 +11819,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0135,
-            "joint_dark": 0.1755,
+            "armor_primary": 0.018,
+            "joint_dark": 0.171,
             "metal_bright": 0.0248
           }
         },
@@ -11861,9 +11833,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0495,
-            "joint_dark": 0.1238,
-            "metal_bright": 0.036
+            "armor_primary": 0.0653,
+            "joint_dark": 0.117,
+            "metal_bright": 0.027
           }
         },
         {
@@ -11875,7 +11847,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "joint_dark": 0.153,
+            "armor_primary": 0.0023,
+            "joint_dark": 0.1508,
             "metal_bright": 0.0574
           }
         },
@@ -11888,8 +11861,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0124,
-            "joint_dark": 0.1834,
+            "armor_primary": 0.0146,
+            "joint_dark": 0.1811,
             "metal_bright": 0.0158
           }
         },
@@ -11944,8 +11917,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0473,
-            "joint_dark": 0.1384,
+            "armor_primary": 0.0495,
+            "joint_dark": 0.1361,
             "metal_bright": 0.0259
           }
         },
@@ -11958,9 +11931,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0293,
-            "joint_dark": 0.0956,
-            "metal_bright": 0.0855
+            "armor_primary": 0.0495,
+            "joint_dark": 0.0911,
+            "metal_bright": 0.0698
           }
         },
         {
@@ -11972,9 +11945,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0315,
+            "armor_primary": 0.0338,
             "joint_dark": 0.1519,
-            "metal_bright": 0.0304
+            "metal_bright": 0.0281
           }
         },
         {
@@ -12000,9 +11973,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.036,
+            "armor_primary": 0.0383,
             "joint_dark": 0.1733,
-            "metal_bright": 0.0056
+            "metal_bright": 0.0034
           }
         },
         {
@@ -12014,9 +11987,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0225,
-            "joint_dark": 0.1868,
-            "metal_bright": 0.0034
+            "armor_primary": 0.027,
+            "joint_dark": 0.1834,
+            "metal_bright": 0.0023
           }
         },
         {
@@ -12028,9 +12001,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0416,
-            "joint_dark": 0.1688,
-            "metal_bright": 0.0326
+            "armor_primary": 0.0675,
+            "joint_dark": 0.1519,
+            "metal_bright": 0.0236
           }
         },
         {
@@ -12042,9 +12015,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0799,
-            "joint_dark": 0.1249,
-            "metal_bright": 0.0563
+            "armor_primary": 0.0945,
+            "joint_dark": 0.1125,
+            "metal_bright": 0.054
           }
         },
         {
@@ -12070,9 +12043,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1181,
-            "joint_dark": 0.1946,
-            "metal_bright": 0.0079
+            "armor_primary": 0.1294,
+            "joint_dark": 0.1913
           }
         },
         {
@@ -12084,8 +12056,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1406,
-            "joint_dark": 0.1811,
+            "armor_primary": 0.1429,
+            "joint_dark": 0.1789,
             "metal_bright": 0.0248
           }
         },
@@ -12098,8 +12070,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1429,
-            "joint_dark": 0.1991,
+            "armor_primary": 0.1474,
+            "joint_dark": 0.1946,
             "metal_bright": 0.0045
           }
         },
@@ -12112,8 +12084,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1474,
-            "joint_dark": 0.1946,
+            "armor_primary": 0.1564,
+            "joint_dark": 0.1856,
             "metal_bright": 0.0079
           }
         },
@@ -12126,9 +12098,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1328,
+            "armor_primary": 0.135,
             "joint_dark": 0.1676,
-            "metal_bright": 0.0461
+            "metal_bright": 0.0439
           }
         },
         {
@@ -12140,9 +12112,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1373,
-            "joint_dark": 0.1316,
-            "metal_bright": 0.0788
+            "armor_primary": 0.1508,
+            "joint_dark": 0.1271,
+            "metal_bright": 0.0698
           }
         },
         {
@@ -12154,9 +12126,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0911,
+            "armor_primary": 0.0934,
             "joint_dark": 0.2194,
-            "metal_bright": 0.0293
+            "metal_bright": 0.027
           }
         },
         {
@@ -12168,9 +12140,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1316,
-            "joint_dark": 0.1969,
-            "metal_bright": 0.0158
+            "armor_primary": 0.1418,
+            "joint_dark": 0.1958,
+            "metal_bright": 0.0068
           }
         },
         {
@@ -12182,9 +12154,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1238,
-            "joint_dark": 0.1969,
-            "metal_bright": 0.0146
+            "armor_primary": 0.1339,
+            "joint_dark": 0.1924,
+            "metal_bright": 0.009
           }
         },
         {
@@ -12196,9 +12168,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1024,
-            "joint_dark": 0.2059,
-            "metal_bright": 0.0169
+            "armor_primary": 0.1125,
+            "joint_dark": 0.1991,
+            "metal_bright": 0.0135
           }
         },
         {
@@ -12210,9 +12182,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0855,
-            "joint_dark": 0.2036,
-            "metal_bright": 0.0315
+            "armor_primary": 0.1024,
+            "joint_dark": 0.1924,
+            "metal_bright": 0.0259
           }
         },
         {
@@ -12252,8 +12224,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1069,
-            "joint_dark": 0.2261,
+            "armor_primary": 0.117,
+            "joint_dark": 0.216,
             "metal_bright": 0.0225
           }
         },
@@ -12266,9 +12238,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.0979,
-            "joint_dark": 0.2633,
-            "metal_bright": 0.0225
+            "armor_primary": 0.1058,
+            "joint_dark": 0.2588,
+            "metal_bright": 0.0191
           }
         },
         {
@@ -12280,8 +12252,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1238,
-            "joint_dark": 0.252,
+            "armor_primary": 0.126,
+            "joint_dark": 0.2498,
             "metal_bright": 0.0146
           }
         },
@@ -12308,8 +12280,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.171,
-            "joint_dark": 0.1766,
+            "armor_primary": 0.1721,
+            "joint_dark": 0.1755,
             "metal_bright": 0.0529
           }
         },
@@ -12322,9 +12294,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.1755,
-            "joint_dark": 0.144,
-            "metal_bright": 0.1001
+            "armor_primary": 0.18,
+            "joint_dark": 0.1418,
+            "metal_bright": 0.0979
           }
         },
         {
@@ -12336,9 +12308,9 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.2183,
-            "joint_dark": 0.1024,
-            "metal_bright": 0.1058
+            "armor_primary": 0.2228,
+            "joint_dark": 0.1013,
+            "metal_bright": 0.1024
           }
         },
         {
@@ -12350,8 +12322,8 @@
           "center_mat_id": 0,
           "center_mat": "empty",
           "mat_widths_m": {
-            "armor_primary": 0.3004,
-            "joint_dark": 0.0754,
+            "armor_primary": 0.3026,
+            "joint_dark": 0.0731,
             "metal_bright": 0.063
           }
         },
@@ -12364,9 +12336,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4196,
-            "joint_dark": 0.0698,
-            "metal_bright": 0.0248
+            "armor_primary": 0.4253,
+            "joint_dark": 0.0653,
+            "metal_bright": 0.0236
           }
         },
         {
@@ -12378,9 +12350,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4669,
-            "joint_dark": 0.0608,
-            "metal_bright": 0.0146
+            "armor_primary": 0.477,
+            "joint_dark": 0.0574,
+            "metal_bright": 0.0079
           }
         },
         {
@@ -12392,9 +12364,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4658,
+            "armor_primary": 0.4815,
             "joint_dark": 0.0641,
-            "metal_bright": 0.036
+            "metal_bright": 0.0203
           }
         },
         {
@@ -12406,8 +12378,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4556,
-            "joint_dark": 0.1249,
+            "armor_primary": 0.4579,
+            "joint_dark": 0.1226,
             "metal_bright": 0.0023
           }
         },
@@ -12462,8 +12434,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4129,
-            "joint_dark": 0.1226,
+            "armor_primary": 0.4151,
+            "joint_dark": 0.1204,
             "metal_bright": 0.0146
           }
         },
@@ -12574,8 +12546,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.216,
-            "joint_dark": 0.1429,
+            "armor_primary": 0.2171,
+            "joint_dark": 0.1418,
             "metal_bright": 0.1564
           }
         },
@@ -12644,8 +12616,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.216,
-            "joint_dark": 0.2003,
+            "armor_primary": 0.2171,
+            "joint_dark": 0.1991,
             "metal_bright": 0.072
           }
         },
@@ -12658,9 +12630,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2239,
-            "joint_dark": 0.1519,
-            "metal_bright": 0.1013
+            "armor_primary": 0.2318,
+            "joint_dark": 0.1485,
+            "metal_bright": 0.0968
           }
         },
         {
@@ -12672,9 +12644,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2295,
+            "armor_primary": 0.2363,
             "joint_dark": 0.126,
-            "metal_bright": 0.1091
+            "metal_bright": 0.1024
           }
         },
         {
@@ -12686,9 +12658,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2486,
+            "armor_primary": 0.2644,
             "joint_dark": 0.1384,
-            "metal_bright": 0.0765
+            "metal_bright": 0.0608
           }
         },
         {
@@ -12700,9 +12672,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2408,
+            "armor_primary": 0.2644,
             "joint_dark": 0.1339,
-            "metal_bright": 0.0855
+            "metal_bright": 0.0619
           }
         },
         {
@@ -12714,9 +12686,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2475,
-            "joint_dark": 0.0968,
-            "metal_bright": 0.0979
+            "armor_primary": 0.2891,
+            "joint_dark": 0.0934,
+            "metal_bright": 0.0596
           }
         },
         {
@@ -12728,9 +12700,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2486,
-            "joint_dark": 0.0619,
-            "metal_bright": 0.0979
+            "armor_primary": 0.2689,
+            "joint_dark": 0.0596,
+            "metal_bright": 0.0799
           }
         },
         {
@@ -12743,8 +12715,8 @@
           "center_mat": "armor_primary",
           "mat_widths_m": {
             "armor_primary": 0.2565,
-            "joint_dark": 0.09,
-            "metal_bright": 0.0608
+            "joint_dark": 0.0911,
+            "metal_bright": 0.0596
           }
         },
         {
@@ -12784,9 +12756,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2903,
-            "joint_dark": 0.0608,
-            "metal_bright": 0.0754
+            "armor_primary": 0.2936,
+            "joint_dark": 0.0596,
+            "metal_bright": 0.0731
           }
         },
         {
@@ -12798,9 +12770,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2925,
-            "joint_dark": 0.099,
-            "metal_bright": 0.0428
+            "armor_primary": 0.2993,
+            "joint_dark": 0.0979,
+            "metal_bright": 0.0371
           }
         },
         {
@@ -12812,9 +12784,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.2948,
+            "armor_primary": 0.3004,
             "joint_dark": 0.0686,
-            "metal_bright": 0.0686
+            "metal_bright": 0.063
           }
         },
         {
@@ -12826,9 +12798,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.1901,
+            "armor_primary": 0.1946,
             "joint_dark": 0.1541,
-            "metal_bright": 0.0833
+            "metal_bright": 0.0788
           }
         },
         {
@@ -12840,9 +12812,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0675,
+            "armor_primary": 0.0754,
             "joint_dark": 0.3139,
-            "metal_bright": 0.0709
+            "metal_bright": 0.063
           }
         },
         {
@@ -12854,9 +12826,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.0585,
+            "armor_primary": 0.0619,
             "joint_dark": 0.3308,
-            "metal_bright": 0.0203
+            "metal_bright": 0.0169
           }
         },
         {
@@ -13015,9 +12987,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2239,
-            "joint_dark": 0.3015,
-            "metal_bright": 0.0045
+            "armor_primary": 0.2261,
+            "joint_dark": 0.3004,
+            "metal_bright": 0.0034
           }
         },
         {
@@ -13029,9 +13001,9 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.234,
+            "armor_primary": 0.2363,
             "joint_dark": 0.2959,
-            "metal_bright": 0.0045
+            "metal_bright": 0.0023
           }
         },
         {
@@ -13043,8 +13015,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2441,
-            "joint_dark": 0.2891,
+            "armor_primary": 0.2464,
+            "joint_dark": 0.2869,
             "metal_bright": 0.0034
           }
         },
@@ -13057,8 +13029,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2678,
-            "joint_dark": 0.2678,
+            "armor_primary": 0.2689,
+            "joint_dark": 0.2666,
             "metal_bright": 0.0045
           }
         },
@@ -13071,8 +13043,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.2891,
-            "joint_dark": 0.2486,
+            "armor_primary": 0.2903,
+            "joint_dark": 0.2475,
             "metal_bright": 0.0045
           }
         },
@@ -13085,8 +13057,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.3184,
-            "joint_dark": 0.216,
+            "armor_primary": 0.3195,
+            "joint_dark": 0.2149,
             "metal_bright": 0.009
           }
         },
@@ -13113,8 +13085,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3949,
-            "joint_dark": 0.135,
+            "armor_primary": 0.396,
+            "joint_dark": 0.1339,
             "metal_bright": 0.0135
           }
         },
@@ -13127,8 +13099,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3791,
-            "joint_dark": 0.1474,
+            "armor_primary": 0.3814,
+            "joint_dark": 0.1451,
             "metal_bright": 0.0124
           }
         },
@@ -13141,9 +13113,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3735,
-            "joint_dark": 0.1474,
-            "metal_bright": 0.0146
+            "armor_primary": 0.3769,
+            "joint_dark": 0.1463,
+            "metal_bright": 0.0124
           }
         },
         {
@@ -13197,8 +13169,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3701,
-            "joint_dark": 0.1103,
+            "armor_primary": 0.3713,
+            "joint_dark": 0.1091,
             "metal_bright": 0.0394
           }
         },
@@ -13239,8 +13211,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3701,
-            "joint_dark": 0.1024,
+            "armor_primary": 0.3746,
+            "joint_dark": 0.0979,
             "metal_bright": 0.0248
           }
         },
@@ -13253,9 +13225,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3645,
+            "armor_primary": 0.3746,
             "joint_dark": 0.1114,
-            "metal_bright": 0.0416
+            "metal_bright": 0.0315
           }
         },
         {
@@ -13267,9 +13239,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3758,
-            "joint_dark": 0.1305,
-            "metal_bright": 0.0124
+            "armor_primary": 0.3848,
+            "joint_dark": 0.1283,
+            "metal_bright": 0.0056
           }
         },
         {
@@ -13281,9 +13253,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3701,
-            "joint_dark": 0.1373,
-            "metal_bright": 0.0079
+            "armor_primary": 0.3746,
+            "joint_dark": 0.1361,
+            "metal_bright": 0.0045
           }
         },
         {
@@ -13295,9 +13267,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3724,
-            "joint_dark": 0.1091,
-            "metal_bright": 0.0371
+            "armor_primary": 0.3791,
+            "joint_dark": 0.108,
+            "metal_bright": 0.0315
           }
         },
         {
@@ -13309,9 +13281,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3758,
+            "armor_primary": 0.3859,
             "joint_dark": 0.1136,
-            "metal_bright": 0.0394
+            "metal_bright": 0.0293
           }
         },
         {
@@ -13323,9 +13295,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3836,
-            "joint_dark": 0.1373,
-            "metal_bright": 0.009
+            "armor_primary": 0.3893,
+            "joint_dark": 0.1339,
+            "metal_bright": 0.0068
           }
         },
         {
@@ -13351,9 +13323,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3938,
+            "armor_primary": 0.4129,
             "joint_dark": 0.0934,
-            "metal_bright": 0.0473
+            "metal_bright": 0.0281
           }
         },
         {
@@ -13365,9 +13337,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3859,
+            "armor_primary": 0.4061,
             "joint_dark": 0.1125,
-            "metal_bright": 0.0405
+            "metal_bright": 0.0203
           }
         },
         {
@@ -13379,9 +13351,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3735,
-            "joint_dark": 0.1598,
-            "metal_bright": 0.0101
+            "armor_primary": 0.3859,
+            "joint_dark": 0.1564,
+            "metal_bright": 0.0011
           }
         },
         {
@@ -13393,8 +13365,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.369,
-            "joint_dark": 0.162,
+            "armor_primary": 0.3713,
+            "joint_dark": 0.1598,
             "metal_bright": 0.0045
           }
         },
@@ -13407,9 +13379,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3881,
+            "armor_primary": 0.3983,
             "joint_dark": 0.108,
-            "metal_bright": 0.0495
+            "metal_bright": 0.0394
           }
         },
         {
@@ -13421,9 +13393,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4005,
-            "joint_dark": 0.1136,
-            "metal_bright": 0.036
+            "armor_primary": 0.4118,
+            "joint_dark": 0.1125,
+            "metal_bright": 0.0259
           }
         },
         {
@@ -13435,9 +13407,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.4106,
-            "joint_dark": 0.135,
-            "metal_bright": 0.009
+            "armor_primary": 0.4151,
+            "joint_dark": 0.1316,
+            "metal_bright": 0.0079
           }
         },
         {
@@ -13449,9 +13421,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.387,
-            "joint_dark": 0.144,
-            "metal_bright": 0.009
+            "armor_primary": 0.3893,
+            "joint_dark": 0.1429,
+            "metal_bright": 0.0079
           }
         },
         {
@@ -13463,9 +13435,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3769,
+            "armor_primary": 0.3859,
             "joint_dark": 0.1316,
-            "metal_bright": 0.0416
+            "metal_bright": 0.0326
           }
         },
         {
@@ -13477,9 +13449,9 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3971,
+            "armor_primary": 0.4084,
             "joint_dark": 0.1181,
-            "metal_bright": 0.036
+            "metal_bright": 0.0248
           }
         },
         {
@@ -13491,8 +13463,8 @@
           "center_mat_id": 1,
           "center_mat": "armor_primary",
           "mat_widths_m": {
-            "armor_primary": 0.3668,
-            "joint_dark": 0.1766,
+            "armor_primary": 0.3713,
+            "joint_dark": 0.1721,
             "metal_bright": 0.009
           }
         },
@@ -13891,8 +13863,8 @@
           "center_mat_id": 2,
           "center_mat": "joint_dark",
           "mat_widths_m": {
-            "armor_primary": 0.4759,
-            "joint_dark": 0.0731,
+            "armor_primary": 0.4781,
+            "joint_dark": 0.0709,
             "metal_bright": 0.0045,
             "visor_black": 0.0124
           }

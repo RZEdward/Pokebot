@@ -8,6 +8,7 @@ from pathlib import Path
 from .arenas import ArenaConfig, compile_arena_xml
 from .dashboard import generate_factory_hub_html, generate_training_dashboard_html
 from .demo_runner import launch_interactive_demo, run_out_of_sample_eval
+from .photoreal_arena import render_photoreal_city_showcase
 from .preset_arenas import build_all_preset_arenas
 from .scan_to_arena import (
     compile_blueprint_to_mjcf,
@@ -69,6 +70,11 @@ def main(argv: list[str] | None = None) -> int:
     p_pre = sub.add_parser("build-presets", help="Compile all 7 Foundation + Singapore/HK/Tokyo/Dojo preset arenas & render gallery")
     p_pre.add_argument("embodiment_dir", type=Path)
     p_pre.add_argument("--gallery", type=Path, default=None, help="Output path for 3D gallery PNG")
+
+    p_city = sub.add_parser("render-photoreal-cities", help="Render 3-panel Blender Cycles Photorealistic City Showcase (SG/HK/Tokyo)")
+    p_city.add_argument("embodiment_dir", type=Path)
+    p_city.add_argument("--out", type=Path, default=None, help="Output path for stitched hero PNG")
+    p_city.add_argument("--samples", type=int, default=44)
 
     args = parser.parse_args(argv)
     if args.cmd == "eval-oos":
@@ -143,6 +149,16 @@ def main(argv: list[str] | None = None) -> int:
         generate_training_dashboard_html(emb, repo_root / "docs" / "training" / "training-dashboard.html")
         generate_factory_hub_html(repo_root, embodiment_id=emb.name)
         print(f"[Presets] Built {len(built)} arenas + gallery={gal}")
+        return 0
+
+    if args.cmd == "render-photoreal-cities":
+        emb = args.embodiment_dir.resolve()
+        repo_root = emb.parents[1]
+        out_p = args.out or (repo_root / "docs" / "training" / "city_arenas_photoreal_cycles.png")
+        res = render_photoreal_city_showcase(emb, out_p, samples=args.samples)
+        generate_training_dashboard_html(emb, repo_root / "docs" / "training" / "training-dashboard.html")
+        generate_factory_hub_html(repo_root, embodiment_id=emb.name)
+        print(f"[PhotorealCity] Rendered {res['showcase_png']} (samples={res['samples']})")
         return 0
 
     return 1
