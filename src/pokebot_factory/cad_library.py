@@ -635,27 +635,29 @@ def make_discrete_foot_claws() -> bd.Part:
       - Smooth muscular arched-ellipse beak profile filling each toe hood cleanly (ZERO hollow gap or skinny paper-triangle look!)
       - Graceful downward parabolic taper to rounded metallic tip at Z = -0.090 m
     """
-    def one_talon(y_root: float, x_root: float, yaw_deg: float, length: float, ry_root: float = 0.0162, rz_root: float = 0.0168) -> bd.Part:
-        n_sec = 10
+    def one_talon(y_root: float, x_root: float, tip_y_splay: float, length: float, ry_root: float = 0.0165, rz_root: float = 0.0166) -> bd.Part:
+        n_sec = 12
         sections = []
         for i in range(n_sec + 1):
             t = i / n_sec
             x = t * length
-            # Smooth muscular downward parabolic curve seated squarely inside R=16.8 mm toe arch (center Z=-0.072 -> tip Z=-0.089)
-            z_ctr = -0.072 - 0.017 * (t ** 1.35)
-            ry = max(0.0032, ry_root * (1.0 - 0.80 * (t ** 1.45)))
-            rz = max(0.0032, rz_root * (1.0 - 0.82 * (t ** 1.45)))
+            # Hold FULL coaxial snug radius (R=16.5 mm inside R=16.8 mm bronze toe hood!) all the way through
+            # the hood mouth (t <= 0.32 -> ZERO dark hollow ring gap!), then smoothly curve, splay & taper!
+            u = max(0.0, (t - 0.32) / 0.68)
+            y_ctr = tip_y_splay * (u ** 1.35)
+            z_ctr = -0.072 - 0.017 * (u ** 1.25)
+            ry = max(0.0032, ry_root * (1.0 - 0.80 * (u ** 1.35)))
+            rz = max(0.0032, rz_root * (1.0 - 0.82 * (u ** 1.35)))
             with bd.BuildSketch(bd.Plane.YZ.offset(x)) as sk:
-                with bd.Locations((0.0, z_ctr)):
+                with bd.Locations((y_ctr, z_ctr)):
                     bd.Ellipse(ry, rz)
             sections.append(sk.sketch.face())
         claw = bd.loft(sections)
-        claw = claw.rotate(bd.Axis.Z, yaw_deg)
         return bd.Pos(x_root, y_root, 0.0) * claw
 
-    c_mid = one_talon( 0.0,   0.106,  0.0, length=0.079, ry_root=0.0166, rz_root=0.0172)
-    c_l   = one_talon( 0.041, 0.102,  6.5, length=0.074, ry_root=0.0160, rz_root=0.0165)
-    c_r   = one_talon(-0.041, 0.102, -6.5, length=0.074, ry_root=0.0160, rz_root=0.0165)
+    c_mid = one_talon( 0.0,   0.106,  0.000, length=0.079, ry_root=0.0166, rz_root=0.0167)
+    c_l   = one_talon( 0.041, 0.102, +0.005, length=0.074, ry_root=0.0165, rz_root=0.0166)
+    c_r   = one_talon(-0.041, 0.102, -0.005, length=0.074, ry_root=0.0165, rz_root=0.0166)
     return bd.Compound(children=[c_mid, c_l, c_r])
 
 

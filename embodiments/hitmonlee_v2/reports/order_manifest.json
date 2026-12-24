@@ -252,12 +252,12 @@
         "has_stl": true,
         "cad_file": "build/step/eyes_glowing_white.step",
         "bbox_mm": [
-          20.3,
-          176.1,
-          38.4
+          17.1,
+          173.0,
+          31.1
         ],
-        "est_volume_cm3": 4.97,
-        "est_unit_mass_g": 6.0
+        "est_volume_cm3": 2.22,
+        "est_unit_mass_g": 2.7
       },
       {
         "part_id": "finger_dist_bronze",
@@ -360,12 +360,12 @@
         "has_stl": true,
         "cad_file": "build/step/foot_left_claws.step",
         "bbox_mm": [
-          84.8,
-          114.7,
-          37.4
+          83.0,
+          115.1,
+          37.0
         ],
-        "est_volume_cm3": 98.1,
-        "est_unit_mass_g": 264.9
+        "est_volume_cm3": 127.62,
+        "est_unit_mass_g": 344.6
       },
       {
         "part_id": "foot_right_bronze",
@@ -396,12 +396,12 @@
         "has_stl": true,
         "cad_file": "build/step/foot_right_claws.step",
         "bbox_mm": [
-          84.8,
-          114.7,
-          37.4
+          83.0,
+          115.1,
+          37.0
         ],
-        "est_volume_cm3": 98.1,
-        "est_unit_mass_g": 264.9
+        "est_volume_cm3": 127.62,
+        "est_unit_mass_g": 344.6
       },
       {
         "part_id": "forearm_bellows",
@@ -1048,8 +1048,8 @@
           200.0,
           266.0
         ],
-        "est_volume_cm3": 387.14,
-        "est_unit_mass_g": 391.0
+        "est_volume_cm3": 387.02,
+        "est_unit_mass_g": 390.9
       },
       {
         "part_id": "torso_front_clamshell",
@@ -1066,8 +1066,8 @@
           424.0,
           518.5
         ],
-        "est_volume_cm3": 2530.67,
-        "est_unit_mass_g": 2556.0
+        "est_volume_cm3": 2607.54,
+        "est_unit_mass_g": 2633.6
       },
       {
         "part_id": "torso_monocoque_bronze",
@@ -1084,8 +1084,8 @@
           424.0,
           518.5
         ],
-        "est_volume_cm3": 4732.82,
-        "est_unit_mass_g": 4780.1
+        "est_volume_cm3": 4866.58,
+        "est_unit_mass_g": 4915.2
       },
       {
         "part_id": "torso_rear_clamshell",
@@ -1102,8 +1102,8 @@
           424.0,
           518.5
         ],
-        "est_volume_cm3": 1814.9,
-        "est_unit_mass_g": 1833.0
+        "est_volume_cm3": 1872.47,
+        "est_unit_mass_g": 1891.2
       },
       {
         "part_id": "torso_spine_7075",
@@ -1170,12 +1170,12 @@
         "has_stl": true,
         "cad_file": "build/step/visor_gloss_black.step",
         "bbox_mm": [
-          92.4,
-          276.2,
-          77.1
+          89.0,
+          276.4,
+          77.4
         ],
-        "est_volume_cm3": 114.81,
-        "est_unit_mass_g": 137.8
+        "est_volume_cm3": 68.67,
+        "est_unit_mass_g": 82.4
       },
       {
         "part_id": "waist_bellows",

@@ -3,6 +3,15 @@
   "zone_count": 9,
   "sculpt_zone_count": 0,
   "precision_cad_zone_count": 9,
+  "optics_containment": {
+    "checked": true,
+    "passed": true,
+    "x_protrusion_mm": -8.622,
+    "z_top_margin_mm": 34.662,
+    "z_bot_margin_mm": 11.62,
+    "y_outer_margin_mm": 51.719,
+    "failures": []
+  },
   "passed": true,
   "failures": [],
   "zones": [
@@ -27,7 +36,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 143210
+          "faces": 133576
         },
         {
           "part_id": "visor_gloss_black",
@@ -36,7 +45,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 5988
+          "faces": 5816
         },
         {
           "part_id": "eyes_glowing_white",
@@ -45,7 +54,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 4946
+          "faces": 3766
         }
       ],
       "passed": true,
@@ -72,7 +81,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 143210
+          "faces": 133576
         },
         {
           "part_id": "torso_front_clamshell",
@@ -81,7 +90,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 84396
+          "faces": 80092
         },
         {
           "part_id": "torso_rear_clamshell",
@@ -90,7 +99,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 52078
+          "faces": 51420
         },
         {
           "part_id": "torso_battery_hatch",
@@ -99,7 +108,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 10756
+          "faces": 10890
         },
         {
           "part_id": "gantry_lifting_eye",
@@ -675,7 +684,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 80866
+          "faces": 84602
         },
         {
           "part_id": "foot_right_claws",
@@ -684,7 +693,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 80866
+          "faces": 84602
         },
         {
           "part_id": "ankle_clevis",

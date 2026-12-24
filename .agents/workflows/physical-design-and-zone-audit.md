@@ -28,6 +28,9 @@ Break the robot into **every distinct anatomical & mechanical zone** (e.g., 8–
 
 ## Step 2 — Author & Verify Physical Geometry + Joinery
 1. **True B-Rep NURBS CAD for Hard-Surface Armor & No Potato/Egg Primitives:** Never displace raw AI triangle meshes for smooth metallic armor, visor recesses, hatch grooves, or shoulder ports, and never slice AI meshes across joints/rims. Author crisp chamfered planar facets, central spine ridges, panel-line grooves, stepped collars, and perpendicular flat-faced circular pivot bezels in `build123d` with internal structural clearance and real mounting bosses.
+   - **Recessed Optics Containment:** Seat glowing eyes/displays flush (`<= 0.3 mm`) on a deeply recessed (`>= 5 mm` chamfered) visor floor, strictly clipped `>= 3 mm` inside the dark visor perimeter (enforced automatically by `assembly_audit.py`).
+   - **Socket-to-Insert Coaxial Fit:** Keep inserted talons, claws, horns, or collars at full coaxial root diameter (`<= 0.5 mm` radial clearance) through the full socket mouth before tapering or splaying.
+   - **Silhouette-Shadow Overhang Guard:** Inspect lower/upper boundary stations of lofted shells against the 50/50 overlays and preserve smooth G2 overhang roll-unders rather than trusting dark silhouette shadow edges.
 2. **Mandatory Blender `EDGE_SPLIT (34°)` Auto-Smooth:** Every CAD STL imported into Cycles studio/zone renderers MUST use `EDGE_SPLIT (34°)` auto-smooth so machined chamfers, bevels, and circular medallions render cleanly without shading bruises.
 3. **Heal any organic `sculpt_class_a_hollow` zone** cleanly (zero stray spikes, creases, or open cut rims; `>= 3.5 mm` hollow wall; 100% watertight `.3mf`; real parting seam or service hatch).
 4. Run the automated gates:

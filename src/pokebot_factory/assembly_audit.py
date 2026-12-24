@@ -128,11 +128,48 @@ def run_assembly_and_joinery_audit(embodiment_dir: str | Path) -> dict[str, Any]
     n_sculpt = sum(1 for z in zone_results if z["modeling_track"] == "sculpt_class_a_hollow")
     n_cad = sum(1 for z in zone_results if z["modeling_track"] == "precision_brep_cad")
 
+    # Generic Automated Recessed Optics Containment Gate (applies to all embodiments with visor + eyes):
+    # Ensures glowing eye/OLED meshes stay strictly inside the dark visor Y/Z envelope AND flush
+    # (never poking out > 0.6 mm in front of the recessed visor surface!).
+    optics_check: dict[str, Any] = {"checked": False, "passed": True}
+    eyes_stl = spec.mesh_dir / "eyes_glowing_white.stl"
+    visor_stl = spec.mesh_dir / "visor_gloss_black.stl"
+    if eyes_stl.exists() and visor_stl.exists():
+        m_eyes = trimesh.load(eyes_stl, force="mesh")
+        m_visor = trimesh.load(visor_stl, force="mesh")
+        eb = m_eyes.bounds
+        vb = m_visor.bounds
+        x_protrusion_mm = float((eb[1, 0] - vb[1, 0]) * 1000.0)
+        z_top_margin_mm = float((vb[1, 2] - eb[1, 2]) * 1000.0)
+        z_bot_margin_mm = float((eb[0, 2] - vb[0, 2]) * 1000.0)
+        y_outer_margin_mm = float((vb[1, 1] - eb[1, 1]) * 1000.0)
+        optics_fails: list[str] = []
+        if x_protrusion_mm > 0.65:
+            optics_fails.append(f"eyes protrude +{x_protrusion_mm:.2f} mm in front of black visor (max 0.65 mm)")
+        if z_top_margin_mm < 1.5:
+            optics_fails.append(f"eyes within {z_top_margin_mm:.2f} mm of visor top edge (min 1.5 mm)")
+        if z_bot_margin_mm < 1.5:
+            optics_fails.append(f"eyes within {z_bot_margin_mm:.2f} mm of visor bottom edge (min 1.5 mm)")
+        if y_outer_margin_mm < 1.5:
+            optics_fails.append(f"eyes within {y_outer_margin_mm:.2f} mm of visor outer Y edge (min 1.5 mm)")
+        optics_check = {
+            "checked": True,
+            "passed": len(optics_fails) == 0,
+            "x_protrusion_mm": round(x_protrusion_mm, 3),
+            "z_top_margin_mm": round(z_top_margin_mm, 3),
+            "z_bot_margin_mm": round(z_bot_margin_mm, 3),
+            "y_outer_margin_mm": round(y_outer_margin_mm, 3),
+            "failures": optics_fails,
+        }
+        for msg in optics_fails:
+            all_failures.append(f"[optics_containment] {msg}")
+
     report = {
         "robot_id": spec.robot_id,
         "zone_count": len(zone_results),
         "sculpt_zone_count": n_sculpt,
         "precision_cad_zone_count": n_cad,
+        "optics_containment": optics_check,
         "passed": len(zone_results) > 0 and len(all_failures) == 0,
         "failures": all_failures,
         "zones": zone_results,

@@ -66,23 +66,28 @@ def _make_torso_outer_loft(
     xf_arr = np.asarray(ref["side"]["torso_x_front"], dtype=np.float64)
     xr_arr = np.asarray(ref["side"]["torso_x_rear"], dtype=np.float64)
 
-    # Always loft over the EXACT SAME 15 stations for both outer shell & scaled inner cavities so
+    # Always loft over the EXACT SAME 16 stations for both outer shell & scaled inner cavities so
     # cubic B-spline tangents match identically (mathematically guaranteeing inner_cav NEVER overshoots outer_dome!).
     z_worlds = [
-        0.835, 0.855, 0.885, 0.925, 0.970, 1.020, 1.075,
+        0.835, 0.844, 0.858, 0.885, 0.925, 0.970, 1.020, 1.075,
         1.125, 1.170, 1.210, 1.248, 1.282, 1.312, 1.335, 1.347,
     ]
     sections = []
     for zw in z_worlds:
         zl = (zw - waist_z) + z_top_offset
-        hw = float(np.interp(zw, z_arr, hw_arr)) * scale_radial
+        hw_raw = float(np.interp(zw, z_arr, hw_arr))
         xf = float(np.interp(zw, z_arr, xf_arr))
         xr = float(np.interp(zw, z_arr, xr_arr))
-        # Ensure smooth gentle belly taper near waist (zw=0.835..0.855) with zero inward spline dip!
-        if zw < 0.875:
-            t_b = (zw - 0.835) / (0.875 - 0.835)
-            xf = max(xf, 0.125 + 0.017 * t_b)
-            xr = min(xr, -0.124 - 0.015 * t_b)
+        # Preserve full rounded lower-torso ribcage curve down to the waist skirt (eliminates the
+        # artificial 40-deg straight diagonal chamfer caused by silhouette shadow below Z=0.875!)
+        if zw < 0.890:
+            t_b = max(0.0, min(1.0, (zw - 0.835) / (0.890 - 0.835)))
+            # Smooth rounded quarter-ellipse roll-under from full flank (0.162 at 0.890) to crisp skirt (0.136 at 0.835)
+            hw_smooth = 0.136 + 0.026 * (t_b ** 0.55)
+            hw_raw = max(hw_raw, hw_smooth)
+            xf = max(xf, 0.132 + 0.024 * (t_b ** 0.58))
+            xr = min(xr, -0.130 - 0.022 * (t_b ** 0.58))
+        hw = hw_raw * scale_radial
         xc = 0.5 * (xf + xr)
         rx = max(0.018, 0.5 * (xf - xr) * scale_radial)
         ry = max(0.018, hw)
@@ -153,12 +158,17 @@ def _build_visor_polygon_pts(ref: dict[str, Any], waist_z: float, side: float = 
 
 
 def _build_u_eye_face(ref: dict[str, Any], waist_z: float, side: float = 1.0) -> bd.Face:
-    """Construct crisp glowing white U-shaped eye with top-center pupil notch matching front_apose_locked.png."""
+    """
+    Construct sleek, vertical-almond glowing white U-shaped OLED eye matching front_apose_locked.png:
+      - Sleeker width (~84% of raw trace) so generous smoked-black visor frames all sides
+      - Crisp narrow vertical top-center dark pupil notch
+      - Recessed cleanly inside the fierce diagonal brow slant
+    """
     eb = ref["eye_poly_world"].bounds
-    yc = side * 0.5 * (float(eb[0]) + float(eb[2]))
-    zc = 0.5 * (float(eb[1]) + float(eb[3])) - waist_z
-    ry = 0.5 * (float(eb[2]) - float(eb[0])) * 1.04
-    rz = 0.5 * (float(eb[3]) - float(eb[1])) * 1.04
+    yc = side * (0.5 * (float(eb[0]) + float(eb[2])) + 0.002)
+    zc = 0.5 * (float(eb[1]) + float(eb[3])) - waist_z - 0.001
+    ry = 0.5 * (float(eb[2]) - float(eb[0])) * 0.84
+    rz = 0.5 * (float(eb[3]) - float(eb[1])) * 0.96
     vb = ref["visor_poly_world"].bounds
     y0, y1 = float(vb[0]), float(vb[2])
     z0, z1 = float(vb[1]) - waist_z, float(vb[3]) - waist_z
@@ -166,13 +176,13 @@ def _build_u_eye_face(ref: dict[str, Any], waist_z: float, side: float = 1.0) ->
     with bd.BuildSketch(bd.Plane.YZ) as sk:
         with bd.Locations((yc, zc)):
             bd.Ellipse(ry, rz)
-        # Signature clean top-center pupil notch creating bright white U-shape!
-        with bd.Locations((yc, zc + rz * 0.48)):
-            bd.Ellipse(ry * 0.36, rz * 0.62, mode=bd.Mode.SUBTRACT)
-        # Clip top edge flush along the fierce diagonal brow line
+        # Crisp narrow vertical top-center dark pupil slit creating iconic sleek glowing U-shape!
+        with bd.Locations((yc, zc + rz * 0.52)):
+            bd.Ellipse(ry * 0.34, rz * 0.68, mode=bd.Mode.SUBTRACT)
+        # Clip top edge cleanly below the diagonal brow line
         brow_clip = [
-            (side * (y0 - 0.02), z0 + 0.016),
-            (side * (y1 + 0.02), z1 - 0.004),
+            (side * (y0 - 0.02), z0 + 0.015),
+            (side * (y1 + 0.02), z1 - 0.006),
             (side * (y1 + 0.02), z1 + 0.060),
             (side * (y0 - 0.02), z1 + 0.060),
         ]
@@ -237,9 +247,10 @@ def make_precision_torso_monocoque_brep(
     boss_r = _make_flared_shoulder_port_boss(-1.0, sh_z_loc)
     torso_solid = outer_dome + boss_l + boss_r
 
-    # Clean bottom waist trim + crisp lower waist chamfer band
+    # Clean bottom waist trim + gentle curved center waist arch matching front_apose_locked.png!
     bot_trim = bd.Pos(0.0, 0.0, 0.006) * bd.Box(0.60, 0.60, 0.100, mode=bd.Mode.PRIVATE)
-    torso_solid = torso_solid - bot_trim
+    waist_arch = bd.Cylinder(radius=0.140, height=0.440, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+    torso_solid = torso_solid - bot_trim - (bd.Pos(0.0, 0.0, -0.072) * waist_arch)
 
     # 3. Bore crisp stepped chamfered circular shoulder ports (R=56 mm inner bore + R=60 mm outer bevel step!)
     sh_bore = bd.Cylinder(radius=0.0555, height=0.140, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
@@ -252,18 +263,28 @@ def make_precision_torso_monocoque_brep(
     # Open waist base bore (R=102 mm) for CNC spine + cabling, cleanly ringed by solid bronze belly lip!
     waist_bore = bd.Pos(0.0, 0.0, 0.068) * bd.Cylinder(radius=0.102, height=0.040, mode=bd.Mode.PRIVATE)
 
-    # 4. Razor-sharp CNC-beveled eye visor recesses + conformal curved B-Rep obsidian visor & U-eyes!
+    # 4. Deep, physically shadowed CNC-beveled eye visor sockets (6.2 mm recessed depth!) +
+    #    curved smoked-polycarbonate visor & sleek recessed cool-white OLED U-eyes!
+    #    3-step chamfered bronze eyelid wall (outer_dome -> 1.8 mm chamfer -> 3.8 mm inner bevel -> 6.2 mm visor floor)
+    #    creates real physical socket depth & shadow matching front_apose_locked.png!
+    outer_inset_1p8mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.990, z_trim_bot=0.056, z_top_offset=-0.0014)
+    outer_inset_3p8mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.980, z_trim_bot=0.056, z_top_offset=-0.0028)
+    outer_inset_6p2mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.968, z_trim_bot=0.056, z_top_offset=-0.0045)
+    outer_inset_6p0mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.969, z_trim_bot=0.056, z_top_offset=-0.0044)
+    outer_inset_7p8mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.960, z_trim_bot=0.056, z_top_offset=-0.0056)
+
     visor_band_deep = outer_dome - outer_inset_11mm
-    visor_band_bevel = outer_dome - outer_inset_2p5mm
+    visor_band_step1 = outer_dome - outer_inset_1p8mm
+    visor_band_step2 = outer_dome - outer_inset_3p8mm
     visor_faces = []
     visor_bevel_cuts = []
     visor_solids = []
     eye_solids = []
 
-    # Curved visor shell sits 2.5 mm recessed inside outer bronze, 7.5 mm thick; eyes sit +1.2 mm proud of visor!
-    visor_shell_band = outer_inset_2p5mm - outer_inset_11mm
-    outer_inset_1p4mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.992, z_trim_bot=0.056, z_top_offset=-0.001)
-    eye_shell_band = outer_inset_1p4mm - outer_inset_3p5mm
+    # Curved smoked-black visor sits 6.2 mm DEEP inside the bronze eyelid socket!
+    # Glowing white U-eyes sit FLUSH (+0.2 mm) on that 6.2 mm deep curved visor floor — NEVER poking out!
+    visor_shell_band = outer_inset_6p2mm - outer_inset_11mm
+    eye_shell_band = outer_inset_6p0mm - outer_inset_7p8mm
 
     for side in (+1.0, -1.0):
         v_pts = _build_visor_polygon_pts(ref, waist_z, side=side)
@@ -271,23 +292,28 @@ def make_precision_torso_monocoque_brep(
         v_prism = _extrude_yz_prism(v_face, 0.040, 0.260)
         visor_faces.append(v_prism & visor_band_deep)
 
-        # Crisp 2.4 mm outer beveled rim frame around each eye socket (zero bubbled mesh stitching!)
-        v_poly_2d = Polygon(v_pts).buffer(0.0024, join_style=2)
-        vb_pts = list(v_poly_2d.exterior.coords)
-        vb_face = _poly_to_yz_face(vb_pts, fillet_r=0.0065)
-        vb_prism = _extrude_yz_prism(vb_face, 0.040, 0.260)
-        visor_bevel_cuts.append(vb_prism & visor_band_bevel)
+        # Crisp 2-stage chamfered eyelid bevel wall (creates smooth shadowed depth all around the eye socket!)
+        v_step1_2d = Polygon(v_pts).buffer(0.0036, join_style=2)
+        vs1_face = _poly_to_yz_face(list(v_step1_2d.exterior.coords), fillet_r=0.0075)
+        visor_bevel_cuts.append(_extrude_yz_prism(vs1_face, 0.040, 0.260) & visor_band_step1)
 
-        # True curved B-Rep gloss-black visor seated flush inside the recessed socket!
-        v_in_2d = Polygon(v_pts).buffer(0.0004, join_style=2)
+        v_step2_2d = Polygon(v_pts).buffer(0.0018, join_style=2)
+        vs2_face = _poly_to_yz_face(list(v_step2_2d.exterior.coords), fillet_r=0.0068)
+        visor_bevel_cuts.append(_extrude_yz_prism(vs2_face, 0.040, 0.260) & visor_band_step2)
+
+        # True curved B-Rep smoked-obsidian visor seated 6.2 mm deep inside the sculpted bronze socket!
+        v_in_2d = Polygon(v_pts).buffer(0.0005, join_style=2)
         vi_face = _poly_to_yz_face(list(v_in_2d.exterior.coords), fillet_r=0.0055)
         vi_prism = _extrude_yz_prism(vi_face, 0.040, 0.260)
         visor_solids.append(vi_prism & visor_shell_band)
 
-        # True curved B-Rep glowing white U-eyes cleanly recessed inside obsidian visor!
+        # True curved B-Rep cool-white OLED U-eyes strictly clipped >= 3.8 mm inside black visor perimeter!
         e_face = _build_u_eye_face(ref, waist_z, side=side)
         e_prism = _extrude_yz_prism(e_face, 0.040, 0.260)
-        eye_solids.append(e_prism & eye_shell_band)
+        v_clip_2d = Polygon(v_pts).buffer(-0.0038, join_style=2)
+        vc_face = _poly_to_yz_face(list(v_clip_2d.exterior.coords), fillet_r=0.004)
+        vc_prism = _extrude_yz_prism(vc_face, 0.040, 0.260)
+        eye_solids.append((e_prism & vc_prism) & eye_shell_band)
 
     # 5. Razor-sharp Rear Battery Hatch panel-line groove, 4 CNC louver slots, & recessed O-ring pill pocket!
     hatch_pts = _build_rear_hatch_pts(waist_z)

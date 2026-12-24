@@ -131,14 +131,14 @@
     },
     {
       "file": "eyes_glowing_white.step",
-      "size_kb": 183.1,
+      "size_kb": 210.9,
       "bbox_mm": [
-        20.25,
-        176.09,
-        38.39
+        17.14,
+        173.01,
+        31.09
       ],
-      "volume_cm3": 4.974,
-      "faces": 12,
+      "volume_cm3": 2.217,
+      "faces": 16,
       "valid_brep": true
     },
     {
@@ -203,13 +203,13 @@
     },
     {
       "file": "foot_left_claws.step",
-      "size_kb": 125.2,
+      "size_kb": 140.1,
       "bbox_mm": [
-        84.81,
-        114.7,
-        37.4
+        83.0,
+        115.06,
+        37.03
       ],
-      "volume_cm3": 98.161,
+      "volume_cm3": 127.693,
       "faces": 12,
       "valid_brep": true
     },
@@ -227,13 +227,13 @@
     },
     {
       "file": "foot_right_claws.step",
-      "size_kb": 125.2,
+      "size_kb": 140.1,
       "bbox_mm": [
-        84.81,
-        114.7,
-        37.4
+        83.0,
+        115.06,
+        37.03
       ],
-      "volume_cm3": 98.161,
+      "volume_cm3": 127.693,
       "faces": 12,
       "valid_brep": true
     },
@@ -635,50 +635,50 @@
     },
     {
       "file": "torso_battery_hatch.step",
-      "size_kb": 693.2,
+      "size_kb": 714.3,
       "bbox_mm": [
-        51.82,
+        51.83,
         200.0,
         266.0
       ],
-      "volume_cm3": 387.229,
+      "volume_cm3": 388.098,
       "faces": 75,
       "valid_brep": true
     },
     {
       "file": "torso_front_clamshell.step",
-      "size_kb": 1665.7,
+      "size_kb": 2044.3,
       "bbox_mm": [
         225.24,
         424.0,
         518.5
       ],
-      "volume_cm3": 2531.246,
-      "faces": 80,
+      "volume_cm3": 2608.97,
+      "faces": 112,
       "valid_brep": true
     },
     {
       "file": "torso_monocoque_bronze.step",
-      "size_kb": 1643.8,
+      "size_kb": 1972.2,
       "bbox_mm": [
-        396.28,
+        396.27,
         424.0,
         518.5
       ],
-      "volume_cm3": 4733.833,
-      "faces": 153,
+      "volume_cm3": 4874.015,
+      "faces": 186,
       "valid_brep": true
     },
     {
       "file": "torso_rear_clamshell.step",
-      "size_kb": 1450.6,
+      "size_kb": 1546.2,
       "bbox_mm": [
         164.17,
         424.0,
         518.5
       ],
-      "volume_cm3": 1815.355,
-      "faces": 77,
+      "volume_cm3": 1873.04,
+      "faces": 79,
       "valid_brep": true
     },
     {
@@ -719,13 +719,13 @@
     },
     {
       "file": "visor_gloss_black.step",
-      "size_kb": 333.7,
+      "size_kb": 332.4,
       "bbox_mm": [
-        92.44,
-        276.24,
-        77.09
+        89.04,
+        276.44,
+        77.37
       ],
-      "volume_cm3": 114.794,
+      "volume_cm3": 68.656,
       "faces": 32,
       "valid_brep": true
     },
@@ -862,13 +862,13 @@
     },
     {
       "file": "eyes_glowing_white.stl",
-      "faces": 4946,
+      "faces": 3766,
       "bbox_mm": [
-        20.25,
-        176.09,
-        38.39
+        17.14,
+        173.0,
+        31.09
       ],
-      "area_cm2": 45.89,
+      "area_cm2": 27.43,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
@@ -940,13 +940,13 @@
     },
     {
       "file": "foot_left_claws.stl",
-      "faces": 80866,
+      "faces": 84602,
       "bbox_mm": [
-        84.81,
-        114.69,
-        37.4
+        83.0,
+        115.06,
+        37.03
       ],
-      "area_cm2": 187.64,
+      "area_cm2": 213.7,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
@@ -966,13 +966,13 @@
     },
     {
       "file": "foot_right_claws.stl",
-      "faces": 80866,
+      "faces": 84602,
       "bbox_mm": [
-        84.81,
-        114.69,
-        37.4
+        83.0,
+        115.06,
+        37.03
       ],
-      "area_cm2": 187.64,
+      "area_cm2": 213.7,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
@@ -1434,52 +1434,52 @@
     },
     {
       "file": "torso_battery_hatch.stl",
-      "faces": 10756,
+      "faces": 10890,
       "bbox_mm": [
-        51.82,
+        51.83,
         200.0,
         266.0
       ],
-      "area_cm2": 1048.65,
+      "area_cm2": 1048.8,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
     },
     {
       "file": "torso_front_clamshell.stl",
-      "faces": 84396,
+      "faces": 80092,
       "bbox_mm": [
         217.64,
         424.0,
         518.5
       ],
-      "area_cm2": 6495.72,
+      "area_cm2": 6547.25,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
     },
     {
       "file": "torso_monocoque_bronze.stl",
-      "faces": 143210,
+      "faces": 133576,
       "bbox_mm": [
-        396.27,
+        396.26,
         424.0,
         518.5
       ],
-      "area_cm2": 11996.02,
+      "area_cm2": 12088.8,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
     },
     {
       "file": "torso_rear_clamshell.stl",
-      "faces": 52078,
+      "faces": 51420,
       "bbox_mm": [
         164.17,
         424.0,
         518.5
       ],
-      "area_cm2": 4734.72,
+      "area_cm2": 4780.98,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
@@ -1525,13 +1525,13 @@
     },
     {
       "file": "visor_gloss_black.stl",
-      "faces": 5988,
+      "faces": 5816,
       "bbox_mm": [
-        92.44,
-        276.24,
-        77.09
+        89.04,
+        276.44,
+        77.37
       ],
-      "area_cm2": 317.33,
+      "area_cm2": 290.86,
       "watertight": true,
       "exported_3mf_mm": true,
       "valid_mesh": true
