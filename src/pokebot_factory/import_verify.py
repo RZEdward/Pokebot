@@ -43,18 +43,22 @@ def verify_supplier_imports(embodiment_dir: str | Path, export_3mf: bool = True,
     out_3mf_dir = spec.build_dir / "print_3mf"
     if export_3mf:
         out_3mf_dir.mkdir(parents=True, exist_ok=True)
+        # Purge stale .3mf files before re-exporting so disk always matches manifest 1:1
+        for old_3mf in out_3mf_dir.glob("*.3mf"):
+            old_3mf.unlink()
 
-    # 1) Verify every CNC .step file via OpenCASCADE round-trip import
+    # 1) Verify every CNC .step file via OpenCASCADE round-trip import (TRUE NATIVE MILLIMETER SCALE!)
     step_results = []
     step_failures = []
     for sp in sorted(step_dir.glob("*.step")):
         try:
             shape = bd.import_step(str(sp))
             bb = shape.bounding_box()
-            size_mm = [round(float(bb.size.X * 1000.0), 2), round(float(bb.size.Y * 1000.0), 2), round(float(bb.size.Z * 1000.0), 2)]
-            vol_cm3 = round(float(shape.volume * 1e6), 3)
+            # STEP files MUST be authored in true native millimeters (max_dim >= 5.0 mm — blocks 1/1000x meter bugs!)
+            size_mm = [round(float(bb.size.X), 2), round(float(bb.size.Y), 2), round(float(bb.size.Z), 2)]
+            vol_cm3 = round(float(shape.volume) / 1000.0, 3)
             n_faces = len(shape.faces())
-            ok = (vol_cm3 > 0.0) and (n_faces >= 3) and all(x > 0.0 for x in size_mm)
+            ok = (vol_cm3 > 0.0) and (n_faces >= 3) and all(x > 0.0 for x in size_mm) and (max(size_mm) >= 5.0)
             rec = {
                 "file": sp.name,
                 "size_kb": round(sp.stat().st_size / 1024.0, 1),

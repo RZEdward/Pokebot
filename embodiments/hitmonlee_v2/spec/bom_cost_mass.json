@@ -90,10 +90,16 @@
       "location": "Torso Rear Core Compute Bay"
     },
     {
-      "id": "SEN-01", "subsystem": "Sensors & Audio", "part": "Intel RealSense D435i (Near-Foot Depth) + 2x RPi Camera Mod 3 + Coax/350mm FFC + Isolated IMU (Xsens MTi-3/BNO085) + Crown Mics + 5W Speaker",
+      "id": "SEN-01", "subsystem": "Sensors & Audio", "part": "Intel RealSense D435i (Near-Foot Depth) + 2x RPi Camera Mod 3 + Coax/350mm FFC + Isolated IMU (Xsens MTi-3/BNO085)",
       "qty": 1, "unit_mass_kg": 0.65, "unit_cost_usd": 680.0, "confidence": "CATALOG_LIST",
       "suppliers": ["Intel RealSense / Mouser", "The Pi Hut (UK)", "DigiKey", "Seeed Studio"], "lead_time_weeks": "1-2",
-      "location": "Visor, Lower Chest Depth Window, Torso Core & Upper Crown"
+      "location": "Visor, Lower Chest Depth Window & Torso Core"
+    },
+    {
+      "id": "LGT-01", "subsystem": "Voice, Audio & Accent Lighting", "part": "Voice, Audio & Recessed Accent Lighting Pack: Far-Field MEMS Mic Array + 15W Class-D Amp/Speaker + Dual OLED/5W TIR Torch Eye Modules + Recessed Monochrome COB LED Silicone Diffuser Rings (Shoulder Ports, Hip Arches, Knee Pivot Grooves, Rear 4 Louvers)",
+      "qty": 1, "unit_mass_kg": 0.18, "unit_cost_usd": 115.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Mouser", "DigiKey", "Cree LED / Carclo Optics", "RS Components (UK/EU)"], "lead_time_weeks": "1-2",
+      "location": "Upper Crown Audio Bay, Recessed Visor Eye Sockets & Stationary Joint/Louver Shadow Gaps"
     },
     {
       "id": "WIR-01", "subsystem": "Wiring & Cooling", "part": "High-Flex Silicone Power/CAN Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x 40x20mm PWM Blowers, Gantry M8 Lifting Eye",

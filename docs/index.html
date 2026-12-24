@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Pokebot — 151-Robot Hardware, CAD, Companion &amp; MuJoCo Factory Hub</title>
+<style>
+  :root { --bg:#0a0e16; --card:#131926; --border:#242f44; --text:#e8eef7; --muted:#95a4bc; --accent:#e8a86b; --ok:#30c47a; --blue:#62b5f6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1360px; margin:0 auto; padding:32px 24px 72px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .hero { background:linear-gradient(135deg,#151d2e 0%,#101521 100%); border:1px solid var(--border); border-radius:18px; padding:28px 30px; margin-bottom:24px; }
+  .hero h1 { margin:0 0 6px; font-size:30px; letter-spacing:-0.02em; }
+  .muted { color:var(--muted); font-size:14px; margin:0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:12px; margin-top:20px; }
+  .kpi { background:#0e131e; border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+  .kpi .val { font-size:21px; font-weight:700; color:#fff; }
+  .kpi .lbl { font-size:12px; color:var(--muted); margin-top:2px; }
+  h2 { margin:30px 0 14px; font-size:20px; color:var(--accent); }
+  .nav-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px 20px; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .card h3 { margin:0 0 6px; font-size:16px; color:#fff; }
+  .pill { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(48,196,122,0.16); color:var(--ok); border:1px solid rgba(48,196,122,0.35); }
+  .pill.blue { background:rgba(98,181,246,0.15); color:var(--blue); border-color:rgba(98,181,246,0.35); }
+  .preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px; }
+  .preview { display:block; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; transition:transform .15s ease,border-color .15s ease; }
+  .preview:hover { transform:translateY(-2px); border-color:var(--accent); text-decoration:none; }
+  .preview .p-title { padding:10px 14px; font-size:13px; font-weight:600; color:var(--text); border-bottom:1px solid var(--border); }
+  .preview img { width:100%; display:block; background:#090c12; }
+  .flow { display:grid; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); gap:10px; }
+  .step { background:#101622; border:1px solid var(--border); border-radius:10px; padding:12px; font-size:12.5px; }
+  .step b { display:block; color:var(--accent); margin-bottom:4px; }
+  pre { font-family:Consolas,ui-monospace,monospace; font-size:12.5px; background:#0e131e; border:1px solid var(--border); border-radius:10px; padding:14px; overflow-x:auto; color:#cdd9ea; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Pokebot — 151-Robot Production Factory Hub</h1>
+    <p class="muted">Single end-to-end portal from Locked 2D Concept → Stage 1.5 Anatomy Scanner → Deterministic B-Rep CAD &amp; DFM → Companion Brain → MuJoCo Training &amp; Custom Scan-to-Arena Demos. Active Flagship: <strong>Hitmonlee V2 Metallic (#106 · 1.35 m · 34-DOF)</strong>.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="val">62/62</div><div class="lbl">Native-mm CNC STEP + FreeCAD</div></div>
+      <div class="kpi"><div class="val">$14,818</div><div class="lbl">Supplier-Backed BOM Base</div></div>
+      <div class="kpi"><div class="val">37.97 kg (+0.06%)</div><div class="lbl">BOM vs MuJoCo Mass Parity</div></div>
+      <div class="kpi"><div class="val">0.857 / 0.912</div><div class="lbl">Front Overlay Whole / Upper IoU</div></div>
+      <div class="kpi"><div class="val">PASS / PASS</div><div class="lbl">3/3 Vertical Landmarks / DFM Gate</div></div>
+    </div>
+  </div>
+
+  <h2>End-to-End Factory Pipeline (Stages 0 → 7)</h2>
+  <div class="flow">
+    <div class="step"><b>Stage 0–1 · Concept Lock</b>Multi-view orthographic concept pack + CIE-LCh material palette.</div>
+    <div class="step"><b>Stage 1.5 · Anatomy Scan</b><code>concept_scanner.py</code> extracts millimeter material runs &amp; symmetry.</div>
+    <div class="step"><b>Stage 2 · B-Rep CAD</b>Deterministic OpenCASCADE NURBS CAD (<code>build123d</code>), 62 native-mm STEPs.</div>
+    <div class="step"><b>Stage 2.5 · Visual Diff</b>Ground-truth MatID + World-Normal creases + Clay edges + 3D Zone Locks.</div>
+    <div class="step"><b>Stage 3–4 · DFM &amp; BOM</b>Pairwise solid-clash gate, 1-solid spine, 129 fasteners, FreeCAD, blueprints.</div>
+    <div class="step"><b>Stage 5 · Companion OS</b>Offline voice wake, monochrome lighting + 5W TIR torch, UWB + 360° LiDAR.</div>
+    <div class="step"><b>Stage 6–7 · MuJoCo RL</b>Custom &amp; Scan-to-Arena builder, PPO training, out-of-sample interactive demo.</div>
+  </div>
+
+  <h2>Primary Dashboards &amp; Engineering Portals</h2>
+  <div class="nav-grid">
+    <div class="card">
+      <div class="card-head"><h3>Physical Embodiment Pipeline Guide</h3><span class="pill">STAGES 0–5</span></div>
+      <p class="muted">Complete visual walkthrough of turning a Pokémon sprite/concept into a buildable Physical Embodiment: exploded hardware assembly, parts-by-vendor breakdown, weight/load balance, and unit vs total BOM costing.</p>
+      <p><a href="factory/physical-build-pipeline.html">Open Physical Embodiment Pipeline →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Hitmonlee V2 Visual &amp; CAD Review</h3><span class="pill">CYCLES + X-RAY</span></div>
+      <p class="muted">Hero 4-view turnaround, 1:1 concept overlays, 9-zone zoomed audit sheet, engineering closeups, low-light 5W TIR torch showcase, and assembly manual.</p>
+      <p><a href="design/v2-metallic/visual-review.html">Open Visual Review Dashboard →</a> · <a href="../embodiments/hitmonlee_v2/reports/assembly_manual.md">Assembly Manual</a></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Training, Arenas &amp; Out-of-Sample Demos</h3><span class="pill blue">MUJOCO + RUNTIME</span></div>
+      <p class="muted">Live telemetry curves, 4-arena parallel out-of-sample demo grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push), Scan-to-Arena tools, and Layer 2 Voice/LiDAR demos.</p>
+      <p><a href="training/training-dashboard.html">Open Training &amp; Demo Dashboard →</a></p>
+    </div>
+  </div>
+
+  <h2>Latest Visual Proof Gallery</h2>
+  <div class="preview-grid"><a class="preview" href="design/v2-metallic/visual-review.html">
+          <div class="p-title">1:1 Front Concept Overlay</div>
+          <img src="../embodiments/hitmonlee_v2/renders/overlay_3d_vs_locked_front.png" alt="1:1 Front Concept Overlay"/>
+        </a><a class="preview" href="design/v2-metallic/visual-review.html">
+          <div class="p-title">Hero 4-View Cycles Turnaround</div>
+          <img src="../embodiments/hitmonlee_v2/renders/sheet1_hero_turnaround.png" alt="Hero 4-View Cycles Turnaround"/>
+        </a><a class="preview" href="../embodiments/hitmonlee_v2/renders/concept_vs_3d_diff_sheet.png">
+          <div class="p-title">Stage 2.5 Material &amp; Edge Diff Gate</div>
+          <img src="../embodiments/hitmonlee_v2/renders/concept_vs_3d_diff_sheet.png" alt="Stage 2.5 Material &amp; Edge Diff Gate"/>
+        </a><a class="preview" href="../embodiments/hitmonlee_v2/renders/sheet4_lowlight_lighting.png">
+          <div class="p-title">Low-Light Activation &amp; 5W TIR Torch</div>
+          <img src="../embodiments/hitmonlee_v2/renders/sheet4_lowlight_lighting.png" alt="Low-Light Activation &amp; 5W TIR Torch"/>
+        </a></div>
+
+  
+        <div class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <h3>Live Preview — Hitmonlee V2 Out-of-Sample 4-Arena Parallel MuJoCo Demo</h3>
+            <a href="training/training-dashboard.html">Open Full Training &amp; Demo Dashboard →</a>
+          </div>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_2x2_parallel_demo_grid.mp4" type="video/mp4"></video>
+        </div>
+
+  <h2>Repository Map (151-Robot Scalable Architecture)</h2>
+  <pre>Pokebot/
+├── src/
+│   ├── pokebot_factory/    # Stage 1.5 Concept Scanner, B-Rep CAD, Stage 2.5 Visual Diff &amp; Zone Locks, DFM, BOM, Cycles Studio
+│   ├── pokebot_runtime/    # Layer 2 Companion OS: Offline Voice Wake, Monochrome LED/5W Torch, UWB + 360° LiDAR Street Follower
+│   ├── pokebot_training/   # Layer 1 MuJoCo Arenas, Scan-to-Arena (Schematics/3D LiDAR/Photos), Telemetry, Out-of-Sample &amp; Live Demo
+│   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
+├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, locked concepts, 62 STEPs, 44 3MFs, MJCF/URDF, renders, reports
+├── docs/index.html         # THIS Central End-to-End Factory Hub
+└── .agents/                # Permanent Visual Quality, DFM, Naming &amp; Two-Pass Stateless Blind Challenger rules</pre>
+</div>
+</body>
+</html>

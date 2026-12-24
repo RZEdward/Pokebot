@@ -26,33 +26,42 @@ Break the robot into **every distinct anatomical & mechanical zone** (e.g., 8–
 
 ---
 
-## Step 2 — Author & Verify Physical Geometry + Joinery
-1. **True B-Rep NURBS CAD for Hard-Surface Armor & No Potato/Egg Primitives:** Never displace raw AI triangle meshes for smooth metallic armor, visor recesses, hatch grooves, or shoulder ports, and never slice AI meshes across joints/rims. Author crisp chamfered planar facets, central spine ridges, panel-line grooves, stepped collars, and perpendicular flat-faced circular pivot bezels in `build123d` with internal structural clearance and real mounting bosses.
+## Step 1.5 — Universal 2D Concept Anatomy & Material-Zone Scan (`cli scan-concept`)
+Before writing or modifying ANY exterior B-Rep geometry:
+1. Author `embodiments/<robot_id>/spec/concept_palette.json` (declaring the robot's CIE-LCh materials, semantic roles including `vfx_non_structural`, and view/alignment zone boxes) + `spec/canonical_pose.json` + `spec/concept_deviations.json`.
+2. Run `.venv\Scripts\python.exe -m pokebot_factory.cli scan-concept embodiments/<robot_id>`:
+   - Generates `spec/concept_anatomy_spec.json` (pixel-exact millimeter vertical material-run landmarks, bilateral symmetry score, per-zone widths, cross-view Z-reconciliation) and `renders/concept_material_map.png`.
+   - Inspect `renders/concept_material_map.png` to verify clean segmentation (zero specular highlight misclassifications).
+   - **Drive CAD landmark dimensions directly from `concept_anatomy_spec.json`** (zero hand-guessed heights/widths). Log any unavoidable physical/DFM deviation explicitly in `spec/concept_deviations.json`.
+
+---
+
+## Step 2 — Author & Verify Physical Geometry + Joinery + 3D Zone Locks
+1. **True B-Rep NURBS CAD for Hard-Surface Armor & No Potato/Egg Primitives:** Never displace raw AI triangle meshes for smooth metallic armor, visor recesses, hatch grooves, or shoulder ports, and never slice AI meshes across joints/rims. Author crisp chamfered planar facets, smooth curved domes (NEVER use sharp-centered Polylines where the concept is smooth!), panel-line grooves, stepped collars, and perpendicular flat-faced circular pivot bezels in `build123d` with internal structural clearance and real mounting bosses.
    - **Recessed Optics Containment:** Seat glowing eyes/displays flush (`<= 0.3 mm`) on a deeply recessed (`>= 5 mm` chamfered) visor floor, strictly clipped `>= 3 mm` inside the dark visor perimeter (enforced automatically by `assembly_audit.py`).
    - **Socket-to-Insert Coaxial Fit:** Keep inserted talons, claws, horns, or collars at full coaxial root diameter (`<= 0.5 mm` radial clearance) through the full socket mouth before tapering or splaying.
    - **Silhouette-Shadow Overhang Guard:** Inspect lower/upper boundary stations of lofted shells against the 50/50 overlays and preserve smooth G2 overhang roll-unders rather than trusting dark silhouette shadow edges.
-2. **Mandatory Blender `EDGE_SPLIT (34°)` Auto-Smooth:** Every CAD STL imported into Cycles studio/zone renderers MUST use `EDGE_SPLIT (34°)` auto-smooth so machined chamfers, bevels, and circular medallions render cleanly without shading bruises.
-3. **Heal any organic `sculpt_class_a_hollow` zone** cleanly (zero stray spikes, creases, or open cut rims; `>= 3.5 mm` hollow wall; 100% watertight `.3mf`; real parting seam or service hatch).
-4. Run the automated gates:
-   - `verify_supplier_imports()` -> **100% valid OpenCASCADE B-Rep `.step`**, watertight `.3mf`, FreeCAD `.FCStd` PASS.
-   - `check_zero_floating_connectivity()` -> **100% parent–child + armor-to-host PASS**.
-   - `run_assembly_and_joinery_audit()` -> **100% zones verified** for complete joinery spec, existing CAD/print files, and watertight/B-Rep validity.
+2. **Freeze Approved Exterior Zones via 3D Spatial-ROI Locks (`spec/zone_locks.json`):**
+   - Before editing any single zone or running internal DFM pocketing, freeze approved exterior zones via `save_zone_locks()` (`p99` bidirectional Chamfer <= `0.40 mm`). Run `verify_zone_locks()` after every build — zero silent regressions!
+3. **Fast Single-Zone Preview (`cli preview-zone embodiments/<robot_id> --zone <zone_id>`):**
+   - Iterate on ONE zone at a time (~20s preview) instead of slow full-body blind rebuilds.
+4. **Mandatory Blender `EDGE_SPLIT (34°)` Auto-Smooth & Automated Mechanical Gates:**
+   - Apply `EDGE_SPLIT (34°)` to every imported CAD STL.
+   - Run `verify_supplier_imports()` (100% native-mm STEP + watertight `.3mf` + FreeCAD PASS), `check_zero_floating_connectivity()`, `run_assembly_and_joinery_audit()`, and `generate_fastener_schedule_and_manual()` (true pairwise solid-clash & 1-solid spine DFM gate).
 
 ---
 
-## Step 3 — Automated Per-Zone Zoomed Cycles Visual Audit
-Run `zone_audit.py` to render high-resolution Cycles close-ups of **every zone** in `zone_checklist_and_joinery.json`:
-- Each zone produces a 3-panel comparison row:
-  `[1. Locked Concept Zoom]  |  [2. Compiled 3D Main Zoom]  |  [3. Compiled 3D Side/3-4 Zoom]`
-- Outputs:
-  - `embodiments/<robot_id>/renders/zones/zone_<zone_id>.png`
-  - `embodiments/<robot_id>/renders/zone_audit_sheet.png`
+## Step 3 — Stage 2.5 Multi-Signal Perceptual Visual Diff Gate & Per-Zone Cycles Audit
+1. Run `.venv\Scripts\python.exe -m pokebot_factory.cli visual-diff embodiments/<robot_id>`:
+   - Renders calibrated transparent RGBA **Ground-Truth Material-ID**, **World-Space Normal**, and **Matte-Clay Diffuse** orthographic passes (`render_ortho_passes.py`) using `spec/canonical_pose.json`.
+   - Computes per-zone **Material-Class IoU**, **World-Normal Geometric Crease detection (`false_crease_pct`)**, **Matte-Clay Interior Edge Recall/Precision/Chamfer**, **Curvature Gradient Cosine**, and **Centerline Landmark Tolerances** -> `reports/visual_diff_gate.json` + 4-panel diff strips (`renders/diff_sheets/zone_<id>_diff.png` + `renders/concept_vs_3d_diff_sheet.png`).
+2. Run `zone_audit.py` to render high-resolution Cycles close-ups of **every zone** (`renders/zones/zone_<zone_id>.png` + `renders/zone_audit_sheet.png`).
 
 ---
 
-## Step 4 — Mandatory 10× Macro Pixel-by-Pixel & Adversarial Zone Review
-1. **Inspect EVERY individual `zone_<zone_id>.png` at high resolution** (never rely only on a zoomed-out whole-body sheet or global IoU!) — proactively hunting surface finish flaws, wavy/bruised shading, grazing medallion cuts, potato blobs, material sheen mismatches, and clipping across ALL zones.
-2. Score every zone explicitly as **`PASS`** or **`FAIL`** against its `visual_acceptance_criteria` AND its `fastening_method`:
-   - If ANY single zone fails (e.g., flat-chopped foot, diagonal elbow slice, lumpy fingers, sharp pelvis rim, stray torso spike, impossible assembly), the **entire visual gate is FAIL** — fix it and re-render that zone until `100%` pass!
-3. Spawn an independent **Adversarial Visual & Assembly Challenger** subagent to inspect EVERY individual zone close-up (`renders/zones/*.png`) + `assembly_and_joinery_audit.json` and try to fail the build.
-4. **HARD STOP before RL:** Present the 9-Zone Zoomed Audit Sheet + Assembly Joinery Summary to the user (leading honestly with any remaining tradeoffs/deviations from 2D concept for physical buildability) and wait for explicit visual approval before unlocking `training_authority`.
+## Step 4 — Two-Pass Stateless Blind Challenger & Human Sign-Off
+1. **NEVER reuse an anchored challenger with "did it regress from Round N?"** Always spawn a **fresh, stateless Visual Challenger** with zero previous-round history:
+   - **Pass 1 (Pure Blind Visual):** Feed ONLY high-res zoomed Cycles zone strips (`renders/zones/*.png`) + Hero 3/4 turnaround (`sheet1_hero_turnaround.png`). Require an independent per-zone defect list FIRST (no heatmaps or metrics!).
+   - **Pass 2 (Heatmap Adjudication):** Then feed the high-res 4-panel diff strips (`renders/diff_sheets/zone_<id>_diff.png`) and require every Red (wrong material / false 3D crease) and Blue (missing concept styling edge) cluster to be classified as `TRUE_DEFECT`, `APPROVED_DFM_DEVIATION`, or `METRIC_ARTIFACT`.
+2. Spawn an independent **DFM & Workbench Assembly Challenger** verifying native-mm STEPs, pairwise solid clashes (`0%`), single-piece connected load paths, realistic hollowed custom CAD mass, and reconciled fastener schedules.
+3. **HARD STOP before RL:** Present the 4-Panel Diff Sheet + 9-Zone Cycles Audit + Hero Turnaround + Deviation Ledger to the user (leading honestly with any flaws or physical tradeoffs) and wait for explicit human visual sign-off before unlocking `training_authority`.

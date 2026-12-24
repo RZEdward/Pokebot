@@ -1,0 +1,212 @@
+"""
+Multi-Archetype 151-Pokemon Generalization & Sensitivity Tests for Stage 1.5 (`concept_scanner.py`)
+and Stage 2.5 (`visual_diff_gate.py` + 3D Spatial-ROI `zone_locks.json`).
+
+Verifies zero Hitmonlee hardcoding across diverse Pokemon body plans:
+  1. White/Red Spherical Pokemon (Electrode/Voltorb): white dome must NEVER vanish into white backdrop.
+  2. Quadruped Shelled Pokemon (Bulbasaur-like): horizontal trunk + dorsal bulb + 4 legs without vertical biped assumptions.
+  3. Asymmetric Giant-Claw Pokemon (Kingler-like): bilateral symmetry guard detects intentional asymmetry (< 0.85).
+  4. VFX-Flame Pokemon (Charmander-like): `role="vfx_non_structural"` flame excluded from structural bounds.
+  5. Perceptual Sensitivity Proofs:
+       - Identical silhouette with 25 mm internal material shift -> Material-Class IoU catches it!
+       - Unwanted false 3D normal crease on smooth dome -> `false_crease_pct` catches it!
+       - Missing interior styling bevel line -> `edge_recall` catches it!
+  6. Deterministic 3D Spatial-ROI `zone_locks.json`: untouched region passes (0.00 mm), modified region fails!
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+import trimesh
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from pokebot_factory.concept_scanner import (
+    CANVAS_H,
+    CANVAS_W,
+    extract_foreground_mask,
+    extract_interior_edges,
+    extract_view_anatomy,
+    load_or_infer_palette,
+    normalize_to_ortho_grid,
+    segment_materials_lch,
+)
+from pokebot_factory.visual_diff_gate import (
+    detect_normal_creases,
+    evaluate_zone_pair,
+    save_zone_locks,
+    verify_zone_locks,
+)
+
+
+def _blank_white(w: int = 512, h: int = 512) -> tuple[Image.Image, ImageDraw.ImageDraw]:
+    im = Image.new("RGB", (w, h), (255, 255, 255))
+    return im, ImageDraw.Draw(im)
+
+
+def test_white_spherical_pokemon_electrode_not_eroded():
+    """Border-flood foreground matting preserves pure-white upper dome (Electrode/Seel/Mewtwo)."""
+    im, dr = _blank_white(512, 512)
+    # Dark outer outline + pure white upper hemisphere + red lower hemisphere
+    dr.ellipse((106, 106, 406, 406), fill=(248, 248, 248), outline=(45, 45, 50), width=4)
+    dr.pieslice((106, 106, 406, 406), start=0, end=180, fill=(215, 48, 48), outline=(45, 45, 50), width=3)
+    rgb, fg = extract_foreground_mask(im)
+    # Center of white upper hemisphere (256, 180) MUST remain foreground (True)!
+    assert fg[180, 256], "White upper hemisphere of Electrode was wrongly erased as background!"
+    assert fg[330, 256], "Red lower hemisphere must be foreground!"
+    assert not fg[10, 10], "Outer white corner must remain background!"
+    assert fg.sum() > 60_000
+
+
+def test_quadruped_shelled_pokemon_auto_palette_and_anatomy():
+    """Unsupervised Lab K-Means + generic anatomy extraction works cleanly on a Bulbasaur-like quadruped."""
+    im, dr = _blank_white(640, 480)
+    # Teal body + 4 legs + green dorsal bulb on top
+    dr.rounded_rectangle((140, 220, 480, 350), radius=40, fill=(92, 184, 168))
+    for lx in (170, 245, 375, 435):
+        dr.rectangle((lx, 340, lx + 35, 430), fill=(86, 175, 160))
+    dr.polygon([(220, 225), (320, 100), (420, 225)], fill=(58, 152, 74))
+
+    rgb, fg, _ = normalize_to_ortho_grid(im, height_m=0.70)
+    pal = load_or_infer_palette(None, rgb, fg, n_auto_clusters=2)
+    assert len(pal["materials"]) == 2
+    mat = segment_materials_lch(rgb, fg, pal, height_m=0.70)
+    anat = extract_view_anatomy(rgb, fg, mat, pal, height_m=0.70, view_name="side")
+    assert len(anat["centerline_material_runs"]) >= 2, "Must discover distinct dorsal bulb & trunk material runs!"
+    assert len(anat["slices_5mm"]) > 50
+
+
+def test_asymmetric_pokemon_kingler_flagged_by_symmetry_guard():
+    """Intentional bilateral asymmetry (Kingler giant left claw) produces symmetry_score < 0.85."""
+    im, dr = _blank_white(600, 600)
+    # Symmetric body + tiny right claw + HUGE left claw
+    dr.ellipse((230, 220, 370, 380), fill=(225, 105, 55))
+    dr.ellipse((390, 250, 440, 310), fill=(225, 105, 55))   # small right claw
+    dr.ellipse((55, 130, 225, 360), fill=(225, 105, 55))    # giant left claw!
+
+    rgb, fg, _ = normalize_to_ortho_grid(im, height_m=1.30)
+    pal = load_or_infer_palette(None, rgb, fg, n_auto_clusters=2)
+    mat = segment_materials_lch(rgb, fg, pal, height_m=1.30)
+    anat = extract_view_anatomy(rgb, fg, mat, pal, height_m=1.30, view_name="front")
+    assert anat["bilateral_symmetry_score"] < 0.85, f"Expected asymmetry < 0.85, got {anat['bilateral_symmetry_score']}"
+
+
+def test_vfx_non_structural_flame_excluded_from_structural_bounds():
+    """Non-structural VFX (Charmander tail flame) excluded from structural width & symmetry."""
+    im, dr = _blank_white(512, 512)
+    dr.ellipse((190, 140, 322, 420), fill=(235, 125, 45))   # orange body
+    dr.ellipse((355, 170, 455, 290), fill=(255, 245, 40))   # bright yellow VFX tail flame
+
+    pal = {
+        "robot_id": "charmander_test",
+        "materials": [
+            {"id": 1, "name": "body_orange", "role": "structural_armor", "ref_rgb": [235, 125, 45], "lch_weights": [0.6, 1.0, 2.0]},
+            {"id": 2, "name": "tail_flame", "role": "vfx_non_structural", "ref_rgb": [255, 245, 40], "lch_weights": [0.6, 1.0, 2.0]},
+        ],
+        "specular_repair": {},
+        "zones": [],
+    }
+    rgb, fg, _ = normalize_to_ortho_grid(im, height_m=0.60)
+    mat = segment_materials_lch(rgb, fg, pal, height_m=0.60)
+    anat = extract_view_anatomy(rgb, fg, mat, pal, height_m=0.60, view_name="front")
+    # Structural width at mid-torso must reflect ONLY the symmetric orange body (~0.28 m), NOT the distant flame!
+    mid_slices = [s for s in anat["slices_5mm"] if 260 <= s["z_mm"] <= 340]
+    assert mid_slices and max(s["total_w_m"] for s in mid_slices) < 0.35
+
+
+def test_perceptual_diff_catches_material_shift_false_crease_and_missing_bevel():
+    """
+    Core perceptual proof:
+      A) Same exact outer silhouette (`sil_iou = 1.00`) with shifted internal material band -> caught by `material_iou`!
+      B) Sharp vertical 3D normal crease on smooth cylinder -> caught by `false_crease_pct`!
+      C) Missing interior styling bevel line -> caught by `edge_recall`!
+    """
+    h, w = 240, 240
+    fg = np.zeros((h, w), dtype=bool)
+    fg[30:210, 50:190] = True
+
+    # Concept: upper bronze (30..100), dark waist (100..130), tall bronze pelvis (130..210)
+    c_mat = np.zeros((h, w), dtype=np.int32)
+    c_mat[30:100, 50:190] = 1
+    c_mat[100:130, 50:190] = 2
+    c_mat[130:210, 50:190] = 1
+
+    # Bad 3D: identical silhouette, but short pelvis (165..210) & over-exposed waist (100..165)
+    r_mat = np.zeros((h, w), dtype=np.int32)
+    r_mat[30:100, 50:190] = 1
+    r_mat[100:165, 50:190] = 2
+    r_mat[165:210, 50:190] = 1
+
+    # Concept has 2 clean side bevel lines (missing in 3D); 3D has unwanted vertical center normal crease!
+    c_edge = np.zeros((h, w), dtype=bool)
+    c_edge[45:195, 72:75] = True
+    c_edge[45:195, 165:168] = True
+    r_edge = np.zeros((h, w), dtype=bool)
+    r_crease = np.zeros((h, w), dtype=bool)
+    r_crease[45:195, 118:123] = True  # false center ridge (like Polyline knee!)
+
+    zeros_f = np.zeros((h, w), dtype=np.float32)
+    dummy_rgb = np.full((h, w, 3), 200, dtype=np.uint8)
+    m, _, _ = evaluate_zone_pair(
+        dummy_rgb, fg, c_mat, c_edge, zeros_f, zeros_f,
+        dummy_rgb, fg, r_mat, r_edge, r_crease, zeros_f, zeros_f,
+        mm_per_px=1.0, alignment_mode="rigid_trunk", edge_mode="full", edge_tol_px=2,
+    )
+    assert m["silhouette_iou"] == 1.0, "Outer silhouette is 100% identical (old metric was blind!)"
+    assert m["material_mismatch_pct"] > 18.0, f"Material diff missed shifted waist/pelvis: {m['material_mismatch_pct']}%"
+    assert m["false_crease_pct"] > 2.2, f"Crease detector missed vertical center ridge: {m['false_crease_pct']}%"
+    assert m["edge_recall"] < 0.15, f"Edge recall missed missing cheek bevels: {m['edge_recall']}"
+
+
+def test_normal_crease_detector_flags_sharp_ridge_and_ignores_smooth_dome():
+    """World-Normal angular discontinuity catches sharp 35-deg ridges and stays 0.0% on smooth spheres."""
+    yy, xx = np.mgrid[0:CANVAS_H, 0:CANVAS_W]
+    cx, cy, rad = 675.0, 675.0, 180.0
+    dx = (xx - cx) / rad
+    dy = (yy - cy) / rad
+    r2 = dx * dx + dy * dy
+    fg = r2 < 0.96
+
+    # Smooth hemisphere normal map -> ZERO creases!
+    nz = np.sqrt(np.clip(1.0 - r2, 0.0, 1.0))
+    n_smooth = np.stack([dx, dy, nz], axis=-1)
+    n_smooth = n_smooth / (np.linalg.norm(n_smooth, axis=-1, keepdims=True) + 1e-6)
+    img_smooth = Image.fromarray(np.concatenate([((n_smooth * 0.5 + 0.5) * 255).astype(np.uint8), (fg * 255).astype(np.uint8)[:, :, None]], axis=-1))
+    creases_smooth = detect_normal_creases(img_smooth, fg, angle_thresh_deg=20.0)
+    assert int(np.sum(creases_smooth)) == 0, "Smooth dome must produce 0 geometric creases!"
+
+    # Two angled flat planes meeting at vertical center ridge (40 deg angle) -> MUST flag crease!
+    n_ridge = np.zeros_like(n_smooth)
+    n_ridge[:, :675] = [-0.38, 0.0, 0.925]
+    n_ridge[:, 675:] = [+0.38, 0.0, 0.925]
+    img_ridge = Image.fromarray(np.concatenate([((n_ridge * 0.5 + 0.5) * 255).astype(np.uint8), (fg * 255).astype(np.uint8)[:, :, None]], axis=-1))
+    creases_ridge = detect_normal_creases(img_ridge, fg, angle_thresh_deg=20.0)
+    assert int(np.sum(creases_ridge)) > 200, "Sharp 44-deg center ridge must be caught by World-Normal crease detector!"
+
+
+def test_3d_spatial_roi_zone_locks_pass_unchanged_and_catch_drift(tmp_path: Path):
+    """3D Spatial-ROI p99 Chamfer lock allows editing lower torso while freezing upper head crown."""
+    emb = tmp_path / "bot_test"
+    (emb / "build" / "meshes").mkdir(parents=True)
+    (emb / "spec").mkdir(parents=True)
+    mesh = trimesh.creation.box(extents=[0.20, 0.20, 0.40])
+    stl_p = emb / "build" / "meshes" / "torso.stl"
+    mesh.export(stl_p)
+
+    # Lock ONLY upper half Z in [0.05, 0.25]
+    save_zone_locks(emb, [{"lock_id": "head_crown", "stl": "torso.stl", "bbox_min_m": [-0.2, -0.2, 0.05], "bbox_max_m": [0.2, 0.2, 0.25], "max_p99_mm": 0.40}])
+    res_ok = verify_zone_locks(emb)
+    assert res_ok["passed"], f"Unchanged locked zone failed: {res_ok}"
+
+    # Shift the mesh by +5 mm in X -> locked ROI MUST FAIL!
+    mesh_moved = mesh.copy()
+    mesh_moved.apply_translation([0.005, 0.0, 0.0])
+    mesh_moved.export(stl_p)
+    res_bad = verify_zone_locks(emb)
+    assert not res_bad["passed"] and res_bad["results"][0]["p99_drift_mm"] > 4.0

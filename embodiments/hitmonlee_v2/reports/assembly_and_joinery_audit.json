@@ -6,10 +6,10 @@
   "optics_containment": {
     "checked": true,
     "passed": true,
-    "x_protrusion_mm": -8.622,
-    "z_top_margin_mm": 34.662,
-    "z_bot_margin_mm": 11.62,
-    "y_outer_margin_mm": 51.719,
+    "x_protrusion_mm": -10.838,
+    "z_top_margin_mm": 23.704,
+    "z_bot_margin_mm": 11.704,
+    "y_outer_margin_mm": 50.956,
     "failures": []
   },
   "passed": true,
@@ -36,7 +36,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 133576
+          "faces": 119626
         },
         {
           "part_id": "visor_gloss_black",
@@ -45,7 +45,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 5816
+          "faces": 7410
         },
         {
           "part_id": "eyes_glowing_white",
@@ -54,7 +54,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 3766
+          "faces": 5168
         }
       ],
       "passed": true,
@@ -65,7 +65,7 @@
       "label": "2. Rear Torso, Lifting O-Ring, Battery Hatch & Cooling Louvers",
       "modeling_track": "precision_brep_cad",
       "parent_structure": "torso_spine_7075",
-      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x M4 SHCS into 7075-T6 bulkhead flanges; battery hatch secured by 4x M4 captive quarter-turn fasteners; 17-4PH lifting O-ring threaded M10x1.5 into CNC upper load yoke (SF >= 5.0).",
+      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x M4 SHCS into 7075-T6 bulkhead flanges; battery hatch secured by 4x M4 captive quarter-turn fasteners; 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
       "clamshell_or_access": "Rear battery door lifts off in <20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum.",
       "concept_deviation_notes": "Lifting O-ring uses machined 17-4PH circular bail seated in recessed oval pocket; zero protruding AI nub/horn above pocket.",
       "visual_acceptance_criteria": [
@@ -81,7 +81,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 133576
+          "faces": 119626
         },
         {
           "part_id": "torso_front_clamshell",
@@ -90,7 +90,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 80092
+          "faces": 67912
         },
         {
           "part_id": "torso_rear_clamshell",
@@ -99,7 +99,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 51420
+          "faces": 54960
         },
         {
           "part_id": "torso_battery_hatch",
@@ -108,7 +108,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 10890
+          "faces": 13642
         },
         {
           "part_id": "gantry_lifting_eye",
@@ -117,7 +117,7 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 58918
+          "faces": 62702
         },
         {
           "part_id": "rear_vent_backing",
@@ -135,14 +135,14 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 668
+          "faces": 1772
         },
         {
           "part_id": "battery_pack_13s4p",
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 44
         },
@@ -151,7 +151,7 @@
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 48
         }
@@ -198,7 +198,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 3798
+          "faces": 6150
         },
         {
           "part_id": "shoulder_collar_right",
@@ -207,14 +207,14 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 3798
+          "faces": 6148
         },
         {
           "part_id": "rs02_drum_y",
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 18904
         },
@@ -225,7 +225,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 33612
+          "faces": 67496
         }
       ],
       "passed": true,
@@ -268,7 +268,7 @@
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 16876
         },
@@ -288,7 +288,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 33856
+          "faces": 67860
         }
       ],
       "passed": true,
@@ -315,7 +315,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 51422
+          "faces": 41650
         },
         {
           "part_id": "hand_palm_frame",
@@ -333,7 +333,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 16996
+          "faces": 25170
         },
         {
           "part_id": "finger_prox_joint",
@@ -351,7 +351,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 27940
+          "faces": 29106
         },
         {
           "part_id": "finger_dist_joint",
@@ -369,7 +369,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 15970
+          "faces": 23642
         },
         {
           "part_id": "thumb_prox_joint",
@@ -378,7 +378,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 1300
+          "faces": 1268
         },
         {
           "part_id": "thumb_dist_bronze",
@@ -387,7 +387,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 29112
+          "faces": 27872
         },
         {
           "part_id": "thumb_dist_joint",
@@ -396,7 +396,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 688
+          "faces": 640
         }
       ],
       "passed": true,
@@ -423,7 +423,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 29260
+          "faces": 47426
         },
         {
           "part_id": "pelvis_front_clamshell",
@@ -432,7 +432,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 17724
+          "faces": 26268
         },
         {
           "part_id": "pelvis_rear_clamshell",
@@ -441,7 +441,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 13772
+          "faces": 22260
         },
         {
           "part_id": "pelvis_bridge_7075",
@@ -450,7 +450,7 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 4264
+          "faces": 6560
         },
         {
           "part_id": "waist_bellows",
@@ -459,14 +459,14 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 16158
+          "faces": 31016
         },
         {
           "part_id": "realsense_d435i",
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 12
         }
@@ -494,7 +494,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 23258
+          "faces": 25802
         },
         {
           "part_id": "hip_armor_cap_right",
@@ -503,7 +503,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 23320
+          "faces": 25862
         },
         {
           "part_id": "hip_shroud_gunmetal",
@@ -512,14 +512,14 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 2364
+          "faces": 3798
         },
         {
           "part_id": "rs04_drum_y",
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 21456
         },
@@ -528,7 +528,7 @@
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 18916
         },
@@ -548,7 +548,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 33892
+          "faces": 67858
         }
       ],
       "passed": true,
@@ -575,7 +575,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 20380
+          "faces": 29470
         },
         {
           "part_id": "knee_guard_right",
@@ -584,14 +584,14 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 20380
+          "faces": 29470
         },
         {
           "part_id": "rs04_drum_y",
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": true,
+          "has_3mf": false,
           "watertight_stl": true,
           "faces": 21456
         },
@@ -611,7 +611,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 36138
+          "faces": 73076
         },
         {
           "part_id": "ankle_collar_cranks",
@@ -620,7 +620,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 7740
+          "faces": 8572
         },
         {
           "part_id": "ankle_rod_short",
@@ -666,7 +666,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 70838
+          "faces": 87968
         },
         {
           "part_id": "foot_right_bronze",
@@ -675,7 +675,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 70838
+          "faces": 87968
         },
         {
           "part_id": "foot_left_claws",
@@ -702,7 +702,7 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 2940
+          "faces": 2920
         }
       ],
       "passed": true,

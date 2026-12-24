@@ -40,6 +40,7 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
     s1 = _img_data_uri(ren / "sheet1_hero_turnaround.png")
     s2 = _img_data_uri(ren / "sheet2_articulation_poses.png")
     s3 = _img_data_uri(ren / "sheet3_engineering_closeups.png")
+    s4_lowlight = _img_data_uri(ren / "sheet4_lowlight_lighting.png")
     zone_sheet = _img_data_uri(ren / "zone_audit_sheet.png")
     overlay_img = _img_data_uri(ren / "overlay_3d_vs_locked_front.png")
     overlay_side = _img_data_uri(ren / "overlay_3d_vs_locked_side.png")
@@ -140,6 +141,16 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
             f"<td><code>{z.get('parent_structure','')}</code></td><td>{z.get('fastening_method','')}</td>"
             f"<td>{z.get('clamshell_or_access','')}</td><td>{st}</td></tr>"
         )
+    lowlight_card = (
+        f"""
+  <div class="card">
+    <h2>Sheet 4 — Low-Light Activation &amp; Torch Mode Preview (Cycles Night Studio)</h2>
+    <p class="desc">Luxury monochrome recessed COB LED diffuser rings hidden 100% inside stationary shadow gaps (zero flexing wires) + dual-mode eyes: (1) <strong>"Hitmonlee, Activate"</strong> — glowing cool-white OLED U-eyes inside the 6.2 mm smoked visor sockets + hairline ice-white shoulder-port, hip-arch, and concentric knee-pivot halos; (2) <strong>"Hitmonlee, Torch"</strong> — twin hidden 5 W TIR spotlights emerging from the dark pupil notches casting forward beams onto dark wet slate; (3) <strong>Rear Telemetry</strong> — 4 CNC exhaust louvers softly backlit from inside the plenum.</p>
+    <img class="sheet" style="background:#0a0d12;" src="{s4_lowlight}" alt="Sheet 4 Low-Light Activation & Torch Mode Preview"/>
+  </div>"""
+        if s4_lowlight else ""
+    )
+
     zone_audit_card = (
         f"""
   <div class="card">
@@ -245,6 +256,7 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
     <p class="desc">Left to right: (1) Conformal glowing white U-notch eyes seated inside recessed gloss-black visor sockets; (2) Active 3-finger mechanical hand curled into a tight fist; (3) Live closed-chain rear 7075-T6 ankle pushrods pinned cleanly to the heel at 100° crouch; (4) Full-body X-Ray showing 7075-T6 CNC spine, rear-extractable 13S4P battery (orange), Jetson Orin NX &amp; OVP stack (green), and waist RealSense D435i.</p>
     <img class="sheet" src="{s3}" alt="Sheet 3 Engineering Close-Ups"/>
   </div>
+{lowlight_card}
 {zone_audit_card}
 {overlay_card}
 {mass_card}

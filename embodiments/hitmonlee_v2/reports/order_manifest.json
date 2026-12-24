@@ -2,10 +2,10 @@
   "robot_id": "hitmonlee_v2",
   "height_m": 1.35,
   "bom_summary": {
-    "line_items": 17,
-    "total_mass_kg": 37.794,
-    "base_cost_usd": 14703.0,
-    "all_in_15pct_contingency_usd": 16908.45,
+    "line_items": 18,
+    "total_mass_kg": 37.974,
+    "base_cost_usd": 14818.0,
+    "all_in_15pct_contingency_usd": 17040.7,
     "vendor_breakdown": {
       "RobStride Direct": {
         "line_count": 4,
@@ -28,9 +28,9 @@
         "total_mass_kg": 0.65
       },
       "Mouser": {
-        "line_count": 2,
-        "total_cost_usd": 710.0,
-        "total_mass_kg": 1.85
+        "line_count": 3,
+        "total_cost_usd": 825.0,
+        "total_mass_kg": 2.03
       },
       "Mouser (Mean Well / Murata / Vicor)": {
         "line_count": 1,
@@ -76,11 +76,13 @@
   },
   "manufactured_cad_summary": {
     "total_parts": 62,
-    "step_cnc_ready_count": 60,
+    "step_cnc_ready_count": 62,
     "stl_mesh_count": 62,
     "parts": [
       {
         "part_id": "ankle_clevis",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -92,13 +94,16 @@
         "bbox_mm": [
           167.0,
           76.0,
-          97.0
+          94.0
         ],
-        "est_volume_cm3": 344.85,
-        "est_unit_mass_g": 969.0
+        "est_volume_cm3": 162.85,
+        "est_unit_mass_g": 457.6,
+        "est_total_mass_g": 915.2
       },
       {
         "part_id": "ankle_collar_cranks",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -112,11 +117,14 @@
           96.0,
           325.0
         ],
-        "est_volume_cm3": 684.25,
-        "est_unit_mass_g": 1847.5
+        "est_volume_cm3": 268.1,
+        "est_unit_mass_g": 723.9,
+        "est_total_mass_g": 1447.8
       },
       {
         "part_id": "ankle_rod_long",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -131,10 +139,13 @@
           290.0
         ],
         "est_volume_cm3": 44.4,
-        "est_unit_mass_g": 124.8
+        "est_unit_mass_g": 124.8,
+        "est_total_mass_g": 249.6
       },
       {
         "part_id": "ankle_rod_short",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -149,28 +160,34 @@
           290.0
         ],
         "est_volume_cm3": 44.4,
-        "est_unit_mass_g": 124.8
+        "est_unit_mass_g": 124.8,
+        "est_total_mass_g": 249.6
       },
       {
         "part_id": "battery_pack_13s4p",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/battery_pack_13s4p.step",
         "bbox_mm": [
-          106.0,
-          142.0,
-          160.0
+          102.0,
+          136.0,
+          148.0
         ],
-        "est_volume_cm3": 2380.1,
-        "est_unit_mass_g": 2403.9
+        "est_volume_cm3": 2034.42,
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "elbow_cuff_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -185,10 +202,13 @@
           100.0
         ],
         "est_volume_cm3": 191.73,
-        "est_unit_mass_g": 193.7
+        "est_unit_mass_g": 193.7,
+        "est_total_mass_g": 193.7
       },
       {
         "part_id": "elbow_cuff_right",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -203,31 +223,37 @@
           100.0
         ],
         "est_volume_cm3": 191.73,
-        "est_unit_mass_g": 193.7
+        "est_unit_mass_g": 193.7,
+        "est_total_mass_g": 193.7
       },
       {
         "part_id": "electronics_stack",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/electronics_stack.step",
         "bbox_mm": [
-          171.5,
-          138.0,
-          169.0
+          185.0,
+          132.0,
+          171.0
         ],
-        "est_volume_cm3": 1190.9,
-        "est_unit_mass_g": 1202.8
+        "est_volume_cm3": 851.97,
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "eye_led_diffuser_plate",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PC_GLOSS",
         "process": "CNC / Cast Polycarbonate + LED Backlight",
-        "finish": "Optical Gloss Black / Diffused White",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
         "tolerance": "\u00b10.15 mm",
         "supplier": "PCBWay / Xometry",
         "has_step": true,
@@ -239,28 +265,34 @@
           34.3
         ],
         "est_volume_cm3": 9.24,
-        "est_unit_mass_g": 11.1
+        "est_unit_mass_g": 11.1,
+        "est_total_mass_g": 11.1
       },
       {
         "part_id": "eyes_glowing_white",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PC_GLOSS",
         "process": "CNC / Cast Polycarbonate + LED Backlight",
-        "finish": "Optical Gloss Black / Diffused White",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
         "tolerance": "\u00b10.15 mm",
         "supplier": "PCBWay / Xometry",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/eyes_glowing_white.step",
         "bbox_mm": [
-          17.1,
-          173.0,
-          31.1
+          28.4,
+          174.7,
+          45.7
         ],
-        "est_volume_cm3": 2.22,
-        "est_unit_mass_g": 2.7
+        "est_volume_cm3": 4.47,
+        "est_unit_mass_g": 5.4,
+        "est_total_mass_g": 5.4
       },
       {
         "part_id": "finger_dist_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 4,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -270,15 +302,18 @@
         "has_stl": true,
         "cad_file": "build/step/finger_dist_bronze.step",
         "bbox_mm": [
-          18.5,
-          14.1,
-          42.0
+          23.0,
+          18.2,
+          46.0
         ],
-        "est_volume_cm3": 8.47,
-        "est_unit_mass_g": 8.6
+        "est_volume_cm3": 12.47,
+        "est_unit_mass_g": 12.6,
+        "est_total_mass_g": 50.4
       },
       {
         "part_id": "finger_dist_joint",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 4,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -288,15 +323,18 @@
         "has_stl": true,
         "cad_file": "build/step/finger_dist_joint.step",
         "bbox_mm": [
-          14.4,
-          11.6,
-          41.4
+          15.3,
+          11.5,
+          40.5
         ],
-        "est_volume_cm3": 2.6,
-        "est_unit_mass_g": 7.0
+        "est_volume_cm3": 2.58,
+        "est_unit_mass_g": 7.0,
+        "est_total_mass_g": 28.0
       },
       {
         "part_id": "finger_prox_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 4,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -306,15 +344,18 @@
         "has_stl": true,
         "cad_file": "build/step/finger_prox_bronze.step",
         "bbox_mm": [
-          21.8,
-          16.1,
-          44.0
+          26.7,
+          21.2,
+          51.5
         ],
-        "est_volume_cm3": 13.79,
-        "est_unit_mass_g": 13.9
+        "est_volume_cm3": 22.57,
+        "est_unit_mass_g": 22.8,
+        "est_total_mass_g": 91.2
       },
       {
         "part_id": "finger_prox_joint",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 4,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -324,15 +365,18 @@
         "has_stl": true,
         "cad_file": "build/step/finger_prox_joint.step",
         "bbox_mm": [
-          16.4,
-          12.9,
-          62.9
+          17.3,
+          13.2,
+          63.2
         ],
-        "est_volume_cm3": 5.86,
-        "est_unit_mass_g": 15.8
+        "est_volume_cm3": 6.19,
+        "est_unit_mass_g": 16.7,
+        "est_total_mass_g": 66.8
       },
       {
         "part_id": "foot_left_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -342,18 +386,21 @@
         "has_stl": true,
         "cad_file": "build/step/foot_left_bronze.step",
         "bbox_mm": [
-          203.1,
+          203.0,
           138.3,
-          90.1
+          108.1
         ],
-        "est_volume_cm3": 1264.31,
-        "est_unit_mass_g": 1277.0
+        "est_volume_cm3": 508.57,
+        "est_unit_mass_g": 513.7,
+        "est_total_mass_g": 513.7
       },
       {
         "part_id": "foot_left_claws",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "6061-T6",
-        "process": "CNC / MJF + Brushed Chrome Finish",
-        "finish": "Brushed Silver Chrome",
+        "process": "CNC / MJF + Brushed Titanium Finish",
+        "finish": "Satin Brushed Titanium/Chrome",
         "tolerance": "\u00b10.20 mm",
         "supplier": "JLCPCB / Xometry",
         "has_step": true,
@@ -365,10 +412,13 @@
           37.0
         ],
         "est_volume_cm3": 127.62,
-        "est_unit_mass_g": 344.6
+        "est_unit_mass_g": 344.6,
+        "est_total_mass_g": 344.6
       },
       {
         "part_id": "foot_right_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -378,18 +428,21 @@
         "has_stl": true,
         "cad_file": "build/step/foot_right_bronze.step",
         "bbox_mm": [
-          203.1,
+          203.0,
           138.3,
-          90.1
+          108.1
         ],
-        "est_volume_cm3": 1264.31,
-        "est_unit_mass_g": 1277.0
+        "est_volume_cm3": 508.57,
+        "est_unit_mass_g": 513.7,
+        "est_total_mass_g": 513.7
       },
       {
         "part_id": "foot_right_claws",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "6061-T6",
-        "process": "CNC / MJF + Brushed Chrome Finish",
-        "finish": "Brushed Silver Chrome",
+        "process": "CNC / MJF + Brushed Titanium Finish",
+        "finish": "Satin Brushed Titanium/Chrome",
         "tolerance": "\u00b10.20 mm",
         "supplier": "JLCPCB / Xometry",
         "has_step": true,
@@ -401,10 +454,13 @@
           37.0
         ],
         "est_volume_cm3": 127.62,
-        "est_unit_mass_g": 344.6
+        "est_unit_mass_g": 344.6,
+        "est_total_mass_g": 344.6
       },
       {
         "part_id": "forearm_bellows",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "TPU_90A_SLS",
         "process": "SLS 3D Print Flexible (STL/3MF)",
         "finish": "Dyed Charcoal / Brushed Pewter Satin",
@@ -414,15 +470,18 @@
         "has_stl": true,
         "cad_file": "build/step/forearm_bellows.step",
         "bbox_mm": [
-          75.6,
-          75.6,
-          151.0
+          75.4,
+          75.4,
+          163.0
         ],
-        "est_volume_cm3": 346.38,
-        "est_unit_mass_g": 408.7
+        "est_volume_cm3": 59.42,
+        "est_unit_mass_g": 70.1,
+        "est_total_mass_g": 140.2
       },
       {
         "part_id": "forearm_spine_7075",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -437,10 +496,13 @@
           241.0
         ],
         "est_volume_cm3": 88.4,
-        "est_unit_mass_g": 248.4
+        "est_unit_mass_g": 248.4,
+        "est_total_mass_g": 496.8
       },
       {
         "part_id": "gantry_lifting_eye",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "17-4PH_SS",
         "process": "Forged / CNC Stainless (STEP)",
         "finish": "Passivated / Brushed",
@@ -450,15 +512,18 @@
         "has_stl": true,
         "cad_file": "build/step/gantry_lifting_eye.step",
         "bbox_mm": [
-          184.1,
+          33.4,
           36.6,
-          485.4
+          48.9
         ],
-        "est_volume_cm3": 28.41,
-        "est_unit_mass_g": 220.2
+        "est_volume_cm3": 16.79,
+        "est_unit_mass_g": 130.2,
+        "est_total_mass_g": 130.2
       },
       {
         "part_id": "hand_palm_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -468,33 +533,39 @@
         "has_stl": true,
         "cad_file": "build/step/hand_palm_bronze.step",
         "bbox_mm": [
-          85.1,
-          74.5,
+          83.9,
+          69.9,
           100.0
         ],
-        "est_volume_cm3": 330.36,
-        "est_unit_mass_g": 333.7
+        "est_volume_cm3": 264.22,
+        "est_unit_mass_g": 266.9,
+        "est_total_mass_g": 266.9
       },
       {
         "part_id": "hand_palm_bronze_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
         "tolerance": "\u00b10.30 mm",
         "supplier": "JLCPCB / Xometry MJF",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/hand_palm_bronze_left.stl",
+        "cad_file": "build/step/hand_palm_bronze_left.step",
         "bbox_mm": [
-          85.1,
-          74.5,
+          83.9,
+          69.9,
           100.0
         ],
-        "est_volume_cm3": 330.36,
-        "est_unit_mass_g": 333.7
+        "est_volume_cm3": 264.22,
+        "est_unit_mass_g": 266.9,
+        "est_total_mass_g": 266.9
       },
       {
         "part_id": "hand_palm_frame",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -508,29 +579,35 @@
           14.3,
           66.0
         ],
-        "est_volume_cm3": 30.8,
-        "est_unit_mass_g": 83.1
+        "est_volume_cm3": 30.0,
+        "est_unit_mass_g": 81.0,
+        "est_total_mass_g": 81.0
       },
       {
         "part_id": "hand_palm_frame_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
         "tolerance": "\u00b10.05 mm",
         "supplier": "JLCPCB CNC / PCBWay",
-        "has_step": false,
+        "has_step": true,
         "has_stl": true,
-        "cad_file": "build/meshes/hand_palm_frame_left.stl",
+        "cad_file": "build/step/hand_palm_frame_left.step",
         "bbox_mm": [
           63.3,
           14.3,
           66.0
         ],
-        "est_volume_cm3": 30.8,
-        "est_unit_mass_g": 83.1
+        "est_volume_cm3": 30.0,
+        "est_unit_mass_g": 81.0,
+        "est_total_mass_g": 81.0
       },
       {
         "part_id": "hip_armor_cap_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -540,15 +617,18 @@
         "has_stl": true,
         "cad_file": "build/step/hip_armor_cap_left.step",
         "bbox_mm": [
-          128.0,
-          92.1,
+          137.0,
+          94.6,
           126.0
         ],
-        "est_volume_cm3": 440.1,
-        "est_unit_mass_g": 444.5
+        "est_volume_cm3": 548.46,
+        "est_unit_mass_g": 553.9,
+        "est_total_mass_g": 553.9
       },
       {
         "part_id": "hip_armor_cap_right",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -558,15 +638,18 @@
         "has_stl": true,
         "cad_file": "build/step/hip_armor_cap_right.step",
         "bbox_mm": [
-          128.0,
-          92.1,
+          137.0,
+          94.6,
           126.0
         ],
-        "est_volume_cm3": 440.11,
-        "est_unit_mass_g": 444.5
+        "est_volume_cm3": 548.46,
+        "est_unit_mass_g": 553.9,
+        "est_total_mass_g": 553.9
       },
       {
         "part_id": "hip_shroud_gunmetal",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -576,15 +659,18 @@
         "has_stl": true,
         "cad_file": "build/step/hip_shroud_gunmetal.step",
         "bbox_mm": [
-          100.0,
-          96.0,
-          103.0
+          117.6,
+          90.0,
+          117.8
         ],
-        "est_volume_cm3": 680.94,
-        "est_unit_mass_g": 1838.6
+        "est_volume_cm3": 74.23,
+        "est_unit_mass_g": 200.4,
+        "est_total_mass_g": 400.8
       },
       {
         "part_id": "knee_guard_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -594,15 +680,18 @@
         "has_stl": true,
         "cad_file": "build/step/knee_guard_left.step",
         "bbox_mm": [
-          59.3,
-          79.3,
-          116.0
+          69.2,
+          100.7,
+          108.0
         ],
-        "est_volume_cm3": 92.24,
-        "est_unit_mass_g": 93.2
+        "est_volume_cm3": 245.13,
+        "est_unit_mass_g": 247.6,
+        "est_total_mass_g": 247.6
       },
       {
         "part_id": "knee_guard_right",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -612,33 +701,39 @@
         "has_stl": true,
         "cad_file": "build/step/knee_guard_right.step",
         "bbox_mm": [
-          59.3,
-          79.3,
-          116.0
+          69.2,
+          100.7,
+          108.0
         ],
-        "est_volume_cm3": 92.24,
-        "est_unit_mass_g": 93.2
+        "est_volume_cm3": 245.13,
+        "est_unit_mass_g": 247.6,
+        "est_total_mass_g": 247.6
       },
       {
         "part_id": "pelvis_armor_bronze",
+        "order_category": "master_assembly_reference",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "process": "Unsplit Master Reference (Order Split Clamshells Instead)",
+        "finish": "Reference Assembly Only",
         "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "supplier": "Reference Only",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/pelvis_armor_bronze.step",
         "bbox_mm": [
-          224.4,
-          268.0,
-          139.5
+          232.0,
+          286.0,
+          162.5
         ],
-        "est_volume_cm3": 2595.96,
-        "est_unit_mass_g": 2621.9
+        "est_volume_cm3": 1158.74,
+        "est_unit_mass_g": 1170.3,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "pelvis_bridge_7075",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -648,15 +743,18 @@
         "has_stl": true,
         "cad_file": "build/step/pelvis_bridge_7075.step",
         "bbox_mm": [
-          96.0,
-          270.0,
-          128.0
+          90.0,
+          228.0,
+          126.0
         ],
-        "est_volume_cm3": 824.31,
-        "est_unit_mass_g": 2316.3
+        "est_volume_cm3": 268.45,
+        "est_unit_mass_g": 754.3,
+        "est_total_mass_g": 754.3
       },
       {
         "part_id": "pelvis_front_clamshell",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -666,15 +764,18 @@
         "has_stl": true,
         "cad_file": "build/step/pelvis_front_clamshell.step",
         "bbox_mm": [
-          110.4,
-          268.0,
-          139.5
+          113.0,
+          285.9,
+          162.5
         ],
-        "est_volume_cm3": 1319.16,
-        "est_unit_mass_g": 1332.4
+        "est_volume_cm3": 570.95,
+        "est_unit_mass_g": 576.7,
+        "est_total_mass_g": 576.7
       },
       {
         "part_id": "pelvis_rear_clamshell",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -684,20 +785,23 @@
         "has_stl": true,
         "cad_file": "build/step/pelvis_rear_clamshell.step",
         "bbox_mm": [
-          114.0,
-          268.0,
-          139.5
+          119.0,
+          286.1,
+          162.5
         ],
-        "est_volume_cm3": 1276.99,
-        "est_unit_mass_g": 1289.8
+        "est_volume_cm3": 587.76,
+        "est_unit_mass_g": 593.6,
+        "est_total_mass_g": 593.6
       },
       {
         "part_id": "realsense_d435i",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/realsense_d435i.step",
@@ -707,15 +811,18 @@
           30.7
         ],
         "est_volume_cm3": 44.35,
-        "est_unit_mass_g": 44.8
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "rear_vent_backing",
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
+        "material": "6061-T6",
+        "process": "CNC Turning/Milling (STEP)",
+        "finish": "Type-III Hard Anodize Dark Gunmetal",
+        "tolerance": "\u00b10.05 mm",
+        "supplier": "JLCPCB CNC / PCBWay",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rear_vent_backing.step",
@@ -725,15 +832,18 @@
           68.0
         ],
         "est_volume_cm3": 65.28,
-        "est_unit_mass_g": 65.9
+        "est_unit_mass_g": 176.3,
+        "est_total_mass_g": 176.3
       },
       {
         "part_id": "rs00_drum_y",
-        "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rs00_drum_y.step",
@@ -743,15 +853,18 @@
           66.0
         ],
         "est_volume_cm3": 128.3,
-        "est_unit_mass_g": 346.4
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "rs00_drum_z",
-        "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rs00_drum_z.step",
@@ -761,15 +874,18 @@
           44.0
         ],
         "est_volume_cm3": 128.3,
-        "est_unit_mass_g": 346.4
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "rs02_drum_y",
-        "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rs02_drum_y.step",
@@ -779,15 +895,18 @@
           82.0
         ],
         "est_volume_cm3": 230.86,
-        "est_unit_mass_g": 623.3
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "rs03_drum_x",
-        "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rs03_drum_x.step",
@@ -797,15 +916,18 @@
           96.0
         ],
         "est_volume_cm3": 375.12,
-        "est_unit_mass_g": 1012.8
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "rs04_drum_y",
-        "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "order_category": "cots_reference",
+        "qty_per_robot": 1,
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rs04_drum_y.step",
@@ -815,10 +937,13 @@
           108.0
         ],
         "est_volume_cm3": 585.55,
-        "est_unit_mass_g": 1581.0
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "shank_bellows",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "TPU_90A_SLS",
         "process": "SLS 3D Print Flexible (STL/3MF)",
         "finish": "Dyed Charcoal / Brushed Pewter Satin",
@@ -832,11 +957,14 @@
           111.3,
           202.0
         ],
-        "est_volume_cm3": 892.94,
-        "est_unit_mass_g": 1053.7
+        "est_volume_cm3": 110.21,
+        "est_unit_mass_g": 130.0,
+        "est_total_mass_g": 260.0
       },
       {
         "part_id": "shank_spine_7075",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -851,10 +979,13 @@
           318.0
         ],
         "est_volume_cm3": 194.75,
-        "est_unit_mass_g": 547.2
+        "est_unit_mass_g": 547.2,
+        "est_total_mass_g": 1094.4
       },
       {
         "part_id": "shoulder_collar_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -868,11 +999,14 @@
           120.0,
           112.0
         ],
-        "est_volume_cm3": 803.16,
-        "est_unit_mass_g": 2168.5
+        "est_volume_cm3": 162.15,
+        "est_unit_mass_g": 437.8,
+        "est_total_mass_g": 437.8
       },
       {
         "part_id": "shoulder_collar_right",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -886,11 +1020,14 @@
           120.0,
           112.0
         ],
-        "est_volume_cm3": 803.16,
-        "est_unit_mass_g": 2168.5
+        "est_volume_cm3": 162.15,
+        "est_unit_mass_g": 437.8,
+        "est_total_mass_g": 437.8
       },
       {
         "part_id": "shoulder_pauldron_left",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -905,10 +1042,13 @@
           125.0
         ],
         "est_volume_cm3": 460.23,
-        "est_unit_mass_g": 464.8
+        "est_unit_mass_g": 464.8,
+        "est_total_mass_g": 464.8
       },
       {
         "part_id": "shoulder_pauldron_right",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -923,10 +1063,13 @@
           125.0
         ],
         "est_volume_cm3": 460.22,
-        "est_unit_mass_g": 464.8
+        "est_unit_mass_g": 464.8,
+        "est_total_mass_g": 464.8
       },
       {
         "part_id": "thigh_bellows",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "TPU_90A_SLS",
         "process": "SLS 3D Print Flexible (STL/3MF)",
         "finish": "Dyed Charcoal / Brushed Pewter Satin",
@@ -940,11 +1083,14 @@
           123.1,
           206.0
         ],
-        "est_volume_cm3": 1195.66,
-        "est_unit_mass_g": 1410.9
+        "est_volume_cm3": 125.2,
+        "est_unit_mass_g": 147.7,
+        "est_total_mass_g": 295.4
       },
       {
         "part_id": "thigh_spine_7075",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -959,10 +1105,13 @@
           318.0
         ],
         "est_volume_cm3": 205.83,
-        "est_unit_mass_g": 578.4
+        "est_unit_mass_g": 578.4,
+        "est_total_mass_g": 1156.8
       },
       {
         "part_id": "thumb_dist_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -972,15 +1121,18 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_dist_bronze.step",
         "bbox_mm": [
-          18.5,
-          14.1,
-          34.0
+          23.0,
+          18.7,
+          40.0
         ],
-        "est_volume_cm3": 6.85,
-        "est_unit_mass_g": 6.9
+        "est_volume_cm3": 11.13,
+        "est_unit_mass_g": 11.2,
+        "est_total_mass_g": 22.4
       },
       {
         "part_id": "thumb_dist_joint",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -990,15 +1142,18 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_dist_joint.step",
         "bbox_mm": [
-          14.4,
-          11.6,
-          34.9
+          15.3,
+          11.8,
+          35.9
         ],
-        "est_volume_cm3": 2.4,
-        "est_unit_mass_g": 6.5
+        "est_volume_cm3": 2.54,
+        "est_unit_mass_g": 6.9,
+        "est_total_mass_g": 13.8
       },
       {
         "part_id": "thumb_prox_bronze",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -1008,15 +1163,18 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_prox_bronze.step",
         "bbox_mm": [
-          22.0,
-          16.1,
-          36.3
+          27.3,
+          21.7,
+          45.6
         ],
-        "est_volume_cm3": 11.38,
-        "est_unit_mass_g": 11.5
+        "est_volume_cm3": 20.77,
+        "est_unit_mass_g": 21.0,
+        "est_total_mass_g": 42.0
       },
       {
         "part_id": "thumb_prox_joint",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -1026,15 +1184,18 @@
         "has_stl": true,
         "cad_file": "build/step/thumb_prox_joint.step",
         "bbox_mm": [
-          16.4,
-          12.9,
-          54.9
+          17.7,
+          13.4,
+          57.4
         ],
-        "est_volume_cm3": 5.61,
-        "est_unit_mass_g": 15.1
+        "est_volume_cm3": 6.36,
+        "est_unit_mass_g": 17.2,
+        "est_total_mass_g": 34.4
       },
       {
         "part_id": "torso_battery_hatch",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -1044,15 +1205,18 @@
         "has_stl": true,
         "cad_file": "build/step/torso_battery_hatch.step",
         "bbox_mm": [
-          51.8,
+          53.0,
           200.0,
           266.0
         ],
-        "est_volume_cm3": 387.02,
-        "est_unit_mass_g": 390.9
+        "est_volume_cm3": 191.69,
+        "est_unit_mass_g": 193.6,
+        "est_total_mass_g": 193.6
       },
       {
         "part_id": "torso_front_clamshell",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -1062,33 +1226,39 @@
         "has_stl": true,
         "cad_file": "build/step/torso_front_clamshell.step",
         "bbox_mm": [
-          217.6,
-          424.0,
-          518.5
+          223.7,
+          415.6,
+          499.0
         ],
-        "est_volume_cm3": 2607.54,
-        "est_unit_mass_g": 2633.6
+        "est_volume_cm3": 1397.24,
+        "est_unit_mass_g": 1411.2,
+        "est_total_mass_g": 1411.2
       },
       {
         "part_id": "torso_monocoque_bronze",
+        "order_category": "master_assembly_reference",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
+        "process": "Unsplit Master Reference (Order Split Clamshells Instead)",
+        "finish": "Reference Assembly Only",
         "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "supplier": "Reference Only",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/torso_monocoque_bronze.step",
         "bbox_mm": [
-          396.3,
-          424.0,
-          518.5
+          405.7,
+          415.6,
+          499.0
         ],
-        "est_volume_cm3": 4866.58,
-        "est_unit_mass_g": 4915.2
+        "est_volume_cm3": 2448.23,
+        "est_unit_mass_g": 2472.7,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "torso_rear_clamshell",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PA12_MJF",
         "process": "MJF 3D Print (STL/3MF)",
         "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
@@ -1098,15 +1268,18 @@
         "has_stl": true,
         "cad_file": "build/step/torso_rear_clamshell.step",
         "bbox_mm": [
-          164.2,
-          424.0,
-          518.5
+          169.7,
+          414.3,
+          498.5
         ],
-        "est_volume_cm3": 1872.47,
-        "est_unit_mass_g": 1891.2
+        "est_volume_cm3": 858.8,
+        "est_unit_mass_g": 867.4,
+        "est_total_mass_g": 867.4
       },
       {
         "part_id": "torso_spine_7075",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -1116,15 +1289,18 @@
         "has_stl": true,
         "cad_file": "build/step/torso_spine_7075.step",
         "bbox_mm": [
-          136.0,
-          448.0,
-          460.5
+          224.7,
+          436.0,
+          456.0
         ],
-        "est_volume_cm3": 2581.07,
-        "est_unit_mass_g": 7252.8
+        "est_volume_cm3": 595.35,
+        "est_unit_mass_g": 1672.9,
+        "est_total_mass_g": 1672.9
       },
       {
         "part_id": "upper_arm_bellows",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "TPU_90A_SLS",
         "process": "SLS 3D Print Flexible (STL/3MF)",
         "finish": "Dyed Charcoal / Brushed Pewter Satin",
@@ -1138,11 +1314,14 @@
           83.4,
           151.0
         ],
-        "est_volume_cm3": 424.07,
-        "est_unit_mass_g": 500.4
+        "est_volume_cm3": 61.65,
+        "est_unit_mass_g": 72.8,
+        "est_total_mass_g": 145.6
       },
       {
         "part_id": "upper_arm_spine_7075",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
         "material": "7075-T6",
         "process": "CNC 5-Axis Machining (STEP)",
         "finish": "Clear/Hard Anodize Type-III",
@@ -1157,28 +1336,34 @@
           243.0
         ],
         "est_volume_cm3": 98.66,
-        "est_unit_mass_g": 277.2
+        "est_unit_mass_g": 277.2,
+        "est_total_mass_g": 554.4
       },
       {
         "part_id": "visor_gloss_black",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "PC_GLOSS",
         "process": "CNC / Cast Polycarbonate + LED Backlight",
-        "finish": "Optical Gloss Black / Diffused White",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
         "tolerance": "\u00b10.15 mm",
         "supplier": "PCBWay / Xometry",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/visor_gloss_black.step",
         "bbox_mm": [
-          89.0,
-          276.4,
-          77.4
+          102.0,
+          276.6,
+          81.1
         ],
-        "est_volume_cm3": 68.67,
-        "est_unit_mass_g": 82.4
+        "est_volume_cm3": 90.72,
+        "est_unit_mass_g": 108.9,
+        "est_total_mass_g": 108.9
       },
       {
         "part_id": "waist_bellows",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
         "material": "TPU_90A_SLS",
         "process": "SLS 3D Print Flexible (STL/3MF)",
         "finish": "Dyed Charcoal / Brushed Pewter Satin",
@@ -1188,12 +1373,13 @@
         "has_stl": true,
         "cad_file": "build/step/waist_bellows.step",
         "bbox_mm": [
-          238.0,
-          238.0,
-          114.0
+          232.2,
+          232.2,
+          104.0
         ],
-        "est_volume_cm3": 2854.13,
-        "est_unit_mass_g": 3367.9
+        "est_volume_cm3": 128.33,
+        "est_unit_mass_g": 151.4,
+        "est_total_mass_g": 151.4
       }
     ]
   },

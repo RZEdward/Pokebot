@@ -133,9 +133,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     cad_parts["shoulder_collar_right"] = make_shoulder_collar_gunmetal("right")
     cad_parts["hip_shroud_gunmetal"] = make_hip_shroud_gunmetal()
 
-    # Tight athletic 5-rib dark corrugated waist collar seating flush into solid bronze torso belly rim!
+    # Exact scanned 5-rib dark matte waist collar starting cleanly AT pelvis top rim (Z_pelvis=0.128 -> 783..887 mm world!)
     cad_parts["waist_bellows"] = make_bellows_sleeve(
-        0.080, 0.194, r_inner=0.068, r_peak_bot=0.110, r_peak_top=0.120, n_ribs=5, rib_depth=0.0072
+        0.128, 0.232, r_inner=0.072, r_peak_bot=0.108, r_peak_top=0.117, n_ribs=5, rib_depth=0.0062
     )
 
     # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows + dynamic rear dual-pushrod ankles
@@ -156,10 +156,13 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     cad_parts["upper_arm_spine_7075"] = make_cnc_box_spine(UPPER_ARM_LEN, 0.024, 0.020, 0.003, 0.036, 0.014, 0.0055)
     cad_parts["forearm_spine_7075"] = make_cnc_box_spine(FOREARM_LEN, 0.022, 0.018, 0.003, 0.034, 0.013, 0.0055)
     cad_parts["upper_arm_bellows"] = make_bellows_sleeve(0.030, UPPER_ARM_LEN - 0.034, 0.022, 0.038, 0.042, n_ribs=7, rib_depth=0.0075)
-    cad_parts["forearm_bellows"] = make_bellows_sleeve(0.026, FOREARM_LEN - 0.038, 0.020, 0.035, 0.038, n_ribs=7, rib_depth=0.0075)
+    cad_parts["forearm_bellows"] = make_bellows_sleeve(0.014, FOREARM_LEN - 0.038, 0.020, 0.034, 0.038, n_ribs=7, rib_depth=0.0072)
 
-    # Active 3-finger mechanical hand parts (built for right hand; left hand mirrored!)
-    cad_parts.update(make_active_3finger_hand_parts())
+    # Active 3-finger mechanical hand parts (built for right hand; true B-Rep mirrored left hand STEP+STL!)
+    hand_parts = make_active_3finger_hand_parts()
+    cad_parts.update(hand_parts)
+    cad_parts["hand_palm_bronze_left"] = bd.mirror(hand_parts["hand_palm_bronze"], bd.Plane.XZ)
+    cad_parts["hand_palm_frame_left"] = bd.mirror(hand_parts["hand_palm_frame"], bd.Plane.XZ)
 
     # Internal torso CNC chassis + forged dark-gunmetal hinged lifting D-ring seated cleanly at exact rear dome X!
     rear_x_lift = float(sculpt_info.get("rear_x_lift", -0.175))
@@ -175,9 +178,6 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     for name, part in cad_parts.items():
         sp, _ = export_cad_part(part, name, step_dir, mesh_dir)
         exported_steps.append(sp.name)
-
-    for hname in ("hand_palm_bronze", "hand_palm_frame"):
-        mirror_stl_y(mesh_dir / f"{hname}.stl", mesh_dir / f"{hname}_left.stl")
 
     # Build combined foot_right_full / foot_left_full STLs for CoACD collision hulls & auto-compute exact sole_pad_box!
     f_boot_m = trimesh.load(mesh_dir / "foot_right_bronze.stl", force="mesh")
@@ -311,7 +311,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                 <geom name="{side}_elbow_cuff" type="mesh" mesh="vis_elbow_cuff_{side}" material="bronze" contype="0" conaffinity="0"/>
                 <geom name="{side}_farm_spine" type="mesh" mesh="vis_forearm_spine_7075" pos="0 0 {-FOREARM_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
                 <geom name="{side}_farm_bellows" type="mesh" mesh="vis_forearm_bellows" pos="0 0 {-FOREARM_LEN:.4f}" material="silver_bellows" contype="0" conaffinity="0"/>
-                <geom name="{side}_wrist_drum" type="mesh" mesh="vis_rs00_drum_z" pos="0 0 {-FOREARM_LEN + 0.012:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
+                <geom name="{side}_wrist_drum" type="mesh" mesh="vis_rs00_drum_z" pos="0 0 {-FOREARM_LEN + 0.026:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms("farm", f"{side}_farm")}
                 <body name="{side}_hand" pos="0 0 {-FOREARM_LEN:.4f}">
                   <joint name="{side}_wrist_roll" type="hinge" axis="0 0 1" range="-90 90" damping="0.3" armature="0.008"/>
@@ -319,7 +319,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                   <geom name="{side}_palm_bronze" type="mesh" mesh="vis_hand_palm_bronze{palm_suf}" material="bronze" contype="0" conaffinity="0"/>
                   <geom name="{side}_palm_frame" type="mesh" mesh="vis_hand_palm_frame{palm_suf}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms(pk, f"{side}_palm")}
-                  <body name="{side}_thumb_prox" pos="0.036 {p_in:.4f} -0.056">
+                  <body name="{side}_thumb_prox" pos="0.026 {p_in * 1.9:.4f} -0.046">
                     <joint name="{side}_digit1_prox" type="hinge" axis="{thumb_ax}" range="0 95" damping="0.06" armature="0.002"/>
                     <inertial pos="0 0 -0.021" mass="0.038" diaginertia="1e-5 1e-5 5e-6"/>
                     <geom name="{side}_d1p_b" type="mesh" mesh="vis_thumb_prox_bronze" material="bronze" contype="0" conaffinity="0"/>

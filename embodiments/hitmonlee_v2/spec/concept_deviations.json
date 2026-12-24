@@ -1,0 +1,22 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "policy": "Zero silent artistic drift from the locked 2D orthographic concept. ONLY explicitly documented physical, kinematic, or DFM buildability constraints may deviate beyond landmark tolerance.",
+  "deviations": [
+    {
+      "zone_id": "feet_claws",
+      "feature": "ground_plane_perspective_foreshortening",
+      "concept_mm": null,
+      "cad_mm": 0.0,
+      "physical_reason": "2D front concept exhibits mild downward camera perspective on foot tops; 3D B-Rep boot sole is strictly flat at Z=0.000 m for real bipedal stance stability.",
+      "approved_by_human": true
+    },
+    {
+      "zone_id": "torso_upper",
+      "feature": "clamshell_split_seam_and_wall_thickness",
+      "concept_mm": 0.0,
+      "cad_mm": 3.8,
+      "physical_reason": "3.8 mm MJF PA12 wall and front/rear split seam required to bolt around 7075-T6 internal spine & service 13S4P battery pack.",
+      "approved_by_human": true
+    }
+  ]
+}

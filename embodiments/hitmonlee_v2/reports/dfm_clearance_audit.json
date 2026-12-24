@@ -1,0 +1,184 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "passed": true,
+  "failures": [],
+  "torso_spine_connected_solids": 1,
+  "containment_checks": [
+    {
+      "checked": true,
+      "passed": true,
+      "inner": "battery_pack_13s4p",
+      "outer": "torso_monocoque_bronze",
+      "max_outside_hull_mm": 0.0,
+      "max_outside_bbox_mm": 0.0,
+      "tol_mm": 1.5,
+      "checked_vertices": 24
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "inner": "electronics_stack",
+      "outer": "torso_monocoque_bronze",
+      "max_outside_hull_mm": 0.0,
+      "max_outside_bbox_mm": 0.0,
+      "tol_mm": 1.5,
+      "checked_vertices": 32
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "inner": "rear_vent_backing",
+      "outer": "torso_monocoque_bronze",
+      "max_outside_hull_mm": 0.0,
+      "max_outside_bbox_mm": 0.0,
+      "tol_mm": 1.5,
+      "checked_vertices": 8
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "inner": "torso_spine_7075",
+      "outer": "torso_monocoque_bronze",
+      "max_outside_hull_mm": 0.0,
+      "max_outside_bbox_mm": 0.0,
+      "tol_mm": 2.0,
+      "checked_vertices": 156
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "inner": "pelvis_bridge_7075",
+      "outer": "pelvis_armor_bronze",
+      "max_outside_hull_mm": 0.0,
+      "max_outside_bbox_mm": 0.0,
+      "tol_mm": 2.0,
+      "checked_vertices": 847
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "inner": "hand_palm_frame",
+      "outer": "hand_palm_bronze",
+      "max_outside_hull_mm": 0.0,
+      "max_outside_bbox_mm": 0.0,
+      "tol_mm": 2.5,
+      "checked_vertices": 347
+    }
+  ],
+  "pairwise_solid_clashes": [
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "torso_spine_7075",
+      "part_b": "battery_pack_13s4p",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "battery_pack_13s4p",
+      "part_b": "electronics_stack",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "torso_spine_7075",
+      "part_b": "electronics_stack",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "rs04_drum_y",
+      "part_b": "hip_shroud_gunmetal",
+      "pct_a_inside_b": 0.67,
+      "max_clash_pct": 1.0
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "rs02_drum_y",
+      "part_b": "shoulder_collar_left",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 1.0
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "ankle_clevis",
+      "part_b": "foot_left_bronze",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 4.0
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "hand_palm_frame",
+      "part_b": "hand_palm_bronze",
+      "pct_a_inside_b": 0.17,
+      "max_clash_pct": 4.0
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "pelvis_bridge_7075",
+      "part_b": "pelvis_front_clamshell",
+      "pct_a_inside_b": 0.17,
+      "max_clash_pct": 3.0
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "pelvis_bridge_7075",
+      "part_b": "pelvis_rear_clamshell",
+      "pct_a_inside_b": 0.17,
+      "max_clash_pct": 3.0
+    }
+  ],
+  "split_clamshell_checks": [
+    {
+      "part_id": "torso_front_clamshell",
+      "has_step": true,
+      "has_stl": true,
+      "watertight": true,
+      "volume_cm3": 1397.24,
+      "passed": true
+    },
+    {
+      "part_id": "torso_rear_clamshell",
+      "has_step": true,
+      "has_stl": true,
+      "watertight": true,
+      "volume_cm3": 858.8,
+      "passed": true
+    },
+    {
+      "part_id": "torso_battery_hatch",
+      "has_step": true,
+      "has_stl": true,
+      "watertight": true,
+      "volume_cm3": 191.69,
+      "passed": true
+    },
+    {
+      "part_id": "pelvis_front_clamshell",
+      "has_step": true,
+      "has_stl": true,
+      "watertight": true,
+      "volume_cm3": 570.95,
+      "passed": true
+    },
+    {
+      "part_id": "pelvis_rear_clamshell",
+      "has_step": true,
+      "has_stl": true,
+      "watertight": true,
+      "volume_cm3": 587.76,
+      "passed": true
+    }
+  ]
+}

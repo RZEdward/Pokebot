@@ -27,24 +27,45 @@ MATERIAL_DENSITY_KG_M3 = {
     "TPU_90A_SLS": 1180.0,
     "PC_GLOSS": 1200.0,
     "17-4PH_SS": 7750.0,
+    "COTS_REF": 0.0,
+}
+
+
+COTS_REFERENCE_STEMS = {
+    "rs00_drum_y", "rs00_drum_z", "rs02_drum_y", "rs03_drum_x", "rs04_drum_y",
+    "battery_pack_13s4p", "electronics_stack", "realsense_d435i",
+}
+MASTER_UNSPLIT_REFERENCE_STEMS = {
+    "torso_monocoque_bronze", "pelvis_armor_bronze",
+}
+PER_ROBOT_QTY_MAP = {
+    "thigh_spine_7075": 2, "shank_spine_7075": 2, "upper_arm_spine_7075": 2, "forearm_spine_7075": 2,
+    "thigh_bellows": 2, "shank_bellows": 2, "upper_arm_bellows": 2, "forearm_bellows": 2,
+    "hip_shroud_gunmetal": 2, "ankle_collar_cranks": 2, "ankle_rod_short": 2, "ankle_rod_long": 2, "ankle_clevis": 2,
+    "finger_prox_bronze": 4, "finger_prox_joint": 4, "finger_dist_bronze": 4, "finger_dist_joint": 4,
+    "thumb_prox_bronze": 2, "thumb_prox_joint": 2, "thumb_dist_bronze": 2, "thumb_dist_joint": 2,
 }
 
 
 def classify_part(stem: str) -> tuple[str, str, str, str, str]:
     """Return (material_code, process, finish, tolerance, supplier) for any factory part stem."""
     s = stem.lower()
-    if "visor" in s or "eyes" in s or "window" in s or "diffuser" in s:
-        return ("PC_GLOSS", "CNC / Cast Polycarbonate + LED Backlight", "Optical Gloss Black / Diffused White", "±0.15 mm", "PCBWay / Xometry")
+    if s in COTS_REFERENCE_STEMS:
+        return ("COTS_REF", "COTS Stand-In Envelope (DO NOT FABRICATE)", "Purchased Off-The-Shelf", "N/A", "See BOM (RobStride / NVIDIA / Intel / Molicel)")
+    if s in MASTER_UNSPLIT_REFERENCE_STEMS:
+        return ("PA12_MJF", "Unsplit Master Reference (Order Split Clamshells Instead)", "Reference Assembly Only", "±0.30 mm", "Reference Only")
+    if "visor" in s or "eyes" in s or "window" in s or "diffuser" in s or "led_" in s or "tir_" in s:
+        return ("PC_GLOSS", "CNC / Cast Polycarbonate + LED Backlight", "Optical Gloss Black / Frosted Silicone Diffuser", "±0.15 mm", "PCBWay / Xometry")
     if "spine" in s or "bridge" in s or "clevis" in s or "rod" in s:
         return ("7075-T6", "CNC 5-Axis Machining (STEP)", "Clear/Hard Anodize Type-III", "±0.10 mm", "JLCPCB CNC / Xometry")
-    if "drum" in s or "crank" in s or "frame" in s or "joint" in s or "louver" in s or "collar" in s or "shroud" in s:
+    if "drum" in s or "crank" in s or "frame" in s or "joint" in s or "louver" in s or "collar" in s or "shroud" in s or "vent_backing" in s:
         return ("6061-T6", "CNC Turning/Milling (STEP)", "Type-III Hard Anodize Dark Gunmetal", "±0.05 mm", "JLCPCB CNC / PCBWay")
     if "lift" in s:
         return ("17-4PH_SS", "Forged / CNC Stainless (STEP)", "Passivated / Brushed", "±0.10 mm", "McMaster-Carr / Accu")
     if "bellows" in s:
         return ("TPU_90A_SLS", "SLS 3D Print Flexible (STL/3MF)", "Dyed Charcoal / Brushed Pewter Satin", "±0.35 mm", "JLCPCB / Xometry SLS")
     if "claw" in s:
-        return ("6061-T6", "CNC / MJF + Brushed Chrome Finish", "Brushed Silver Chrome", "±0.20 mm", "JLCPCB / Xometry")
+        return ("6061-T6", "CNC / MJF + Brushed Titanium Finish", "Satin Brushed Titanium/Chrome", "±0.20 mm", "JLCPCB / Xometry")
     return ("PA12_MJF", "MJF 3D Print (STL/3MF)", "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote", "±0.30 mm", "JLCPCB / Xometry MJF")
 
 
@@ -74,11 +95,19 @@ def generate_accounting_pack(embodiment_dir: str | Path) -> dict[str, Any]:
                 else:
                     vol_m3 = float(m.area) * 0.0032
                 vol_cm3 = round(vol_m3 * 1e6, 2)
-                est_mass_g = round(vol_m3 * MATERIAL_DENSITY_KG_M3[mat] * 1000.0, 1)
+                est_mass_g = round(vol_m3 * MATERIAL_DENSITY_KG_M3.get(mat, 0.0) * 1000.0, 1)
             except Exception:
                 pass
+        qty_per_robot = PER_ROBOT_QTY_MAP.get(stem, 1)
+        order_cat = (
+            "cots_reference" if stem in COTS_REFERENCE_STEMS
+            else "master_assembly_reference" if stem in MASTER_UNSPLIT_REFERENCE_STEMS
+            else "custom_manufactured"
+        )
         manufactured_parts.append({
             "part_id": stem,
+            "order_category": order_cat,
+            "qty_per_robot": qty_per_robot,
             "material": mat,
             "process": proc,
             "finish": finish,
@@ -90,6 +119,7 @@ def generate_accounting_pack(embodiment_dir: str | Path) -> dict[str, Any]:
             "bbox_mm": extents_mm,
             "est_volume_cm3": vol_cm3,
             "est_unit_mass_g": est_mass_g,
+            "est_total_mass_g": round(est_mass_g * qty_per_robot, 1) if order_cat == "custom_manufactured" else 0.0,
         })
 
     # 2) Parse authoritative BOM from spec/bom_cost_mass.json
@@ -123,15 +153,15 @@ def generate_accounting_pack(embodiment_dir: str | Path) -> dict[str, Any]:
         csv_rows.append({
             "Part_ID": item.get("id") or item.get("name", ""),
             "Category": item.get("subsystem") or item.get("category", ""),
-            "Description": item.get("name") or item.get("description", ""),
-            "Material_or_Model": item.get("model") or item.get("material", ""),
+            "Description": item.get("part") or item.get("name") or item.get("description", ""),
+            "Material_or_Model": item.get("model") or item.get("material") or item.get("location", ""),
             "Qty": int(qty) if qty.is_integer() else qty,
             "Unit_Mass_kg": round(unit_mass_kg, 4),
             "Total_Mass_kg": round(line_mass, 4),
             "Unit_Cost_USD": round(unit_cost_usd, 2),
             "Total_Cost_USD": round(line_cost, 2),
             "Supplier": vendor,
-            "Quote_Basis": item.get("price_basis") or item.get("quote_status", "SPEC"),
+            "Quote_Basis": item.get("price_basis") or item.get("confidence") or item.get("quote_status", "SPEC"),
         })
 
     # Write procurement CSV

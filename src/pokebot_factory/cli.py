@@ -13,12 +13,15 @@ from PIL import Image
 from .accounting import generate_accounting_pack
 from .assembly_audit import run_assembly_and_joinery_audit
 from .blueprints import generate_blueprints
+from .concept_scanner import scan_concept_pack
 from .dashboard import generate_visual_review_html
+from .dfm_audit import generate_fastener_schedule_and_manual
 from .hitmonlee_builder import build_hitmonlee_v2
 from .import_verify import verify_supplier_imports
 from .mass_audit import generate_mass_and_load_audit
 from .pipeline_guide import generate_pipeline_html
 from .twin_config import generate_twin_config
+from .visual_diff_gate import run_visual_diff_gate, verify_zone_locks
 from .visual_qa import generate_concept_overlay, run_exploded_animation
 from .zone_audit import run_zone_visual_audit
 from robot_twin.isaac_export import prepare_isaac_export_bundle
@@ -76,9 +79,36 @@ def main(argv: list[str] | None = None) -> int:
     p_build.add_argument("--skip-render", action="store_true")
     p_render = sub.add_parser("render", help="Render Blender photoreal review sheets only")
     p_render.add_argument("embodiment_dir", type=Path)
+    p_scan = sub.add_parser("scan-concept", help="Stage 1.5: Scan locked 2D orthographic concepts into concept_anatomy_spec.json")
+    p_scan.add_argument("embodiment_dir", type=Path)
+    p_diff = sub.add_parser("visual-diff", help="Stage 2.5: Render ground-truth Ortho MatID/Normal/Clay passes + run perceptual visual diff gate")
+    p_diff.add_argument("embodiment_dir", type=Path)
+    p_diff.add_argument("--skip-ortho", action="store_true")
+    p_prev = sub.add_parser("preview-zone", help="Fast ~20s single-zone orthographic preview (Cycles + MatID + Normal)")
+    p_prev.add_argument("embodiment_dir", type=Path)
+    p_prev.add_argument("--zone", required=True)
 
     args = parser.parse_args(argv)
     emb_dir = args.embodiment_dir.resolve()
+
+    if args.cmd == "scan-concept":
+        sc = scan_concept_pack(emb_dir)
+        print(f"  Concept scanner complete: sym={sc['bilateral_symmetry_front']:.3f} | runs={len(sc['views']['front']['centerline_material_runs'])} -> {sc['material_map_png']}")
+        return 0
+
+    if args.cmd == "visual-diff":
+        if not args.skip_ortho:
+            ortho_script = Path(__file__).resolve().parent / "render_ortho_passes.py"
+            subprocess.run([str(find_blender()), "--background", "--python-exit-code", "1", "--python", str(ortho_script), "--", str(emb_dir)], check=True)
+        vd = run_visual_diff_gate(emb_dir)
+        zl = verify_zone_locks(emb_dir)
+        print(f"  Visual Diff Gate: passed={vd['passed']} | failing_zones={vd['failing_zones']} | landmarks_ok={vd['landmarks_passed']} | locks_ok={zl['passed']}")
+        return 0 if (vd["passed"] and zl["passed"]) else 1
+
+    if args.cmd == "preview-zone":
+        ortho_script = Path(__file__).resolve().parent / "render_ortho_passes.py"
+        subprocess.run([str(find_blender()), "--background", "--python-exit-code", "1", "--python", str(ortho_script), "--", str(emb_dir), "--zone", args.zone], check=True)
+        return 0
 
     if args.cmd == "build":
         summary = build_hitmonlee_v2(emb_dir)
@@ -86,6 +116,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  Supplier import gate: passed={imp['passed']} | STEP={imp['step_summary']['valid']}/{imp['step_summary']['total']} | 3MF={imp['mesh_summary']['exported_3mf_mm_count']} | FreeCAD={imp['freecad_assembly'].get('passed')}")
         asm = run_assembly_and_joinery_audit(emb_dir)
         print(f"  Assembly & Joinery audit: passed={asm['passed']} | zones={asm['zone_count']} (sculpt={asm['sculpt_zone_count']}, cad={asm['precision_cad_zone_count']})")
+        dfm_out = generate_fastener_schedule_and_manual(emb_dir)
+        print(f"  Pre-CNC DFM & Assembly Manual: passed={dfm_out['dfm']['passed']} | fasteners={dfm_out['schedule']['total_fastener_count']} | failures={dfm_out['dfm']['failures']}")
         acct = generate_accounting_pack(emb_dir)
         print(f"  Accounting pack: {acct['bom_summary']['line_items']} BOM lines | ${acct['bom_summary']['base_cost_usd']:,.0f} base | {acct['manufactured_cad_summary']['step_cnc_ready_count']} STEP parts")
         bp = generate_blueprints(emb_dir)

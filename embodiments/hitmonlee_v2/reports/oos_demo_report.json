@@ -1,0 +1,68 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "policy_source": "Saved PPO Policy (hitmonlee_v2_walk_ppo.zip)",
+  "all_passed": false,
+  "grid_video_rel": "reports/videos/oos_demos/oos_2x2_parallel_demo_grid.mp4",
+  "scenarios": [
+    {
+      "arena_type": "flat_track",
+      "seed": 101,
+      "mass_scale": 1.023,
+      "floor_friction": 1.006,
+      "obstacles_count": 0,
+      "passed": false,
+      "survived_s": 2.42,
+      "distance_x_m": -0.22,
+      "max_clearance_cm": 8.02,
+      "min_lidar_m": 6.0,
+      "peak_torque_pct": 96.4,
+      "max_temp_c": 27.5,
+      "video_rel": "reports/videos/oos_demos/oos_flat_track_seed101.mp4"
+    },
+    {
+      "arena_type": "wet_tile_curb",
+      "seed": 202,
+      "mass_scale": 1.025,
+      "floor_friction": 0.863,
+      "obstacles_count": 0,
+      "passed": false,
+      "survived_s": 2.46,
+      "distance_x_m": -0.21,
+      "max_clearance_cm": 7.65,
+      "min_lidar_m": 6.0,
+      "peak_torque_pct": 97.1,
+      "max_temp_c": 27.6,
+      "video_rel": "reports/videos/oos_demos/oos_wet_tile_curb_seed202.mp4"
+    },
+    {
+      "arena_type": "sidewalk_obstacles",
+      "seed": 303,
+      "mass_scale": 1.025,
+      "floor_friction": 0.831,
+      "obstacles_count": 6,
+      "passed": false,
+      "survived_s": 2.18,
+      "distance_x_m": -0.08,
+      "max_clearance_cm": 14.13,
+      "min_lidar_m": 2.28,
+      "peak_torque_pct": 85.8,
+      "max_temp_c": 26.9,
+      "video_rel": "reports/videos/oos_demos/oos_sidewalk_obstacles_seed303.mp4"
+    },
+    {
+      "arena_type": "push_arena",
+      "seed": 404,
+      "mass_scale": 0.984,
+      "floor_friction": 0.853,
+      "obstacles_count": 0,
+      "passed": true,
+      "survived_s": 6.0,
+      "distance_x_m": 0.01,
+      "max_clearance_cm": 0.02,
+      "min_lidar_m": 6.0,
+      "peak_torque_pct": 27.7,
+      "max_temp_c": 25.0,
+      "video_rel": "reports/videos/oos_demos/oos_push_arena_seed404.mp4"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Pokebot — MuJoCo Training, Custom Arenas &amp; Out-of-Sample Demo Dashboard</title>
+<style>
+  :root { --bg:#0c1018; --card:#141a26; --border:#252f42; --text:#e4ebf5; --muted:#97a6bd; --accent:#e8a86b; --ok:#30c47a; --warn:#e8b34b; --fail:#e85656; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1320px; margin:0 auto; padding:28px 24px 64px; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  header { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:26px; flex-wrap:wrap; gap:12px; }
+  h1 { margin:0; font-size:26px; letter-spacing:-0.02em; }
+  h2 { margin:28px 0 12px; font-size:19px; color:var(--accent); }
+  h3 { margin:0 0 6px; font-size:15px; }
+  .muted { color:var(--muted); font-size:13.5px; margin:4px 0 10px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:16px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; }
+  .card-head { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .badge { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px; letter-spacing:0.04em; }
+  .badge.ok { background:rgba(48,196,122,0.16); color:var(--ok); border:1px solid rgba(48,196,122,0.35); }
+  .badge.warn { background:rgba(232,179,75,0.16); color:var(--warn); border:1px solid rgba(232,179,75,0.35); }
+  .badge.fail { background:rgba(232,86,86,0.16); color:var(--fail); border:1px solid rgba(232,86,86,0.35); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; }
+  code, pre { font-family:Consolas,ui-monospace,monospace; background:#0e131e; border:1px solid #222c3e; border-radius:6px; }
+  code { padding:2px 6px; font-size:12.5px; color:#f0c69a; }
+  pre { padding:12px 14px; overflow-x:auto; font-size:12.5px; color:#cfd9e8; margin:8px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="muted"><a href="../index.html">← Pokebot 151-Robot Central Factory Hub</a></div>
+      <h1>MuJoCo Training, Custom Arenas &amp; Out-of-Sample Demo Dashboard</h1>
+      <div class="muted">Embodiment: <code>hitmonlee_v2</code> · CPU-Native MuJoCo (500 Hz physics / 50 Hz RL) · Ready for MuJoCo MJX &amp; Isaac Sim GPU scale-out</div>
+    </div>
+    <div><span class="badge ok">2-LAYER ARCHITECTURE READY</span></div>
+  </header>
+
+  <h2>1. Two-Layer Companion &amp; Motion Control Stack</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Layer 1 — Low-Level Motion RL Policy (50 Hz, MuJoCo)</h3>
+      <p class="muted">Trained with PPO + <code>VecNormalize</code>, 2 ms CAN latency buffer, IMU noise, and real winding <code>I²t</code> thermal protection across all 34 joints. Converts safe velocity/mode commands <code>(vx, vy, yaw_rate, mode)</code> into balanced athletic strides, push recovery, and martial guard.</p>
+    </div>
+    <div class="card">
+      <h3>Layer 2 — Companion Brain (10–20 Hz, <code>src/pokebot_runtime/</code>)</h3>
+      <p class="muted">Offline Voice Wake (<code>"Hitmonlee, Activate / Torch / Follow / Guard"</code> + synthesized wake cry), Monochrome Luxury Lighting &amp; 5W TIR Torch state machine, and UWB + 360° LiDAR (<code>mj_ray</code> in sim) Street Follower with <code>&lt; 10 ms</code> E-Stop &amp; <code>0.85 m/s</code> sidewalk speed cap.</p>
+    </div>
+  </div>
+
+  <h2>2. Live Training Telemetry &amp; Multi-Robot Progress</h2>
+  <div class="grid2">
+    <svg viewBox="0 0 420 150" style="width:100%;height:auto;background:#111621;border-radius:10px;border:1px solid #242d3d;">
+          <text x="14" y="20" fill="#e8b882" font-size="12" font-family="system-ui">Mean Episode Reward</text>
+          <text x="210" y="81" text-anchor="middle" fill="#7d8ba1" font-size="12" font-family="system-ui">No telemetry logged yet — run training to populate live curves</text>
+        </svg>
+    <svg viewBox="0 0 420 150" style="width:100%;height:auto;background:#111621;border-radius:10px;border:1px solid #242d3d;">
+          <text x="14" y="20" fill="#e8b882" font-size="12" font-family="system-ui">Mean Forward Velocity</text>
+          <text x="210" y="81" text-anchor="middle" fill="#7d8ba1" font-size="12" font-family="system-ui">No telemetry logged yet — run training to populate live curves</text>
+        </svg>
+  </div>
+
+  <h2>3. Out-of-Sample Fresh-Arena Demo Suite (Unseen Seeds, Friction &amp; Obstacles)</h2>
+  
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-head">
+            <h3>4-Arena Parallel Out-of-Sample Demo Grid (Unseen Seeds, Friction &amp; Obstacles)</h3>
+            <span class="badge warn">EVAL COMPLETE</span>
+          </div>
+          <p class="muted">Policy: <code>Saved PPO Policy (hitmonlee_v2_walk_ppo.zip)</code> — Live Layer 2 Voice Wake + Monochrome Lighting + Native MuJoCo 360° LiDAR (`mj_ray`) Street Follower.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_2x2_parallel_demo_grid.mp4" type="video/mp4"></video>
+        </div>
+  <div class="card"><h3>Out-of-Sample Arena Scorecard</h3><table><thead><tr><th>Arena</th><th>Seed</th><th>Mass / μ</th><th>Survived</th><th>Dist X</th><th>Max Clr</th><th>Min LiDAR</th><th>Torque / Temp</th><th>Status</th></tr></thead><tbody><tr>
+          <td><code>flat_track</code></td>
+          <td>101</td>
+          <td>1.02× / μ=1.01</td>
+          <td>2.4 s</td>
+          <td>-0.22 m</td>
+          <td>8.0 cm</td>
+          <td>6.00 m</td>
+          <td>96% / 27.5°C</td>
+          <td><span class="badge fail">FALL</span> <a href="../../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_flat_track_seed101.mp4" target="_blank">MP4</a></td>
+        </tr><tr>
+          <td><code>wet_tile_curb</code></td>
+          <td>202</td>
+          <td>1.02× / μ=0.86</td>
+          <td>2.5 s</td>
+          <td>-0.21 m</td>
+          <td>7.7 cm</td>
+          <td>6.00 m</td>
+          <td>97% / 27.6°C</td>
+          <td><span class="badge fail">FALL</span> <a href="../../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_wet_tile_curb_seed202.mp4" target="_blank">MP4</a></td>
+        </tr><tr>
+          <td><code>sidewalk_obstacles</code></td>
+          <td>303</td>
+          <td>1.02× / μ=0.83</td>
+          <td>2.2 s</td>
+          <td>-0.08 m</td>
+          <td>14.1 cm</td>
+          <td>2.28 m</td>
+          <td>86% / 26.9°C</td>
+          <td><span class="badge fail">FALL</span> <a href="../../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_sidewalk_obstacles_seed303.mp4" target="_blank">MP4</a></td>
+        </tr><tr>
+          <td><code>push_arena</code></td>
+          <td>404</td>
+          <td>0.98× / μ=0.85</td>
+          <td>6.0 s</td>
+          <td>+0.01 m</td>
+          <td>0.0 cm</td>
+          <td>6.00 m</td>
+          <td>28% / 25.0°C</td>
+          <td><span class="badge ok">PASS</span> <a href="../../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_push_arena_seed404.mp4" target="_blank">MP4</a></td>
+        </tr></tbody></table></div>
+
+  <h2>4. Saved Motion Policy Evaluation Suite</h2>
+  <div class="grid3">
+        <div class="card">
+          <div class="card-head"><h3>1. Quiet Standing &amp; Push Recovery (PPO)</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">15s quiet stand + recovered up to 20.8 N*s horizontal torso push (CAN 2ms delay). Honest limit: Tips over without stepping at &gt;= 25.6 N*s.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/01_standing_push_recovery.mp4" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>2. Simple Forward Walking Locomotion (PPO)</h3><span class="badge warn">IN PROGRESS</span></div>
+          <p class="muted">Walked +0.89 m over 12.0s (mean 0.07 m/s vs 0.35 cmd, 19 left strides, drift +0.03 m, peak torque 86%). Untrained 0.75 m/s stress: -0.31 m / 2.2s (fell).</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/02_simple_walking_motion.mp4" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>3. Active 3-Finger Fist Clench &amp; Martial-Arts Squat</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Dynamic squat down to 0.561 m (67.1 deg knee), active XC330 3-finger fist clench to 92.3 deg + strike + return to stand; min upright 0.9973, 0 self-collisions.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/03_martial_fist_and_crouch.mp4" type="video/mp4"></video>
+        </div></div>
+  <div class="card"><h3>Motion Evaluation Keyframes</h3><img src="../../embodiments/hitmonlee_v2/reports/videos/motion_keyframes_strip.png" style="width:100%;border-radius:10px;margin-top:8px;"/></div>
+
+  <h2>5. Custom Arena &amp; Scan-to-Arena Quick Commands</h2>
+  <div class="card">
+    <p class="muted">Build arenas from declarative blueprints, 2D floorplan schematics, 3D iPhone LiDAR/Polycam scans (<code>.ply/.glb/.obj</code>), or street photos — and demo any saved policy live on your laptop:</p>
+    <pre>$env:PYTHONPATH='src'
+# 1. Run 4-arena out-of-sample evaluation &amp; 2x2 parallel MP4 grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push)
+.venv\Scripts\python.exe -m pokebot_training.cli eval-oos embodiments/hitmonlee_v2
+
+# 2. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
+.venv\Scripts\python.exe -m pokebot_training.cli demo embodiments/hitmonlee_v2 --arena sidewalk_obstacles --seed 777
+
+# 3. Launch TensorBoard live telemetry curves during PPO training
+.venv\Scripts\tensorboard.exe --logdir embodiments/hitmonlee_v2/reports/telemetry/tb</pre>
+  </div>
+</div>
+</body>
+</html>

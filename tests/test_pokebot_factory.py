@@ -44,7 +44,8 @@ def test_cad_library_generates_valid_solids():
 
 def test_classify_part_routes_cnc_mjf_tpu_cleanly():
     assert classify_part("thigh_spine_7075")[0] == "7075-T6"
-    assert classify_part("rs04_drum_y")[0] == "6061-T6"
+    assert classify_part("ankle_collar_cranks")[0] == "6061-T6"
+    assert classify_part("rs04_drum_y")[0] == "COTS_REF"
     assert classify_part("thigh_bellows")[0] == "TPU_90A_SLS"
     assert classify_part("torso_monocoque_bronze")[0] == "PA12_MJF"
     assert classify_part("visor_gloss_black")[0] == "PC_GLOSS"

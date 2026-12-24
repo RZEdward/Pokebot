@@ -32,3 +32,21 @@ Before assembling 3D meshes for ANY embodiment, you MUST author `embodiments/<ro
 - Every build MUST run the automated **Per-Zone Zoomed Cycles Audit** (`zone_audit.py` -> `renders/zone_audit_sheet.png` + `renders/zones/*.png`) rendering high-resolution close-ups of **every single zone** in `spec/zone_checklist_and_joinery.json` side-by-side against the locked concept.
 - **Proactive 10× Macro Inspection Across ALL Zones:** ALWAYS inspect EVERY single zone close-up pixel-by-pixel at high resolution (checking surface finish, seam crispness, material sheen, zero grazing medallion cuts, zero potato blobs, and zero clipping) BEFORE presenting to the user, run `assembly_audit.py`, and lead with defects **first**.
 - **NEVER advance to RL training** until 100% of zones pass BOTH visual craft AND physical joinery verification AND the user explicitly approves.
+
+## 5. Mandatory Stage 1.5 Concept Scanner & Stage 2.5 Multi-Signal Visual Diff Gate (`#001..#151`)
+Binary silhouette IoU is blind to internal material shifts (e.g., over-exposed waist / short pelvis), unwanted CAD creases (e.g., Polyline center ridge on knees), and missing interior styling bevels (e.g., torso cheek bevels). Every embodiment MUST enforce:
+1. **Stage 1.5 Pixel-Exact Concept Anatomy Contract (`cli scan-concept` -> `spec/concept_anatomy_spec.json`):**
+   - Scan locked orthographic views using border-flood matting (safe for white/pale Pokémon) + CIE-LCh material segmentation with topological specular-highlight repair.
+   - Drive vertical material-transition landmarks (`z_torso_bot`, `z_pelvis_top`, `pelvis_width(z)`, wrist/knee widths) directly from `concept_anatomy_spec.json` — NEVER hand-guess magic numbers that drift from the 2D target!
+   - Log EVERY intentional physical/DFM departure in `spec/concept_deviations.json`. Zero undocumented visual drift!
+2. **Stage 2.5 Ground-Truth Ortho Passes + 4-Signal Perceptual Diff (`cli visual-diff` -> `reports/visual_diff_gate.json` + `renders/diff_sheets/*.png`):**
+   - Render Blender RGBA **Flat Material-ID**, **World-Space Normal**, and **Matte-Clay Diffuse** passes (immune to Cycles specular reflection artifacts) using one shared `spec/canonical_pose.json`.
+   - Enforce per-zone: **Material-Class IoU**, **World-Normal Geometric Crease Detector** (`false_crease_pct`), **Matte-Clay Interior Edge Recall/Precision/Chamfer**, and **Centerline Landmark Tolerances**.
+   - Use **Rigid Trunk alignment (`±2 mm`)** on trunk/waist/pelvis zones so vertical shifts can never hide; use **Articulated local alignment** on limbs while reporting BOTH local fidelity and global drift.
+3. **Hard 3D Spatial-ROI Regression Locks (`spec/zone_locks.json`) + Fast Single-Zone Preview (`cli preview-zone`):**
+   - Freeze approved exterior surfaces via deterministic 3D Spatial-ROI `p99` Chamfer locks (`<= 0.40 mm`), so editing one zone or pocketing internal DFM mass can NEVER silently break a locked exterior surface.
+   - NEVER perform wholesale primitive swaps (e.g., replacing a sculpted torso with a plain `revolve()` or a smooth knee arc with a `Polyline`) without passing `verify_zone_locks()` and `visual_diff_gate`.
+4. **Two-Pass Stateless Blind Challenger Protocol:**
+   - NEVER ask a reused challenger *"did it regress from Round N?"* — spawn a **fresh stateless challenger** with zero prior-round history.
+   - **Pass 1 (Blind Visual):** High-resolution zoomed Cycles + Hero 3/4 turnaround ONLY (no heatmaps/metrics).
+   - **Pass 2 (Heatmap Adjudication):** Per-zone 4-panel diff strips (`Concept | 3D | Material Diff | Edge/Crease Diff`) classifying every remaining Red/Blue cluster (`TRUE_DEFECT`, `APPROVED_DFM_DEVIATION`, or `METRIC_ARTIFACT`).

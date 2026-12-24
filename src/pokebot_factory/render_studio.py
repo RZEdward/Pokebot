@@ -142,6 +142,7 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     m_bronze = make_pbr("SatinBronze", (0.188, 0.102, 0.062), 0.82, 0.30, alpha=0.18 if xray else 1.0, coat=0.12)
     m_gunmetal = make_pbr("DarkGunmetal", (0.042, 0.045, 0.050), 0.88, 0.26)
     m_bellows = make_pbr("BronzedGunmetalBellows", (0.095, 0.074, 0.060), 0.80, 0.27, alpha=0.14 if xray else 1.0, coat=0.10)
+    m_waist_bellows = make_pbr("MatteWaistBellows", (0.020, 0.021, 0.023), 0.22, 0.50, alpha=0.14 if xray else 1.0)
     m_silver_bellows = make_pbr("SilverForearmBellows", (0.145, 0.152, 0.165), 0.86, 0.24, alpha=0.14 if xray else 1.0, coat=0.10)
     m_chrome = make_pbr("BrushedTitanium", (0.54, 0.56, 0.60), 0.90, 0.28)
     # Internal CNC 7075-T6 skeleton: dark anodized in normal view so zero bare silver pokes out; bright cyan-blue in X-Ray!
@@ -159,7 +160,7 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     joints["pelvis"] = pelvis
     import_stl(mesh_dir, "pelvis_bridge", "pelvis_bridge_7075.stl", m_cnc, pelvis)
     import_stl(mesh_dir, "pelvis_armor", "pelvis_armor_bronze.stl", m_bronze, pelvis)
-    import_stl(mesh_dir, "waist_bellows", "waist_bellows.stl", m_bellows, pelvis, (0.010, 0.0, 0.0))
+    import_stl(mesh_dir, "waist_bellows", "waist_bellows.stl", m_waist_bellows, pelvis, (0.010, 0.0, 0.0))
 
     torso = make_empty(scene, "torso", pelvis, (0, 0, WAIST_Z - HIP_Z))
     joints["torso"] = torso
@@ -227,7 +228,7 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         import_stl(mesh_dir, f"{side}_elbow_cuff", f"elbow_cuff_{side}.stl", m_bronze, farm)
         import_stl(mesh_dir, f"{side}_farm_spine", "forearm_spine_7075.stl", m_cnc, farm, (0, 0, -FOREARM_LEN))
         import_stl(mesh_dir, f"{side}_farm_bellows", "forearm_bellows.stl", m_silver_bellows, farm, (0, 0, -FOREARM_LEN))
-        import_stl(mesh_dir, f"{side}_wrist_drum", "rs00_drum_z.stl", m_gunmetal, farm, (0, 0, -FOREARM_LEN + 0.012))
+        import_stl(mesh_dir, f"{side}_wrist_drum", "rs00_drum_z.stl", m_gunmetal, farm, (0, 0, -FOREARM_LEN + 0.026))
 
         hand = make_empty(scene, f"{side}_wrist", farm, (0, 0, -FOREARM_LEN))
         suf = "_left" if side == "left" else ""
@@ -235,7 +236,7 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         import_stl(mesh_dir, f"{side}_palm_f", f"hand_palm_frame{suf}.stl", m_gunmetal, hand)
 
         p_in = -0.009 if side == "left" else 0.009
-        d1p = make_empty(scene, f"{side}_d1p", hand, (0.036, p_in, -0.056))
+        d1p = make_empty(scene, f"{side}_d1p", hand, (0.026, p_in * 1.9, -0.046))
         import_stl(mesh_dir, f"{side}_d1p_b", "thumb_prox_bronze.stl", m_bronze, d1p)
         import_stl(mesh_dir, f"{side}_d1p_j", "thumb_prox_joint.stl", m_gunmetal, d1p)
         d1d = make_empty(scene, f"{side}_d1d", d1p, (0, 0, -0.042))
@@ -316,7 +317,7 @@ def apply_pose(joints, pushrod_pairs, pose: dict):
             ang = math.radians(deg_v)
             if deg_v < 45.0 and d == "d1p":
                 # Natural opposable athletic thumb abduction in relaxed A-pose matching front_apose_locked.png!
-                joints[f"{side}_{d}"].rotation_euler = (cs * math.radians(34.0), -math.radians(14.0), 0.0)
+                joints[f"{side}_{d}"].rotation_euler = (cs * math.radians(46.0), -math.radians(10.0), 0.0)
             else:
                 joints[f"{side}_{d}"].rotation_euler = (cs * ang * 0.70, +ang * 0.50, 0.0)
         for d in ("d2p", "d2d", "d3p", "d3d"):
@@ -352,11 +353,11 @@ def main():
             "left_hip_roll": 5.8, "right_hip_roll": -5.8,
             "left_hip_yaw": 6.5, "right_hip_yaw": -6.5,
             "left_ankle_roll": -5.8, "right_ankle_roll": 5.8,
-            "left_shoulder_roll": 15.5, "right_shoulder_roll": -15.5,
+            "left_shoulder_roll": 14.5, "right_shoulder_roll": -14.5,
             "left_elbow": -10.0, "right_elbow": -10.0,
-            "left_wrist": -32.0, "right_wrist": 32.0,
-            "left_d1p": 42.0, "left_d1d": 44.0, "left_d2p": 42.0, "left_d2d": 46.0, "left_d3p": 42.0, "left_d3d": 46.0,
-            "right_d1p": 42.0, "right_d1d": 44.0, "right_d2p": 42.0, "right_d2d": 46.0, "right_d3p": 42.0, "right_d3d": 46.0,
+            "left_wrist": -10.0, "right_wrist": 10.0,
+            "left_d1p": 30.0, "left_d1d": 36.0, "left_d2p": 38.0, "left_d2d": 44.0, "left_d3p": 38.0, "left_d3d": 44.0,
+            "right_d1p": 30.0, "right_d1d": 36.0, "right_d2p": 38.0, "right_d2d": 44.0, "right_d3p": 38.0, "right_d3d": 44.0,
         },
         "side_profile": {
             "_root_z": HIP_Z - 0.004,
