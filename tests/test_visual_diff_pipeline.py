@@ -331,3 +331,41 @@ def test_wet_puddle_priority_overrides_high_friction_sole_in_mujoco(tmp_path: Pa
     puddle_id = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, "puddle")
     puddle_frics = [float(data.contact[i].friction[0]) for i in range(data.ncon) if puddle_id in (data.contact[i].geom1, data.contact[i].geom2)]
     assert puddle_frics and abs(puddle_frics[0] - 0.38) < 1e-3, f"Expected mu=0.38 on wet puddle, got {puddle_frics}"
+
+
+def test_exterior_pairwise_solid_clash_catches_armor_bellows_bleed(tmp_path: Path):
+    """DFM exterior clash check catches armor stabbed into bellows and passes with clean 3 mm clearance."""
+    from pokebot_factory.dfm_audit import _check_pairwise_solid_clash
+
+    armor_p = tmp_path / "knee_guard.stl"
+    bellows_p = tmp_path / "thigh_bellows.stl"
+    # Armor Z in [-0.04, +0.06], Bellows Z in [+0.04, +0.20] -> 20 mm overlap!
+    a = trimesh.creation.box(extents=[0.06, 0.08, 0.10])
+    a.apply_translation([0.0, 0.0, 0.01])
+    b = trimesh.creation.cylinder(radius=0.05, height=0.16)
+    b.apply_translation([0.0, 0.0, 0.12])
+    a.export(armor_p)
+    b.export(bellows_p)
+
+    bad = _check_pairwise_solid_clash(armor_p, bellows_p, max_clash_pct=0.5)
+    assert not bad["passed"] and bad["pct_a_inside_b"] > 5.0
+
+    # Shift bellows up by +23 mm (3 mm clean gap!) -> 0.0% clash PASS!
+    b_clean = trimesh.creation.cylinder(radius=0.05, height=0.16)
+    b_clean.apply_translation([0.0, 0.0, 0.143])
+    b_clean.export(bellows_p)
+    good = _check_pairwise_solid_clash(armor_p, bellows_p, max_clash_pct=0.5)
+    assert good["passed"] and good["pct_a_inside_b"] == 0.0
+
+
+def test_part_overlay_rasterizer_projects_front_and_side(tmp_path: Path):
+    """Fast 3-second part_overlay rasterizer produces exact non-empty masks on Front and Side views."""
+    from pokebot_factory.part_overlay import _rasterize_meshes_ortho
+
+    box = trimesh.creation.box(extents=[0.16, 0.12, 0.10])
+    box.apply_translation([0.02, 0.0, 0.05])
+    m_front = _rasterize_meshes_ortho([box], view="front", height_m=1.35)
+    m_side = _rasterize_meshes_ortho([box], view="side", height_m=1.35)
+    assert int(m_front.sum()) > 5000 and int(m_side.sum()) > 6000
+    # Side view (X=160 mm) must be wider than Front view (Y=120 mm)
+    assert int(m_side.sum()) > int(m_front.sum())

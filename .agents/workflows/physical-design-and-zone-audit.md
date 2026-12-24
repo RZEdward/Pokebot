@@ -43,8 +43,9 @@ Before writing or modifying ANY exterior B-Rep geometry:
    - **Silhouette-Shadow Overhang Guard:** Inspect lower/upper boundary stations of lofted shells against the 50/50 overlays and preserve smooth G2 overhang roll-unders rather than trusting dark silhouette shadow edges.
 2. **Freeze Approved Exterior Zones via 3D Spatial-ROI Locks (`spec/zone_locks.json`):**
    - Before editing any single zone or running internal DFM pocketing, freeze approved exterior zones via `save_zone_locks()` (`p99` bidirectional Chamfer <= `0.40 mm`). Run `verify_zone_locks()` after every build — zero silent regressions!
-3. **Fast Single-Zone Preview (`cli preview-zone embodiments/<robot_id> --zone <zone_id>`):**
-   - Iterate on ONE zone at a time (~20s preview) instead of slow full-body blind rebuilds.
+3. **Fast 3-Second Single-Part Front+Side Overlay (`part_overlay.py`) & Single-Zone Preview (`cli preview-zone`):**
+   - **ALWAYS** trace exact Front + Side 2D pixel contours and verify individual sculpted parts (feet, claws, pauldrons, cheek wings, knees) via `pokebot_factory.part_overlay.render_part_concept_overlay()` (`~3s` Front + Side 50/50 & Green/Orange/Purple diff) BEFORE launching any multi-minute full-body build!
+   - Then run `cli preview-zone embodiments/<robot_id> --zone <zone_id>` (`~20s`) to check shaded lighting & bore/medallion clearance before the full studio pass.
 4. **Mandatory Blender `EDGE_SPLIT (34°)` Auto-Smooth & Automated Mechanical Gates:**
    - Apply `EDGE_SPLIT (34°)` to every imported CAD STL.
    - Run `verify_supplier_imports()` (100% native-mm STEP + watertight `.3mf` + FreeCAD PASS), `check_zero_floating_connectivity()`, `run_assembly_and_joinery_audit()`, and `generate_fastener_schedule_and_manual()` (true pairwise solid-clash & 1-solid spine DFM gate).

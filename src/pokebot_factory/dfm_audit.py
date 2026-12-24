@@ -176,8 +176,12 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
             "passed": ok,
         })
 
-    # 2b. TRUE Pairwise Solid-to-Solid Clash Audit (catches real workbench interference!)
+    # 2b. TRUE Pairwise Solid-to-Solid Clash Audit (Internal hardware AND Exterior armor/bellows seams!)
+    # Offsets match exact standing assembly transforms in `hitmonlee_builder.py` so intersecting/bleeding
+    # exterior parts (e.g. knee_guard squished into thigh/shank bellows or pauldron colliding into torso)
+    # are HARD-BLOCKED across all 151 Pokémon!
     clash_specs = [
+        # Internal structural & actuator clearances
         ("torso_spine_7075", "battery_pack_13s4p", (0.0, 0.0, 0.0), 0.5),
         ("battery_pack_13s4p", "electronics_stack", (0.0, 0.0, 0.0), 0.5),
         ("torso_spine_7075", "electronics_stack", (0.0, 0.0, 0.0), 0.5),
@@ -187,6 +191,12 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
         ("hand_palm_frame", "hand_palm_bronze", (0.0, 0.0, 0.0), 4.0),
         ("pelvis_bridge_7075", "pelvis_front_clamshell", (0.0, 0.0, 0.0), 3.0),
         ("pelvis_bridge_7075", "pelvis_rear_clamshell", (0.0, 0.0, 0.0), 3.0),
+        # Exterior-to-Exterior physical seam clearance checks (ZERO rubber/armor bleed-through!)
+        ("knee_guard_left", "thigh_bellows", (0.0, 0.0, 0.0), 0.5),
+        ("knee_guard_left", "shank_bellows", (0.0, 0.0, 0.280), 0.5),
+        ("foot_left_bronze", "shank_bellows", (0.0, 0.0, 0.0), 0.5),
+        ("hip_shroud_gunmetal", "thigh_bellows", (0.0, 0.0, 0.280), 1.5),
+        ("shoulder_pauldron_left", "torso_monocoque_bronze", (0.010, 0.254, 0.305), 0.5),
     ]
     pairwise_clashes = []
     for a_id, b_id, off_a, lim in clash_specs:

@@ -111,7 +111,7 @@
       "passed": true,
       "part_a": "ankle_clevis",
       "part_b": "foot_left_bronze",
-      "pct_a_inside_b": 0.17,
+      "pct_a_inside_b": 0.0,
       "max_clash_pct": 4.0
     },
     {
@@ -137,6 +137,46 @@
       "part_b": "pelvis_rear_clamshell",
       "pct_a_inside_b": 0.5,
       "max_clash_pct": 3.0
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "knee_guard_left",
+      "part_b": "thigh_bellows",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "knee_guard_left",
+      "part_b": "shank_bellows",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "foot_left_bronze",
+      "part_b": "shank_bellows",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "hip_shroud_gunmetal",
+      "part_b": "thigh_bellows",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 1.5
+    },
+    {
+      "checked": true,
+      "passed": true,
+      "part_a": "shoulder_pauldron_left",
+      "part_b": "torso_monocoque_bronze",
+      "pct_a_inside_b": 0.0,
+      "max_clash_pct": 0.5
     }
   ],
   "split_clamshell_checks": [
@@ -145,7 +185,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 1519.2,
+      "volume_cm3": 1496.14,
       "passed": true
     },
     {
@@ -153,7 +193,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 892.58,
+      "volume_cm3": 876.55,
       "passed": true
     },
     {

@@ -138,11 +138,13 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
         0.128, 0.232, r_inner=0.072, r_peak_bot=0.120, r_peak_top=0.125, n_ribs=5, rib_depth=0.0075
     )
 
-    # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows + dynamic rear dual-pushrod ankles
+    # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows strictly clear of knee_guard
+    # (+67 mm above knee center vs knee_guard top +64 mm = 3 mm gap; -51 mm below knee center vs knee_guard
+    # bottom -48 mm = 3 mm gap; +55 mm above ankle center vs foot crown +53 mm = 2 mm gap!) -> ZERO solid bleed!
     cad_parts["thigh_spine_7075"] = make_cnc_box_spine(THIGH_LEN, 0.038, 0.032, 0.004, 0.048, 0.019, 0.008)
     cad_parts["shank_spine_7075"] = make_cnc_box_spine(SHANK_LEN, 0.036, 0.030, 0.004, 0.046, 0.019, 0.008)
-    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.044, THIGH_LEN - 0.044, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
-    cad_parts["shank_bellows"] = make_bellows_sleeve(0.034, SHANK_LEN - 0.046, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
+    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.067, THIGH_LEN - 0.045, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
+    cad_parts["shank_bellows"] = make_bellows_sleeve(0.055, SHANK_LEN - 0.051, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
     cad_parts.update(make_ankle_components(SHANK_LEN))
     # Sculpted B-Rep bronze foot boots + 3 bold curved CNC 6061-T6 brushed-chrome talons!
     foot_boot = make_sculpted_foot_boot_bronze()
@@ -187,9 +189,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     mirror_mesh_y(f_full_r).export(mesh_dir / "foot_left_full.stl")
     sculpt_info["sole_pad_box"] = {
         "pos": [0.056, 0.0, round(-ANKLE_Z + 0.0045, 4)],
-        "half_size": [0.128, 0.078, 0.0045],
-        "toe_x": 0.188,
-        "heel_x": -0.068,
+        "half_size": [0.168, 0.076, 0.0045],
+        "toe_x": 0.232,
+        "heel_x": -0.112,
         "sole_z": round(-ANKLE_Z, 4),
     }
 

@@ -190,36 +190,54 @@ def _spline_yz_face(pts_yz: list[tuple[float, float]], n_samples: int = 64, smoo
 
 def _make_flared_shoulder_port_boss(side: float, shoulder_z_loc: float) -> bd.Part:
     """
-    Thin, uniform, UPWARD-flaring sculpted bronze shoulder-port hood matching `front_apose_locked.png`:
-      - Outer upper lip bends CLEANLY UPWARD toward the outer brow (`Z_top` climbing from 0.376 -> 0.386 m
-        while lower rim stays coaxial at `Z_bot = 0.246 m` -> ZERO sloping-down bulge, ZERO chopped bottom!)
-      - Uniform ~4.2 mm thin bronze rim around coaxial `R = 54.5 mm` socket -> ZERO black poke-through!
+    Exact 2D-contour-traced upward-flaring cheek wing & sleek shoulder-port rim (`front_apose_locked.png`):
+      - Torso flank beside the shoulder socket (`Z_world = 1040..1150 mm`, `Z_loc = 0.265..0.375 m`) stays
+        taut & sleek (`|Y| = 185..193 mm`) — ZERO fat low armpit bulge!
+      - At the upper-outer shoulder port (`Z_world = 1165..1205 mm`, `Z_loc = 0.390..0.430 m`), the bronze
+        wall flares CLEANLY OUTWARD AND UPWARD into Hitmonlee's signature beveled cheek wing peaking at
+        `|Y| = 202.5 mm` at `Z_world = 1190 mm` (`Z_loc = 0.415 m`, right beside the outer eye corner!),
+        then sweeps crisply back into the skull dome at `Z_world = 1210 mm`.
+      - Stays strictly outside `|Y| >= 0.162 m` so the C2 NURBS eyes & visor remain 0.000 mm untouched!
     """
     sy = float(side)
 
-    def _upward_flared_ring_face(y_abs: float, xc: float, z_bot: float, z_top: float, rx: float) -> bd.Face:
-        # Smooth upward-sweeping crescent ellipse: center & top arch rise smoothly UPWARD as |Y| flares out!
-        zc = 0.5 * (z_bot + z_top)
-        rz = 0.5 * (z_top - z_bot)
-        plane = bd.Plane(origin=(xc, sy * y_abs, zc), x_dir=(1, 0, 0), z_dir=(0, sy, 0))
+    # 1. Iconic upward-flaring cheek wing right above the shoulder port (peaking at |Y|=203 mm, Z_loc=0.415 m!)
+    #    Starts cleanly above the horizontal midline of the R=54.5 mm shoulder bore so ZERO bronze tooth
+    #    protrudes at the front lip of the circular shoulder port!
+    wing_stations = [
+        # (z_loc,  y_in,  y_out,  x_center, x_half)
+        (shoulder_z_loc + 0.042, 0.158, 0.186, 0.010, 0.054),  # Z_w = 1122: smooth flush blend above bore
+        (shoulder_z_loc + 0.064, 0.160, 0.191, 0.010, 0.056),  # Z_w = 1144: sleek upper socket wall
+        (shoulder_z_loc + 0.082, 0.160, 0.196, 0.010, 0.054),  # Z_w = 1162: begins flaring outward & upward!
+        (shoulder_z_loc + 0.098, 0.158, 0.200, 0.010, 0.048),  # Z_w = 1178: proud cheek flare rising!
+        (shoulder_z_loc + 0.110, 0.155, 0.203, 0.010, 0.042),  # Z_w = 1190: EXACT PEAK (|Y|=203 mm beside eye!)
+        (shoulder_z_loc + 0.119, 0.152, 0.196, 0.010, 0.032),  # Z_w = 1199: crisp beveled upper turnover
+        (shoulder_z_loc + 0.130, 0.148, 0.182, 0.010, 0.020),  # Z_w = 1210: merges seamlessly into skull dome!
+    ]
+    wing_faces: list[bd.Face] = []
+    for zl, y_in, y_out, xc, xh in wing_stations:
+        ym = 0.5 * (y_in + y_out)
+        hy = max(0.008, 0.5 * (y_out - y_in))
+        with bd.BuildSketch(bd.Plane.XY.offset(zl)) as sk:
+            with bd.Locations((xc, sy * ym)):
+                bd.Ellipse(xh, hy)
+        wing_faces.append(sk.sketch.face())
+    cheek_wing = bd.loft(wing_faces)
+
+    # 2. Sleek uniform thin ~4.5 mm beveled rim ring hugging ONLY the coaxial R=54.5 mm shoulder socket
+    #    at |Y| = 186..193 mm (NEVER sticks out as a fat armpit lump at Z=1020 mm!)
+    def _rim_face(y_abs: float, rx: float, rz: float, z_shift: float = 0.0) -> bd.Face:
+        plane = bd.Plane(origin=(0.010, sy * y_abs, shoulder_z_loc + z_shift), x_dir=(1, 0, 0), z_dir=(0, sy, 0))
         with bd.BuildSketch(plane) as sk:
             bd.Ellipse(rx, rz)
         return sk.sketch.face()
 
-    # Coaxial lower arc (`z_bot = sh_z_loc - 0.059` = 0.246 m, 4.5 mm thicker than R=54.5 mm bore!)
-    # while upper arch bends smoothly UPWARD (`z_top`: 0.398 -> 0.382 -> 0.370) hugging the temple cheek!
-    zb = shoulder_z_loc - 0.0590
-    stations = [
-        (0.132, 0.008, zb - 0.008, shoulder_z_loc + 0.095, 0.094),
-        (0.162, 0.009, zb - 0.004, shoulder_z_loc + 0.084, 0.082),
-        (0.186, 0.010, zb - 0.001, shoulder_z_loc + 0.072, 0.070),
-        (0.203, 0.010, zb,         shoulder_z_loc + 0.064, 0.062),
-        (0.211, 0.010, zb,         shoulder_z_loc + 0.061, 0.0592),  # sleek thin uniform 4.5 mm rim lip!
-    ]
-    hood = bd.loft([_upward_flared_ring_face(*st) for st in stations])
-    # Strictly forward of rear battery hatch (`X > -0.062`) — NEVER chops the bottom rim!
-    rear_keep = bd.Pos(0.050, sy * 0.180, shoulder_z_loc + 0.020) * bd.Box(0.224, 0.180, 0.320, mode=bd.Mode.PRIVATE)
-    return hood & rear_keep
+    rim_collar = bd.loft([
+        _rim_face(0.160, 0.066, 0.066, 0.004),
+        _rim_face(0.182, 0.060, 0.061, 0.003),
+        _rim_face(0.190, 0.0580, 0.0580, 0.002),  # razor-clean 3.5-4.0 mm rim flush with armpit!
+    ])
+    return cheek_wing + rim_collar
 
 
 def _build_visor_polygon_pts(ref: dict[str, Any], waist_z: float, side: float = 1.0) -> list[tuple[float, float]]:
@@ -314,12 +332,12 @@ def make_precision_torso_monocoque_brep(
     torso_solid = torso_solid - bot_trim - waist_arch
 
     # 3. Clean coaxial recessed circular shoulder ports (R=54.5 mm centered strictly at sh_z_loc ->
-    #    uniform sleek ~4.5 mm bronze hood lip all the way around, ZERO bottom nick or black poke-through!)
-    sh_bore = bd.Cylinder(radius=0.0545, height=0.155, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    #    uniform sleek ~4.7 mm bronze rim lip at |Y|=193 mm, ZERO bottom nick or black poke-through!)
+    sh_bore = bd.Cylinder(radius=0.0545, height=0.140, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     sh_chamf_l = bd.Cone(bottom_radius=0.0545, top_radius=0.0575, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, -90)
     sh_chamf_r = bd.Cone(bottom_radius=0.0545, top_radius=0.0575, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    torso_solid = torso_solid - (bd.Pos(0.010, +0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, +0.210, sh_z_loc) * sh_chamf_l)
-    torso_solid = torso_solid - (bd.Pos(0.010, -0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, -0.210, sh_z_loc) * sh_chamf_r)
+    torso_solid = torso_solid - (bd.Pos(0.010, +0.175, sh_z_loc) * sh_bore) - (bd.Pos(0.010, +0.192, sh_z_loc) * sh_chamf_l)
+    torso_solid = torso_solid - (bd.Pos(0.010, -0.175, sh_z_loc) * sh_bore) - (bd.Pos(0.010, -0.192, sh_z_loc) * sh_chamf_r)
 
     # Subtle 2.5 mm lower belly rim bevel roll-under so the lower torso arch catches clean luxury light!
     lower_lip_cut = (

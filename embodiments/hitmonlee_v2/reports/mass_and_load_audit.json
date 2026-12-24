@@ -16,15 +16,15 @@
   ],
   "com_height_pct": 49.8,
   "support_polygon_x_m": [
-    -0.058,
-    0.198
+    -0.102,
+    0.242
   ],
   "support_polygon_y_m": [
     -0.187,
     0.187
   ],
   "com_inside_support_polygon": true,
-  "support_margin_x_mm": 79.9,
+  "support_margin_x_mm": 123.9,
   "support_margin_y_mm": 187.0,
   "standing_static_torque_pct": {
     "left_hip_yaw": 0.0,
