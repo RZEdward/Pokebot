@@ -143,7 +143,8 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     m_gunmetal = make_pbr("DarkGunmetal", (0.042, 0.045, 0.050), 0.88, 0.26)
     m_bellows = make_pbr("BronzedGunmetalBellows", (0.095, 0.074, 0.060), 0.80, 0.27, alpha=0.14 if xray else 1.0, coat=0.10)
     m_waist_bellows = make_pbr("MatteWaistBellows", (0.020, 0.021, 0.023), 0.22, 0.50, alpha=0.14 if xray else 1.0)
-    m_silver_bellows = make_pbr("SilverForearmBellows", (0.145, 0.152, 0.165), 0.86, 0.24, alpha=0.14 if xray else 1.0, coat=0.10)
+    # Unified warm bronzed-dark gunmetal forearm bellows (matches rest of limb bellows — no mismatching bright silver!)
+    m_silver_bellows = make_pbr("BronzedForearmBellows", (0.098, 0.077, 0.063), 0.80, 0.26, alpha=0.14 if xray else 1.0, coat=0.10)
     m_chrome = make_pbr("BrushedTitanium", (0.54, 0.56, 0.60), 0.90, 0.28)
     # Internal CNC 7075-T6 skeleton: dark anodized in normal view so zero bare silver pokes out; bright cyan-blue in X-Ray!
     m_cnc = make_pbr("CNC7075_XRay", (0.12, 0.56, 0.95), 0.85, 0.22) if xray else make_pbr("CNC7075_Dark", (0.045, 0.048, 0.054), 0.88, 0.26)

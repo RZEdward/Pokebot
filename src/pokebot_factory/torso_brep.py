@@ -137,55 +137,109 @@ def _make_torso_outer_loft(
     return solid
 
 
+def _spline_yz_face(pts_yz: list[tuple[float, float]], n_samples: int = 64, smooth_passes: int = 2) -> bd.Face:
+    """
+    Build a mathematically C2-smooth closed Face on Plane.YZ from a contour using Chaikin corner-smoothing
+    + periodic cubic NURBS `bd.Spline` (eliminates 100% of faceted straight-line polygon banding on eyes!).
+    """
+    pts = []
+    for y, z in pts_yz:
+        if not pts or math.hypot(y - pts[-1][0], z - pts[-1][1]) > 1e-4:
+            pts.append((float(y), float(z)))
+    if len(pts) >= 2 and math.hypot(pts[0][0] - pts[-1][0], pts[0][1] - pts[-1][1]) < 1e-4:
+        pts.pop()
+
+    # Subdivide long straight spans gently so Chaikin preserves sharp fierce brow corners where intended
+    # while turning pixel-traced curves into silk-smooth NURBS arcs!
+    dense: list[tuple[float, float]] = []
+    n = len(pts)
+    for i in range(n):
+        p0, p1 = pts[i], pts[(i + 1) % n]
+        seg_len = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        steps = max(1, int(math.ceil(seg_len / 0.008)))
+        for k in range(steps):
+            t = k / steps
+            dense.append((p0[0] + t * (p1[0] - p0[0]), p0[1] + t * (p1[1] - p0[1])))
+
+    cur = dense
+    for _ in range(smooth_passes):
+        nxt: list[tuple[float, float]] = []
+        m = len(cur)
+        for i in range(m):
+            a, b = cur[i], cur[(i + 1) % m]
+            nxt.append((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]))
+            nxt.append((0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]))
+        cur = nxt
+
+    # Arc-length resample to clean well-spaced NURBS knots
+    arr = np.array(cur + [cur[0]], dtype=np.float64)
+    diffs = np.diff(arr, axis=0)
+    s = np.concatenate([[0.0], np.cumsum(np.hypot(diffs[:, 0], diffs[:, 1]))])
+    total = float(s[-1])
+    s_uni = np.linspace(0.0, total, n_samples, endpoint=False)
+    ys = np.interp(s_uni, s, arr[:, 0])
+    zs = np.interp(s_uni, s, arr[:, 1])
+    knots = [(float(y), float(z)) for y, z in zip(ys, zs)]
+
+    with bd.BuildSketch(bd.Plane.YZ) as sk:
+        with bd.BuildLine():
+            bd.Spline(*knots, periodic=True)
+        bd.make_face()
+    return sk.sketch.face()
+
+
 def _make_flared_shoulder_port_boss(side: float, shoulder_z_loc: float) -> bd.Part:
     """
-    Sleek, upward-flaring thin-lipped temple-cheek / shoulder-port hood matching `front_apose_locked.png`:
-      - Flares OUTWARD AND UPWARD beside the outer brow/eye corner (`Z_local climbing from 0.312 -> 0.326 m`,
-        upper crest reaching `Z_world ≈ 1.175 m`!) instead of sticking horizontally sideways like a thick pipe!
-      - Bored with a larger `R = 0.0585 m` inner socket + beveled chamfer so the outer bronze rim is a
-        crisp, thin `~3.8 mm` sculpted hood lip framing the dark shoulder collar cleanly!
-      - Trims smoothly into the torso flank above the armpit (`Z_local >= 0.250 m`) -> silky `~1 mm` flank taper!
+    Thin, uniform, UPWARD-flaring sculpted bronze shoulder-port hood matching `front_apose_locked.png`:
+      - Outer upper lip bends CLEANLY UPWARD toward the outer brow (`Z_top` climbing from 0.376 -> 0.386 m
+        while lower rim stays coaxial at `Z_bot = 0.246 m` -> ZERO sloping-down bulge, ZERO chopped bottom!)
+      - Uniform ~4.2 mm thin bronze rim around coaxial `R = 54.5 mm` socket -> ZERO black poke-through!
     """
     sy = float(side)
-    # Upward-sweeping sculpted cheek flare: center climbs smoothly in +Z as |Y| flares out to 0.215 m!
-    # Tilt plane slightly upward (~14 deg) so the top brow hood arches gracefully outward over the arm port!
-    stations = [
-        (0.132, 0.006, shoulder_z_loc + 0.010, 0.096, 0.110),
-        (0.162, 0.008, shoulder_z_loc + 0.016, 0.085, 0.096),
-        (0.186, 0.010, shoulder_z_loc + 0.020, 0.074, 0.082),
-        (0.204, 0.010, shoulder_z_loc + 0.020, 0.066, 0.072),
-        (0.214, 0.010, shoulder_z_loc + 0.016, 0.0622, 0.0645),  # thin sleek 3.8 mm upward-flared hood lip!
-    ]
-    secs = []
-    for y_abs, xc, zc, rx, rz in stations:
+
+    def _upward_flared_ring_face(y_abs: float, xc: float, z_bot: float, z_top: float, rx: float) -> bd.Face:
+        # Smooth upward-sweeping crescent ellipse: center & top arch rise smoothly UPWARD as |Y| flares out!
+        zc = 0.5 * (z_bot + z_top)
+        rz = 0.5 * (z_top - z_bot)
         plane = bd.Plane(origin=(xc, sy * y_abs, zc), x_dir=(1, 0, 0), z_dir=(0, sy, 0))
         with bd.BuildSketch(plane) as sk:
             bd.Ellipse(rx, rz)
-        secs.append(sk.sketch.face())
-    hood = bd.loft(secs)
-    # Keep strictly forward of rear battery hatch (`X > -0.062`) AND cleanly tucked above armpit (`Z_local >= 0.252`)
-    rear_keep = bd.Pos(0.048, sy * 0.180, shoulder_z_loc + 0.078) * bd.Box(0.220, 0.180, 0.262, mode=bd.Mode.PRIVATE)
+        return sk.sketch.face()
+
+    # Coaxial lower arc (`z_bot = sh_z_loc - 0.059` = 0.246 m, 4.5 mm thicker than R=54.5 mm bore!)
+    # while upper arch bends smoothly UPWARD (`z_top`: 0.398 -> 0.382 -> 0.370) hugging the temple cheek!
+    zb = shoulder_z_loc - 0.0590
+    stations = [
+        (0.132, 0.008, zb - 0.008, shoulder_z_loc + 0.095, 0.094),
+        (0.162, 0.009, zb - 0.004, shoulder_z_loc + 0.084, 0.082),
+        (0.186, 0.010, zb - 0.001, shoulder_z_loc + 0.072, 0.070),
+        (0.203, 0.010, zb,         shoulder_z_loc + 0.064, 0.062),
+        (0.211, 0.010, zb,         shoulder_z_loc + 0.061, 0.0592),  # sleek thin uniform 4.5 mm rim lip!
+    ]
+    hood = bd.loft([_upward_flared_ring_face(*st) for st in stations])
+    # Strictly forward of rear battery hatch (`X > -0.062`) — NEVER chops the bottom rim!
+    rear_keep = bd.Pos(0.050, sy * 0.180, shoulder_z_loc + 0.020) * bd.Box(0.224, 0.180, 0.320, mode=bd.Mode.PRIVATE)
     return hood & rear_keep
 
 
 def _build_visor_polygon_pts(ref: dict[str, Any], waist_z: float, side: float = 1.0) -> list[tuple[float, float]]:
     """
-    Use the EXACT pixel-traced visor contour directly from `front_apose_locked.png`
-    (`ref['visor_poly_world']`), lightly simplified only to remove pixel stair-stepping -> 1:1 copy!
+    Extract dense smooth pixel-traced visor contour directly from `front_apose_locked.png`
+    (`ref['visor_poly_world']`) — NO coarse simplify() polygonal banding!
     """
-    vp = ref["visor_poly_world"].simplify(0.0012, preserve_topology=True)
+    vp = ref["visor_poly_world"].simplify(0.0004, preserve_topology=True)
     pts = [(float(side * y), float(z - waist_z)) for y, z in list(vp.exterior.coords)[:-1]]
     return pts
 
 
 def _build_u_eye_face(ref: dict[str, Any], waist_z: float, side: float = 1.0) -> bd.Face:
     """
-    Use the EXACT pixel-traced white U-eye contour directly from `front_apose_locked.png`
-    (`ref['eye_poly_world']`) -> 1:1 identical size, U-notch shape, and position to concept!
+    Build mathematically C2-smooth curved glowing U-eye from `ref['eye_poly_world']`
+    using periodic cubic NURBS `bd.Spline` -> ZERO polygonal straight-line segments!
     """
-    ep = ref["eye_poly_world"].simplify(0.0007, preserve_topology=True)
+    ep = ref["eye_poly_world"].simplify(0.0003, preserve_topology=True)
     pts = [(float(side * y), float(z - waist_z)) for y, z in list(ep.exterior.coords)[:-1]]
-    return _poly_to_yz_face(pts, fillet_r=0.0008)
+    return _spline_yz_face(pts, n_samples=56, smooth_passes=2)
 
 
 def _build_rear_hatch_pts(waist_z: float) -> list[tuple[float, float]]:
@@ -259,12 +313,20 @@ def make_precision_torso_monocoque_brep(
     waist_arch = bd.extrude(sk_arch.sketch.face().moved(bd.Location((-0.24, 0.0, 0.0))), amount=0.48, dir=(1, 0, 0))
     torso_solid = torso_solid - bot_trim - waist_arch
 
-    # 3. Sleek thin-walled recessed circular shoulder ports (R=58.2 mm bore -> crisp ~3.8 mm sculpted upward hood lip!)
-    sh_bore = bd.Cylinder(radius=0.0582, height=0.155, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    sh_chamf_l = bd.Cone(bottom_radius=0.0582, top_radius=0.0618, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, -90)
-    sh_chamf_r = bd.Cone(bottom_radius=0.0582, top_radius=0.0618, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    torso_solid = torso_solid - (bd.Pos(0.010, +0.188, sh_z_loc + 0.006) * sh_bore) - (bd.Pos(0.010, +0.213, sh_z_loc + 0.006) * sh_chamf_l)
-    torso_solid = torso_solid - (bd.Pos(0.010, -0.188, sh_z_loc + 0.006) * sh_bore) - (bd.Pos(0.010, -0.213, sh_z_loc + 0.006) * sh_chamf_r)
+    # 3. Clean coaxial recessed circular shoulder ports (R=54.5 mm centered strictly at sh_z_loc ->
+    #    uniform sleek ~4.5 mm bronze hood lip all the way around, ZERO bottom nick or black poke-through!)
+    sh_bore = bd.Cylinder(radius=0.0545, height=0.155, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    sh_chamf_l = bd.Cone(bottom_radius=0.0545, top_radius=0.0575, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, -90)
+    sh_chamf_r = bd.Cone(bottom_radius=0.0545, top_radius=0.0575, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    torso_solid = torso_solid - (bd.Pos(0.010, +0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, +0.210, sh_z_loc) * sh_chamf_l)
+    torso_solid = torso_solid - (bd.Pos(0.010, -0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, -0.210, sh_z_loc) * sh_chamf_r)
+
+    # Subtle 2.5 mm lower belly rim bevel roll-under so the lower torso arch catches clean luxury light!
+    lower_lip_cut = (
+        bd.Pos(0.0, 0.0, 0.077) * bd.Box(0.60, 0.60, 0.0032, mode=bd.Mode.PRIVATE)
+        & (outer_dome - outer_inset_2p5mm)
+    )
+    torso_solid = torso_solid - lower_lip_cut
 
     # Open waist base bore (R=102 mm) for CNC spine + cabling, cleanly ringed by solid bronze belly lip!
     waist_bore = bd.Pos(0.0, 0.0, 0.088) * bd.Cylinder(radius=0.102, height=0.044, mode=bd.Mode.PRIVATE)
@@ -294,30 +356,31 @@ def make_precision_torso_monocoque_brep(
 
     for side in (+1.0, -1.0):
         v_pts = _build_visor_polygon_pts(ref, waist_z, side=side)
-        v_face = _poly_to_yz_face(v_pts, fillet_r=0.006)
+        # True C2 periodic cubic NURBS visor curves (ZERO polygonal straight-line bands!)
+        v_face = _spline_yz_face(v_pts, n_samples=72, smooth_passes=2)
         v_prism = _extrude_yz_prism(v_face, 0.040, 0.260)
         visor_faces.append(v_prism & visor_band_deep)
 
-        # Crisp 2-stage chamfered eyelid bevel wall (creates smooth shadowed depth all around the eye socket!)
-        v_step1_2d = Polygon(v_pts).buffer(0.0036, join_style=2)
-        vs1_face = _poly_to_yz_face(list(v_step1_2d.exterior.coords), fillet_r=0.0075)
+        # Crisp 2-stage smooth curved chamfered eyelid bevel wall (join_style=1 round -> liquid-smooth rim!)
+        v_step1_2d = Polygon(v_pts).buffer(0.0036, join_style=1, quad_segs=16)
+        vs1_face = _spline_yz_face(list(v_step1_2d.exterior.coords), n_samples=72, smooth_passes=2)
         visor_bevel_cuts.append(_extrude_yz_prism(vs1_face, 0.040, 0.260) & visor_band_step1)
 
-        v_step2_2d = Polygon(v_pts).buffer(0.0018, join_style=2)
-        vs2_face = _poly_to_yz_face(list(v_step2_2d.exterior.coords), fillet_r=0.0068)
+        v_step2_2d = Polygon(v_pts).buffer(0.0018, join_style=1, quad_segs=16)
+        vs2_face = _spline_yz_face(list(v_step2_2d.exterior.coords), n_samples=72, smooth_passes=2)
         visor_bevel_cuts.append(_extrude_yz_prism(vs2_face, 0.040, 0.260) & visor_band_step2)
 
         # True curved B-Rep smoked-obsidian visor seated 6.2 mm deep inside the sculpted bronze socket!
-        v_in_2d = Polygon(v_pts).buffer(0.0005, join_style=2)
-        vi_face = _poly_to_yz_face(list(v_in_2d.exterior.coords), fillet_r=0.0055)
+        v_in_2d = Polygon(v_pts).buffer(0.0005, join_style=1, quad_segs=16)
+        vi_face = _spline_yz_face(list(v_in_2d.exterior.coords), n_samples=72, smooth_passes=2)
         vi_prism = _extrude_yz_prism(vi_face, 0.040, 0.260)
         visor_solids.append(vi_prism & visor_shell_band)
 
         # True curved B-Rep cool-white OLED U-eyes traced 1:1 from concept (clipped strictly inside black visor!)
         e_face = _build_u_eye_face(ref, waist_z, side=side)
         e_prism = _extrude_yz_prism(e_face, 0.040, 0.260)
-        v_clip_2d = Polygon(v_pts).buffer(-0.0018, join_style=2)
-        vc_face = _poly_to_yz_face(list(v_clip_2d.exterior.coords), fillet_r=0.002)
+        v_clip_2d = Polygon(v_pts).buffer(-0.0018, join_style=1, quad_segs=16)
+        vc_face = _spline_yz_face(list(v_clip_2d.exterior.coords), n_samples=64, smooth_passes=1)
         vc_prism = _extrude_yz_prism(vc_face, 0.040, 0.260)
         eye_solids.append((e_prism & vc_prism) & eye_shell_band)
 

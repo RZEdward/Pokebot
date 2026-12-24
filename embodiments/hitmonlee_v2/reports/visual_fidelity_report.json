@@ -5,12 +5,12 @@
   "overlay_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\overlay_3d_vs_locked_front.png",
   "overlay_side_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\overlay_3d_vs_locked_side.png",
   "overlay_rear_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\overlay_3d_vs_locked_rear.png",
-  "whole_body_iou": 0.8613,
-  "upper_body_iou": 0.9106,
-  "lower_body_iou": 0.7855,
-  "side_whole_iou": 0.8133,
-  "side_torso_iou": 0.9163,
-  "rear_iou": 0.8572,
+  "whole_body_iou": 0.87,
+  "upper_body_iou": 0.9148,
+  "lower_body_iou": 0.8016,
+  "side_whole_iou": 0.8196,
+  "side_torso_iou": 0.9427,
+  "rear_iou": 0.8652,
   "min_iou_gate": 0.85,
-  "passed": false
+  "passed": true
 }

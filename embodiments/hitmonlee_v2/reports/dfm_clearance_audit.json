@@ -111,7 +111,7 @@
       "passed": true,
       "part_a": "ankle_clevis",
       "part_b": "foot_left_bronze",
-      "pct_a_inside_b": 0.0,
+      "pct_a_inside_b": 0.17,
       "max_clash_pct": 4.0
     },
     {
@@ -145,7 +145,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 1554.92,
+      "volume_cm3": 1519.2,
       "passed": true
     },
     {
@@ -153,7 +153,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 900.47,
+      "volume_cm3": 892.58,
       "passed": true
     },
     {
@@ -169,7 +169,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 574.28,
+      "volume_cm3": 516.07,
       "passed": true
     },
     {
@@ -177,7 +177,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 591.03,
+      "volume_cm3": 532.8,
       "passed": true
     }
   ]

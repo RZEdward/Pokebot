@@ -141,8 +141,8 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows + dynamic rear dual-pushrod ankles
     cad_parts["thigh_spine_7075"] = make_cnc_box_spine(THIGH_LEN, 0.038, 0.032, 0.004, 0.048, 0.019, 0.008)
     cad_parts["shank_spine_7075"] = make_cnc_box_spine(SHANK_LEN, 0.036, 0.030, 0.004, 0.046, 0.019, 0.008)
-    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.044, THIGH_LEN - 0.030, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
-    cad_parts["shank_bellows"] = make_bellows_sleeve(0.016, SHANK_LEN - 0.046, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
+    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.044, THIGH_LEN - 0.044, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
+    cad_parts["shank_bellows"] = make_bellows_sleeve(0.034, SHANK_LEN - 0.046, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
     cad_parts.update(make_ankle_components(SHANK_LEN))
     # Sculpted B-Rep bronze foot boots + 3 bold curved CNC 6061-T6 brushed-chrome talons!
     foot_boot = make_sculpted_foot_boot_bronze()
@@ -439,7 +439,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
     <material name="bronze" rgba="0.34 0.21 0.14 1" metallic="0.72" roughness="0.34"/>
     <material name="gunmetal" rgba="0.11 0.12 0.13 1" metallic="0.75" roughness="0.28"/>
     <material name="bellows" rgba="0.14 0.13 0.12 1" metallic="0.48" roughness="0.38"/>
-    <material name="silver_bellows" rgba="0.56 0.58 0.62 1" metallic="0.82" roughness="0.28"/>
+    <material name="silver_bellows" rgba="0.16 0.145 0.132 1" metallic="0.54" roughness="0.34"/>
     <material name="chrome" rgba="0.86 0.88 0.91 1" metallic="0.92" roughness="0.16"/>
     <material name="visor_black" rgba="0.02 0.02 0.03 1" metallic="0.15" roughness="0.06"/>
     <material name="eye_white" rgba="0.98 0.99 1.0 1" emission="1.0" roughness="0.08"/>

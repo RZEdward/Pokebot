@@ -15,7 +15,7 @@
         0.6
       ],
       "max_p99_mm": 0.4,
-      "point_count": 945,
+      "point_count": 896,
       "ref_npz": "spec/zone_locks_ref/head_brow_eyes_front.npz"
     },
     {
@@ -34,6 +34,57 @@
       "max_p99_mm": 0.4,
       "point_count": 1200,
       "ref_npz": "spec/zone_locks_ref/torso_rear_hatch.npz"
+    },
+    {
+      "lock_id": "hand_palm_approved",
+      "stl": "hand_palm_bronze.stl",
+      "bbox_min_m": [
+        -0.06,
+        -0.05,
+        -0.1
+      ],
+      "bbox_max_m": [
+        0.06,
+        0.05,
+        0.02
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/hand_palm_approved.npz"
+    },
+    {
+      "lock_id": "finger_prox_approved",
+      "stl": "finger_prox_bronze.stl",
+      "bbox_min_m": [
+        -0.04,
+        -0.04,
+        -0.06
+      ],
+      "bbox_max_m": [
+        0.04,
+        0.04,
+        0.01
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/finger_prox_approved.npz"
+    },
+    {
+      "lock_id": "knee_guard_approved",
+      "stl": "knee_guard_left.stl",
+      "bbox_min_m": [
+        0.0,
+        -0.07,
+        -0.06
+      ],
+      "bbox_max_m": [
+        0.09,
+        0.07,
+        0.07
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/knee_guard_approved.npz"
     },
     {
       "lock_id": "foot_left_boot",
