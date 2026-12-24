@@ -3,46 +3,30 @@
   "height_m": 1.35,
   "cad_and_sculpt": {
     "sculpt": {
-      "source_glb": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\sculpt\\hunyuan2mv_locked_4view_cleaned.glb",
+      "source_mode": "multi_view_silhouette_locked_brep_cad",
       "eye_socket_center_local": [
-        0.1868,
-        0.0714,
-        0.4011
+        0.1927,
+        0.0696,
+        0.4037
       ],
-      "rear_x_lift": -0.1892,
-      "watertight_checks": {
-        "torso_monocoque_bronze": true
-      },
-      "torso_faces": 157928,
-      "torso_bounds_local": [
-        [
-          -0.2029,
-          -0.202,
-          0.0571
-        ],
-        [
-          0.199,
-          0.202,
-          0.5749
-        ]
-      ],
+      "rear_x_lift": -0.1727,
       "sole_pad_box": {
         "pos": [
-          0.058,
+          0.056,
           0.0,
           -0.0905
         ],
         "half_size": [
-          0.128,
-          0.068,
+          0.124,
+          0.062,
           0.0045
         ],
-        "toe_x": 0.195,
+        "toe_x": 0.184,
         "heel_x": -0.068,
         "sole_z": -0.095
       }
     },
-    "n_step_parts": 54,
+    "n_step_parts": 60,
     "step_parts": [
       "ankle_clevis.step",
       "ankle_collar_cranks.step",
@@ -53,6 +37,7 @@
       "elbow_cuff_right.step",
       "electronics_stack.step",
       "eye_led_diffuser_plate.step",
+      "eyes_glowing_white.step",
       "finger_dist_bronze.step",
       "finger_dist_joint.step",
       "finger_prox_bronze.step",
@@ -94,9 +79,14 @@
       "thumb_dist_joint.step",
       "thumb_prox_bronze.step",
       "thumb_prox_joint.step",
+      "torso_battery_hatch.step",
+      "torso_front_clamshell.step",
+      "torso_monocoque_bronze.step",
+      "torso_rear_clamshell.step",
       "torso_spine_7075.step",
       "upper_arm_bellows.step",
       "upper_arm_spine_7075.step",
+      "visor_gloss_black.step",
       "waist_bellows.step"
     ]
   },
@@ -106,7 +96,7 @@
     "n_bodies": 35,
     "n_joints": 35,
     "n_actuators": 34,
-    "n_geoms": 122,
+    "n_geoms": 123,
     "pose_audit": [
       {
         "pose": "standing",
@@ -141,7 +131,7 @@
     ],
     "all_poses_clean": true,
     "dynamic_settle_stable": true,
-    "dynamic_settle_min_root_z_m": 0.655,
+    "dynamic_settle_min_root_z_m": 0.6543,
     "training_authority": false,
     "urdf_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\build\\hitmonlee_v2_metallic.urdf",
     "urdf_summary": {
@@ -159,133 +149,133 @@
         {
           "parent": "pelvis",
           "child": "torso",
-          "min_surface_dist_mm": 1.14,
+          "min_surface_dist_mm": 1.19,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "torso",
           "child": "left_shoulder_pitch_link",
-          "min_surface_dist_mm": 0.65,
+          "min_surface_dist_mm": 0.76,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_shoulder_pitch_link",
           "child": "left_upper_arm",
-          "min_surface_dist_mm": 0.35,
+          "min_surface_dist_mm": 0.6,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_upper_arm",
           "child": "left_forearm",
-          "min_surface_dist_mm": 0.27,
+          "min_surface_dist_mm": 0.34,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_forearm",
           "child": "left_hand",
-          "min_surface_dist_mm": 0.26,
+          "min_surface_dist_mm": 0.46,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_hand",
           "child": "left_thumb_prox",
-          "min_surface_dist_mm": 0.54,
+          "min_surface_dist_mm": 0.21,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_thumb_prox",
           "child": "left_thumb_dist",
-          "min_surface_dist_mm": 0.11,
+          "min_surface_dist_mm": 0.21,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_hand",
           "child": "left_index_prox",
-          "min_surface_dist_mm": 0.31,
+          "min_surface_dist_mm": 0.16,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_index_prox",
           "child": "left_index_dist",
-          "min_surface_dist_mm": 0.1,
+          "min_surface_dist_mm": 0.24,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_hand",
           "child": "left_outer_prox",
-          "min_surface_dist_mm": 0.32,
+          "min_surface_dist_mm": 0.16,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_outer_prox",
           "child": "left_outer_dist",
-          "min_surface_dist_mm": 0.1,
+          "min_surface_dist_mm": 0.35,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "torso",
           "child": "right_shoulder_pitch_link",
-          "min_surface_dist_mm": 1.23,
+          "min_surface_dist_mm": 1.1,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_shoulder_pitch_link",
           "child": "right_upper_arm",
-          "min_surface_dist_mm": 0.46,
+          "min_surface_dist_mm": 0.52,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_upper_arm",
           "child": "right_forearm",
-          "min_surface_dist_mm": 0.14,
+          "min_surface_dist_mm": 0.13,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_forearm",
           "child": "right_hand",
-          "min_surface_dist_mm": 0.63,
+          "min_surface_dist_mm": 0.67,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_hand",
           "child": "right_thumb_prox",
-          "min_surface_dist_mm": 0.38,
+          "min_surface_dist_mm": 0.13,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_thumb_prox",
           "child": "right_thumb_dist",
-          "min_surface_dist_mm": 0.11,
+          "min_surface_dist_mm": 0.29,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_hand",
           "child": "right_index_prox",
-          "min_surface_dist_mm": 0.32,
+          "min_surface_dist_mm": 0.31,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_index_prox",
           "child": "right_index_dist",
-          "min_surface_dist_mm": 0.1,
+          "min_surface_dist_mm": 0.15,
           "max_allowed_mm": 2.0,
           "connected": true
         },
@@ -299,77 +289,77 @@
         {
           "parent": "right_outer_prox",
           "child": "right_outer_dist",
-          "min_surface_dist_mm": 0.1,
+          "min_surface_dist_mm": 0.25,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "pelvis",
           "child": "left_hip_yaw_link",
-          "min_surface_dist_mm": 0.47,
+          "min_surface_dist_mm": 0.62,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_hip_yaw_link",
           "child": "left_hip_roll_link",
-          "min_surface_dist_mm": 0.46,
+          "min_surface_dist_mm": 0.39,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_hip_roll_link",
           "child": "left_thigh",
-          "min_surface_dist_mm": 0.53,
+          "min_surface_dist_mm": 0.47,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_thigh",
           "child": "left_shank",
-          "min_surface_dist_mm": 0.25,
+          "min_surface_dist_mm": 0.28,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "left_shank",
           "child": "left_foot",
-          "min_surface_dist_mm": 0.63,
+          "min_surface_dist_mm": 0.55,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "pelvis",
           "child": "right_hip_yaw_link",
-          "min_surface_dist_mm": 0.18,
+          "min_surface_dist_mm": 0.53,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_hip_yaw_link",
           "child": "right_hip_roll_link",
-          "min_surface_dist_mm": 0.56,
+          "min_surface_dist_mm": 0.34,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_hip_roll_link",
           "child": "right_thigh",
-          "min_surface_dist_mm": 0.3,
+          "min_surface_dist_mm": 0.6,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_thigh",
           "child": "right_shank",
-          "min_surface_dist_mm": 0.02,
+          "min_surface_dist_mm": 0.4,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "right_shank",
           "child": "right_foot",
-          "min_surface_dist_mm": 0.51,
+          "min_surface_dist_mm": 0.73,
           "max_allowed_mm": 2.0,
           "connected": true
         }
@@ -380,84 +370,84 @@
         {
           "armor_geom": "left_pauldron",
           "body": "left_shoulder_pitch_link",
-          "min_host_dist_mm": 0.61,
+          "min_host_dist_mm": 0.65,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "left_elbow_cuff",
           "body": "left_forearm",
-          "min_host_dist_mm": 0.7,
+          "min_host_dist_mm": 0.31,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "left_palm_bronze",
           "body": "left_hand",
-          "min_host_dist_mm": 0.16,
+          "min_host_dist_mm": 0.65,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_pauldron",
           "body": "right_shoulder_pitch_link",
-          "min_host_dist_mm": 0.61,
+          "min_host_dist_mm": 0.22,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_elbow_cuff",
           "body": "right_forearm",
-          "min_host_dist_mm": 0.15,
+          "min_host_dist_mm": 0.31,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_palm_bronze",
           "body": "right_hand",
-          "min_host_dist_mm": 0.16,
+          "min_host_dist_mm": 0.39,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "left_hip_armor_cap",
           "body": "left_hip_roll_link",
-          "min_host_dist_mm": 0.27,
+          "min_host_dist_mm": 0.1,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "left_knee_guard",
           "body": "left_shank",
-          "min_host_dist_mm": 0.21,
+          "min_host_dist_mm": 0.52,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "left_foot_bronze",
           "body": "left_foot",
-          "min_host_dist_mm": 0.63,
+          "min_host_dist_mm": 0.26,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_hip_armor_cap",
           "body": "right_hip_roll_link",
-          "min_host_dist_mm": 0.65,
+          "min_host_dist_mm": 0.8,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_knee_guard",
           "body": "right_shank",
-          "min_host_dist_mm": 0.24,
+          "min_host_dist_mm": 0.54,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_foot_bronze",
           "body": "right_foot",
-          "min_host_dist_mm": 0.65,
+          "min_host_dist_mm": 0.46,
           "max_allowed_mm": 3.0,
           "attached": true
         }

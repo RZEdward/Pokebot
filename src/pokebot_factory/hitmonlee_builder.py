@@ -45,8 +45,10 @@ from .cad_library import (
 )
 from .connectivity import check_zero_floating_connectivity
 from .schema import EmbodimentSpec, load_embodiment
-from .sculpt_ops import extract_hitmonlee_v2_hero_shells, mirror_mesh_y
+from .sculpt_ops import mirror_mesh_y
+from .silhouette_lock import extract_multiview_concept_targets
 from .sim_compiler import audit_mujoco_bundle, build_collision_hulls
+from .torso_brep import make_precision_torso_monocoque_brep
 from .urdf_export import compile_mjcf_to_urdf
 
 # Authoritative 1:1 Connected Standing Kinematic Constants (matched directly to Stage 2.5 cleaned 384-res master!)
@@ -81,31 +83,29 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     for old_p in list(step_dir.glob("*.step")) + list(mesh_dir.glob("*.stl")):
         old_p.unlink()
 
-    # --- Track B: Sculpted Hero Armor from Stage 2.5 Cleaned 384-res Multi-View Master ---
-    sculpt_glb = spec.sculpt_dir / "hunyuan2mv_locked_4view_cleaned.glb"
-    if not sculpt_glb.exists():
-        sculpt_glb = spec.sculpt_dir / "hunyuan2_apose_shape_320.glb"
-    if not sculpt_glb.exists():
-        raise FileNotFoundError(f"Missing sculpted 3D master in {spec.sculpt_dir}")
+    # --- Track A+B Unified Precision B-Rep Monocoque Torso (1:1 Multi-View Silhouette Locked!) ---
+    # Replaces voxel/triangle-soup AI displacement on hard-surface metallic torsos with true G2
+    # OpenCASCADE B-Rep NURBS CAD: glass-smooth dome, outward-flared beveled shoulder ports,
+    # razor-sharp chamfered eye visor recess, crisp CNC rear hatch & 4 louver slots, and real
+    # watertight 2-piece clamshells + removable battery hatch (.step + .stl)!
+    ref = extract_multiview_concept_targets(spec.concept_dir, height_m=spec.height_m)
+    torso_brep_info = make_precision_torso_monocoque_brep(ref, waist_z=WAIST_Z, shoulder_z=SHOULDER_Z)
+    sculpt_info = {
+        "source_mode": "multi_view_silhouette_locked_brep_cad",
+        "eye_socket_center_local": torso_brep_info["eye_socket_center_local"],
+        "rear_x_lift": torso_brep_info["rear_x_lift"],
+        "sole_pad_box": {
+            "pos": [0.024, 0.0, -0.0905],
+            "half_size": [0.098, 0.056, 0.0045],
+            "toe_x": 0.155,
+            "heel_x": -0.068,
+            "sole_z": -ANKLE_Z,
+        },
+    }
 
-    sculpt_info = extract_hitmonlee_v2_hero_shells(
-        glb_path=sculpt_glb,
-        out_mesh_dir=mesh_dir,
-        height_m=spec.height_m,
-        waist_z=WAIST_Z,
-        pelvis_z=HIP_Z,
-        shoulder_z=SHOULDER_Z,
-        shoulder_half_y=SHOULDER_HALF_Y,
-        hip_half_y=HIP_HALF_Y,
-        knee_z=KNEE_Z,
-        ankle_z=ANKLE_Z,
-    )
-
-    # --- Track A: Parametric CNC Skeleton + Precision B-Rep Mechanical Armor & End-Effectors ---
-    # Per zone_checklist_and_joinery.json: Torso monocoque + optics come from Track B Class-A Sculpt;
-    # ALL joint armor, mating rims, and end-effectors (pelvis, pauldrons, hips, elbows, knees,
-    # sculpted bronze foot boots + 3 curved talons, sleek 3-finger hands) are true B-Rep CAD!
+    # --- Track A: 100% Precision B-Rep Mechanical Armor, End-Effectors & CNC Skeleton ---
     cad_parts: dict[str, bd.Part | bd.Compound] = {}
+    cad_parts.update(torso_brep_info["parts"])
 
     # Actuator drums (RobStride RS-04, RS-03, RS-02, RS-00)
     cad_parts["rs04_drum_y"] = make_robstride_drum("RS-04", axis="Y")
@@ -133,9 +133,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     cad_parts["shoulder_collar_right"] = make_shoulder_collar_gunmetal("right")
     cad_parts["hip_shroud_gunmetal"] = make_hip_shroud_gunmetal()
 
-    # Tight athletic 5-rib dark corrugated waist collar matching front_apose_locked.png (Z=0.082..0.188 in pelvis-local!)
+    # Tight athletic 5-rib dark corrugated waist collar seating flush into solid bronze torso belly rim!
     cad_parts["waist_bellows"] = make_bellows_sleeve(
-        0.082, 0.188, r_inner=0.068, r_peak_bot=0.109, r_peak_top=0.118, n_ribs=5, rib_depth=0.0072
+        0.080, 0.194, r_inner=0.068, r_peak_bot=0.110, r_peak_top=0.120, n_ribs=5, rib_depth=0.0072
     )
 
     # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows + dynamic rear dual-pushrod ankles
@@ -186,9 +186,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     f_full_r.export(mesh_dir / "foot_right_full.stl")
     mirror_mesh_y(f_full_r).export(mesh_dir / "foot_left_full.stl")
     sculpt_info["sole_pad_box"] = {
-        "pos": [0.058, 0.0, round(-ANKLE_Z + 0.0045, 4)],
-        "half_size": [0.128, 0.068, 0.0045],
-        "toe_x": 0.195,
+        "pos": [0.056, 0.0, round(-ANKLE_Z + 0.0045, 4)],
+        "half_size": [0.124, 0.062, 0.0045],
+        "toe_x": 0.184,
         "heel_x": -0.068,
         "sole_z": round(-ANKLE_Z, 4),
     }

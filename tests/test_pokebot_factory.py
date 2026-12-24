@@ -216,5 +216,5 @@ def test_assembly_and_joinery_zone_audit_passes():
     asm = run_assembly_and_joinery_audit(HITMONLEE_DIR)
     assert asm["passed"] is True, f"Assembly/joinery audit failed: {asm['failures']}"
     assert asm["zone_count"] >= 9
-    assert asm["sculpt_zone_count"] >= 1
+    assert asm["sculpt_zone_count"] + asm["precision_cad_zone_count"] == asm["zone_count"]
     assert asm["precision_cad_zone_count"] >= 6

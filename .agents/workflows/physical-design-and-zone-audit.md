@@ -15,7 +15,7 @@ Break the robot into **every distinct anatomical & mechanical zone** (e.g., 8–
 | Field | Required Decision |
 | :--- | :--- |
 | `zone_id` & `label` | Unique `snake_case` ID & human name (e.g. `feet_claws`, `elbows_forearms`). |
-| `modeling_track` | **`sculpt_class_a_hollow`** (ONLY for continuous organic/compound shells like torso dome/carapace — must be healed & watertight hollow) OR **`precision_brep_cad`** (MANDATORY for feet, claws, hands, fingers, elbows, knees, pelvis rim, collars, linkages, actuator housings). |
+| `modeling_track` | **`precision_brep_cad`** (MANDATORY for 100% of hard-surface metallic robots including torso domes/visors/hatches, AND for all feet, claws, hands, fingers, elbows, knees, pelvis rim, collars, linkages, actuator housings) OR **`sculpt_class_a_hollow`** (reserved ONLY for organic/cloth/fur continuous surfaces — must be healed & watertight hollow). |
 | `why_this_track` | Explicit engineering justification (why AI sculpt works here OR why manual B-Rep CAD is required to avoid planar cuts/weak joinery). |
 | `parts` | Exact list of `.step` / `.stl` / `.3mf` part IDs belonging to this zone. |
 | `parent_structure` | Exact rigid load-bearing structural part/link it mounts to (e.g., `ankle_clevis_7075`, `torso_spine_7075`). |
@@ -27,9 +27,10 @@ Break the robot into **every distinct anatomical & mechanical zone** (e.g., 8–
 ---
 
 ## Step 2 — Author & Verify Physical Geometry + Joinery
-1. **Never slice AI meshes across joints/rims.** Any zone assigned `precision_brep_cad` MUST be built in `build123d` with smooth lofts, revolves, fillets, internal structural clearance, and real mounting bosses/collars.
-2. **Heal every `sculpt_class_a_hollow` zone** cleanly (zero stray spikes, creases, or open cut rims; `>= 3.5 mm` hollow wall; 100% watertight `.3mf`; real parting seam or service hatch).
-3. Run the automated gates:
+1. **True B-Rep NURBS CAD for Hard-Surface Armor & No Potato/Egg Primitives:** Never displace raw AI triangle meshes for smooth metallic armor, visor recesses, hatch grooves, or shoulder ports, and never slice AI meshes across joints/rims. Author crisp chamfered planar facets, central spine ridges, panel-line grooves, stepped collars, and perpendicular flat-faced circular pivot bezels in `build123d` with internal structural clearance and real mounting bosses.
+2. **Mandatory Blender `EDGE_SPLIT (34°)` Auto-Smooth:** Every CAD STL imported into Cycles studio/zone renderers MUST use `EDGE_SPLIT (34°)` auto-smooth so machined chamfers, bevels, and circular medallions render cleanly without shading bruises.
+3. **Heal any organic `sculpt_class_a_hollow` zone** cleanly (zero stray spikes, creases, or open cut rims; `>= 3.5 mm` hollow wall; 100% watertight `.3mf`; real parting seam or service hatch).
+4. Run the automated gates:
    - `verify_supplier_imports()` -> **100% valid OpenCASCADE B-Rep `.step`**, watertight `.3mf`, FreeCAD `.FCStd` PASS.
    - `check_zero_floating_connectivity()` -> **100% parent–child + armor-to-host PASS**.
    - `run_assembly_and_joinery_audit()` -> **100% zones verified** for complete joinery spec, existing CAD/print files, and watertight/B-Rep validity.
@@ -46,8 +47,8 @@ Run `zone_audit.py` to render high-resolution Cycles close-ups of **every zone**
 
 ---
 
-## Step 4 — Mandatory Pixel-by-Pixel & Adversarial Zone Review
-1. **Inspect EVERY individual `zone_<zone_id>.png` at high resolution** (never rely only on a zoomed-out whole-body sheet or global IoU!).
+## Step 4 — Mandatory 10× Macro Pixel-by-Pixel & Adversarial Zone Review
+1. **Inspect EVERY individual `zone_<zone_id>.png` at high resolution** (never rely only on a zoomed-out whole-body sheet or global IoU!) — proactively hunting surface finish flaws, wavy/bruised shading, grazing medallion cuts, potato blobs, material sheen mismatches, and clipping across ALL zones.
 2. Score every zone explicitly as **`PASS`** or **`FAIL`** against its `visual_acceptance_criteria` AND its `fastening_method`:
    - If ANY single zone fails (e.g., flat-chopped foot, diagonal elbow slice, lumpy fingers, sharp pelvis rim, stray torso spike, impossible assembly), the **entire visual gate is FAIL** — fix it and re-render that zone until `100%` pass!
 3. Spawn an independent **Adversarial Visual & Assembly Challenger** subagent to inspect EVERY individual zone close-up (`renders/zones/*.png`) + `assembly_and_joinery_audit.json` and try to fail the build.

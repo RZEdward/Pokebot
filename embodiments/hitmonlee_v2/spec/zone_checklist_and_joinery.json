@@ -2,13 +2,13 @@
   "schema_version": "2.0",
   "robot_id": "hitmonlee_v2",
   "display_name": "Hitmonlee V2 Metallic (#106)",
-  "philosophy": "2D orthographic concept is the aesthetic north star; final 3D geometry is a genuinely fabricatable, hex-key-assemblable hardware machine. AI 3D sculpt is retained ONLY for continuous compound-curved monocoque bodywork (healed & hollow); ALL mechanical joint armor, end-effectors, linkages, and mating rims are authored in precision build123d B-Rep CAD with real fastening interfaces.",
+  "philosophy": "2D orthographic concept is the aesthetic north star; final 3D geometry is a genuinely fabricatable, hex-key-assemblable hardware machine. For hard-surface metallic robots like Hitmonlee V2, 100% of exterior bodywork, mechanical joint armor, end-effectors, linkages, and mating rims are authored in true OpenCASCADE B-Rep NURBS CAD (build123d) fitted directly to the locked multi-view silhouettes with real fastening interfaces (reserving triangle sculpts strictly for organic/cloth/fur robots).",
   "zones": [
     {
       "zone_id": "head_brow_eyes",
       "label": "1. Head Crown, Brow & Recessed Visor Eyes",
-      "modeling_track": "sculpt_class_a_hollow",
-      "why_this_track": "Continuous compound-curved egg-dome torso/brow silhouette comes cleanly from the Stage 3 silhouette-locked 3D master (healed & hollow 4 mm MJF PA12), while the optical visor + backlit U-eye carrier are precision CNC/cast PC optics bolted from inside.",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Hard-surface metallic monocoque torso/brow dome is authored as true multi-view silhouette-locked OpenCASCADE B-Rep NURBS CAD (`torso_brep.py`: 4.2 mm hollow MJF PA12 shell, glass-smooth dome, razor-sharp CNC-beveled eye visor recess, and conformal curved B-Rep polycarbonate optics + glowing white U-eyes) — eliminating raw AI triangle-mesh displacement artifacts.",
       "parts": [
         "torso_monocoque_bronze",
         "visor_gloss_black",
@@ -32,8 +32,8 @@
     {
       "zone_id": "torso_rear_hatch",
       "label": "2. Rear Torso, Lifting O-Ring, Battery Hatch & Cooling Louvers",
-      "modeling_track": "sculpt_class_a_hollow",
-      "why_this_track": "Matches the 1:1 sculpted rear carapace while integrating real functional serviceability: flush bolted battery door, through-cut 4-slot cooling exhaust over dark recessed plenum, and load-rated 17-4PH stainless gantry lifting eye bolted directly through to the 7075-T6 upper bulkhead.",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "True multi-view silhouette-locked OpenCASCADE B-Rep NURBS rear carapace (`torso_brep.py`) delivering razor-sharp CNC battery hatch panel-line seams, 4 crisp through-cut exhaust louvers over a recessed dark plenum, flush pill pocket for the 17-4PH stainless gantry lifting O-ring, and real buildable split clamshells + removable battery door (.step + .3mf).",
       "parts": [
         "torso_monocoque_bronze",
         "torso_front_clamshell",

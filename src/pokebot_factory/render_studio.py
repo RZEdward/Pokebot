@@ -116,6 +116,11 @@ def import_stl(mesh_dir: Path, name: str, stl_name: str, mat, parent, loc=(0, 0,
     obj.data.materials.append(mat)
     for p in obj.data.polygons:
         p.use_smooth = True
+    # CRITICAL CAD SHADING FIX: Split vertex normals across >34 deg machined chamfers, bevels,
+    # panel seams, visor recesses & circular pivot medallions so sharp B-Rep edges render razor-crisp!
+    edge_split = obj.modifiers.new(name="CADAutoSmooth", type="EDGE_SPLIT")
+    edge_split.use_edge_angle = True
+    edge_split.split_angle = math.radians(34.0)
     return obj
 
 
@@ -133,13 +138,12 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     scene = bpy.context.scene
     setup_cycles_studio(scene, samples=32 if xray else 36)
 
-    # Calibrated EXACT deep satin cocoa-bronze & charcoal-pewter bellows measured directly from front_apose_locked.png!
-    # Concept chest Linear RGB = [0.202, 0.105, 0.063] (deep warm cocoa-bronze, NOT pale champagne!)
-    m_bronze = make_pbr("SatinBronze", (0.215, 0.118, 0.072), 0.78, 0.34, alpha=0.18 if xray else 1.0, coat=0.10)
+    # Calibrated deep warm satin anodized cocoa-bronze & satin brushed titanium talons (ZERO cheap mirror foil!)
+    m_bronze = make_pbr("SatinBronze", (0.188, 0.102, 0.062), 0.82, 0.30, alpha=0.18 if xray else 1.0, coat=0.12)
     m_gunmetal = make_pbr("DarkGunmetal", (0.042, 0.045, 0.050), 0.88, 0.26)
     m_bellows = make_pbr("BronzedGunmetalBellows", (0.095, 0.074, 0.060), 0.80, 0.27, alpha=0.14 if xray else 1.0, coat=0.10)
     m_silver_bellows = make_pbr("SilverForearmBellows", (0.145, 0.152, 0.165), 0.86, 0.24, alpha=0.14 if xray else 1.0, coat=0.10)
-    m_chrome = make_pbr("BrushedChrome", (0.82, 0.84, 0.88), 0.96, 0.14)
+    m_chrome = make_pbr("BrushedTitanium", (0.54, 0.56, 0.60), 0.90, 0.28)
     # Internal CNC 7075-T6 skeleton: dark anodized in normal view so zero bare silver pokes out; bright cyan-blue in X-Ray!
     m_cnc = make_pbr("CNC7075_XRay", (0.12, 0.56, 0.95), 0.85, 0.22) if xray else make_pbr("CNC7075_Dark", (0.045, 0.048, 0.054), 0.88, 0.26)
     m_rod = make_pbr("PushrodSteel", (0.50, 0.53, 0.58), 0.94, 0.18)
@@ -345,9 +349,9 @@ def main():
         "standing": {
             "_root_z": HIP_Z - 0.003,
             "left_hip_roll": 5.8, "right_hip_roll": -5.8,
-            "left_hip_yaw": 5.5, "right_hip_yaw": -5.5,
+            "left_hip_yaw": 6.5, "right_hip_yaw": -6.5,
             "left_ankle_roll": -5.8, "right_ankle_roll": 5.8,
-            "left_shoulder_roll": 18.0, "right_shoulder_roll": -18.0,
+            "left_shoulder_roll": 15.5, "right_shoulder_roll": -15.5,
             "left_elbow": -10.0, "right_elbow": -10.0,
             "left_wrist": -32.0, "right_wrist": 32.0,
             "left_d1p": 42.0, "left_d1d": 44.0, "left_d2p": 42.0, "left_d2d": 46.0, "left_d3p": 42.0, "left_d3d": 46.0,
