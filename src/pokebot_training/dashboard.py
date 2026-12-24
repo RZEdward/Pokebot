@@ -143,6 +143,16 @@ def generate_training_dashboard_html(
     if kf_img.exists():
         kf_html = f'<div class="card"><h3>Motion Evaluation Keyframes</h3><img src="{_rel_href(out_p, kf_img)}" style="width:100%;border-radius:10px;margin-top:8px;"/></div>'
 
+    arenas_gal = out_p.parent / "arenas_gallery.png"
+    arenas_gal_html = ""
+    if arenas_gal.exists():
+        arenas_gal_html = f"""
+        <h2>4.5 Curated MuJoCo Arena Library (Foundation + Singapore / HK / Tokyo / Dojo)</h2>
+        <div class="card">
+          <p class="muted">7 ready-to-train &amp; demo MuJoCo arenas built with <code>ArenaBlueprint</code> (Tier 1 Foundation RL benchmarks + Tier 2 Singapore Marina Bay Rain, Hong Kong Central/Mid-Levels, Tokyo Shibuya Backstreet &amp; Indigo Plateau Martial Dojo) plus 4 Scan-to-Arena converters (2D schematics, 3D iPhone LiDAR <code>&lt;hfield&gt;</code>, street photos).</p>
+          <img src="{_rel_href(out_p, arenas_gal)}" style="width:100%;border-radius:10px;margin-top:8px;"/>
+        </div>"""
+
     hub_href = _rel_href(out_p, out_p.parents[1] / "index.html")
     html_doc = f"""<!DOCTYPE html>
 <html lang="en">
@@ -213,6 +223,7 @@ def generate_training_dashboard_html(
   <h2>4. Saved Motion Policy Evaluation Suite</h2>
   <div class="grid3">{task_cards_html if task_cards_html else '<div class="card"><p class="muted">No motion evaluation videos rendered yet.</p></div>'}</div>
   {kf_html}
+  {arenas_gal_html}
 
   <h2>5. Custom Arena &amp; Scan-to-Arena Quick Commands</h2>
   <div class="card">
@@ -295,6 +306,7 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
         + _img_card("Hero 4-View Cycles Turnaround", emb / "renders" / "sheet1_hero_turnaround.png", vis_href)
         + _img_card("Stage 2.5 Material & Edge Diff Gate", emb / "renders" / "concept_vs_3d_diff_sheet.png", diff_img_href)
         + _img_card("Low-Light Activation & 5W TIR Torch", emb / "renders" / "sheet4_lowlight_lighting.png", s4_href)
+        + _img_card("7 MuJoCo Arenas (Foundation + SG / HK / Tokyo / Dojo)", root / "docs" / "training" / "arenas_gallery.png", train_href)
     )
 
     oos_video_block = ""

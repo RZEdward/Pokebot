@@ -8,6 +8,7 @@ from pathlib import Path
 from .arenas import ArenaConfig, compile_arena_xml
 from .dashboard import generate_factory_hub_html, generate_training_dashboard_html
 from .demo_runner import launch_interactive_demo, run_out_of_sample_eval
+from .preset_arenas import build_all_preset_arenas
 from .scan_to_arena import (
     compile_blueprint_to_mjcf,
     scan_3d_to_arena,
@@ -64,6 +65,10 @@ def main(argv: list[str] | None = None) -> int:
     p_pho.add_argument("--robot-mjcf", type=Path, default=None)
     p_pho.add_argument("--name", default="street_photo_arena")
     p_pho.add_argument("--preset", default="singapore_sidewalk", choices=("singapore_sidewalk", "hk_arcade", "tokyo_alley"))
+
+    p_pre = sub.add_parser("build-presets", help="Compile all 7 Foundation + Singapore/HK/Tokyo/Dojo preset arenas & render gallery")
+    p_pre.add_argument("embodiment_dir", type=Path)
+    p_pre.add_argument("--gallery", type=Path, default=None, help="Output path for 3D gallery PNG")
 
     args = parser.parse_args(argv)
     if args.cmd == "eval-oos":
@@ -128,6 +133,16 @@ def main(argv: list[str] | None = None) -> int:
             city_preset=args.preset,
         )
         print(f"[PhotoProxy] Blueprint={res['blueprint_json']} | XML={res['arena_xml']} | PNG={res['verification_png']}")
+        return 0
+
+    if args.cmd == "build-presets":
+        emb = args.embodiment_dir.resolve()
+        repo_root = emb.parents[1]
+        gal = args.gallery or (repo_root / "docs" / "training" / "arenas_gallery.png")
+        built = build_all_preset_arenas(emb, render_gallery_path=gal)
+        generate_training_dashboard_html(emb, repo_root / "docs" / "training" / "training-dashboard.html")
+        generate_factory_hub_html(repo_root, embodiment_id=emb.name)
+        print(f"[Presets] Built {len(built)} arenas + gallery={gal}")
         return 0
 
     return 1

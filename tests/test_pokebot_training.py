@@ -12,6 +12,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from pokebot_training.arenas import ArenaConfig, compile_arena_xml, scan_mujoco_lidar_360
 from pokebot_training.dashboard import generate_factory_hub_html, generate_training_dashboard_html
+from pokebot_training.preset_arenas import get_preset_blueprint, list_preset_arenas
+from pokebot_training.scan_to_arena import compile_blueprint_to_mjcf, step_arena_dynamics
 from pokebot_training.telemetry import TrainingTelemetryLogger, stitch_tiled_video_grid
 
 
@@ -93,3 +95,18 @@ def test_dashboard_and_central_factory_hub_generation(tmp_path: Path):
     hub = generate_factory_hub_html(repo_root, embodiment_id="hitmonlee_v2")
     assert td.exists() and "Out-of-Sample" in td.read_text(encoding="utf-8")
     assert hub.exists() and "151-Robot Production Factory Hub" in hub.read_text(encoding="utf-8")
+
+
+def test_all_seven_foundation_and_city_preset_arenas_compile_and_step(tmp_path: Path):
+    base_xml = tmp_path / "mini_bot.xml"
+    base_xml.write_text(MINIMAL_ROBOT_XML, encoding="utf-8")
+    presets = list_preset_arenas()
+    assert len(presets) == 7
+    for meta in presets:
+        bp = get_preset_blueprint(meta["id"])
+        out_xml = tmp_path / "presets" / f"{meta['id']}.xml"
+        compile_blueprint_to_mjcf(bp, base_xml, out_xml)
+        model = mujoco.MjModel.from_xml_path(str(out_xml))
+        data = mujoco.MjData(model)
+        step_arena_dynamics(model, data, bp, t_s=2.0)
+        mujoco.mj_step(model, data)
