@@ -142,7 +142,7 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     cad_parts["thigh_spine_7075"] = make_cnc_box_spine(THIGH_LEN, 0.038, 0.032, 0.004, 0.048, 0.019, 0.008)
     cad_parts["shank_spine_7075"] = make_cnc_box_spine(SHANK_LEN, 0.036, 0.030, 0.004, 0.046, 0.019, 0.008)
     cad_parts["thigh_bellows"] = make_bellows_sleeve(0.044, THIGH_LEN - 0.030, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
-    cad_parts["shank_bellows"] = make_bellows_sleeve(0.032, SHANK_LEN - 0.046, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
+    cad_parts["shank_bellows"] = make_bellows_sleeve(0.016, SHANK_LEN - 0.046, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
     cad_parts.update(make_ankle_components(SHANK_LEN))
     # Sculpted B-Rep bronze foot boots + 3 bold curved CNC 6061-T6 brushed-chrome talons!
     foot_boot = make_sculpted_foot_boot_bronze()
@@ -462,7 +462,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
 {col_geoms("pelvis", "pelvis")}
       <body name="torso" pos="0 0 {WAIST_Z - HIP_Z:.4f}">
         <inertial pos="-0.005 0 0.25" mass="7.80" diaginertia="0.165 0.145 0.095"/>
-        <camera name="camera_d435i" pos="0.156 0 0.090" xyaxes="0 -1 0 0.44 0 0.90"/>
+        <camera name="camera_d435i" pos="0.186 0 0.388" xyaxes="0 -1 0 0.31 0 0.95"/>
         <geom name="torso_spine" type="mesh" mesh="vis_torso_spine_7075" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_battery" type="mesh" mesh="vis_battery_pack_13s4p" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_elec" type="mesh" mesh="vis_electronics_stack" material="gunmetal" contype="0" conaffinity="0"/>

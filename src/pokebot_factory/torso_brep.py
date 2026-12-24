@@ -139,22 +139,22 @@ def _make_torso_outer_loft(
 
 def _make_flared_shoulder_port_boss(side: float, shoulder_z_loc: float) -> bd.Part:
     """
-    Streamlined outward-flaring automotive cheek-hood / shoulder-port fold matching
-    `front_apose_locked.png`:
-      - Blends tangentially out of the upper temple brow (`Z_local up to 0.392 m`, outside `|Y| > 0.155 m`)
-        and sweeps down into the tapered mid-torso flank (`Z_local down to 0.185 m`) -> ZERO circular pipe-weld seam!
-      - Flares smoothly outward (`|Y| = 142 -> 215 mm`) into a crisp sculpted crescent lip over the arm port!
+    Sleek, upward-flaring thin-lipped temple-cheek / shoulder-port hood matching `front_apose_locked.png`:
+      - Flares OUTWARD AND UPWARD beside the outer brow/eye corner (`Z_local climbing from 0.312 -> 0.326 m`,
+        upper crest reaching `Z_world ≈ 1.175 m`!) instead of sticking horizontally sideways like a thick pipe!
+      - Bored with a larger `R = 0.0585 m` inner socket + beveled chamfer so the outer bronze rim is a
+        crisp, thin `~3.8 mm` sculpted hood lip framing the dark shoulder collar cleanly!
+      - Trims smoothly into the torso flank above the armpit (`Z_local >= 0.250 m`) -> silky `~1 mm` flank taper!
     """
     sy = float(side)
-    # Teardrop/elliptical fender-flare stations: flares OUTWARD cleanly over the top & front of the
-    # shoulder port (`Z_local = 0.25..0.39 m`) while trimming cleanly above the armpit (`Z_local >= 0.245 m`)
-    # so the armpit-to-waist torso flank stays 100% silky-smooth (<= 2 mm kink)!
+    # Upward-sweeping sculpted cheek flare: center climbs smoothly in +Z as |Y| flares out to 0.215 m!
+    # Tilt plane slightly upward (~14 deg) so the top brow hood arches gracefully outward over the arm port!
     stations = [
-        (0.132, 0.008, shoulder_z_loc + 0.008, 0.098, 0.112),
-        (0.162, 0.011, shoulder_z_loc + 0.012, 0.086, 0.096),
-        (0.188, 0.013, shoulder_z_loc + 0.012, 0.074, 0.080),
-        (0.206, 0.012, shoulder_z_loc + 0.009, 0.065, 0.068),
-        (0.214, 0.011, shoulder_z_loc + 0.006, 0.060, 0.062),  # crisp beveled outer shoulder-port lip!
+        (0.132, 0.006, shoulder_z_loc + 0.010, 0.096, 0.110),
+        (0.162, 0.008, shoulder_z_loc + 0.016, 0.085, 0.096),
+        (0.186, 0.010, shoulder_z_loc + 0.020, 0.074, 0.082),
+        (0.204, 0.010, shoulder_z_loc + 0.020, 0.066, 0.072),
+        (0.214, 0.010, shoulder_z_loc + 0.016, 0.0622, 0.0645),  # thin sleek 3.8 mm upward-flared hood lip!
     ]
     secs = []
     for y_abs, xc, zc, rx, rz in stations:
@@ -163,8 +163,8 @@ def _make_flared_shoulder_port_boss(side: float, shoulder_z_loc: float) -> bd.Pa
             bd.Ellipse(rx, rz)
         secs.append(sk.sketch.face())
     hood = bd.loft(secs)
-    # Keep strictly forward of rear battery hatch (`X > -0.062`) AND strictly above armpit (`Z_local >= 0.246`)
-    rear_keep = bd.Pos(0.048, sy * 0.180, shoulder_z_loc + 0.070) * bd.Box(0.220, 0.180, 0.258, mode=bd.Mode.PRIVATE)
+    # Keep strictly forward of rear battery hatch (`X > -0.062`) AND cleanly tucked above armpit (`Z_local >= 0.252`)
+    rear_keep = bd.Pos(0.048, sy * 0.180, shoulder_z_loc + 0.078) * bd.Box(0.220, 0.180, 0.262, mode=bd.Mode.PRIVATE)
     return hood & rear_keep
 
 
@@ -259,12 +259,12 @@ def make_precision_torso_monocoque_brep(
     waist_arch = bd.extrude(sk_arch.sketch.face().moved(bd.Location((-0.24, 0.0, 0.0))), amount=0.48, dir=(1, 0, 0))
     torso_solid = torso_solid - bot_trim - waist_arch
 
-    # 3. Clean recessed circular shoulder ports with subtle 2.5 mm beveled inner rim directly inside the flared cheek hoods
-    sh_bore = bd.Cylinder(radius=0.0550, height=0.155, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    sh_chamf_l = bd.Cone(bottom_radius=0.0550, top_radius=0.0595, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, -90)
-    sh_chamf_r = bd.Cone(bottom_radius=0.0550, top_radius=0.0595, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    torso_solid = torso_solid - (bd.Pos(0.010, +0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, +0.213, sh_z_loc) * sh_chamf_l)
-    torso_solid = torso_solid - (bd.Pos(0.010, -0.188, sh_z_loc) * sh_bore) - (bd.Pos(0.010, -0.213, sh_z_loc) * sh_chamf_r)
+    # 3. Sleek thin-walled recessed circular shoulder ports (R=58.2 mm bore -> crisp ~3.8 mm sculpted upward hood lip!)
+    sh_bore = bd.Cylinder(radius=0.0582, height=0.155, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    sh_chamf_l = bd.Cone(bottom_radius=0.0582, top_radius=0.0618, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, -90)
+    sh_chamf_r = bd.Cone(bottom_radius=0.0582, top_radius=0.0618, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    torso_solid = torso_solid - (bd.Pos(0.010, +0.188, sh_z_loc + 0.006) * sh_bore) - (bd.Pos(0.010, +0.213, sh_z_loc + 0.006) * sh_chamf_l)
+    torso_solid = torso_solid - (bd.Pos(0.010, -0.188, sh_z_loc + 0.006) * sh_bore) - (bd.Pos(0.010, -0.213, sh_z_loc + 0.006) * sh_chamf_r)
 
     # Open waist base bore (R=102 mm) for CNC spine + cabling, cleanly ringed by solid bronze belly lip!
     waist_bore = bd.Pos(0.0, 0.0, 0.088) * bd.Cylinder(radius=0.102, height=0.044, mode=bd.Mode.PRIVATE)

@@ -145,7 +145,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 1582.92,
+      "volume_cm3": 1554.92,
       "passed": true
     },
     {
@@ -153,7 +153,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 902.87,
+      "volume_cm3": 900.47,
       "passed": true
     },
     {
@@ -161,7 +161,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 191.48,
+      "volume_cm3": 191.52,
       "passed": true
     },
     {

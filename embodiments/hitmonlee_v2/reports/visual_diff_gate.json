@@ -30,24 +30,24 @@
       1
     ],
     "global_placement_drift_mm": 2.5,
-    "silhouette_iou": 0.8692,
-    "material_iou": 0.5865,
-    "material_accuracy": 0.7869,
-    "material_mismatch_pct": 21.31,
+    "silhouette_iou": 0.867,
+    "material_iou": 0.5816,
+    "material_accuracy": 0.7837,
+    "material_mismatch_pct": 21.63,
     "per_class_iou": {
-      "1": 0.6846,
-      "2": 0.5083,
-      "3": 0.1292,
+      "1": 0.6798,
+      "2": 0.5029,
+      "3": 0.1243,
       "4": 0.4633,
       "5": 0.8267
     },
-    "edge_recall": 0.6934,
-    "edge_precision": 0.7528,
-    "edge_f1": 0.7219,
-    "false_crease_pct": 1.593,
-    "edge_chamfer_mm": 4.1,
-    "edge_hausdorff_p95_mm": 21.64,
-    "curvature_cos": 0.0813
+    "edge_recall": 0.6632,
+    "edge_precision": 0.7283,
+    "edge_f1": 0.6942,
+    "false_crease_pct": 1.383,
+    "edge_chamfer_mm": 4.49,
+    "edge_hausdorff_p95_mm": 22.95,
+    "curvature_cos": 0.0927
   },
   "centerline_landmark_diffs": [
     {
@@ -116,24 +116,24 @@
         1
       ],
       "global_placement_drift_mm": 1.1,
-      "silhouette_iou": 0.974,
-      "material_iou": 0.7851,
-      "material_accuracy": 0.8855,
-      "material_mismatch_pct": 11.45,
+      "silhouette_iou": 0.9734,
+      "material_iou": 0.7826,
+      "material_accuracy": 0.8842,
+      "material_mismatch_pct": 11.58,
       "per_class_iou": {
-        "1": 0.8982,
+        "1": 0.8946,
         "2": 0.0092,
         "3": 0.0,
         "4": 0.4851,
         "5": 0.7454
       },
-      "edge_recall": 0.7591,
-      "edge_precision": 0.9046,
-      "edge_f1": 0.8255,
-      "false_crease_pct": 0.022,
-      "edge_chamfer_mm": 2.38,
-      "edge_hausdorff_p95_mm": 17.59,
-      "curvature_cos": 0.2261
+      "edge_recall": 0.7852,
+      "edge_precision": 0.9012,
+      "edge_f1": 0.8392,
+      "false_crease_pct": 0.01,
+      "edge_chamfer_mm": 2.13,
+      "edge_hausdorff_p95_mm": 12.43,
+      "curvature_cos": 0.2285
     },
     {
       "zone_id": "torso_upper",
@@ -148,24 +148,24 @@
         1
       ],
       "global_placement_drift_mm": 1.1,
-      "silhouette_iou": 0.9684,
-      "material_iou": 0.8004,
-      "material_accuracy": 0.8985,
-      "material_mismatch_pct": 10.15,
+      "silhouette_iou": 0.9698,
+      "material_iou": 0.8029,
+      "material_accuracy": 0.8988,
+      "material_mismatch_pct": 10.12,
       "per_class_iou": {
-        "1": 0.8746,
-        "2": 0.6087,
+        "1": 0.8798,
+        "2": 0.6006,
         "3": 0.0,
         "4": 0.3475,
         "5": 0.6773
       },
-      "edge_recall": 0.7661,
-      "edge_precision": 0.5921,
-      "edge_f1": 0.668,
-      "false_crease_pct": 0.24,
-      "edge_chamfer_mm": 4.26,
-      "edge_hausdorff_p95_mm": 27.05,
-      "curvature_cos": 0.1199
+      "edge_recall": 0.782,
+      "edge_precision": 0.5716,
+      "edge_f1": 0.6604,
+      "false_crease_pct": 0.268,
+      "edge_chamfer_mm": 4.32,
+      "edge_hausdorff_p95_mm": 27.67,
+      "curvature_cos": 0.1458
     },
     {
       "zone_id": "waist_pelvis",
@@ -192,21 +192,21 @@
         "2": 0.589,
         "3": 0.0
       },
-      "edge_recall": 0.6295,
-      "edge_precision": 0.5581,
-      "edge_f1": 0.5917,
+      "edge_recall": 0.6285,
+      "edge_precision": 0.5448,
+      "edge_f1": 0.5837,
       "false_crease_pct": 1.574,
-      "edge_chamfer_mm": 4.7,
-      "edge_hausdorff_p95_mm": 23.19,
-      "curvature_cos": 0.0866
+      "edge_chamfer_mm": 4.73,
+      "edge_hausdorff_p95_mm": 23.62,
+      "curvature_cos": 0.1239
     },
     {
       "zone_id": "shoulders_arms",
       "label": "Shoulders, Pauldrons & Upper-Arm Bellows",
       "passed": false,
       "failure_reasons": [
-        "material_iou=0.406 < 0.76",
-        "material_mismatch=35.5% > 18%"
+        "material_iou=0.410 < 0.76",
+        "material_mismatch=35.0% > 18%"
       ],
       "diff_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\diff_sheets\\zone_shoulders_arms_diff.png",
       "alignment_mode": "articulated",
@@ -216,23 +216,23 @@
         1
       ],
       "global_placement_drift_mm": 15.8,
-      "silhouette_iou": 0.8274,
-      "material_iou": 0.4063,
-      "material_accuracy": 0.6449,
-      "material_mismatch_pct": 35.51,
+      "silhouette_iou": 0.8254,
+      "material_iou": 0.4096,
+      "material_accuracy": 0.6498,
+      "material_mismatch_pct": 35.02,
       "per_class_iou": {
-        "1": 0.4896,
-        "2": 0.4274,
+        "1": 0.4956,
+        "2": 0.4299,
         "3": 0.0226,
         "4": 0.0
       },
       "edge_recall": 0.6245,
-      "edge_precision": 0.711,
-      "edge_f1": 0.6649,
-      "false_crease_pct": 1.367,
-      "edge_chamfer_mm": 4.12,
-      "edge_hausdorff_p95_mm": 19.9,
-      "curvature_cos": 0.0621
+      "edge_precision": 0.704,
+      "edge_f1": 0.6619,
+      "false_crease_pct": 1.65,
+      "edge_chamfer_mm": 4.32,
+      "edge_hausdorff_p95_mm": 20.68,
+      "curvature_cos": 0.0874
     },
     {
       "zone_id": "hands_wrists",
@@ -262,79 +262,80 @@
         "3": 0.2065
       },
       "edge_recall": 0.4227,
-      "edge_precision": 0.6517,
-      "edge_f1": 0.5128,
+      "edge_precision": 0.6531,
+      "edge_f1": 0.5132,
       "false_crease_pct": 4.366,
-      "edge_chamfer_mm": 6.68,
+      "edge_chamfer_mm": 6.67,
       "edge_hausdorff_p95_mm": 28.46,
-      "curvature_cos": 0.3796
+      "curvature_cos": 0.3793
     },
     {
       "zone_id": "knees_shanks",
       "label": "Smooth Rounded Knee Domes & Shank Pushrods",
       "passed": false,
       "failure_reasons": [
-        "material_iou=0.597 < 0.76",
-        "material_mismatch=20.9% > 18%"
+        "material_iou=0.595 < 0.76",
+        "material_mismatch=21.4% > 18%"
       ],
       "diff_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\diff_sheets\\zone_knees_shanks_diff.png",
       "alignment_mode": "articulated",
       "edge_mode": "full",
       "local_shift_px": [
         0,
-        7
+        6
       ],
-      "global_placement_drift_mm": 7.9,
-      "silhouette_iou": 0.9087,
-      "material_iou": 0.5974,
-      "material_accuracy": 0.7908,
-      "material_mismatch_pct": 20.92,
+      "global_placement_drift_mm": 6.8,
+      "silhouette_iou": 0.9163,
+      "material_iou": 0.5954,
+      "material_accuracy": 0.7859,
+      "material_mismatch_pct": 21.41,
       "per_class_iou": {
-        "1": 0.673,
-        "2": 0.6121,
+        "1": 0.6713,
+        "2": 0.609,
         "3": 0.0
       },
-      "edge_recall": 0.7203,
-      "edge_precision": 0.7969,
-      "edge_f1": 0.7567,
-      "false_crease_pct": 1.794,
-      "edge_chamfer_mm": 2.43,
-      "edge_hausdorff_p95_mm": 9.0,
-      "curvature_cos": 0.2023
+      "edge_recall": 0.664,
+      "edge_precision": 0.8189,
+      "edge_f1": 0.7334,
+      "false_crease_pct": 0.387,
+      "edge_chamfer_mm": 2.75,
+      "edge_hausdorff_p95_mm": 12.38,
+      "curvature_cos": 0.1406
     },
     {
       "zone_id": "feet_claws",
       "label": "Raised-Instep Boots & 3 Brushed-Titanium Talons",
       "passed": false,
       "failure_reasons": [
-        "material_iou=0.438 < 0.72",
-        "material_mismatch=34.2% > 18%",
-        "false_3d_creases=9.88% > 2.2%"
+        "material_iou=0.421 < 0.72",
+        "material_mismatch=34.1% > 18%",
+        "false_3d_creases=5.95% > 2.2%",
+        "missing_concept_edges (recall=0.448 < 0.45)"
       ],
       "diff_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\diff_sheets\\zone_feet_claws_diff.png",
       "alignment_mode": "articulated",
       "edge_mode": "full",
       "local_shift_px": [
         -13,
-        -3
+        2
       ],
-      "global_placement_drift_mm": 15.0,
-      "silhouette_iou": 0.8245,
-      "material_iou": 0.4378,
-      "material_accuracy": 0.6581,
-      "material_mismatch_pct": 34.19,
+      "global_placement_drift_mm": 14.8,
+      "silhouette_iou": 0.79,
+      "material_iou": 0.4207,
+      "material_accuracy": 0.6593,
+      "material_mismatch_pct": 34.07,
       "per_class_iou": {
-        "1": 0.5677,
-        "2": 0.3467,
-        "3": 0.21
+        "1": 0.5206,
+        "2": 0.3384,
+        "3": 0.2574
       },
-      "edge_recall": 0.4865,
-      "edge_precision": 0.4979,
-      "edge_f1": 0.4921,
-      "false_crease_pct": 9.88,
-      "edge_chamfer_mm": 4.92,
-      "edge_hausdorff_p95_mm": 16.41,
-      "curvature_cos": -0.0881
+      "edge_recall": 0.4476,
+      "edge_precision": 0.5457,
+      "edge_f1": 0.4918,
+      "false_crease_pct": 5.946,
+      "edge_chamfer_mm": 6.01,
+      "edge_hausdorff_p95_mm": 24.57,
+      "curvature_cos": -0.0574
     }
   ],
   "full_diff_sheet_png": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\concept_vs_3d_diff_sheet.png"

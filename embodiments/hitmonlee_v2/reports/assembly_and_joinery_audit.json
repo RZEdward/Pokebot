@@ -36,7 +36,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 124844
+          "faces": 125320
         },
         {
           "part_id": "visor_gloss_black",
@@ -81,7 +81,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 124844
+          "faces": 125320
         },
         {
           "part_id": "torso_front_clamshell",
@@ -90,7 +90,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 73960
+          "faces": 75516
         },
         {
           "part_id": "torso_rear_clamshell",
@@ -99,7 +99,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 57468
+          "faces": 57592
         },
         {
           "part_id": "torso_battery_hatch",
@@ -108,7 +108,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 14108
+          "faces": 14020
         },
         {
           "part_id": "gantry_lifting_eye",
@@ -575,7 +575,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 56144
+          "faces": 34334
         },
         {
           "part_id": "knee_guard_right",
@@ -584,7 +584,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 56144
+          "faces": 34334
         },
         {
           "part_id": "rs04_drum_y",
@@ -611,7 +611,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 73076
+          "faces": 72286
         },
         {
           "part_id": "ankle_collar_cranks",
@@ -666,7 +666,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 99130
+          "faces": 88092
         },
         {
           "part_id": "foot_right_bronze",
@@ -675,7 +675,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 99130
+          "faces": 88092
         },
         {
           "part_id": "foot_left_claws",
@@ -684,7 +684,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 86490
+          "faces": 73860
         },
         {
           "part_id": "foot_right_claws",
@@ -693,7 +693,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 86490
+          "faces": 73860
         },
         {
           "part_id": "ankle_clevis",
