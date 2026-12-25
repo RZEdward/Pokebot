@@ -1,0 +1,46 @@
+# Pokebot Entrypoints (`conda activate pokebot`)
+
+Clean one-line launchers for all critical Pokebot workflows.
+
+## One-Time Conda Setup (Already Installed on This Machine!)
+
+```powershell
+conda activate pokebot
+```
+
+*(To recreate on a fresh machine: `conda env create -f environment.yml`)*
+
+## Commands
+
+```text
+entrypoints/
+├── voice_arena.py            # Live 60 FPS 3D MuJoCo Voice & Mandarin Arena (hands-free mic ON!)
+├── run_actions_showcase.py   # 10-scenario Programmed Actions physics & MP4 showcase
+├── render_activate_video.py  # Low-light "Hitmonlee, Activate" Blender Cycles MP4 + audio
+├── run_playtest.py           # 3D Human Workbench Assembly & Field-Service Playtest
+├── verify_embodiment.py      # Full CAD / BOM / DFM / Checkpoint verification gates
+└── open_hub.py               # Refresh all 4 HTML portals & open docs/index.html
+```
+
+### Quick Examples
+
+```powershell
+conda activate pokebot
+
+# 1. Talk to Hitmonlee live in 3D (English / Mandarin / code-switching — just speak!)
+python entrypoints/voice_arena.py
+
+# 2. Refresh and open the central Pokebot Hub in your browser
+python entrypoints/open_hub.py
+
+# 3. Re-run Programmed Actions physics & showcase MP4
+python entrypoints/run_actions_showcase.py
+
+# 4. Re-render the low-light "Hitmonlee, Activate" video
+python entrypoints/render_activate_video.py
+```
+
+### Inside the 3D Voice Arena Window
+- **Hands-free mic is ON automatically** (no button click needed) — watch the top-left HUD (`MIC STATUS: LISTENING — JUST SPEAK!`).
+- **Voice examples:** `"Hitmonlee, Activate"`, `"Hitmonlee, Hayyaa"`, `"飞腿郎，卖萌"`, `"Hitmonlee, lights red"`, `"飞腿郎，变粉色"`, `"Hitmonlee, torch"`, `"停"`.
+- **Direct 3D Window Keys (no alt-tab!):** `1` Guard · `2` Hayyaa · `3` T-Pose · `4` Crouch · `5` Dab · `6` Wave · `7` UwU · `A` Activate · `T` Torch · `C` Cycle RGBW Light Color · `S` Stop · `M` Mute/Unmute Mic.

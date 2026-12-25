@@ -44,7 +44,7 @@ embodiments/hitmonlee_v2/
 │   ├── hitmonlee_v2_twin_config.json  -> Sim-to-real config (`training_authority: false` fail-closed)
 │   └── isaac_usd_handoff/             -> Fresh SHA-256 verified RTX Isaac Sim OpenUSD converter & Isaac Lab cfg
 └── reports/
-    ├── order_bom.csv                  -> Complete 18-line COTS + Mfg BOM ($15,018 base / $17,271 all-in, 34-DOF)
+    ├── order_bom.csv                  -> Complete 18-line COTS + Mfg BOM ($15,038 base / $17,294 all-in, 34-DOF + RGBW LGT-01)
     ├── order_manifest.json            -> Machine-readable parts & vendor ledger (COTS & composites excluded from fab)
     ├── supplier_import_verification.json -> Automated OpenCASCADE / 3MF / FreeCAD proof
     ├── workbench_playtest_log.md      -> First-person human workbench assembly & service diary (15/15 + 11/11 + 6/6 + 7/7)

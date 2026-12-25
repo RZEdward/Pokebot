@@ -38,6 +38,7 @@ class SkillCommand(str, Enum):
     TORCH_ON = "TORCH_ON"
     TORCH_OFF = "TORCH_OFF"
     TORCH_TOGGLE = "TORCH_TOGGLE"
+    SET_LIGHT_COLOR = "SET_LIGHT_COLOR"
     FOLLOW_UWB = "FOLLOW_UWB"
     MARTIAL_GUARD = "MARTIAL_GUARD"
     FRONT_KICK = "FRONT_KICK"
@@ -88,6 +89,7 @@ class VoiceAction:
     normalized_command: str
     skill: SkillCommand
     target_lighting_state: LightingState | None = None
+    target_light_color: str | None = None
     audio_cue_path: Path | None = None
     executed: bool = False
     rejection_reason: str | None = None
@@ -261,6 +263,71 @@ def generate_hitmonlee_cry_wav(
         wf.writeframes(pcm_int16.tobytes())
 
     return target_path
+
+
+# Bilingual EN + Mandarin (中文) + Pinyin multi-color RGBW voice keywords -> `LIGHTING_COLOR_PRESETS`
+_LIGHT_COLOR_PHRASES: list[tuple[str, str]] = [
+    ("battle mode", "battle"),
+    ("战斗模式", "battle"),
+    ("stealth mode", "stealth"),
+    ("隐身模式", "stealth"),
+    ("monochrome", "monochrome"),
+    ("ice blue", "ice_blue"),
+    ("冰蓝", "ice_blue"),
+    ("crimson", "crimson"),
+    ("emerald", "emerald"),
+    ("violet", "violet"),
+    ("blush", "blush"),
+    ("amber", "amber"),
+    ("red", "red"),
+    ("红色", "red"),
+    ("变红", "red"),
+    ("hong se", "red"),
+    ("blue", "blue"),
+    ("蓝色", "blue"),
+    ("变蓝", "blue"),
+    ("lan se", "blue"),
+    ("cyan", "cyan"),
+    ("青色", "cyan"),
+    ("qing se", "cyan"),
+    ("green", "green"),
+    ("绿色", "green"),
+    ("变绿", "green"),
+    ("lv se", "green"),
+    ("gold", "gold"),
+    ("金色", "gold"),
+    ("变金", "gold"),
+    ("jin se", "gold"),
+    ("pink", "pink"),
+    ("粉色", "pink"),
+    ("变粉", "pink"),
+    ("fen se", "pink"),
+    ("purple", "purple"),
+    ("紫色", "purple"),
+    ("变紫", "purple"),
+    ("zi se", "purple"),
+    ("white", "monochrome"),
+    ("白色", "monochrome"),
+    ("变白", "monochrome"),
+    ("bai se", "monochrome"),
+]
+
+
+def _extract_light_color(command_text: str) -> str | None:
+    """Detect bilingual EN/ZH multi-color lighting commands (e.g. 'lights red', '变粉色', 'battle mode')."""
+    color_intent = any(
+        k in command_text
+        for k in ("light", "color", "colour", "glow", "mode", "灯", "色", "变", "模式", "monochrome", "stealth", "battle")
+    )
+    if not color_intent:
+        return None
+    for phrase, theme in _LIGHT_COLOR_PHRASES:
+        if any("\u4e00" <= ch <= "\u9fff" for ch in phrase):
+            if phrase in command_text:
+                return theme
+        elif command_text == phrase or re.search(rf"\b{re.escape(phrase)}\b", command_text):
+            return theme
+    return None
 
 
 def _clean_text(text: str) -> str:
@@ -475,9 +542,15 @@ class WakeWordRouter:
                 "hitman lee",
                 "hit monly",
                 "hitmon lee",
+                "hit monthly",
+                "hip mon lee",
+                "him only",
                 "it mon lee",
                 "飞腿郎",
+                "飞腿狼",
+                "飞腿朗",
                 "沙瓦郎",
+                "沙瓦狼",
                 "fei tui lang",
                 "sha wa lang",
                 "feituilang",
@@ -582,6 +655,7 @@ class WakeWordRouter:
             return LightingState.STANDBY
         if skill in (
             SkillCommand.FOLLOW_UWB,
+            SkillCommand.SET_LIGHT_COLOR,
             SkillCommand.MARTIAL_GUARD,
             SkillCommand.FRONT_KICK,
             SkillCommand.T_POSE,
@@ -663,7 +737,13 @@ class WakeWordRouter:
                 confidence=wake_score if wake_from_text else 1.0,
             )
 
+        color_req = _extract_light_color(command_text)
         skill, cmd_score = self._match_command(command_text)
+        if skill == SkillCommand.SAFE_STOP:
+            color_req = None
+        elif color_req is not None and skill in (SkillCommand.NONE, SkillCommand.TORCH_ON, SkillCommand.TORCH_TOGGLE):
+            skill, cmd_score = SkillCommand.SET_LIGHT_COLOR, 1.0
+
         if skill == SkillCommand.NONE:
             return VoiceAction(
                 matched=False,
@@ -700,6 +780,10 @@ class WakeWordRouter:
                 lighting_controller.set_torch(False)
             elif skill == SkillCommand.TORCH_TOGGLE:
                 lighting_controller.toggle_torch()
+            elif skill == SkillCommand.SET_LIGHT_COLOR and color_req is not None:
+                lighting_controller.set_accent_color(color_req)
+                if lighting_controller.state in (LightingState.STANDBY, LightingState.OFF):
+                    lighting_controller.set_state(LightingState.ACTIVE)
             elif skill == SkillCommand.STANDBY:
                 lighting_controller.set_state(LightingState.STANDBY)
             elif target_lighting is not None and lighting_controller.state in (
@@ -716,6 +800,7 @@ class WakeWordRouter:
             normalized_command=command_text,
             skill=skill,
             target_lighting_state=target_lighting if executed else None,
+            target_light_color=color_req if (executed and skill == SkillCommand.SET_LIGHT_COLOR) else None,
             audio_cue_path=audio_cue if executed else None,
             executed=executed,
             rejection_reason=rejection_reason,

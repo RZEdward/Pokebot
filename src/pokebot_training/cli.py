@@ -82,12 +82,15 @@ def main(argv: list[str] | None = None) -> int:
     p_prog.add_argument("embodiment_dir", type=Path)
     p_prog.add_argument("--no-video", action="store_true")
 
-    p_va = sub.add_parser("voice-arena", help="Launch live interactive 3D MuJoCo arena + bilingual EN/ZH voice/text console")
+    p_va = sub.add_parser("voice-arena", help="Launch live 60 FPS 3D MuJoCo arena + hands-free bilingual EN/ZH voice console")
     p_va.add_argument("embodiment_dir", type=Path)
     p_va.add_argument("--arena", default="default")
     p_va.add_argument("--lang", default="bilingual", choices=("en", "zh", "bilingual", "auto"))
-    p_va.add_argument("--mic", action="store_true", help="Enable offline laptop microphone STT (requires faster-whisper)")
+    p_va.add_argument("--no-mic", action="store_true", help="Disable live microphone STT (mic is ON by default!)")
+    p_va.add_argument("--mic", action="store_true", help="(Deprecated — mic is now ON by default)")
+    p_va.add_argument("--whisper-model", default="auto", help="Whisper model size: auto, tiny, base, small")
     p_va.add_argument("--no-tts", action="store_true", help="Disable spoken laptop TTS audio output")
+    p_va.add_argument("--full-mesh", action="store_true", help="Use raw 2.17M-tri CAD meshes instead of fast LOD meshes")
 
     args = parser.parse_args(argv)
     if args.cmd == "eval-oos":
@@ -188,8 +191,10 @@ def main(argv: list[str] | None = None) -> int:
             args.embodiment_dir,
             arena=args.arena,
             language=args.lang,
-            enable_mic=args.mic,
+            enable_mic=not args.no_mic,
             enable_tts=not args.no_tts,
+            whisper_model=args.whisper_model,
+            use_lod=not args.full_mesh,
         )
         return 0
 

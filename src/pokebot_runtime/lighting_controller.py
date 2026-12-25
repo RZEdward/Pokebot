@@ -14,12 +14,33 @@ from enum import Enum
 
 RGB = tuple[float, float, float]
 
-# Strict curated monochrome + safety hardware palette (zero rainbow RGB).
+# Curated luxury default monochrome + multi-color RGBW hardware palette (BOM LGT-01).
 OFF_RGB: RGB = (0.0, 0.0, 0.0)
 COOL_WHITE_RGB: RGB = (0.88, 0.94, 1.00)  # ~6500K cool-white OLED U-eyes & normal louver
 ICE_WHITE_RGB: RGB = (0.80, 0.92, 1.00)  # Crisp ice-white activation sweep
 WARM_AMBER_RGB: RGB = (1.00, 0.62, 0.22)  # Subtle warm-amber standby / warm telemetry
 FAULT_RED_RGB: RGB = (1.00, 0.12, 0.08)  # Safety-only crimson for thermal warn / E-stop
+
+# Named multi-color RGBW themes: `(eye_oled_rgb, joint_halo_rgb)` — E-stop/thermal fault ALWAYS overrides!
+LIGHTING_COLOR_PRESETS: dict[str, tuple[RGB, RGB]] = {
+    "monochrome": (COOL_WHITE_RGB, ICE_WHITE_RGB),
+    "white": (COOL_WHITE_RGB, ICE_WHITE_RGB),
+    "ice_blue": ((0.72, 0.90, 1.00), (0.38, 0.76, 1.00)),
+    "blue": ((0.42, 0.72, 1.00), (0.18, 0.54, 1.00)),
+    "cyan": ((0.48, 0.98, 0.96), (0.14, 0.88, 0.92)),
+    "red": ((1.00, 0.24, 0.18), (0.96, 0.14, 0.10)),
+    "crimson": ((1.00, 0.22, 0.18), (0.92, 0.12, 0.12)),
+    "battle": ((1.00, 0.36, 0.14), (0.98, 0.22, 0.08)),
+    "gold": ((1.00, 0.82, 0.34), (1.00, 0.68, 0.18)),
+    "amber": ((1.00, 0.74, 0.30), WARM_AMBER_RGB),
+    "green": ((0.45, 0.98, 0.62), (0.18, 0.90, 0.45)),
+    "emerald": ((0.45, 0.98, 0.62), (0.18, 0.90, 0.45)),
+    "pink": ((1.00, 0.66, 0.84), (1.00, 0.44, 0.74)),
+    "blush": ((1.00, 0.70, 0.86), (1.00, 0.48, 0.76)),
+    "purple": ((0.78, 0.54, 1.00), (0.62, 0.28, 1.00)),
+    "violet": ((0.78, 0.54, 1.00), (0.62, 0.28, 1.00)),
+    "stealth": ((0.78, 0.60, 0.42), (0.58, 0.38, 0.20)),
+}
 
 
 def _clamp(value: float, lo: float = 0.0, hi: float = 1.0) -> float:
@@ -187,6 +208,11 @@ class LightingController:
         self._louver_pwm: float = 0.0
         self._torch_thermal_capped: bool = False
 
+        # Multi-color RGBW active theme (defaults to curated monochrome luxury; E-stop/thermal ALWAYS override!)
+        self._accent_theme_name: str = "monochrome"
+        self._active_eye_rgb: RGB = COOL_WHITE_RGB
+        self._active_halo_rgb: RGB = ICE_WHITE_RGB
+
         # Non-blocking transient feedback pulse overlay (Programmed Actions confirm/reduced/reject cues)
         self._pulse_rgb: RGB = COOL_WHITE_RGB
         self._pulse_blinks: int = 0
@@ -231,6 +257,32 @@ class LightingController:
 
         self._enter_state(target)
         return self._state
+
+    @property
+    def accent_theme(self) -> str:
+        return self._accent_theme_name
+
+    def set_accent_color(
+        self,
+        color_or_theme: str | RGB,
+        *,
+        halo_rgb: RGB | None = None,
+    ) -> tuple[RGB, RGB]:
+        """Set active multi-color RGBW theme by preset name or custom `(r, g, b)` tuple."""
+        if isinstance(color_or_theme, str):
+            key = color_or_theme.strip().lower().replace(" ", "_")
+            if key not in LIGHTING_COLOR_PRESETS:
+                raise ValueError(f"Unknown lighting theme {color_or_theme!r}. Valid: {sorted(LIGHTING_COLOR_PRESETS)}")
+            eye_c, halo_c = LIGHTING_COLOR_PRESETS[key]
+            self._accent_theme_name = key
+            self._active_eye_rgb = eye_c
+            self._active_halo_rgb = halo_rgb if halo_rgb is not None else halo_c
+        else:
+            clamped = (_clamp(color_or_theme[0]), _clamp(color_or_theme[1]), _clamp(color_or_theme[2]))
+            self._accent_theme_name = "custom"
+            self._active_eye_rgb = clamped
+            self._active_halo_rgb = halo_rgb if halo_rgb is not None else clamped
+        return self._active_eye_rgb, self._active_halo_rgb
 
     @property
     def feedback_pulse_active(self) -> bool:
@@ -427,10 +479,10 @@ class LightingController:
             hip_p = _clamp((progress - 0.25) / 0.60)
             eye_p = _clamp((progress - 0.15) / 0.75)
 
-            target_oled_rgb = COOL_WHITE_RGB
+            target_oled_rgb = self._active_eye_rgb
             target_oled_b = _lerp(cfg.oled_standby_brightness, cfg.oled_active_brightness, eye_p)
             target_torch = 0.0
-            target_shoulder_rgb = _lerp_rgb(WARM_AMBER_RGB, ICE_WHITE_RGB, shoulder_p)
+            target_shoulder_rgb = _lerp_rgb(WARM_AMBER_RGB, self._active_halo_rgb, shoulder_p)
             # Subtle 15% crest overshoot during sweep settling to nominal
             crest = 0.15 * math.sin(math.pi * shoulder_p)
             target_shoulder_pwm = _clamp(
@@ -441,10 +493,10 @@ class LightingController:
             target_louver_pwm = _lerp(0.25, louver_pwm_tel, progress)
 
         elif self._state == LightingState.ACTIVE:
-            target_oled_rgb = COOL_WHITE_RGB
+            target_oled_rgb = self._active_eye_rgb
             target_oled_b = cfg.oled_active_brightness
             target_torch = 0.0
-            target_shoulder_rgb = ICE_WHITE_RGB
+            target_shoulder_rgb = self._active_halo_rgb
             target_shoulder_pwm = cfg.shoulder_active_pwm
             target_hip_knee_pwm = cfg.hip_knee_active_pwm
             target_louver_rgb = louver_rgb_tel
@@ -452,12 +504,12 @@ class LightingController:
 
         elif self._state == LightingState.TORCH:
             target_torch, torch_capped = self._compute_torch_pwm_limit(tel)
-            target_oled_rgb = COOL_WHITE_RGB
+            target_oled_rgb = self._active_eye_rgb
             # Auto-dim OLED eyes when 5W TIR beams are active to eliminate visor glare
             target_oled_b = (
                 cfg.oled_torch_dim_brightness if target_torch > 0.05 else cfg.oled_active_brightness
             )
-            target_shoulder_rgb = ICE_WHITE_RGB
+            target_shoulder_rgb = self._active_halo_rgb
             target_shoulder_pwm = cfg.shoulder_active_pwm * 0.75
             target_hip_knee_pwm = cfg.hip_knee_active_pwm * 0.75
             target_louver_rgb = louver_rgb_tel

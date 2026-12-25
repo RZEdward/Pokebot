@@ -42,7 +42,7 @@
     <p class="muted">Single end-to-end portal from Locked 2D Concept → Stage 1.5 Anatomy Scanner → Deterministic B-Rep CAD &amp; DFM → Companion Brain → MuJoCo Training &amp; Custom Scan-to-Arena Demos. Active Flagship: <strong>Hitmonlee V2 Metallic (#106 · 1.35 m · 34-DOF)</strong>.</p>
     <div class="kpis">
       <div class="kpi"><div class="val">66/66</div><div class="lbl">Native-mm CNC STEP + FreeCAD</div></div>
-      <div class="kpi"><div class="val">$15,018</div><div class="lbl">Supplier-Backed BOM Base</div></div>
+      <div class="kpi"><div class="val">$15,038</div><div class="lbl">Supplier-Backed BOM Base</div></div>
       <div class="kpi"><div class="val">38.07 kg (-0.18%)</div><div class="lbl">BOM vs MuJoCo Mass Parity</div></div>
       <div class="kpi"><div class="val">0.856 / 0.893</div><div class="lbl">Front Overlay Whole / Upper IoU</div></div>
       <div class="kpi"><div class="val">PASS / PASS</div><div class="lbl">3/3 Vertical Landmarks / DFM Gate</div></div>
@@ -82,7 +82,7 @@
   <h2>Latest Visual Proof Gallery</h2>
   <div class="preview-grid"><a class="preview" href="training/training-dashboard.html">
           <div class="p-title">Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation</div>
-          <img src="../embodiments/hitmonlee_v2/reports/videos/programmed_actions_strip.png?v=1798213433" alt="Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation"/>
+          <img src="../embodiments/hitmonlee_v2/reports/videos/programmed_actions_strip.png?v=1798216671" alt="Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation"/>
         </a><a class="preview" href="design/v2-metallic/visual-review.html">
           <div class="p-title">Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)</div>
           <img src="../embodiments/hitmonlee_v2/renders/sheet6_workbench_playtest.png?v=1798213512" alt="Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)"/>
@@ -106,22 +106,31 @@
   
         <div class="card" style="margin-top:18px;">
           <div class="card-head">
+            <h3>Low-Light Reveal — "Hitmonlee, Activate" (Cycles Night Studio + Synthesized Wake Cry Audio)</h3>
+            <span class="pill">RGBW LGT-01</span>
+          </div>
+          <video controls playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight.mp4?v=1798215733" type="video/mp4"></video>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <div class="card-head">
             <h3>Live Preview — Hitmonlee V2 Out-of-Sample 4-Arena Parallel MuJoCo Demo</h3>
             <a href="training/training-dashboard.html">Open Full Training &amp; Demo Dashboard →</a>
           </div>
           <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_2x2_parallel_demo_grid.mp4?v=1798158312" type="video/mp4"></video>
         </div>
 
-  <h2>Repository Map (151-Robot Scalable Architecture)</h2>
+  <h2>Repository Map &amp; Quick Launch (`conda activate pokebot`)</h2>
   <pre>Pokebot/
+├── entrypoints/            # Clean one-line launchers (`conda activate pokebot` -&gt; `python entrypoints/voice_arena.py`)
+├── environment.yml         # Reproducible Miniconda `pokebot` environment spec
 ├── src/
 │   ├── pokebot_factory/    # Stage 1.5 Concept Scanner, B-Rep CAD, Stage 2.5 Visual Diff &amp; Zone Locks, DFM, BOM, Cycles Studio
-│   ├── pokebot_runtime/    # Layer 2 Companion OS: Offline Voice Wake, Monochrome LED/5W Torch, UWB + 360° LiDAR Street Follower
-│   ├── pokebot_training/   # Layer 1 MuJoCo Arenas, Scan-to-Arena (Schematics/3D LiDAR/Photos), Telemetry, Out-of-Sample &amp; Live Demo
+│   ├── pokebot_runtime/    # Layer 2 Companion OS: Offline Bilingual Voice Wake, RGBW LED/5W Torch, Programmed Actions, LLM Dialogue
+│   ├── pokebot_training/   # Layer 1 MuJoCo Arenas, Fast Visual LOD, 60 FPS Voice Arena, Scan-to-Arena, Telemetry &amp; OOS Demos
 │   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
-├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, locked concepts, 62 STEPs, 44 3MFs, MJCF/URDF, renders, reports
+├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, locked concepts, 66 STEPs, 54 3MFs, MJCF/URDF, renders, reports
 ├── docs/index.html         # THIS Central End-to-End Factory Hub
-└── .agents/                # Permanent Visual Quality, DFM, Naming &amp; Two-Pass Stateless Blind Challenger rules</pre>
+└── .agents/                # Permanent Visual Quality, DFM, Naming &amp; Stateless Blind Challenger rules</pre>
 </div>
 </body>
 </html>

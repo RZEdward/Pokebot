@@ -269,41 +269,50 @@ def _make_pose_targets(
         _clench("left", 0.35)
 
     elif action_id == "uwu":
-        sway = 0.03 * math.sin(2.0 * math.pi * 0.8 * phase_t)
-        _set("left_shoulder_pitch", -0.96)
-        _set("left_shoulder_roll", +0.18)
-        _set("left_shoulder_yaw", -0.58)
-        _set("left_elbow", -1.48)
-        _set("left_wrist_roll", +0.42)
-        _set("right_shoulder_pitch", -0.96)
-        _set("right_shoulder_roll", -0.18)
-        _set("right_shoulder_yaw", +0.58)
-        _set("right_elbow", -1.48)
-        _set("right_wrist_roll", -0.42)
+        # Authentic Mojimoji / 👉👈 Anime Shy Pose (verified FK: both INDEX fingertips `digit2`
+        # 3.1 cm apart right in front of sternum, elbows flared out in a soft diamond, shy fidget poke,
+        # pigeon-toed inward feet & knocked-in knees!):
+        poke = 0.045 * math.sin(2.0 * math.pi * 1.45 * phase_t)
+        sway = 0.025 * math.sin(2.0 * math.pi * 0.70 * phase_t)
+        _set("left_shoulder_pitch", -0.32)
+        _set("left_shoulder_roll", +0.34)
+        _set("left_shoulder_yaw", -0.75 + poke)
+        _set("left_elbow", -1.94 + 0.06 * poke)
+        _set("left_wrist_roll", -0.80)
+        _set("right_shoulder_pitch", -0.32)
+        _set("right_shoulder_roll", -0.34)
+        _set("right_shoulder_yaw", +0.75 - poke)
+        _set("right_elbow", -1.94 + 0.06 * poke)
+        _set("right_wrist_roll", +0.80)
+        # digit2 = INDEX finger extended straight; digit1 (thumb) & digit3 (outer) loosely curled into palms!
         for side in ("left", "right"):
-            _set(f"{side}_digit1_prox", 0.06)
-            _set(f"{side}_digit1_dist", 0.04)
-            for d in (2, 3):
-                _set(f"{side}_digit{d}_prox", 1.38)
-                _set(f"{side}_digit{d}_dist", 1.32)
+            _set(f"{side}_digit1_prox", 1.38)
+            _set(f"{side}_digit1_dist", 1.30)
+            _set(f"{side}_digit2_prox", 0.04)
+            _set(f"{side}_digit2_dist", 0.04)
+            _set(f"{side}_digit3_prox", 1.42)
+            _set(f"{side}_digit3_dist", 1.36)
         if variant == "full":
-            _set("left_hip_yaw", -0.22)
-            _set("right_hip_yaw", +0.22)
-            _set("left_hip_pitch", -0.18)
-            _set("left_knee", +0.34)
-            _set("left_ankle_pitch", -0.16)
-            _set("right_hip_pitch", -0.18)
-            _set("right_knee", +0.34)
-            _set("right_ankle_pitch", -0.16)
+            # Iconic pigeon-toed (in-toed) + slightly knocked-in knees shy stance with gentle coy sway
+            _set("left_hip_yaw", -0.34)
+            _set("right_hip_yaw", +0.34)
+            _set("left_hip_roll", -0.06)
+            _set("right_hip_roll", +0.06)
+            _set("left_hip_pitch", -0.22)
+            _set("left_knee", +0.42)
+            _set("left_ankle_pitch", -0.18)
+            _set("right_hip_pitch", -0.22)
+            _set("right_knee", +0.42)
+            _set("right_ankle_pitch", -0.18)
             _set("left_ankle_roll", +0.02 + sway)
             _set("right_ankle_roll", -0.02 + sway)
         else:
-            _set("left_hip_pitch", -0.10 * s)
-            _set("left_knee", +0.20 * s)
-            _set("left_ankle_pitch", -0.10 * s)
-            _set("right_hip_pitch", -0.10 * s)
-            _set("right_knee", +0.20 * s)
-            _set("right_ankle_pitch", -0.10 * s)
+            _set("left_hip_pitch", -0.12 * s)
+            _set("left_knee", +0.24 * s)
+            _set("left_ankle_pitch", -0.12 * s)
+            _set("right_hip_pitch", -0.12 * s)
+            _set("right_knee", +0.24 * s)
+            _set("right_ankle_pitch", -0.12 * s)
 
     return q, single_leg_left
 
@@ -373,7 +382,10 @@ def run_programmed_actions_showcase(
     )
     dialogue = DialogueEngine(load_persona_profile(emb), language_mode=LanguageMode.BILINGUAL)
 
-    env = HitmonleeWalkEnv(mjcf, episode_seconds=10.0, randomize=False)
+    from pokebot_training.mesh_lod import ensure_interactive_lod_xml
+
+    sim_xml = ensure_interactive_lod_xml(mjcf) if render_video else mjcf
+    env = HitmonleeWalkEnv(sim_xml, episode_seconds=10.0, randomize=False)
     j2i = {n: i for i, n in enumerate(env.all_joints)}
     renderer = mujoco.Renderer(env.model, height=height, width=width) if render_video else None
     cam = mujoco.MjvCamera()

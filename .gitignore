@@ -24,3 +24,5 @@ _archive/v1_legacy/*
 !_archive/v1_legacy/README.md
 embodiments/*/concept/_drafts/
 embodiments/*/sculpt/*_4view.glb
+embodiments/*/build/meshes_vis_lod/
+embodiments/*/build/*_interactive.xml

@@ -217,3 +217,33 @@ def test_environment_assessment_reduced_rejected_thermal_and_bilingual_dialogue(
             full_envelope=SpatialEnvelope(min_front_m=1.0),
             reduced_envelope=SpatialEnvelope(min_front_m=1.5),
         )
+
+
+def test_multicolor_rgbw_lighting_themes_and_bilingual_voice_color_commands():
+    lighting = LightingController(initial_state=LightingState.ACTIVE)
+    router = WakeWordRouter(wake_word="hitmonlee")
+
+    color_cases = [
+        ("Hitmonlee, lights red", "red"),
+        ("Hitmonlee, 变红色", "red"),
+        ("飞腿郎，变粉色", "pink"),
+        ("飞腿郎, lights blue", "blue"),
+        ("Hitmonlee, battle mode", "battle"),
+        ("Hitmonlee, lights gold", "gold"),
+        ("飞腿郎，白色", "monochrome"),
+    ]
+    for phrase, expected_theme in color_cases:
+        va = router.route_text(phrase, lighting_controller=lighting, now_s=1.0)
+        assert va.matched and va.skill == SkillCommand.SET_LIGHT_COLOR, f"Failed: {phrase} -> {va}"
+        assert va.target_light_color == expected_theme
+        assert lighting.accent_theme == expected_theme
+
+    # Verify tick() outputs actual custom RGBW color in ACTIVE mode, while E-stop STILL overrides to FAULT_RED!
+    lighting.set_accent_color("pink")
+    cmd_pink = lighting.tick(0.5)
+    assert cmd_pink.eye_oled_rgb[0] > 0.85 and cmd_pink.shoulder_port_halos_rgb[2] > 0.50
+
+    lighting.trigger_estop()
+    cmd_estop = lighting.tick(0.1)
+    assert cmd_estop.state == LightingState.FAULT_ESTOP
+    assert cmd_estop.eye_oled_rgb[0] == 1.0 and cmd_estop.eye_oled_rgb[1] < 0.20

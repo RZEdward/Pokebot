@@ -399,10 +399,23 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
         + _img_card("Low-Light Activation & 5W TIR Torch", emb / "renders" / "sheet4_lowlight_lighting.png", s4_href)
     )
 
-    oos_video_block = ""
+    activate_mp4 = emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4"
+    activate_block = ""
+    if activate_mp4.exists():
+        a_src = _rel_href(out_p, activate_mp4)
+        activate_block = f"""
+        <div class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <h3>Low-Light Reveal — "Hitmonlee, Activate" (Cycles Night Studio + Synthesized Wake Cry Audio)</h3>
+            <span class="pill">RGBW LGT-01</span>
+          </div>
+          <video controls playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="{a_src}" type="video/mp4"></video>
+        </div>"""
+
+    oos_video_block = activate_block
     if oos.get("grid_video_rel") and (emb / oos["grid_video_rel"]).exists():
         v_src = _rel_href(out_p, emb / oos["grid_video_rel"])
-        oos_video_block = f"""
+        oos_video_block += f"""
         <div class="card" style="margin-top:18px;">
           <div class="card-head">
             <h3>Live Preview — Hitmonlee V2 Out-of-Sample 4-Arena Parallel MuJoCo Demo</h3>
@@ -497,16 +510,18 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
 
   {oos_video_block}
 
-  <h2>Repository Map (151-Robot Scalable Architecture)</h2>
+  <h2>Repository Map &amp; Quick Launch (`conda activate pokebot`)</h2>
   <pre>Pokebot/
+├── entrypoints/            # Clean one-line launchers (`conda activate pokebot` -&gt; `python entrypoints/voice_arena.py`)
+├── environment.yml         # Reproducible Miniconda `pokebot` environment spec
 ├── src/
 │   ├── pokebot_factory/    # Stage 1.5 Concept Scanner, B-Rep CAD, Stage 2.5 Visual Diff &amp; Zone Locks, DFM, BOM, Cycles Studio
-│   ├── pokebot_runtime/    # Layer 2 Companion OS: Offline Voice Wake, Monochrome LED/5W Torch, UWB + 360° LiDAR Street Follower
-│   ├── pokebot_training/   # Layer 1 MuJoCo Arenas, Scan-to-Arena (Schematics/3D LiDAR/Photos), Telemetry, Out-of-Sample &amp; Live Demo
+│   ├── pokebot_runtime/    # Layer 2 Companion OS: Offline Bilingual Voice Wake, RGBW LED/5W Torch, Programmed Actions, LLM Dialogue
+│   ├── pokebot_training/   # Layer 1 MuJoCo Arenas, Fast Visual LOD, 60 FPS Voice Arena, Scan-to-Arena, Telemetry &amp; OOS Demos
 │   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
-├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, locked concepts, 62 STEPs, 44 3MFs, MJCF/URDF, renders, reports
+├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, locked concepts, 66 STEPs, 54 3MFs, MJCF/URDF, renders, reports
 ├── docs/index.html         # THIS Central End-to-End Factory Hub
-└── .agents/                # Permanent Visual Quality, DFM, Naming &amp; Two-Pass Stateless Blind Challenger rules</pre>
+└── .agents/                # Permanent Visual Quality, DFM, Naming &amp; Stateless Blind Challenger rules</pre>
 </div>
 </body>
 </html>
