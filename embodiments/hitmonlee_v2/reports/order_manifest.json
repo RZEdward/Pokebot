@@ -92,13 +92,13 @@
         "has_stl": true,
         "cad_file": "build/step/ankle_clevis.step",
         "bbox_mm": [
-          167.0,
-          76.0,
-          94.0
+          184.0,
+          114.0,
+          101.0
         ],
-        "est_volume_cm3": 162.85,
-        "est_unit_mass_g": 457.6,
-        "est_total_mass_g": 915.2
+        "est_volume_cm3": 227.85,
+        "est_unit_mass_g": 640.3,
+        "est_total_mass_g": 1280.6
       },
       {
         "part_id": "ankle_collar_cranks",
@@ -386,13 +386,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_left_bronze.step",
         "bbox_mm": [
-          276.0,
-          176.5,
-          146.9
+          266.0,
+          154.3,
+          140.3
         ],
-        "est_volume_cm3": 1660.17,
-        "est_unit_mass_g": 1676.8,
-        "est_total_mass_g": 1676.8
+        "est_volume_cm3": 1259.6,
+        "est_unit_mass_g": 1272.2,
+        "est_total_mass_g": 1272.2
       },
       {
         "part_id": "foot_left_claws",
@@ -428,13 +428,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_right_bronze.step",
         "bbox_mm": [
-          276.0,
-          176.5,
-          146.9
+          266.0,
+          154.3,
+          140.3
         ],
-        "est_volume_cm3": 1660.17,
-        "est_unit_mass_g": 1676.8,
-        "est_total_mass_g": 1676.8
+        "est_volume_cm3": 1259.6,
+        "est_unit_mass_g": 1272.2,
+        "est_total_mass_g": 1272.2
       },
       {
         "part_id": "foot_right_claws",
@@ -474,7 +474,7 @@
           75.4,
           163.0
         ],
-        "est_volume_cm3": 59.42,
+        "est_volume_cm3": 59.43,
         "est_unit_mass_g": 70.1,
         "est_total_mass_g": 140.2
       },
@@ -684,9 +684,9 @@
           112.6,
           112.0
         ],
-        "est_volume_cm3": 360.14,
-        "est_unit_mass_g": 363.7,
-        "est_total_mass_g": 363.7
+        "est_volume_cm3": 302.56,
+        "est_unit_mass_g": 305.6,
+        "est_total_mass_g": 305.6
       },
       {
         "part_id": "knee_guard_right",
@@ -705,9 +705,9 @@
           112.6,
           112.0
         ],
-        "est_volume_cm3": 360.14,
-        "est_unit_mass_g": 363.7,
-        "est_total_mass_g": 363.7
+        "est_volume_cm3": 302.56,
+        "est_unit_mass_g": 305.6,
+        "est_total_mass_g": 305.6
       },
       {
         "part_id": "pelvis_armor_bronze",
@@ -744,12 +744,12 @@
         "cad_file": "build/step/pelvis_bridge_7075.step",
         "bbox_mm": [
           90.0,
-          256.0,
+          274.0,
           126.0
         ],
-        "est_volume_cm3": 286.04,
-        "est_unit_mass_g": 803.8,
-        "est_total_mass_g": 803.8
+        "est_volume_cm3": 297.03,
+        "est_unit_mass_g": 834.7,
+        "est_total_mass_g": 834.7
       },
       {
         "part_id": "pelvis_front_clamshell",
@@ -768,9 +768,9 @@
           286.0,
           162.5
         ],
-        "est_volume_cm3": 516.07,
-        "est_unit_mass_g": 521.2,
-        "est_total_mass_g": 521.2
+        "est_volume_cm3": 518.96,
+        "est_unit_mass_g": 524.2,
+        "est_total_mass_g": 524.2
       },
       {
         "part_id": "pelvis_rear_clamshell",
@@ -789,9 +789,9 @@
           286.1,
           162.5
         ],
-        "est_volume_cm3": 532.8,
-        "est_unit_mass_g": 538.1,
-        "est_total_mass_g": 538.1
+        "est_volume_cm3": 536.15,
+        "est_unit_mass_g": 541.5,
+        "est_total_mass_g": 541.5
       },
       {
         "part_id": "realsense_d435i",
@@ -955,11 +955,11 @@
         "bbox_mm": [
           111.3,
           111.3,
-          174.0
+          196.0
         ],
-        "est_volume_cm3": 94.9,
-        "est_unit_mass_g": 112.0,
-        "est_total_mass_g": 224.0
+        "est_volume_cm3": 105.58,
+        "est_unit_mass_g": 124.6,
+        "est_total_mass_g": 249.2
       },
       {
         "part_id": "shank_spine_7075",
@@ -1037,13 +1037,13 @@
         "has_stl": true,
         "cad_file": "build/step/shoulder_pauldron_left.step",
         "bbox_mm": [
-          109.1,
-          98.6,
-          142.0
+          106.1,
+          94.0,
+          110.0
         ],
-        "est_volume_cm3": 545.35,
-        "est_unit_mass_g": 550.8,
-        "est_total_mass_g": 550.8
+        "est_volume_cm3": 314.13,
+        "est_unit_mass_g": 317.3,
+        "est_total_mass_g": 317.3
       },
       {
         "part_id": "shoulder_pauldron_right",
@@ -1058,13 +1058,13 @@
         "has_stl": true,
         "cad_file": "build/step/shoulder_pauldron_right.step",
         "bbox_mm": [
-          109.1,
-          98.6,
-          142.0
+          106.1,
+          94.0,
+          110.0
         ],
-        "est_volume_cm3": 545.33,
-        "est_unit_mass_g": 550.8,
-        "est_total_mass_g": 550.8
+        "est_volume_cm3": 314.13,
+        "est_unit_mass_g": 317.3,
+        "est_total_mass_g": 317.3
       },
       {
         "part_id": "thigh_bellows",
@@ -1081,11 +1081,11 @@
         "bbox_mm": [
           123.1,
           123.1,
-          168.0
+          195.0
         ],
-        "est_volume_cm3": 102.06,
-        "est_unit_mass_g": 120.4,
-        "est_total_mass_g": 240.8
+        "est_volume_cm3": 116.24,
+        "est_unit_mass_g": 137.2,
+        "est_total_mass_g": 274.4
       },
       {
         "part_id": "thigh_spine_7075",
@@ -1209,9 +1209,9 @@
           200.0,
           266.0
         ],
-        "est_volume_cm3": 191.52,
-        "est_unit_mass_g": 193.4,
-        "est_total_mass_g": 193.4
+        "est_volume_cm3": 192.95,
+        "est_unit_mass_g": 194.9,
+        "est_total_mass_g": 194.9
       },
       {
         "part_id": "torso_front_clamshell",
@@ -1230,9 +1230,9 @@
           414.5,
           499.0
         ],
-        "est_volume_cm3": 1496.14,
-        "est_unit_mass_g": 1511.1,
-        "est_total_mass_g": 1511.1
+        "est_volume_cm3": 1483.11,
+        "est_unit_mass_g": 1497.9,
+        "est_total_mass_g": 1497.9
       },
       {
         "part_id": "torso_monocoque_bronze",
@@ -1251,8 +1251,8 @@
           414.5,
           499.0
         ],
-        "est_volume_cm3": 2564.56,
-        "est_unit_mass_g": 2590.2,
+        "est_volume_cm3": 2545.48,
+        "est_unit_mass_g": 2570.9,
         "est_total_mass_g": 0.0
       },
       {
@@ -1272,9 +1272,9 @@
           413.3,
           498.5
         ],
-        "est_volume_cm3": 876.55,
-        "est_unit_mass_g": 885.3,
-        "est_total_mass_g": 885.3
+        "est_volume_cm3": 882.96,
+        "est_unit_mass_g": 891.8,
+        "est_total_mass_g": 891.8
       },
       {
         "part_id": "torso_spine_7075",
@@ -1314,7 +1314,7 @@
           83.4,
           151.0
         ],
-        "est_volume_cm3": 61.65,
+        "est_volume_cm3": 61.67,
         "est_unit_mass_g": 72.8,
         "est_total_mass_g": 145.6
       },
@@ -1377,7 +1377,7 @@
           249.0,
           104.0
         ],
-        "est_volume_cm3": 139.48,
+        "est_volume_cm3": 139.49,
         "est_unit_mass_g": 164.6,
         "est_total_mass_g": 164.6
       }

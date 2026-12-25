@@ -87,6 +87,7 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         episode_seconds: float = 12.0,
         randomize: bool = True,
         push_prob: float = 0.0,
+        randomize_cmd: bool = False,
     ) -> None:
         super().__init__()
         self.mjcf_path = Path(mjcf_path).resolve()
@@ -99,6 +100,7 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         self.gait_freq_hz = float(gait_freq_hz)
         self.randomize = bool(randomize)
         self.push_prob = float(push_prob)
+        self.randomize_cmd = bool(randomize_cmd)
 
         # Actuator / joint tables (all 34 actuators)
         self.all_joints = [
@@ -227,7 +229,8 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         if self.randomize:
             scale = float(self.np_random.uniform(0.93, 1.07))
             self.model.body_mass[:] = self.base_mass * scale
-            f_scale = float(self.np_random.uniform(0.75, 1.15))
+            # Cover wet Singapore/HK/Tokyo granite tiles (mu=0.38) through dry asphalt (mu=1.10)!
+            f_scale = float(self.np_random.uniform(0.42, 1.15))
             self.model.geom_friction[:, 0] = self.base_fric[:, 0] * f_scale
             self.data.qpos[self.all_qpos_ids[self.ctrl_idx]] += self.np_random.uniform(-0.025, 0.025, size=len(self.ctrl_idx))
             self.phase_offset = float(self.np_random.uniform(0.0, 2.0 * math.pi))
@@ -235,7 +238,12 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
             self.model.body_mass[:] = self.base_mass
             self.model.geom_friction[:] = self.base_fric
             self.phase_offset = 0.0
-        self.cur_cmd_vx = float((options or {}).get("cmd_vx", self.cmd_vx))
+        if options and "cmd_vx" in options:
+            self.cur_cmd_vx = float(options["cmd_vx"])
+        elif self.randomize and self.randomize_cmd:
+            self.cur_cmd_vx = float(self.np_random.choice([0.0, 0.28, 0.45, 0.56]))
+        else:
+            self.cur_cmd_vx = float(self.cmd_vx)
         self.data.xfrc_applied[:] = 0.0
         mujoco.mj_forward(self.model, self.data)
         self.steps = 0
@@ -282,36 +290,37 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         swing_l = max(0.0, (s_l - 0.12) / 0.88) ** 1.1
         swing_r = max(0.0, (s_r - 0.12) / 0.88) ** 1.1
 
-        shift = 0.095 * ramp * s_l
-        step_amp = +0.15 * ramp * vx_scale
-        lift_amp = 0.34 * ramp
+        shift = 0.105 * ramp * s_l
+        # Athletic high-clearance non-shuffle stride: 27.5 deg knee lift + 12.6 deg hip swing + crisp toe dorsiflexion!
+        step_amp = +0.22 * ramp * vx_scale
+        lift_amp = 0.48 * ramp * min(1.15, max(0.75, abs(vx_scale)))
         # Raibert capture-point velocity modulation so swing leg steps forward smoothly with speed
-        cap_l = -0.20 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_l
-        cap_r = -0.20 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_r
+        cap_l = -0.22 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_l
+        cap_r = -0.22 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_r
 
-        # Left leg (0..5: yaw, roll, pitch, knee, ank_p, ank_r)
-        dhp_l = step_amp * c_l - 0.50 * lift_amp * swing_l + cap_l
+        # Left leg (0..5: yaw, roll, pitch, knee, ank_p, ank_r) — slight +0.06 rad swing dorsiflexion prevents toe scuff!
+        dhp_l = step_amp * c_l - 0.52 * lift_amp * swing_l + cap_l
         dkn_l = lift_amp * swing_l
         ref[1] += shift
         ref[2] += dhp_l
         ref[3] += dkn_l
-        ref[4] += -dhp_l - dkn_l
+        ref[4] += -dhp_l - dkn_l - 0.08 * swing_l
         ref[5] += -shift
 
         # Right leg (6..11)
-        dhp_r = step_amp * c_r - 0.50 * lift_amp * swing_r + cap_r
+        dhp_r = step_amp * c_r - 0.52 * lift_amp * swing_r + cap_r
         dkn_r = lift_amp * swing_r
         ref[7] += shift
         ref[8] += dhp_r
         ref[9] += dkn_r
-        ref[10] += -dhp_r - dkn_r
+        ref[10] += -dhp_r - dkn_r - 0.08 * swing_r
         ref[11] += -shift
 
         # Natural athletic counter-swinging arms (12..15: left_sh_p, left_elb, right_sh_p, right_elb)
-        ref[12] += -1.05 * dhp_l
-        ref[13] += -0.22 * swing_r
-        ref[14] += -1.05 * dhp_r
-        ref[15] += -0.22 * swing_l
+        ref[12] += -1.15 * dhp_l
+        ref[13] += -0.26 * swing_r
+        ref[14] += -1.15 * dhp_r
+        ref[15] += -0.26 * swing_l
         return ref
 
     def step(self, action: np.ndarray):
@@ -379,21 +388,21 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         r_h = 0.8 * math.exp(-((root_z - 0.635) / 0.07) ** 2)
         r_yaw = 0.8 * math.exp(-(yaw / 0.22) ** 2) + 0.40 * math.exp(-(root_y / 0.30) ** 2)
 
-        # Alternating foot-lift contact & honest toe/heel clearance shaping
+        # Anti-shuffle alternating foot-lift contact & honest >= 6.5 cm toe/heel clearance shaping
         r_gait = 0.0
         if abs(self.cur_cmd_vx) >= 0.05:
             phi = 2.0 * math.pi * self.gait_freq_hz * self.data.time + self.phase_offset
             s_val = math.sin(phi)
-            if s_val > 0.18:
-                # Left should swing (lifted >= 4.5cm toe & heel), Right should be stance!
-                r_gait = 0.60 * float(rc and not lc) + 0.65 * min(1.0, max(0.0, lf_z) / 0.045)
-            elif s_val < -0.18:
-                # Right should swing (lifted >= 4.5cm toe & heel), Left should be stance!
-                r_gait = 0.60 * float(lc and not rc) + 0.65 * min(1.0, max(0.0, rf_z) / 0.045)
+            if s_val > 0.16:
+                # Left MUST swing cleanly (>= 6.5 cm toe & heel), Right MUST be grounded stance!
+                r_gait = 0.85 * float(rc and not lc) + 1.10 * min(1.0, max(0.0, lf_z) / 0.065) - 0.35 * float(lc and rc)
+            elif s_val < -0.16:
+                # Right MUST swing cleanly (>= 6.5 cm toe & heel), Left MUST be grounded stance!
+                r_gait = 0.85 * float(lc and not rc) + 1.10 * min(1.0, max(0.0, rf_z) / 0.065) - 0.35 * float(lc and rc)
             else:
-                r_gait = 0.35 * float(lc or rc)
+                r_gait = 0.40 * float(lc or rc)
         else:
-            r_gait = 0.50 * float(lc and rc)
+            r_gait = 0.55 * float(lc and rc)
 
         # Smoothness, posture & energy penalties
         act_diff = float(np.mean((act - self.prev_action) ** 2))
@@ -426,14 +435,14 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         return self._obs(), reward, terminated, truncated, info
 
 
-def _make_walk_env_fn(mjcf_path: str, cmd_vx: float, push_prob: float, seed: int):
+def _make_walk_env_fn(mjcf_path: str, cmd_vx: float, push_prob: float, seed: int, randomize_cmd: bool = False):
     def _init():
         import os as _os
         import torch as _torch
         _os.environ["OMP_NUM_THREADS"] = "1"
         _os.environ["MKL_NUM_THREADS"] = "1"
         _torch.set_num_threads(1)
-        env = HitmonleeWalkEnv(mjcf_path, cmd_vx=cmd_vx, randomize=True, push_prob=push_prob)
+        env = HitmonleeWalkEnv(mjcf_path, cmd_vx=cmd_vx, randomize=True, push_prob=push_prob, randomize_cmd=randomize_cmd)
         env.reset(seed=seed)
         return env
     return _init
@@ -469,9 +478,9 @@ def run_task1_push_recovery(mjcf_path: Path, videos_dir: Path, models_dir: Path,
         model = PPO.load(str(model_path), device="cpu")
         train_s = 0.0
     else:
-        print("[Motion 1/3] Training PPO Standing & Push-Recovery policy (80k steps)...", flush=True)
-        n_envs = 4
-        vec_env = SubprocVecEnv([_make_walk_env_fn(str(mjcf_path), 0.0, 0.80, 100 + i) for i in range(n_envs)])
+        n_envs = min(10, max(4, (os.cpu_count() or 8) - 4))
+        print(f"[Motion 1/3] Training PPO Standing & Push-Recovery policy (160k steps, {n_envs} CPU workers)...", flush=True)
+        vec_env = SubprocVecEnv([_make_walk_env_fn(str(mjcf_path), 0.0, 0.85, 100 + i) for i in range(n_envs)])
         model = PPO(
             "MlpPolicy", vec_env,
             n_steps=512, batch_size=256, n_epochs=6,
@@ -480,7 +489,7 @@ def run_task1_push_recovery(mjcf_path: Path, videos_dir: Path, models_dir: Path,
             policy_kwargs=dict(net_arch=[128, 128], log_std_init=-1.6),
             verbose=0, seed=42, device="cpu",
         )
-        model.learn(total_timesteps=80_000)
+        model.learn(total_timesteps=160_000)
         vec_env.close()
         model.save(str(model_path))
         train_s = time.perf_counter() - t0
@@ -570,15 +579,25 @@ def run_task1_push_recovery(mjcf_path: Path, videos_dir: Path, models_dir: Path,
 
 
 class _BestWalkCheckpointCallback(BaseCallback):
-    """Periodically runs a deterministic 12s eval and saves the best-distance walking checkpoint."""
+    """Periodically runs a deterministic 12s eval, logs live JSONL telemetry, and saves the best athletic walker."""
 
-    def __init__(self, mjcf_path: Path, cmd_vx: float, vec_norm: VecNormalize, best_model_path: Path, best_vn_path: Path, eval_every: int = 120_000):
+    def __init__(
+        self,
+        mjcf_path: Path,
+        cmd_vx: float,
+        vec_norm: VecNormalize,
+        best_model_path: Path,
+        best_vn_path: Path,
+        telemetry: Any = None,
+        eval_every: int = 120_000,
+    ):
         super().__init__()
         self.mjcf_path = mjcf_path
         self.cmd_vx = cmd_vx
         self.vec_norm = vec_norm
         self.best_model_path = best_model_path
         self.best_vn_path = best_vn_path
+        self.telemetry = telemetry
         self.eval_every = eval_every
         self.next_eval = eval_every
         self.best_score = -1e9
@@ -591,17 +610,43 @@ class _BestWalkCheckpointCallback(BaseCallback):
         obs, _ = ev.reset(seed=0, options={"cmd_vx": self.cmd_vx})
         term = False
         steps = 0
+        ep_rew = 0.0
+        vx_list: list[float] = []
+        clr_list: list[float] = []
         for s in range(600):
             norm_obs = self.vec_norm.normalize_obs(obs)
             act, _ = self.model.predict(norm_obs, deterministic=True)
-            obs, _, term, trunc, info = ev.step(act)
+            obs, rew, term, trunc, info = ev.step(act)
+            ep_rew += float(rew)
+            vx_list.append(float(info["vx_body"]))
+            if not info["left_contact"]:
+                clr_list.append(max(0.0, float(info["left_clearance_m"])))
+            if not info["right_contact"]:
+                clr_list.append(max(0.0, float(info["right_clearance_m"])))
             steps = s + 1
             if term or trunc:
                 break
         dist = float(info["root_x"])
         surv = steps * ev.dt
-        score = dist + (1.5 if not term and surv >= 11.8 else -3.0) - 0.5 * abs(float(info["root_y"]))
-        print(f"  [Walk CKPT @ {self.num_timesteps:,} steps] surv={surv:.1f}s | dist={dist:+.2f}m | lat={info['root_y']:+.2f}m | score={score:+.2f}", flush=True)
+        mean_vx = float(np.mean(vx_list[25:])) if len(vx_list) > 25 else float(np.mean(vx_list))
+        p90_clr_cm = float(np.percentile(clr_list, 90) * 100.0) if clr_list else 0.0
+        # Reward BOTH forward progress AND genuine athletic foot clearance (never reward shuffling!)
+        score = dist + 0.18 * min(8.0, p90_clr_cm) + (2.0 if not term and surv >= 11.8 else -4.0) - 0.6 * abs(float(info["root_y"]))
+        print(
+            f"  [Walk CKPT @ {self.num_timesteps:,} steps] surv={surv:.1f}s | dist={dist:+.2f}m | vx={mean_vx:.2f}m/s | p90_clr={p90_clr_cm:.1f}cm | lat={info['root_y']:+.2f}m | score={score:+.2f}",
+            flush=True,
+        )
+        if self.telemetry is not None:
+            self.telemetry.log(
+                self.num_timesteps,
+                {
+                    "reward": ep_rew,
+                    "vx_m_s": mean_vx,
+                    "dist_m": dist,
+                    "p90_clearance_cm": p90_clr_cm,
+                    "survived_s": surv,
+                },
+            )
         if score > self.best_score:
             self.best_score = score
             self.model.save(str(self.best_model_path))
@@ -614,10 +659,10 @@ def run_task2_walking_ppo(
     videos_dir: Path,
     models_dir: Path,
     reuse_saved: bool = False,
-    total_timesteps: int = 420_000,
+    total_timesteps: int = 1_200_000,
     cmd_vx: float = 0.45,
 ) -> dict[str, Any]:
-    """Train VecNormalized PPO athletic forward walking policy on HitmonleeWalkEnv, evaluate & render MP4."""
+    """Train VecNormalized PPO athletic multi-speed walking policy on HitmonleeWalkEnv, evaluate & render MP4."""
     models_dir.mkdir(parents=True, exist_ok=True)
     model_path = models_dir / "hitmonlee_v2_walk_ppo.zip"
     vn_path = models_dir / "hitmonlee_v2_walk_vecnorm.pkl"
@@ -637,19 +682,27 @@ def run_task2_walking_ppo(
         train_s = 0.0
     else:
         n_envs = 6
-        print(f"[Motion 2/3] Training VecNormalized PPO Athletic Walking policy ({total_timesteps:,} steps, cmd={cmd_vx:.2f} m/s, {n_envs} CPU workers)...", flush=True)
-        raw_vec = SubprocVecEnv([_make_walk_env_fn(str(mjcf_path), cmd_vx, 0.12, 200 + i) for i in range(n_envs)])
+        from pokebot_training.telemetry import TrainingTelemetryLogger
+        tele_dir = videos_dir.parent / "telemetry"
+        # Clean previous walk telemetry file so dashboard plots this fresh overnight run cleanly
+        old_t = tele_dir / "walk_ppo_telemetry.jsonl"
+        if old_t.exists():
+            old_t.unlink()
+        telemetry = TrainingTelemetryLogger(tele_dir, run_name="walk_ppo")
+        print(f"[Motion 2/3] Training VecNormalized PPO Athletic Multi-Speed Walking ({total_timesteps:,} steps, cmd={cmd_vx:.2f} m/s + multi-speed/wet-tile DR, {n_envs} CPU workers)...", flush=True)
+        raw_vec = SubprocVecEnv([_make_walk_env_fn(str(mjcf_path), cmd_vx, 0.20, 200 + i, randomize_cmd=True) for i in range(n_envs)])
         vec_env = VecNormalize(raw_vec, norm_obs=True, norm_reward=True, clip_obs=10.0, clip_reward=10.0)
-        cb = _BestWalkCheckpointCallback(mjcf_path, cmd_vx, vec_env, best_model_path, best_vn_path, eval_every=120_000)
+        cb = _BestWalkCheckpointCallback(mjcf_path, cmd_vx, vec_env, best_model_path, best_vn_path, telemetry=telemetry, eval_every=100_000)
         model = PPO(
             "MlpPolicy", vec_env,
-            n_steps=512, batch_size=256, n_epochs=6,
+            n_steps=512, batch_size=512, n_epochs=6,
             learning_rate=3e-4, gamma=0.99, gae_lambda=0.95, clip_range=0.2,
-            ent_coef=0.005,
-            policy_kwargs=dict(net_arch=[256, 128], log_std_init=-1.0),
+            ent_coef=0.004,
+            policy_kwargs=dict(net_arch=[256, 256], log_std_init=-1.0),
             verbose=0, seed=7, device="cpu",
         )
         model.learn(total_timesteps=total_timesteps, callback=cb)
+        telemetry.close()
         model.save(str(model_path))
         vec_env.save(str(vn_path))
         vec_env.close()
@@ -923,14 +976,16 @@ def _stitch_keyframe_grid(rows: list[tuple[str, list[np.ndarray]]], out_path: Pa
 
 
 def run_full_motion_suite(embodiment_dir: str | Path, reuse_balance: bool = False, reuse_walk: bool = False) -> dict[str, Any]:
+    from pokebot_training.telemetry import prevent_system_sleep
     emb = Path(embodiment_dir).resolve()
     mjcf = emb / "build" / "hitmonlee_v2_metallic.xml"
     videos_dir = emb / "reports" / "videos"
     models_dir = emb / "build" / "policies"
 
-    t1 = run_task1_push_recovery(mjcf, videos_dir, models_dir, reuse_saved=reuse_balance)
-    t2 = run_task2_walking_ppo(mjcf, videos_dir, models_dir, reuse_saved=reuse_walk)
-    t3 = run_task3_martial_fist_and_crouch(mjcf, videos_dir)
+    with prevent_system_sleep():
+        t1 = run_task1_push_recovery(mjcf, videos_dir, models_dir, reuse_saved=reuse_balance)
+        t2 = run_task2_walking_ppo(mjcf, videos_dir, models_dir, reuse_saved=reuse_walk)
+        t3 = run_task3_martial_fist_and_crouch(mjcf, videos_dir)
 
     _stitch_keyframe_grid(
         [
@@ -944,7 +999,7 @@ def run_full_motion_suite(embodiment_dir: str | Path, reuse_balance: bool = Fals
     report = {
         "robot_id": "hitmonlee_v2",
         "authorized": True,
-        "authorization_note": "Authorized by Ross 2026-12-23T18:15Z after passing Cycles visual QA, 31/31 zero-floating gate, and 40/40 STEP+3MF+FreeCAD supplier import verification.",
+        "authorization_note": "Authorized by Ross 2026-12-24T23:18Z after final 4 visual tweaks, full workbench component-assembly pass, 62/62 STEP+3MF+FreeCAD verification, and 0.00% DFM solid clash.",
         "all_passed": bool(t1["passed"] and t2["passed"] and t3["passed"]),
         "tasks": [t1, t2, t3],
     }
@@ -955,4 +1010,10 @@ def run_full_motion_suite(embodiment_dir: str | Path, reuse_balance: bool = Fals
 
 
 if __name__ == "__main__":
-    run_full_motion_suite(Path("embodiments/hitmonlee_v2"))
+    import argparse
+    p = argparse.ArgumentParser()
+    p.add_argument("--embodiment", default="embodiments/hitmonlee_v2")
+    p.add_argument("--reuse-balance", action="store_true")
+    p.add_argument("--reuse-walk", action="store_true")
+    args = p.parse_args()
+    run_full_motion_suite(Path(args.embodiment), reuse_balance=args.reuse_balance, reuse_walk=args.reuse_walk)

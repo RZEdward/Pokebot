@@ -36,7 +36,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 127942
+          "faces": 122252
         },
         {
           "part_id": "visor_gloss_black",
@@ -81,7 +81,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 127942
+          "faces": 122252
         },
         {
           "part_id": "torso_front_clamshell",
@@ -90,7 +90,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 74598
+          "faces": 77316
         },
         {
           "part_id": "torso_rear_clamshell",
@@ -99,7 +99,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 57918
+          "faces": 62862
         },
         {
           "part_id": "torso_battery_hatch",
@@ -108,7 +108,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 14024
+          "faces": 18840
         },
         {
           "part_id": "gantry_lifting_eye",
@@ -180,7 +180,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 26484
+          "faces": 46384
         },
         {
           "part_id": "shoulder_pauldron_right",
@@ -189,7 +189,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 26470
+          "faces": 46384
         },
         {
           "part_id": "shoulder_collar_left",
@@ -225,7 +225,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 67496
+          "faces": 67254
         }
       ],
       "passed": true,
@@ -288,7 +288,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 67860
+          "faces": 67864
         }
       ],
       "passed": true,
@@ -432,7 +432,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 33690
+          "faces": 38746
         },
         {
           "part_id": "pelvis_rear_clamshell",
@@ -441,7 +441,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 25890
+          "faces": 30946
         },
         {
           "part_id": "pelvis_bridge_7075",
@@ -548,7 +548,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 63462
+          "faces": 66620
         }
       ],
       "passed": true,
@@ -575,7 +575,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 34424
+          "faces": 34528
         },
         {
           "part_id": "knee_guard_right",
@@ -584,7 +584,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 34424
+          "faces": 34528
         },
         {
           "part_id": "rs04_drum_y",
@@ -611,7 +611,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 74660
+          "faces": 71814
         },
         {
           "part_id": "ankle_collar_cranks",
@@ -666,7 +666,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 96018
+          "faces": 98930
         },
         {
           "part_id": "foot_right_bronze",
@@ -675,7 +675,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 96018
+          "faces": 98930
         },
         {
           "part_id": "foot_left_claws",
@@ -702,7 +702,7 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 2920
+          "faces": 11148
         }
       ],
       "passed": true,

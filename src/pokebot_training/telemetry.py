@@ -9,14 +9,43 @@ Supports both:
 
 from __future__ import annotations
 
+import contextlib
+import ctypes
 import json
+import sys
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 import imageio.v2 as imageio
 import numpy as np
 from PIL import Image, ImageDraw
+
+
+@contextlib.contextmanager
+def prevent_system_sleep() -> Iterator[None]:
+    """
+    Prevent Windows from entering System Sleep while an overnight RL training run is active,
+    while still allowing the laptop screen to turn off cleanly (`ES_CONTINUOUS | ES_SYSTEM_REQUIRED`).
+    Automatically restores normal sleep policy when training finishes or exits.
+    """
+    es_continuous = 0x80000000
+    es_system_required = 0x00000001
+    active = False
+    if sys.platform == "win32":
+        try:
+            ctypes.windll.kernel32.SetThreadExecutionState(es_continuous | es_system_required)
+            active = True
+        except Exception:
+            active = False
+    try:
+        yield
+    finally:
+        if active and sys.platform == "win32":
+            try:
+                ctypes.windll.kernel32.SetThreadExecutionState(es_continuous)
+            except Exception:
+                pass
 
 
 class TrainingTelemetryLogger:

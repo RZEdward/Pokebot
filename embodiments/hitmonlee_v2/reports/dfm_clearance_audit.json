@@ -127,7 +127,7 @@
       "passed": true,
       "part_a": "pelvis_bridge_7075",
       "part_b": "pelvis_front_clamshell",
-      "pct_a_inside_b": 0.83,
+      "pct_a_inside_b": 0.0,
       "max_clash_pct": 3.0
     },
     {
@@ -185,7 +185,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 1496.14,
+      "volume_cm3": 1483.11,
       "passed": true
     },
     {
@@ -193,7 +193,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 876.55,
+      "volume_cm3": 882.96,
       "passed": true
     },
     {
@@ -201,7 +201,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 191.52,
+      "volume_cm3": 192.95,
       "passed": true
     },
     {
@@ -209,7 +209,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 516.07,
+      "volume_cm3": 518.96,
       "passed": true
     },
     {
@@ -217,7 +217,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 532.8,
+      "volume_cm3": 536.15,
       "passed": true
     }
   ]

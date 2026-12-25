@@ -24,9 +24,12 @@ from typing import Any
 
 def _rel_href(from_html: Path, target: Path) -> str:
     try:
-        return Path(os.path.relpath(target.resolve(), from_html.resolve().parent)).as_posix()
+        href = Path(os.path.relpath(target.resolve(), from_html.resolve().parent)).as_posix()
     except Exception:
-        return target.resolve().as_uri()
+        href = target.resolve().as_uri()
+    if target.exists() and target.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp", ".mp4"}:
+        href = f"{href}?v={int(target.stat().st_mtime)}"
+    return href
 
 
 def _svg_line_chart(points: list[tuple[float, float]], title: str, unit: str, stroke: str = "#e8a86b") -> str:

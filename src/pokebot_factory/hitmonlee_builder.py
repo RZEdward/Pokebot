@@ -119,8 +119,9 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     pel_front, pel_rear = make_pelvis_clamshell_halves(HIP_HALF_Y)
     cad_parts["pelvis_front_clamshell"] = pel_front
     cad_parts["pelvis_rear_clamshell"] = pel_rear
-    cad_parts["shoulder_pauldron_left"] = make_shoulder_pauldron_bronze("left")
-    cad_parts["shoulder_pauldron_right"] = make_shoulder_pauldron_bronze("right")
+    sh_left = make_shoulder_pauldron_bronze("left")
+    cad_parts["shoulder_pauldron_left"] = sh_left
+    cad_parts["shoulder_pauldron_right"] = bd.mirror(sh_left, bd.Plane.XZ)
     cad_parts["hip_armor_cap_left"] = make_hip_armor_cap_bronze("left")
     cad_parts["hip_armor_cap_right"] = make_hip_armor_cap_bronze("right")
     cad_parts["elbow_cuff_left"] = make_curved_elbow_cuff_bronze()
@@ -138,13 +139,19 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
         0.128, 0.232, r_inner=0.072, r_peak_bot=0.120, r_peak_top=0.125, n_ribs=5, rib_depth=0.0075
     )
 
-    # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows strictly clear of knee_guard
-    # (+67 mm above knee center vs knee_guard top +64 mm = 3 mm gap; -51 mm below knee center vs knee_guard
-    # bottom -48 mm = 3 mm gap; +55 mm above ankle center vs foot crown +53 mm = 2 mm gap!) -> ZERO solid bleed!
+    # Legs — sleek internal CNC 7075-T6 spines + 7-rib corrugated bellows with smooth dark retention cuffs
+    # tucked cleanly BEHIND knee_guard (R=45.5/43.5 mm cuffs vs knee_guard R=47.2/45.0 mm inner clearance!)
+    # -> ZERO exposed twin fork pillars above knee AND 0.00% rubber-into-bronze solid bleed!
     cad_parts["thigh_spine_7075"] = make_cnc_box_spine(THIGH_LEN, 0.038, 0.032, 0.004, 0.048, 0.019, 0.008)
     cad_parts["shank_spine_7075"] = make_cnc_box_spine(SHANK_LEN, 0.036, 0.030, 0.004, 0.046, 0.019, 0.008)
-    cad_parts["thigh_bellows"] = make_bellows_sleeve(0.067, THIGH_LEN - 0.045, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011)
-    cad_parts["shank_bellows"] = make_bellows_sleeve(0.055, SHANK_LEN - 0.051, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011)
+    cad_parts["thigh_bellows"] = make_bellows_sleeve(
+        0.040, THIGH_LEN - 0.045, 0.034, 0.056, 0.062, n_ribs=7, rib_depth=0.011,
+        collar_h_bot=0.026, r_collar_bot=0.0455,
+    )
+    cad_parts["shank_bellows"] = make_bellows_sleeve(
+        0.048, SHANK_LEN - 0.036, 0.032, 0.051, 0.056, n_ribs=7, rib_depth=0.011,
+        collar_h_top=0.016, r_collar_top=0.0432,
+    )
     cad_parts.update(make_ankle_components(SHANK_LEN))
     # Sculpted B-Rep bronze foot boots + 3 bold curved CNC 6061-T6 brushed-chrome talons!
     foot_boot = make_sculpted_foot_boot_bronze()

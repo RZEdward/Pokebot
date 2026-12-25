@@ -102,15 +102,22 @@ def make_bellows_sleeve(
     n_ribs: int,
     rib_depth: float = 0.010,
     wall_t: float = 0.0018,
+    collar_h_bot: float | None = None,
+    collar_h_top: float | None = None,
+    r_collar_bot: float | None = None,
+    r_collar_top: float | None = None,
 ) -> bd.Part:
-    """Crisp, flexible true thin-walled (1.8 mm uniform corrugated wall) SLS TPU 90A bellows sleeve with end collars."""
+    """Crisp, flexible true thin-walled (1.8 mm uniform corrugated wall) SLS TPU 90A bellows sleeve with machined end retention cuffs."""
     length = z_end - z_start
-    collar_h = min(0.010, length * 0.08)
-    rib_zone = length - 2 * collar_h
+    c_bot = float(collar_h_bot) if collar_h_bot is not None else min(0.010, length * 0.08)
+    c_top = float(collar_h_top) if collar_h_top is not None else min(0.010, length * 0.08)
+    rc_bot = float(r_collar_bot) if r_collar_bot is not None else (r_peak_bot - rib_depth * 0.45)
+    rc_top = float(r_collar_top) if r_collar_top is not None else (r_peak_top - rib_depth * 0.45)
+    rib_zone = max(0.020, length - c_bot - c_top)
     pitch = rib_zone / n_ribs
     outer_pts: list[tuple[float, float]] = [
-        (r_peak_bot - rib_depth * 0.45, z_start),
-        (r_peak_bot - rib_depth * 0.45, z_start + collar_h * 0.85),
+        (rc_bot, z_start),
+        (rc_bot, z_start + c_bot * 0.88),
     ]
     steps_per_rib = 8
     for i in range(n_ribs):
@@ -121,11 +128,11 @@ def make_bellows_sleeve(
             phase = 2.0 * math.pi * (s / steps_per_rib)
             wave = 0.5 * (1.0 - math.cos(phase))
             r_cur = r_val + (r_pk - r_val) * (wave ** 0.56)
-            z_cur = z_start + collar_h + (i + s / steps_per_rib) * pitch
+            z_cur = z_start + c_bot + (i + s / steps_per_rib) * pitch
             outer_pts.append((r_cur, z_cur))
     outer_pts.extend([
-        (r_peak_top - rib_depth * 0.45, z_end - collar_h * 0.85),
-        (r_peak_top - rib_depth * 0.45, z_end),
+        (rc_top, z_end - c_top * 0.88),
+        (rc_top, z_end),
     ])
     # Strictly monotonic z -> outer r_out(z) and inner r_in(z) = r_out(z) - wall_t can NEVER self-intersect!
     clean_outer: list[tuple[float, float]] = []
@@ -282,9 +289,20 @@ def make_knee_guard(r_inner: float = 0.055, thickness: float = 0.012, half_width
     knee_cyl = bd.Cylinder(radius=0.0480, height=0.088, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     # Tight uniform concentric frame around the R=37 mm circular dark side pivot cap (39.8 mm -> crisp 2.8 mm shadow reveal!)
     pivot_frame = bd.Cylinder(radius=0.0398, height=0.136, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    lower_clear = bd.Pos(0.0, 0.0, -0.058) * bd.Cylinder(radius=0.0442, height=0.050, mode=bd.Mode.PRIVATE)
+    # Coaxial vertical clearance bores strictly outside thigh_bellows lower cuff (R=45.5 mm) & shank_bellows upper cuff (R=43.5 mm)
+    # -> covers the ENTIRE knee joint with ZERO exposed twin pillars AND 0.00% rubber/bronze solid bleed!
+    upper_bellows_clear = bd.Pos(0.0, 0.0, +0.068) * bd.Cylinder(radius=0.0472, height=0.064, mode=bd.Mode.PRIVATE)
+    lower_bellows_clear = bd.Pos(0.0, 0.0, -0.060) * bd.Cylinder(radius=0.0450, height=0.056, mode=bd.Mode.PRIVATE)
+    # Clean rear vertical chamfer trimming strictly behind X=+0.018 at bottom -> eliminates the 2 mm side-cheek notch!
+    side_notch_clean = bd.Pos(0.006, 0.0, -0.046) * bd.Box(0.028, 0.120, 0.036, mode=bd.Mode.PRIVATE)
 
-    return shield - trim_rear - knee_cyl - pivot_frame - lower_clear
+    # Workbench assembly: 2x internal M4 mounting lugs on inner face bolting directly into knee yoke!
+    part = shield - trim_rear - knee_cyl - pivot_frame - upper_bellows_clear - lower_bellows_clear - side_notch_clean
+    for sy in (-1.0, 1.0):
+        lug = bd.Pos(0.050, sy * 0.022, 0.002) * bd.Box(0.010, 0.012, 0.018, mode=bd.Mode.PRIVATE)
+        lug_bore = bd.Pos(0.050, sy * 0.022, 0.002) * bd.Cylinder(radius=0.0028, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+        part = part + ((lug & shield) - lug_bore)
+    return part
 
 
 def make_pelvis_armor_bronze(hip_half_y: float = 0.132) -> bd.Part:
@@ -347,11 +365,22 @@ def make_pelvis_armor_bronze(hip_half_y: float = 0.132) -> bd.Part:
 
 
 def make_pelvis_clamshell_halves(hip_half_y: float = 0.132) -> tuple[bd.Part, bd.Part]:
-    """Export real buildable 2-piece bolted Front + Rear pelvis clamshell STEP halves (split along X=0.008)."""
+    """Export real buildable 2-piece bolted Front + Rear pelvis clamshell STEP halves with 4x internal M4 split-seam bosses."""
     full = make_pelvis_armor_bronze(hip_half_y)
     cut_rear = bd.Pos(-0.142, 0.0, 0.0) * bd.Box(0.30, 0.40, 0.30, mode=bd.Mode.PRIVATE)
     cut_front = bd.Pos(0.158, 0.0, 0.0) * bd.Box(0.30, 0.40, 0.30, mode=bd.Mode.PRIVATE)
-    return full - cut_rear, full - cut_front
+    front = full - cut_rear
+    rear = full - cut_front
+    # 4x internal M4 heat-set insert bosses along X=0.008 split plane (strictly clear of pelvis_bridge_7075!)
+    for zb, yb in ((0.068, 0.095), (0.106, 0.114)):
+        for sy in (-1.0, 1.0):
+            bf = bd.Pos(0.015, sy * yb, zb) * bd.Cylinder(radius=0.0052, height=0.012, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            hf = bd.Pos(0.015, sy * yb, zb) * bd.Cylinder(radius=0.0028, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            br = bd.Pos(0.001, sy * yb, zb) * bd.Cylinder(radius=0.0052, height=0.012, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            hr = bd.Pos(0.001, sy * yb, zb) * bd.Cylinder(radius=0.0022, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            front = front + (bf - hf)
+            rear = rear + (br - hr)
+    return front, rear
 
 
 def make_shoulder_collar_gunmetal(side: str = "left") -> bd.Part:
@@ -593,8 +622,18 @@ def make_ankle_components(shank_len: float = 0.280) -> dict[str, bd.Part]:
             bd.Box(0.148, 0.076, 0.010)
             # Twin CNC weight-reduction pockets in sole plate (5 mm floor web + perimeter ribs!)
             bd.Box(0.050, 0.054, 0.014, mode=bd.Mode.SUBTRACT)
-        with bd.Locations((0.066, 0.0, -0.074)):
-            bd.Box(0.032, 0.052, 0.014, mode=bd.Mode.SUBTRACT)
+        # Forward CNC 7075-T6 claw-shank receiving manifold + 3 coaxial Ø22.4 mm bores & M4 vertical lock bolts!
+        with bd.Locations((0.094, 0.0, -0.072)):
+            bd.Box(0.030, 0.114, 0.028)
+        claw_bore_x = bd.Cylinder(radius=0.0112, height=0.036, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+        m4_lock_z = bd.Cylinder(radius=0.0022, height=0.034, mode=bd.Mode.PRIVATE)
+        for yc_b in (0.0, +0.044, -0.044):
+            bd.insert(bd.Pos(0.094, yc_b, -0.072) * claw_bore_x, mode=bd.Mode.SUBTRACT)
+            bd.insert(bd.Pos(0.094, yc_b, -0.072) * m4_lock_z, mode=bd.Mode.SUBTRACT)
+        # 4x M5 vertical sole tie-down bolt holes securing foot_*_bronze directly onto ankle_clevis
+        for xs_b, ys_b in ((-0.038, +0.028), (-0.038, -0.028), (0.044, +0.028), (0.044, -0.028)):
+            with bd.Locations((xs_b, ys_b, -0.074)):
+                bd.Cylinder(radius=0.0027, height=0.016, mode=bd.Mode.SUBTRACT)
         with bd.Locations((-0.008, 0.0, -0.038)):
             bd.Box(0.036, 0.038, 0.056)
             bd.Box(0.024, 0.026, 0.052, mode=bd.Mode.SUBTRACT)
@@ -699,20 +738,20 @@ def make_sculpted_foot_boot_bronze() -> bd.Part:
             bd.make_face()
         return sk.sketch.face()
 
-    # Exact pixel-traced Front + Side stations (`Z_world = Z_local + 0.095 m`):
-    # Heel back X=-114 mm, Ankle crown Z=+53 mm (148 mm world!), Sweeping concave-to-convex instep -> Forefoot X=+162 mm!
+    # Sleek athletic tapered ankle (`hy_top=50.5 mm` = 101 mm collar tightly hugging the R=45.5 mm ankle!)
+    # sloping cleanly down & out to a grounded midfoot and 3 sculpted arched brow hoods over the claws!
     boot_stations = [
         # (x,       hy_bot, hy_top, z_bot,   z_top,  dome_drop)
-        (-0.114,    0.044,  0.036, -0.088,  -0.024,  0.014),  # sleek beveled rear heel back (-114 mm!)
-        (-0.098,    0.058,  0.048, -0.093,  +0.002,  0.015),  # tall sculpted heel rise
-        (-0.068,    0.068,  0.058, -0.093,  +0.036,  0.010),  # rear ankle pushrod shelf
-        (-0.030,    0.074,  0.060, -0.093,  +0.052,  0.004),  # crisp horizontal rear ankle collar rim
-        ( 0.010,    0.076,  0.060, -0.093,  +0.053,  0.004),  # FULL 148 mm ANKLE CROWN matching Front & Side 1:1!
-        ( 0.046,    0.078,  0.064, -0.093,  +0.038,  0.014),  # upper instep crest beginning downward sweep
-        ( 0.084,    0.080,  0.068, -0.093,  +0.012,  0.019),  # graceful concave-to-convex midfoot arch!
-        ( 0.120,    0.081,  0.070, -0.093,  -0.004,  0.022),  # sweeping sculpted forefoot dome (91 mm center!)
-        ( 0.146,    0.078,  0.066, -0.092,  -0.014,  0.024),  # domed front brow arch (81 mm center, 57 mm sides!)
-        ( 0.162,    0.070,  0.056, -0.090,  -0.028,  0.022),  # curved arched front toe nose (67 mm center -> arched!)
+        (-0.106,    0.042,  0.034, -0.088,  -0.022,  0.012),  # sleek beveled rear heel back (-106 mm)
+        (-0.090,    0.054,  0.044, -0.093,  +0.002,  0.013),  # sculpted heel rise
+        (-0.062,    0.061,  0.049, -0.093,  +0.032,  0.008),  # sleek rear ankle pushrod shelf
+        (-0.026,    0.065,  0.0505,-0.093,  +0.046,  0.003),  # TAUT 101 mm rear ankle rim (ZERO fat ankle!)
+        ( 0.008,    0.067,  0.0505,-0.093,  +0.047,  0.003),  # TAUT 101 mm ANKLE CROWN (`Z_world=142 mm`)!
+        ( 0.044,    0.070,  0.055, -0.093,  +0.032,  0.012),  # sleek sloping upper instep arch
+        ( 0.082,    0.074,  0.062, -0.093,  +0.010,  0.018),  # graceful concave-to-convex midfoot arch
+        ( 0.118,    0.076,  0.066, -0.093,  -0.005,  0.022),  # muscular forefoot dome
+        ( 0.144,    0.075,  0.064, -0.092,  -0.015,  0.024),  # domed front brow arch
+        ( 0.160,    0.068,  0.055, -0.090,  -0.028,  0.022),  # curved arched front toe nose
     ]
     part = bd.loft([domed_boot_section(*st) for st in boot_stations])
 
@@ -741,38 +780,43 @@ def make_sculpted_foot_boot_bronze() -> bd.Part:
         bev_prism = bd.extrude(bev_f, amount=0.018, dir=(1, 0, 0)).rotate(bd.Axis.Z, yaw_deg)
         part = part - (bd.Pos(x_f + 0.004, y_c, 0.0) * bev_prism)
 
-    # Prominent full-360° beveled circular ankle hub disks sitting cleanly proud of both outer flanks (`X=-4 mm, Z_world=57 mm`)
+    # Prominent full-360° beveled circular ankle hub disks sitting cleanly proud on both sleek outer flanks (`X=-4 mm, Z_world=57 mm`)
     for sy in (-1, 1):
-        disk_base = bd.Cylinder(radius=0.0255, height=0.024, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        disk_chamf = bd.Cone(bottom_radius=0.0255, top_radius=0.0215, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        disk_groove_o = bd.Cylinder(radius=0.0192, height=0.0040, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        disk_groove_i = bd.Cylinder(radius=0.0152, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_base = bd.Cylinder(radius=0.0245, height=0.022, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_chamf = bd.Cone(bottom_radius=0.0245, top_radius=0.0205, height=0.0042, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_groove_o = bd.Cylinder(radius=0.0184, height=0.0040, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        disk_groove_i = bd.Cylinder(radius=0.0145, height=0.0055, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         ring_cut = disk_groove_o - disk_groove_i
-        part = part + (bd.Pos(-0.004, sy * 0.074, -0.038) * disk_base)
+        part = part + (bd.Pos(-0.004, sy * 0.064, -0.040) * disk_base)
         if sy > 0:
-            part = part + (bd.Pos(-0.004, sy * 0.086, -0.038) * disk_chamf.rotate(bd.Axis.Z, 180))
+            part = part + (bd.Pos(-0.004, sy * 0.075, -0.040) * disk_chamf.rotate(bd.Axis.Z, 180))
         else:
-            part = part + (bd.Pos(-0.004, sy * 0.086, -0.038) * disk_chamf)
-        part = part - (bd.Pos(-0.004, sy * 0.0874, -0.038) * ring_cut)
+            part = part + (bd.Pos(-0.004, sy * 0.075, -0.040) * disk_chamf)
+        part = part - (bd.Pos(-0.004, sy * 0.0762, -0.040) * ring_cut)
 
-    # Clean top ankle bore (R=45.5 mm cleanly opening the tall +53 mm raised bronze ankle crown!) & rear pushrod slots
-    part = part - (bd.Pos(0.0, 0.0, +0.030) * bd.Cylinder(radius=0.0455, height=0.090, mode=bd.Mode.PRIVATE))
+    # Clean top ankle bore (R=45.0 mm tightly framed by the taut 101 mm bronze ankle rim!) & rear pushrod slots
+    part = part - (bd.Pos(0.0, 0.0, +0.026) * bd.Cylinder(radius=0.0450, height=0.088, mode=bd.Mode.PRIVATE))
     for sy in (-1, 1):
-        part = part - (bd.Pos(-0.064, sy * 0.030, +0.012) * bd.Box(0.034, 0.018, 0.068, mode=bd.Mode.PRIVATE))
+        part = part - (bd.Pos(-0.062, sy * 0.030, +0.010) * bd.Box(0.034, 0.018, 0.066, mode=bd.Mode.PRIVATE))
 
-    # Hollow lightweight PA12 boot shell cavity (0% clash with ankle_clevis, solid 5-7 mm structural walls!)
+    # Hollow lightweight PA12 boot shell cavity (0% clash with ankle_clevis & claw-shank manifold, solid 4.5-6 mm walls!)
     inner_stations = [
-        (-0.092, 0.044, 0.036, -0.086, -0.004, 0.012),
-        (-0.056, 0.056, 0.046, -0.086, +0.022, 0.010),
-        ( 0.006, 0.064, 0.050, -0.086, +0.038, 0.006),
-        ( 0.044, 0.066, 0.054, -0.086, +0.024, 0.012),
-        ( 0.082, 0.066, 0.056, -0.086, +0.000, 0.016),
-        ( 0.110, 0.062, 0.052, -0.086, -0.018, 0.016),
+        (-0.088, 0.042, 0.034, -0.086, -0.006, 0.011),
+        (-0.054, 0.051, 0.041, -0.086, +0.018, 0.008),
+        ( 0.006, 0.056, 0.043, -0.086, +0.034, 0.004),
+        ( 0.044, 0.059, 0.047, -0.086, +0.020, 0.010),
+        ( 0.084, 0.061, 0.051, -0.086, -0.002, 0.015),
+        ( 0.112, 0.061, 0.051, -0.086, -0.018, 0.016),
     ]
     boot_inner = bd.loft([domed_boot_section(*st) for st in inner_stations])
     part = part - boot_inner
+    # Exact clearance pocket for ankle_clevis sole plate + forward claw-shank manifold (0.00% clash!)
     part = part - (bd.Pos(0.018, 0.0, -0.074) * bd.Box(0.156, 0.082, 0.034, mode=bd.Mode.PRIVATE))
+    part = part - (bd.Pos(0.094, 0.0, -0.072) * bd.Box(0.034, 0.118, 0.032, mode=bd.Mode.PRIVATE))
     part = part - (bd.Pos(-0.008, 0.0, -0.036) * bd.Box(0.056, 0.056, 0.072, mode=bd.Mode.PRIVATE))
+    # 4x counterbored M5 bottom access bolt holes matching ankle_clevis tie-down pattern!
+    for xs_b, ys_b in ((-0.038, +0.028), (-0.038, -0.028), (0.044, +0.028), (0.044, -0.028)):
+        part = part - (bd.Pos(xs_b, ys_b, -0.089) * bd.Cylinder(radius=0.0029, height=0.014, mode=bd.Mode.PRIVATE))
     return part
 
 
@@ -948,29 +992,24 @@ def make_active_3finger_hand_parts() -> dict[str, bd.Part]:
 
 def make_shoulder_pauldron_bronze(side: str = "left") -> bd.Part:
     """
-    Exact 2D-contour-traced high-crested satin-bronze shoulder pauldron fitted directly to
-    `front_apose_locked.png` (`SHOULDER_Z = 1080 mm`, `SHOULDER_HALF_Y = 254 mm`):
-      - Exact pixel-traced vertical inner edge (`|Y| = 215..222 mm` -> crisp 25 mm dark shoulder joint reveal,
-        ZERO inward fold into torso!)
-      - Exact pixel-traced proud high shoulder crest reaching `Z_world = 1178 mm` (`dz = +98 mm`)
-        sweeping smoothly outward to `|Y| = 311 mm` (`dy = +57 mm`) at mid-deltoid!
-      - Clean flush integrated circular lateral ring accent & tapered lower arm cuff seating cleanly
-        over `upper_arm_bellows`!
+    Sleek, compact athletic satin-bronze shoulder pauldron proportioned directly for the real
+    3D RobStride RS-02 shoulder joint (intentional physical-DFM height reduction from +98 mm -> +68 mm
+    so it hugs the real RS-02 actuator cleanly instead of towering awkwardly above the connector!):
+      - Crisp vertical inner edge (`|Y_world| >= 215 mm`, `0.00%` torso clash)
+      - Compact athletic deltoid dome (`Z = -0.044 .. +0.068 m`) keeping the exact sculpted outer curve
+        & flush integrated circular lateral ring groove!
+      - Workbench assembly: internal 4x M3 bolt flange pockets mating directly onto the RS-02 outer rotor!
     """
     sy = 1.0 if side == "left" else -1.0
-    # Stations derived directly from pixel-traced Front silhouette `(z_loc, yc_abs, rx, ry)`:
-    # Note: y_in = 254 + (yc - ry), y_out = 254 + (yc + ry)
     stations = [
-        # (z,     yc_out,   rx,     ry)     -> world Y span [y_in .. y_out] (mm)
-        (-0.044,  0.002,  0.0425, 0.0410),  # Z=1036: [215 .. 297] sleek lower arm cuff!
-        (-0.022,  0.009,  0.0510, 0.0455),  # Z=1058: [218 .. 309] flares out cleanly
-        ( 0.000,  0.010,  0.0545, 0.0470),  # Z=1080: [217 .. 311] EXACT max deltoid width!
-        ( 0.022,  0.008,  0.0540, 0.0465),  # Z=1102: [216 .. 308] muscular mid-upper shoulder
-        ( 0.044,  0.005,  0.0515, 0.0455),  # Z=1124: [214 .. 304] proud sweeping outer curve
-        ( 0.064,  0.001,  0.0465, 0.0425),  # Z=1144: [213 .. 298] tall high-shouldered arch!
-        ( 0.080, -0.003,  0.0400, 0.0365),  # Z=1160: [214 .. 288] full inner-top crest curve!
-        ( 0.091, -0.006,  0.0300, 0.0280),  # Z=1171: [220 .. 276] crisp upper crest arc!
-        ( 0.098, -0.007,  0.0155, 0.0150),  # Z=1178: [232 .. 262] exact 1178 mm crest apex!
+        # (z,     yc_out,   rx,     ry)     -> compact athletic deltoid hugging RS-02!
+        (-0.044,  0.002,  0.0420, 0.0405),  # sleek lower arm cuff
+        (-0.024,  0.007,  0.0495, 0.0450),  # muscular lower deltoid flare
+        ( 0.000,  0.008,  0.0530, 0.0470),  # full mid-deltoid around RS-02 drum
+        ( 0.022,  0.006,  0.0515, 0.0460),  # crisp sweeping outer shoulder curve
+        ( 0.042,  0.002,  0.0455, 0.0410),  # graceful top dome rollover
+        ( 0.057, -0.002,  0.0345, 0.0315),  # sleek compact shoulder crest
+        ( 0.066, -0.004,  0.0170, 0.0160),  # compact +68 mm top apex (30 mm sleeker than exaggerated 2D cone!)
     ]
     secs = []
     for z, yc_out, rx, ry in stations:
@@ -980,24 +1019,29 @@ def make_shoulder_pauldron_bronze(side: str = "left") -> bd.Part:
         secs.append(sk.sketch.face())
     dome = bd.loft(secs)
 
-    # Smooth curved medial relief strictly trimming inside Y_local = -0.041 m (world |Y| >= 213 mm!)
-    # so the inner shoulder edge is crisp, vertical, and NEVER collides with torso (`|Y| <= 203 mm`)!
-    inner_cyl = bd.Pos(0.0, -sy * 0.097, 0.014) * bd.Cylinder(
-        radius=0.055, height=0.170, mode=bd.Mode.PRIVATE
+    # Smooth curved medial relief strictly trimming inside Y_local = -0.039 m (world |Y| >= 215 mm -> 0% torso clash!)
+    inner_cyl = bd.Pos(0.0, -sy * 0.094, 0.006) * bd.Cylinder(
+        radius=0.055, height=0.160, mode=bd.Mode.PRIVATE
     ).rotate(bd.Axis.Y, 90)
-    inner_back = bd.Pos(0.0, -sy * 0.122, 0.020) * bd.Box(0.18, 0.16, 0.24, mode=bd.Mode.PRIVATE)
+    inner_back = bd.Pos(0.0, -sy * 0.119, 0.010) * bd.Box(0.18, 0.16, 0.22, mode=bd.Mode.PRIVATE)
 
-    # Flush integrated lateral circular ring groove carved into outer deltoid face (|Y_loc| = 0.057 m)
-    ring_out = bd.Cylinder(radius=0.0215, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-    ring_in = bd.Cylinder(radius=0.0175, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    # Flush integrated lateral circular ring groove carved into outer deltoid face (|Y_loc| = 0.0555 m)
+    ring_out = bd.Cylinder(radius=0.0205, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    ring_in = bd.Cylinder(radius=0.0168, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     ring_groove = ring_out - ring_in
 
     drum_cut = bd.Cylinder(radius=0.0422, height=0.056, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     arm_bore = bd.Pos(0.0, 0.0, -0.026) * bd.Cylinder(radius=0.0385, height=0.064, mode=bd.Mode.PRIVATE)
 
     part = dome - inner_cyl - inner_back
-    part = part - (bd.Pos(0.0, sy * 0.0585, 0.012) * ring_groove)
+    part = part - (bd.Pos(0.0, sy * 0.0565, 0.008) * ring_groove)
     part = part - (bd.Pos(0.0, 0.0, 0.002) * drum_cut) - arm_bore
+    # 4x M3 internal rotor-flange mounting bolt holes (26 mm BCD around RS-02 outer rotor face!)
+    m3_hole = bd.Cylinder(radius=0.0017, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    for ang_deg in (45.0, 135.0, 225.0, 315.0):
+        dx = 0.026 * math.cos(math.radians(ang_deg))
+        dz = 0.026 * math.sin(math.radians(ang_deg))
+        part = part - (bd.Pos(dx, sy * 0.032, dz + 0.002) * m3_hole)
     return part
 
 
@@ -1031,13 +1075,13 @@ def make_torso_internal_chassis(
         with bd.Locations((0.004, 0.0, h_waist * 0.5 + 0.008)):
             bd.Cylinder(radius=0.045, height=max(0.030, h_waist - 0.016))
             bd.Cylinder(radius=0.039, height=max(0.030, h_waist - 0.004), mode=bd.Mode.SUBTRACT)
-        hip_spindle = bd.Cylinder(radius=0.020, height=0.064, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        hip_bore = bd.Cylinder(radius=0.015, height=0.074, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        hip_spindle = bd.Cylinder(radius=0.020, height=0.074, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+        hip_bore = bd.Cylinder(radius=0.015, height=0.082, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         hip_shoulder = bd.Cylinder(radius=0.024, height=0.008, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         for sy in (-1, 1):
-            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.036), 0.018) * hip_spindle)
+            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.032), 0.018) * hip_spindle)
             bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.052), 0.018) * hip_shoulder)
-            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.036), 0.018) * hip_bore, mode=bd.Mode.SUBTRACT)
+            bd.insert(bd.Pos(0.008, sy * (hip_half_y - 0.032), 0.018) * hip_bore, mode=bd.Mode.SUBTRACT)
 
     # 2) SINGLE CONNECTED aerospace-pocketed 7075-T6 Torso Spine (~1.35 kg CNC, SF > 3.0 at 4g, 0% battery/electronics clash,
     #    continuous 1-solid load path from waist flange seated flush on pelvis bridge at Z=0.000 -> truss rails -> hollow crossbar -> crown arch -> M8 lifting lug!)

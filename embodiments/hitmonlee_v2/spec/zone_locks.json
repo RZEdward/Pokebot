@@ -15,7 +15,7 @@
         0.6
       ],
       "max_p99_mm": 0.4,
-      "point_count": 932,
+      "point_count": 962,
       "ref_npz": "spec/zone_locks_ref/head_brow_eyes_front.npz"
     },
     {
@@ -46,7 +46,7 @@
       "bbox_max_m": [
         0.07,
         0.07,
-        0.11
+        0.08
       ],
       "max_p99_mm": 0.4,
       "point_count": 1200,
@@ -108,12 +108,12 @@
       "stl": "foot_left_bronze.stl",
       "bbox_min_m": [
         -0.12,
-        -0.1,
+        -0.09,
         -0.1
       ],
       "bbox_max_m": [
         0.17,
-        0.1,
+        0.09,
         0.06
       ],
       "max_p99_mm": 0.4,

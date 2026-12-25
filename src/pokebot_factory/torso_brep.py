@@ -190,54 +190,32 @@ def _spline_yz_face(pts_yz: list[tuple[float, float]], n_samples: int = 64, smoo
 
 def _make_flared_shoulder_port_boss(side: float, shoulder_z_loc: float) -> bd.Part:
     """
-    Exact 2D-contour-traced upward-flaring cheek wing & sleek shoulder-port rim (`front_apose_locked.png`):
-      - Torso flank beside the shoulder socket (`Z_world = 1040..1150 mm`, `Z_loc = 0.265..0.375 m`) stays
-        taut & sleek (`|Y| = 185..193 mm`) — ZERO fat low armpit bulge!
-      - At the upper-outer shoulder port (`Z_world = 1165..1205 mm`, `Z_loc = 0.390..0.430 m`), the bronze
-        wall flares CLEANLY OUTWARD AND UPWARD into Hitmonlee's signature beveled cheek wing peaking at
-        `|Y| = 202.5 mm` at `Z_world = 1190 mm` (`Z_loc = 0.415 m`, right beside the outer eye corner!),
-        then sweeps crisply back into the skull dome at `Z_world = 1210 mm`.
-      - Stays strictly outside `|Y| >= 0.162 m` so the C2 NURBS eyes & visor remain 0.000 mm untouched!
+    ONE continuous, unbroken, smoothly beveled 360-degree shoulder-port cowl rim (`front_apose_locked.png`):
+      - Replaces any separate pasted cheek bump/kink with ONE single coaxial organic elliptical
+        shoulder-port hood lofting smoothly outward from inside the torso (`|Y| = 0.145 -> 0.194 m`).
+      - Upper arch rises gently (+8 mm organic sweep) as part of the continuous circular cowl rim,
+        creating a crisp uniform ~5.5 mm beveled bronze surround all 360 deg around the R=54.5 mm
+        shoulder bore — ZERO detached kink artifact, ZERO armpit bulge, ZERO front tooth!
     """
     sy = float(side)
 
-    # 1. Iconic upward-flaring cheek wing right above the shoulder port (peaking at |Y|=203 mm, Z_loc=0.415 m!)
-    #    Starts cleanly above the horizontal midline of the R=54.5 mm shoulder bore so ZERO bronze tooth
-    #    protrudes at the front lip of the circular shoulder port!
-    wing_stations = [
-        # (z_loc,  y_in,  y_out,  x_center, x_half)
-        (shoulder_z_loc + 0.042, 0.158, 0.186, 0.010, 0.054),  # Z_w = 1122: smooth flush blend above bore
-        (shoulder_z_loc + 0.064, 0.160, 0.191, 0.010, 0.056),  # Z_w = 1144: sleek upper socket wall
-        (shoulder_z_loc + 0.082, 0.160, 0.196, 0.010, 0.054),  # Z_w = 1162: begins flaring outward & upward!
-        (shoulder_z_loc + 0.098, 0.158, 0.200, 0.010, 0.048),  # Z_w = 1178: proud cheek flare rising!
-        (shoulder_z_loc + 0.110, 0.155, 0.203, 0.010, 0.042),  # Z_w = 1190: EXACT PEAK (|Y|=203 mm beside eye!)
-        (shoulder_z_loc + 0.119, 0.152, 0.196, 0.010, 0.032),  # Z_w = 1199: crisp beveled upper turnover
-        (shoulder_z_loc + 0.130, 0.148, 0.182, 0.010, 0.020),  # Z_w = 1210: merges seamlessly into skull dome!
-    ]
-    wing_faces: list[bd.Face] = []
-    for zl, y_in, y_out, xc, xh in wing_stations:
-        ym = 0.5 * (y_in + y_out)
-        hy = max(0.008, 0.5 * (y_out - y_in))
-        with bd.BuildSketch(bd.Plane.XY.offset(zl)) as sk:
-            with bd.Locations((xc, sy * ym)):
-                bd.Ellipse(xh, hy)
-        wing_faces.append(sk.sketch.face())
-    cheek_wing = bd.loft(wing_faces)
-
-    # 2. Sleek uniform thin ~4.5 mm beveled rim ring hugging ONLY the coaxial R=54.5 mm shoulder socket
-    #    at |Y| = 186..193 mm (NEVER sticks out as a fat armpit lump at Z=1020 mm!)
-    def _rim_face(y_abs: float, rx: float, rz: float, z_shift: float = 0.0) -> bd.Face:
+    def _cowl_face(y_abs: float, rx: float, rz: float, z_shift: float) -> bd.Face:
         plane = bd.Plane(origin=(0.010, sy * y_abs, shoulder_z_loc + z_shift), x_dir=(1, 0, 0), z_dir=(0, sy, 0))
         with bd.BuildSketch(plane) as sk:
             bd.Ellipse(rx, rz)
         return sk.sketch.face()
 
-    rim_collar = bd.loft([
-        _rim_face(0.160, 0.066, 0.066, 0.004),
-        _rim_face(0.182, 0.060, 0.061, 0.003),
-        _rim_face(0.190, 0.0580, 0.0580, 0.002),  # razor-clean 3.5-4.0 mm rim flush with armpit!
-    ])
-    return cheek_wing + rim_collar
+    # Smooth G2 continuous 360-degree tapered cowl blending organically from the torso wall into a
+    # crisp uniform beveled rim around the R=54.5 mm shoulder socket!
+    stations = [
+        # (y_abs,  rx,      rz,      z_shift)
+        (0.145,   0.0740,  0.0800,  +0.008),  # wide smooth organic root inside torso wall
+        (0.165,   0.0680,  0.0725,  +0.006),  # graceful curved shoulder transition
+        (0.180,   0.0630,  0.0655,  +0.004),  # sleek flared cowl wall
+        (0.190,   0.0602,  0.0615,  +0.002),  # crisp uniform beveled rim shoulder
+        (0.194,   0.0585,  0.0592,  +0.001),  # clean ~4.0-4.7 mm continuous 360° port rim lip!
+    ]
+    return bd.loft([_cowl_face(*st) for st in stations])
 
 
 def _build_visor_polygon_pts(ref: dict[str, Any], waist_z: float, side: float = 1.0) -> list[tuple[float, float]]:
@@ -435,14 +413,40 @@ def make_precision_torso_monocoque_brep(
         torso_hollow = torso_hollow - slot
 
     # 6. Real buildable 2-piece Front/Rear Clamshells + Removable Rear Battery Service Hatch (all TRUE B-Rep STEP!)
+    #    WORKBENCH ASSEMBLY PASS: Add 6x internal M4 heat-set insert bosses along the X=-0.020 parting plane
+    #    (strictly inside outer_dome so 0.000 mm exterior change!) + 4x internal M4 battery hatch bosses!
+    clamshell_bosses_f = []
+    clamshell_bosses_r = []
+    # Clamshell split perimeter bosses at Z_loc = 0.155, 0.235, 0.445 m (strictly clear of shoulder bores & battery!)
+    for zb, y_off in ((0.155, 0.140), (0.235, 0.154), (0.445, 0.128)):
+        for sy in (-1.0, 1.0):
+            boss_f = bd.Pos(-0.012, sy * y_off, zb) * bd.Cylinder(radius=0.0055, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            bore_f = bd.Pos(-0.012, sy * y_off, zb) * bd.Cylinder(radius=0.0028, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)  # M4 heat-set insert bore (5.6 mm)
+            boss_r = bd.Pos(-0.028, sy * y_off, zb) * bd.Cylinder(radius=0.0055, height=0.014, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            bore_r = bd.Pos(-0.028, sy * y_off, zb) * bd.Cylinder(radius=0.0022, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)  # M4 SHCS clearance bore (4.4 mm)
+            clamshell_bosses_f.append((boss_f & outer_dome) - bore_f)
+            clamshell_bosses_r.append((boss_r & outer_dome) - bore_r)
+
     front_cut = bd.Pos(-0.320, 0.0, 0.300) * bd.Box(0.600, 0.700, 0.800, mode=bd.Mode.PRIVATE)  # keeps X >= -0.020
     rear_cut = bd.Pos(+0.280, 0.0, 0.300) * bd.Box(0.600, 0.700, 0.800, mode=bd.Mode.PRIVATE)   # keeps X <= -0.020
     hatch_split_prism = _extrude_yz_prism(_poly_to_yz_face(hatch_pts, fillet_r=0.0055), -0.260, -0.020)
 
     torso_front_clamshell = torso_hollow - front_cut
+    for bf in clamshell_bosses_f:
+        torso_front_clamshell = torso_front_clamshell + bf
     torso_rear_full = torso_hollow - rear_cut
     torso_battery_hatch = torso_rear_full & hatch_split_prism
     torso_rear_clamshell = torso_rear_full - hatch_split_prism
+    for br in clamshell_bosses_r:
+        torso_rear_clamshell = torso_rear_clamshell + br
+
+    # 4x internal M4 captive-bolt retention tabs inside the rear battery hatch frame (strictly clear of battery!)
+    for zh, yh in ((0.156, 0.056), (0.376, 0.072)):
+        for sy in (-1.0, 1.0):
+            xh_tab = float(np.interp(zh + waist_z, ref["z_torso"], ref["side"]["torso_x_rear"])) + 0.012
+            tab = bd.Pos(xh_tab, sy * yh, zh) * bd.Box(0.010, 0.012, 0.012, mode=bd.Mode.PRIVATE)
+            tab_bore = bd.Pos(xh_tab, sy * yh, zh) * bd.Cylinder(radius=0.0022, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            torso_battery_hatch = torso_battery_hatch + ((tab & outer_dome) - tab_bore)
 
     visor_gloss_black = bd.Compound(children=visor_solids)
     eyes_glowing_white = bd.Compound(children=eye_solids)
