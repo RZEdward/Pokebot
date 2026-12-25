@@ -200,6 +200,8 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         foot = make_empty(scene, f"{side}_ankle", shank, (0, 0, -SHANK_LEN))
         import_stl(mesh_dir, f"{side}_ankle_clevis", "ankle_clevis.stl", m_cnc, foot)
         import_stl(mesh_dir, f"{side}_foot_bronze", f"foot_{side}_bronze.stl", m_bronze, foot)
+        if (mesh_dir / "foot_sole_plate.stl").exists():
+            import_stl(mesh_dir, f"{side}_foot_sole", "foot_sole_plate.stl", m_bellows, foot)
         import_stl(mesh_dir, f"{side}_foot_claws", f"foot_{side}_claws.stl", m_chrome, foot)
 
         for r_idx, (ry, r_stl) in enumerate(((-0.030, "ankle_rod_short.stl"), (0.030, "ankle_rod_long.stl"))):

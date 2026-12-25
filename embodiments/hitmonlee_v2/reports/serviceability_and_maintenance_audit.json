@@ -22,9 +22,9 @@
     "swap_procedure": "Power down & bleed 54.6V bus, unbolt 4x exterior M4x14 captive hatch SHCS (3 mm hex key), lift hatch + integrated dust mesh off, unplug XT90-S + BMS JST, slide 13S4P pack straight out -X (~4 min)."
   },
   "manufacturability_and_manifold": {
-    "total_stl_parts_audited": 71,
-    "total_step_files": 65,
-    "watertight_count": 71,
+    "total_stl_parts_audited": 72,
+    "total_step_files": 66,
+    "watertight_count": 72,
     "passed": true,
     "failures": [],
     "parts": [
@@ -45,10 +45,10 @@
         "part_id": "ankle_collar_cranks",
         "has_step": false,
         "watertight": true,
-        "volume_cm3": 292.14,
+        "volume_cm3": 243.88,
         "extents_mm": [
           124.5,
-          89.97,
+          89.99,
           309.0
         ],
         "connected_solids": 2,
@@ -253,11 +253,11 @@
         "part_id": "foot_claw_center",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 139.52,
+        "volume_cm3": 138.22,
         "extents_mm": [
           139.9,
-          40.19,
-          49.33
+          38.44,
+          47.63
         ],
         "connected_solids": 1,
         "passed": true
@@ -266,11 +266,11 @@
         "part_id": "foot_claw_outer",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 132.49,
+        "volume_cm3": 134.34,
         "extents_mm": [
-          133.9,
-          40.25,
-          49.36
+          135.91,
+          38.44,
+          47.65
         ],
         "connected_solids": 1,
         "passed": true
@@ -279,11 +279,11 @@
         "part_id": "foot_left_bronze",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 1396.18,
+        "volume_cm3": 1128.6,
         "extents_mm": [
           266.0,
           154.2,
-          140.43
+          140.42
         ],
         "connected_solids": 1,
         "passed": true
@@ -292,11 +292,11 @@
         "part_id": "foot_left_claws",
         "has_step": false,
         "watertight": true,
-        "volume_cm3": 404.5,
+        "volume_cm3": 406.89,
         "extents_mm": [
-          143.9,
-          129.25,
-          49.36
+          139.9,
+          127.44,
+          47.65
         ],
         "connected_solids": 3,
         "passed": true
@@ -305,11 +305,11 @@
         "part_id": "foot_right_bronze",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 1396.18,
+        "volume_cm3": 1128.6,
         "extents_mm": [
           266.0,
           154.2,
-          140.43
+          140.42
         ],
         "connected_solids": 1,
         "passed": true
@@ -318,13 +318,26 @@
         "part_id": "foot_right_claws",
         "has_step": false,
         "watertight": true,
-        "volume_cm3": 404.5,
+        "volume_cm3": 406.89,
         "extents_mm": [
-          143.9,
-          129.25,
-          49.36
+          139.9,
+          127.44,
+          47.65
         ],
         "connected_solids": 3,
+        "passed": true
+      },
+      {
+        "part_id": "foot_sole_plate",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 267.19,
+        "extents_mm": [
+          182.0,
+          120.0,
+          14.0
+        ],
+        "connected_solids": 1,
         "passed": true
       },
       {
@@ -461,7 +474,7 @@
         "part_id": "knee_crank_yoke",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 232.08,
+        "volume_cm3": 183.8,
         "extents_mm": [
           124.5,
           88.0,
@@ -474,10 +487,10 @@
         "part_id": "knee_guard_left",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 300.47,
+        "volume_cm3": 235.51,
         "extents_mm": [
-          73.1,
-          112.59,
+          76.09,
+          111.37,
           112.0
         ],
         "connected_solids": 1,
@@ -487,10 +500,10 @@
         "part_id": "knee_guard_right",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 300.47,
+        "volume_cm3": 235.51,
         "extents_mm": [
-          73.1,
-          112.59,
+          76.09,
+          111.37,
           112.0
         ],
         "connected_solids": 1,
@@ -513,7 +526,7 @@
         "part_id": "pelvis_bridge_7075",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 519.32,
+        "volume_cm3": 513.29,
         "extents_mm": [
           108.0,
           274.0,
@@ -864,10 +877,10 @@
         "part_id": "torso_spine_7075",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 674.45,
+        "volume_cm3": 612.99,
         "extents_mm": [
           224.7,
-          436.0,
+          332.0,
           456.0
         ],
         "connected_solids": 1,

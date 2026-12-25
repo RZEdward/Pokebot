@@ -120,7 +120,18 @@ def compile_mjcf_to_urdf(mjcf_path: Path, urdf_out: Path) -> dict[str, Any]:
                     lo_raw, hi_raw = _parse_floats(hj.attrib.get("range"), (-180.0, 180.0))
                     lo, hi = lo_raw * ang_scale, hi_raw * ang_scale
                     eff = efforts.get(jname, 20.0)
-                    vel = 42.0 if eff <= 20.0 else (25.0 if eff <= 65.0 else 20.9)
+                    # Datasheet-matched actuator no-load speeds (rad/s):
+                    # XC330-T288-T = 6.81, RS-00 = 32.99, RS-02 = 42.94, RS-03 = 20.42, RS-04 = 20.94
+                    if "digit" in jname or eff <= 2.0:
+                        vel = 6.81
+                    elif eff <= 15.0:
+                        vel = 32.99
+                    elif eff <= 20.0:
+                        vel = 42.94
+                    elif eff <= 65.0:
+                        vel = 20.42
+                    else:
+                        vel = 20.94
                     orig_xyz = bpos if idx == 0 else "0 0 0"
                     if idx < len(hinges) - 1:
                         mid_link = f"{bname}_j{idx}_virtual"

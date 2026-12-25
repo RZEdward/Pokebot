@@ -54,7 +54,21 @@
     </div>
   </div>
 
-  <h2>2. Live Training Telemetry &amp; Multi-Robot Progress</h2>
+  
+  <h2>Checkpoint 1 Pillar 5 — Programmed Actions Showcase (Non-RL Deterministic Choreography + EN/中文 Voice)</h2>
+  <div class="card" style="margin-bottom:18px;">
+    <div class="card-head">
+      <h3>7 Programmed Actions + Bilingual EN/Mandarin Dialogue + Environment Safety Proofs</h3>
+      <span class="badge ok">10/10 PASS</span>
+    </div>
+    <p class="muted">Trigger-agnostic (Voice EN + 中文/Pinyin, Buttons, Visual/Touch/Audio Stimuli, Free-Roam Idle) · Stateful ENTER→HOLD→RETURN lifecycle with mid-action safety watchdog · Pre-flight environment clearance checks (<code>EXECUTE_FULL / EXECUTE_REDUCED / REJECTED</code>) with bilingual voice, monochrome lighting pulses &amp; JSONL audit logs.</p>
+    <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/programmed_actions_showcase.mp4?v=1798213433" type="video/mp4"></video>
+    <table style="margin-top:14px;">
+      <thead><tr><th>Action</th><th>Trigger</th><th>Decision</th><th>Voice Response</th><th>Lighting Cue</th><th>Max Tilt</th></tr></thead>
+      <tbody><tr><td><strong>Martial Guard</strong></td><td><code>voice</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>Guard up.</td><td><code>steady_confirm</code></td><td>3.0°</td></tr><tr><td><strong>Hayyaa Martial Kick</strong></td><td><code>voice</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>Hayyaa!</td><td><code>steady_confirm</code></td><td>13.3°</td></tr><tr><td><strong>T-Pose</strong></td><td><code>controller_button</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>T-Pose engaged.</td><td><code>steady_confirm</code></td><td>2.5°</td></tr><tr><td><strong>Athletic Crouch</strong></td><td><code>controller_button</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>Crouching low.</td><td><code>steady_confirm</code></td><td>2.8°</td></tr><tr><td><strong>Dab (2016 Meme)</strong></td><td><code>voice</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>Dabbing.</td><td><code>steady_confirm</code></td><td>3.0°</td></tr><tr><td><strong>Friendly Wave</strong></td><td><code>visual_stimulus</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>Hello there!</td><td><code>steady_confirm</code></td><td>2.8°</td></tr><tr><td><strong>UwU Shy Pose</strong></td><td><code>voice</code></td><td><span class='badge ok'>EXECUTE_FULL</span></td><td>UwU.</td><td><code>steady_confirm</code></td><td>2.4°</td></tr><tr><td><strong>T-Pose</strong></td><td><code>audio_stimulus</code></td><td><span class='badge warn'>EXECUTE_REDUCED</span></td><td>Environment constrained (left clearance 0.52 m &lt; 0.72 m; right clearance 0.52 m &lt; 0.72 m) — running compact half-wing elbow-tucked T-Pose.</td><td><code>double_pulse_reduced</code></td><td>2.4°</td></tr><tr><td><strong>Hayyaa Martial Kick</strong></td><td><code>voice</code></td><td><span class='badge warn'>EXECUTE_REDUCED</span></td><td>Environment constrained (front clearance 1.25 m &lt; 2.00 m; bystander at 1.25 m &lt; 2.00 m) — running compact double-support battle-guard stance (no extended kick).</td><td><code>double_pulse_reduced</code></td><td>2.2°</td></tr><tr><td><strong>Hayyaa Martial Kick</strong></td><td><code>voice</code></td><td><span class='badge fail'>REJECTED</span></td><td>Cannot run Hayyaa Martial Kick — front clearance 0.40 m &lt; 0.85 m; bystander at 0.40 m &lt; 0.90 m. Holding neutral stance.</td><td><code>alert_reject</code></td><td>2.4°</td></tr></tbody>
+    </table>
+  </div>
+  <h2>2. Checkpoint 2 — Live RL Training Telemetry &amp; Multi-Robot Progress</h2>
   <div class="grid2">
     <svg viewBox="0 0 420 150" style="width:100%;height:auto;background:#111621;border-radius:10px;border:1px solid #242d3d;">
       <text x="14" y="19" fill="#e8b882" font-size="12" font-weight="600" font-family="system-ui">Mean Episode Reward (pts)</text>
@@ -181,17 +195,24 @@
   <div class="card">
     <p class="muted">Build arenas from declarative blueprints, 2D floorplan schematics, 3D iPhone LiDAR/Polycam scans (<code>.ply/.glb/.obj</code>), or street photos — and demo any saved policy live on your laptop:</p>
     <pre>$env:PYTHONPATH='src'
-# 1. Run 4-arena out-of-sample evaluation &amp; 2x2 parallel MP4 grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push)
+# 0. Launch LIVE Interactive Laptop 3D MuJoCo Voice Arena (English + Mandarin 中文 / Pinyin + Hotkeys 1-7!)
+.venv\Scripts\python.exe -m pokebot_training.cli voice-arena embodiments/hitmonlee_v2 --arena default --lang bilingual
+#    (Add --mic after `pip install faster-whisper` for live offline laptop microphone EN+ZH speech!)
+
+# 1. Run Checkpoint 1 Pillar 5 Programmed Actions Showcase (10/10 Full/Reduced/Rejected MP4 + Contact Sheet)
+.venv\Scripts\python.exe -m pokebot_training.cli programmed-actions embodiments/hitmonlee_v2
+
+# 2. Run 4-arena out-of-sample evaluation &amp; 2x2 parallel MP4 grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push)
 .venv\Scripts\python.exe -m pokebot_training.cli eval-oos embodiments/hitmonlee_v2
 
-# 2. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
+# 3. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
 .venv\Scripts\python.exe -m pokebot_training.cli demo embodiments/hitmonlee_v2 --arena sidewalk_obstacles --seed 777
 
-# 3. Rebuild all 7 PBR-textured MuJoCo arenas + render Photorealistic Cycles City Showcase
+# 4. Rebuild all 7 PBR-textured MuJoCo arenas + render Photorealistic Cycles City Showcase
 .venv\Scripts\python.exe -m pokebot_training.cli build-presets embodiments/hitmonlee_v2
 .venv\Scripts\python.exe -m pokebot_training.cli render-photoreal-cities embodiments/hitmonlee_v2
 
-# 4. Launch TensorBoard live telemetry curves during PPO training
+# 5. Launch TensorBoard live telemetry curves during PPO training (Checkpoint 2)
 .venv\Scripts\tensorboard.exe --logdir embodiments/hitmonlee_v2/reports/telemetry/tb</pre>
   </div>
 </div>

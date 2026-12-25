@@ -3,9 +3,9 @@
   "height_m": 1.35,
   "bom_summary": {
     "line_items": 18,
-    "total_mass_kg": 37.974,
-    "base_cost_usd": 14818.0,
-    "all_in_15pct_contingency_usd": 17040.7,
+    "total_mass_kg": 38.066,
+    "base_cost_usd": 15018.0,
+    "all_in_15pct_contingency_usd": 17270.7,
     "vendor_breakdown": {
       "RobStride Direct": {
         "line_count": 4,
@@ -14,8 +14,8 @@
       },
       "ROBOTIS Direct": {
         "line_count": 1,
-        "total_cost_usd": 400.0,
-        "total_mass_kg": 0.184
+        "total_cost_usd": 600.0,
+        "total_mass_kg": 0.276
       },
       "NKON (EU)": {
         "line_count": 1,
@@ -75,9 +75,9 @@
     }
   },
   "manufactured_cad_summary": {
-    "total_parts": 71,
-    "step_cnc_ready_count": 65,
-    "stl_mesh_count": 71,
+    "total_parts": 72,
+    "step_cnc_ready_count": 66,
+    "stl_mesh_count": 72,
     "parts": [
       {
         "part_id": "ankle_clevis",
@@ -102,13 +102,13 @@
       },
       {
         "part_id": "ankle_collar_cranks",
-        "order_category": "custom_manufactured",
-        "qty_per_robot": 2,
+        "order_category": "master_assembly_reference",
+        "qty_per_robot": 1,
         "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
+        "finish": "Reference Assembly Only",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "Reference Only",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/ankle_collar_cranks.stl",
@@ -117,14 +117,14 @@
           90.0,
           309.0
         ],
-        "est_volume_cm3": 292.14,
-        "est_unit_mass_g": 788.8,
-        "est_total_mass_g": 1577.6
+        "est_volume_cm3": 243.88,
+        "est_unit_mass_g": 658.5,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "ankle_collar_lower",
         "order_category": "custom_manufactured",
-        "qty_per_robot": 1,
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -140,7 +140,7 @@
         ],
         "est_volume_cm3": 60.08,
         "est_unit_mass_g": 162.2,
-        "est_total_mass_g": 162.2
+        "est_total_mass_g": 324.4
       },
       {
         "part_id": "ankle_rod_long",
@@ -270,13 +270,13 @@
       },
       {
         "part_id": "eye_led_diffuser_plate",
-        "order_category": "custom_manufactured",
+        "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "PC_GLOSS",
-        "process": "CNC / Cast Polycarbonate + LED Backlight",
-        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
-        "tolerance": "\u00b10.15 mm",
-        "supplier": "PCBWay / Xometry",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
+        "finish": "Reference Assembly Only",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "Reference Only",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/eye_led_diffuser_plate.stl",
@@ -287,17 +287,17 @@
         ],
         "est_volume_cm3": 9.24,
         "est_unit_mass_g": 11.1,
-        "est_total_mass_g": 11.1
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "eye_left",
         "order_category": "custom_manufactured",
         "qty_per_robot": 1,
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "material": "PC_GLOSS",
+        "process": "CNC / Cast Polycarbonate + LED Backlight",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
+        "tolerance": "\u00b10.15 mm",
+        "supplier": "PCBWay / Xometry",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/eye_left.step",
@@ -307,18 +307,18 @@
           45.7
         ],
         "est_volume_cm3": 2.21,
-        "est_unit_mass_g": 2.2,
-        "est_total_mass_g": 2.2
+        "est_unit_mass_g": 2.6,
+        "est_total_mass_g": 2.6
       },
       {
         "part_id": "eye_right",
         "order_category": "custom_manufactured",
         "qty_per_robot": 1,
-        "material": "PA12_MJF",
-        "process": "MJF 3D Print (STL/3MF)",
-        "finish": "Bead-Blast + Satin Cocoa-Bronze 2K/Cerakote",
-        "tolerance": "\u00b10.30 mm",
-        "supplier": "JLCPCB / Xometry MJF",
+        "material": "PC_GLOSS",
+        "process": "CNC / Cast Polycarbonate + LED Backlight",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
+        "tolerance": "\u00b10.15 mm",
+        "supplier": "PCBWay / Xometry",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/eye_right.step",
@@ -328,18 +328,18 @@
           45.7
         ],
         "est_volume_cm3": 2.21,
-        "est_unit_mass_g": 2.2,
-        "est_total_mass_g": 2.2
+        "est_unit_mass_g": 2.6,
+        "est_total_mass_g": 2.6
       },
       {
         "part_id": "eyes_glowing_white",
-        "order_category": "custom_manufactured",
+        "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "PC_GLOSS",
-        "process": "CNC / Cast Polycarbonate + LED Backlight",
-        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
-        "tolerance": "\u00b10.15 mm",
-        "supplier": "PCBWay / Xometry",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
+        "finish": "Reference Assembly Only",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "Reference Only",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/eyes_glowing_white.stl",
@@ -350,7 +350,7 @@
         ],
         "est_volume_cm3": 4.41,
         "est_unit_mass_g": 5.3,
-        "est_total_mass_g": 5.3
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "finger_dist_bronze",
@@ -439,7 +439,7 @@
       {
         "part_id": "foot_claw_center",
         "order_category": "custom_manufactured",
-        "qty_per_robot": 1,
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC / MJF + Brushed Titanium Finish",
         "finish": "Satin Brushed Titanium/Chrome",
@@ -450,17 +450,17 @@
         "cad_file": "build/step/foot_claw_center.step",
         "bbox_mm": [
           139.9,
-          40.2,
-          49.3
+          38.4,
+          47.6
         ],
-        "est_volume_cm3": 139.52,
-        "est_unit_mass_g": 376.7,
-        "est_total_mass_g": 376.7
+        "est_volume_cm3": 138.22,
+        "est_unit_mass_g": 373.2,
+        "est_total_mass_g": 746.4
       },
       {
         "part_id": "foot_claw_outer",
         "order_category": "custom_manufactured",
-        "qty_per_robot": 1,
+        "qty_per_robot": 4,
         "material": "6061-T6",
         "process": "CNC / MJF + Brushed Titanium Finish",
         "finish": "Satin Brushed Titanium/Chrome",
@@ -470,13 +470,13 @@
         "has_stl": true,
         "cad_file": "build/step/foot_claw_outer.step",
         "bbox_mm": [
-          133.9,
-          40.2,
-          49.4
+          135.9,
+          38.4,
+          47.7
         ],
-        "est_volume_cm3": 132.49,
-        "est_unit_mass_g": 357.7,
-        "est_total_mass_g": 357.7
+        "est_volume_cm3": 134.34,
+        "est_unit_mass_g": 362.7,
+        "est_total_mass_g": 1450.8
       },
       {
         "part_id": "foot_left_bronze",
@@ -495,30 +495,30 @@
           154.2,
           140.4
         ],
-        "est_volume_cm3": 1396.18,
-        "est_unit_mass_g": 1410.1,
-        "est_total_mass_g": 1410.1
+        "est_volume_cm3": 1128.6,
+        "est_unit_mass_g": 1139.9,
+        "est_total_mass_g": 1139.9
       },
       {
         "part_id": "foot_left_claws",
-        "order_category": "custom_manufactured",
+        "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "6061-T6",
-        "process": "CNC / MJF + Brushed Titanium Finish",
-        "finish": "Satin Brushed Titanium/Chrome",
-        "tolerance": "\u00b10.20 mm",
-        "supplier": "JLCPCB / Xometry",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
+        "finish": "Reference Assembly Only",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "Reference Only",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/foot_left_claws.stl",
         "bbox_mm": [
-          143.9,
-          129.2,
-          49.4
+          139.9,
+          127.4,
+          47.7
         ],
-        "est_volume_cm3": 404.5,
-        "est_unit_mass_g": 1092.1,
-        "est_total_mass_g": 1092.1
+        "est_volume_cm3": 406.89,
+        "est_unit_mass_g": 1098.6,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "foot_right_bronze",
@@ -537,30 +537,51 @@
           154.2,
           140.4
         ],
-        "est_volume_cm3": 1396.18,
-        "est_unit_mass_g": 1410.1,
-        "est_total_mass_g": 1410.1
+        "est_volume_cm3": 1128.6,
+        "est_unit_mass_g": 1139.9,
+        "est_total_mass_g": 1139.9
       },
       {
         "part_id": "foot_right_claws",
-        "order_category": "custom_manufactured",
+        "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "6061-T6",
-        "process": "CNC / MJF + Brushed Titanium Finish",
-        "finish": "Satin Brushed Titanium/Chrome",
-        "tolerance": "\u00b10.20 mm",
-        "supplier": "JLCPCB / Xometry",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
+        "finish": "Reference Assembly Only",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "Reference Only",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/foot_right_claws.stl",
         "bbox_mm": [
-          143.9,
-          129.2,
-          49.4
+          139.9,
+          127.4,
+          47.7
         ],
-        "est_volume_cm3": 404.5,
-        "est_unit_mass_g": 1092.1,
-        "est_total_mass_g": 1092.1
+        "est_volume_cm3": 406.89,
+        "est_unit_mass_g": 1098.6,
+        "est_total_mass_g": 0.0
+      },
+      {
+        "part_id": "foot_sole_plate",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 2,
+        "material": "6061-T6",
+        "process": "CNC Milling (STEP) + Bonded 2 mm Shore 65A Tread",
+        "finish": "Type-III Dark Gunmetal + Anti-Slip Tread",
+        "tolerance": "\u00b10.10 mm",
+        "supplier": "JLCPCB CNC / Xometry",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/foot_sole_plate.step",
+        "bbox_mm": [
+          182.0,
+          120.0,
+          14.0
+        ],
+        "est_volume_cm3": 267.19,
+        "est_unit_mass_g": 721.4,
+        "est_total_mass_g": 1442.8
       },
       {
         "part_id": "forearm_bellows",
@@ -775,7 +796,7 @@
       {
         "part_id": "knee_crank_yoke",
         "order_category": "custom_manufactured",
-        "qty_per_robot": 1,
+        "qty_per_robot": 2,
         "material": "6061-T6",
         "process": "CNC Turning/Milling (STEP)",
         "finish": "Type-III Hard Anodize Dark Gunmetal",
@@ -789,9 +810,9 @@
           88.0,
           136.0
         ],
-        "est_volume_cm3": 232.08,
-        "est_unit_mass_g": 626.6,
-        "est_total_mass_g": 626.6
+        "est_volume_cm3": 183.8,
+        "est_unit_mass_g": 496.3,
+        "est_total_mass_g": 992.6
       },
       {
         "part_id": "knee_guard_left",
@@ -806,13 +827,13 @@
         "has_stl": true,
         "cad_file": "build/step/knee_guard_left.step",
         "bbox_mm": [
-          73.1,
-          112.6,
+          69.5,
+          112.7,
           112.0
         ],
-        "est_volume_cm3": 300.47,
-        "est_unit_mass_g": 303.5,
-        "est_total_mass_g": 303.5
+        "est_volume_cm3": 240.31,
+        "est_unit_mass_g": 242.7,
+        "est_total_mass_g": 242.7
       },
       {
         "part_id": "knee_guard_right",
@@ -827,20 +848,20 @@
         "has_stl": true,
         "cad_file": "build/step/knee_guard_right.step",
         "bbox_mm": [
-          73.1,
-          112.6,
+          69.5,
+          112.7,
           112.0
         ],
-        "est_volume_cm3": 300.47,
-        "est_unit_mass_g": 303.5,
-        "est_total_mass_g": 303.5
+        "est_volume_cm3": 240.31,
+        "est_unit_mass_g": 242.7,
+        "est_total_mass_g": 242.7
       },
       {
         "part_id": "pelvis_armor_bronze",
         "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "PA12_MJF",
-        "process": "Unsplit Master Reference (Order Split Clamshells Instead)",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
         "finish": "Reference Assembly Only",
         "tolerance": "\u00b10.30 mm",
         "supplier": "Reference Only",
@@ -873,9 +894,9 @@
           274.0,
           126.0
         ],
-        "est_volume_cm3": 519.32,
-        "est_unit_mass_g": 1459.3,
-        "est_total_mass_g": 1459.3
+        "est_volume_cm3": 513.29,
+        "est_unit_mass_g": 1442.3,
+        "est_total_mass_g": 1442.3
       },
       {
         "part_id": "pelvis_front_clamshell",
@@ -1005,13 +1026,13 @@
       },
       {
         "part_id": "rs02_drum_x",
-        "order_category": "custom_manufactured",
+        "order_category": "cots_reference",
         "qty_per_robot": 1,
-        "material": "6061-T6",
-        "process": "CNC Turning/Milling (STEP)",
-        "finish": "Type-III Hard Anodize Dark Gunmetal",
-        "tolerance": "\u00b10.05 mm",
-        "supplier": "JLCPCB CNC / PCBWay",
+        "material": "COTS_REF",
+        "process": "COTS Stand-In Envelope (DO NOT FABRICATE)",
+        "finish": "Purchased Off-The-Shelf",
+        "tolerance": "N/A",
+        "supplier": "See BOM (RobStride / NVIDIA / Intel / Molicel)",
         "has_step": true,
         "has_stl": true,
         "cad_file": "build/step/rs02_drum_x.step",
@@ -1021,8 +1042,8 @@
           82.0
         ],
         "est_volume_cm3": 230.86,
-        "est_unit_mass_g": 623.3,
-        "est_total_mass_g": 623.3
+        "est_unit_mass_g": 0.0,
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "rs02_drum_y",
@@ -1386,7 +1407,7 @@
         "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "PA12_MJF",
-        "process": "Unsplit Master Reference (Order Split Clamshells Instead)",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
         "finish": "Reference Assembly Only",
         "tolerance": "\u00b10.30 mm",
         "supplier": "Reference Only",
@@ -1437,12 +1458,12 @@
         "cad_file": "build/step/torso_spine_7075.step",
         "bbox_mm": [
           224.7,
-          436.0,
+          332.0,
           456.0
         ],
-        "est_volume_cm3": 674.45,
-        "est_unit_mass_g": 1895.2,
-        "est_total_mass_g": 1895.2
+        "est_volume_cm3": 612.99,
+        "est_unit_mass_g": 1722.5,
+        "est_total_mass_g": 1722.5
       },
       {
         "part_id": "upper_arm_bellows",
@@ -1488,13 +1509,13 @@
       },
       {
         "part_id": "visor_gloss_black",
-        "order_category": "custom_manufactured",
+        "order_category": "master_assembly_reference",
         "qty_per_robot": 1,
         "material": "PC_GLOSS",
-        "process": "CNC / Cast Polycarbonate + LED Backlight",
-        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
-        "tolerance": "\u00b10.15 mm",
-        "supplier": "PCBWay / Xometry",
+        "process": "Unsplit / Composite Reference (Order Split Parts Instead)",
+        "finish": "Reference Assembly Only",
+        "tolerance": "\u00b10.30 mm",
+        "supplier": "Reference Only",
         "has_step": false,
         "has_stl": true,
         "cad_file": "build/meshes/visor_gloss_black.stl",
@@ -1505,7 +1526,7 @@
         ],
         "est_volume_cm3": 91.19,
         "est_unit_mass_g": 109.4,
-        "est_total_mass_g": 109.4
+        "est_total_mass_g": 0.0
       },
       {
         "part_id": "visor_left",

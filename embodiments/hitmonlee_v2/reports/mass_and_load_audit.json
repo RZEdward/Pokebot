@@ -1,20 +1,20 @@
 {
   "robot_id": "hitmonlee_v2",
   "height_m": 1.35,
-  "bom_total_mass_kg": 37.974,
+  "bom_total_mass_kg": 38.066,
   "sim_total_mass_kg": 37.998,
   "urdf_total_mass_kg": 38.0,
   "urdf_links": 36,
   "urdf_revolute_joints": 34,
-  "total_mass_delta_pct": 0.06,
+  "total_mass_delta_pct": -0.18,
   "urdf_mass_delta_pct": 0.01,
-  "max_subsystem_delta_pct": 1.09,
+  "max_subsystem_delta_pct": 0.84,
   "standing_com_m": [
-    0.0533,
+    0.0219,
     0.0,
-    0.6721
+    0.6274
   ],
-  "com_height_pct": 49.8,
+  "com_height_pct": 46.5,
   "support_polygon_x_m": [
     -0.102,
     0.242
@@ -30,8 +30,8 @@
     "left_hip_yaw": 0.0,
     "left_hip_roll": 0.0,
     "left_hip_pitch": 1.67,
-    "left_knee": 1.0,
-    "left_ankle_pitch": 0.35,
+    "left_knee": 2.94,
+    "left_ankle_pitch": 0.93,
     "left_ankle_roll": 0.0,
     "left_shoulder_pitch": 5.33,
     "left_shoulder_roll": 11.43,
@@ -47,8 +47,8 @@
     "right_hip_yaw": 0.0,
     "right_hip_roll": 0.0,
     "right_hip_pitch": 1.67,
-    "right_knee": 1.0,
-    "right_ankle_pitch": 0.35,
+    "right_knee": 2.94,
+    "right_ankle_pitch": 0.93,
     "right_ankle_roll": 0.0,
     "right_shoulder_pitch": 5.33,
     "right_shoulder_roll": 11.43,
@@ -66,8 +66,8 @@
     "left_hip_yaw": 0.0,
     "left_hip_roll": 0.0,
     "left_hip_pitch": 6.55,
-    "left_knee": 4.49,
-    "left_ankle_pitch": 0.35,
+    "left_knee": 12.54,
+    "left_ankle_pitch": 1.35,
     "left_ankle_roll": 0.0,
     "left_shoulder_pitch": 5.33,
     "left_shoulder_roll": 11.43,
@@ -83,8 +83,8 @@
     "right_hip_yaw": 0.0,
     "right_hip_roll": 0.0,
     "right_hip_pitch": 6.55,
-    "right_knee": 4.49,
-    "right_ankle_pitch": 0.35,
+    "right_knee": 12.54,
+    "right_ankle_pitch": 1.35,
     "right_ankle_roll": 0.0,
     "right_shoulder_pitch": 5.33,
     "right_shoulder_roll": 11.43,
@@ -102,33 +102,33 @@
   "subsystem_parity": [
     {
       "subsystem": "Torso Core (Spine, Battery, Compute, Blowers, Monocoque)",
-      "bom_mass_kg": 7.785,
+      "bom_mass_kg": 7.804,
       "sim_mass_kg": 7.8,
-      "delta_pct": 0.19,
+      "delta_pct": -0.05,
       "share_pct": 20.5,
       "passed": true
     },
     {
       "subsystem": "Pelvis & Waist (CNC Bridge, Armor, Waist Bellows)",
-      "bom_mass_kg": 2.544,
+      "bom_mass_kg": 2.55,
       "sim_mass_kg": 2.55,
-      "delta_pct": 0.24,
+      "delta_pct": 0.0,
       "share_pct": 6.7,
       "passed": true
     },
     {
       "subsystem": "Legs x2 (RS-04/03, CNC Spines, Bellows, Pushrods, Boots)",
-      "bom_mass_kg": 20.772,
+      "bom_mass_kg": 20.822,
       "sim_mass_kg": 20.7,
-      "delta_pct": -0.35,
+      "delta_pct": -0.59,
       "share_pct": 54.5,
       "passed": true
     },
     {
       "subsystem": "Arms & Hands x2 (RS-02/00, XC330, Bellows, 3-Finger Hands)",
-      "bom_mass_kg": 6.873,
+      "bom_mass_kg": 6.89,
       "sim_mass_kg": 6.948,
-      "delta_pct": 1.09,
+      "delta_pct": 0.84,
       "share_pct": 18.3,
       "passed": true
     }

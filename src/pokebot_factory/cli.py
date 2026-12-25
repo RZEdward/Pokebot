@@ -25,6 +25,7 @@ from .serviceability_audit import run_serviceability_and_maintenance_audit
 from .twin_config import generate_twin_config
 from .visual_diff_gate import run_visual_diff_gate, verify_zone_locks
 from .visual_qa import generate_concept_overlay, run_exploded_animation
+from .workbench_playtest import run_workbench_playtest
 from .zone_audit import run_zone_visual_audit
 from robot_twin.isaac_export import prepare_isaac_export_bundle
 
@@ -91,6 +92,8 @@ def main(argv: list[str] | None = None) -> int:
     p_prev.add_argument("--zone", required=True)
     p_chk = sub.add_parser("verify-checkpoint", help="Fail-closed hard checkpoint gate across Visual Diff, Zone Locks, DFM & Connectivity")
     p_chk.add_argument("embodiment_dir", type=Path)
+    p_play = sub.add_parser("playtest", help="Run the 3D Human Workbench Assembly & Field-Service Playtest gate")
+    p_play.add_argument("embodiment_dir", type=Path)
 
     args = parser.parse_args(argv)
     emb_dir = args.embodiment_dir.resolve()
@@ -121,6 +124,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"    - BLOCKING: {fl}")
         return 0 if st["ready_for_human_review"] else 1
 
+    if args.cmd == "playtest":
+        pt = run_workbench_playtest(emb_dir)
+        print(f"  Human Workbench Playtest: passed={pt['passed']} | {pt['summary']} | failures={pt['failures']}")
+        return 0 if pt["passed"] else 1
+
     if args.cmd == "build":
         summary = build_hitmonlee_v2(emb_dir)
         imp = verify_supplier_imports(emb_dir, export_3mf=True, build_fcstd=True)
@@ -131,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  Pre-CNC DFM & Assembly Manual: passed={dfm_out['dfm']['passed']} | fasteners={dfm_out['schedule']['total_fastener_count']} | failures={dfm_out['dfm']['failures']}")
         srv_out = run_serviceability_and_maintenance_audit(emb_dir)
         print(f"  Serviceability & 63-Part Audit: passed={srv_out['passed']} | batt_swap={srv_out['battery_quick_swap']['passed']} | harness_fill={srv_out['cable_harness_routing']['max_fill_ratio_pct']}% | failures={srv_out['failures']}")
+        pt_out = run_workbench_playtest(emb_dir)
+        print(f"  Human Workbench Playtest: passed={pt_out['passed']} | {pt_out['summary']} | failures={pt_out['failures']}")
         acct = generate_accounting_pack(emb_dir)
         print(f"  Accounting pack: {acct['bom_summary']['line_items']} BOM lines | ${acct['bom_summary']['base_cost_usd']:,.0f} base | {acct['manufactured_cad_summary']['step_cnc_ready_count']} STEP parts")
         bp = generate_blueprints(emb_dir)

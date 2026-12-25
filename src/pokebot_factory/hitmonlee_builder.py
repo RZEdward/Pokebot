@@ -31,6 +31,7 @@ from .cad_library import (
     make_cnc_box_spine,
     make_curved_elbow_cuff_bronze,
     make_discrete_foot_claws,
+    make_foot_sole_plate,
     make_single_foot_claws,
     make_hip_armor_cap_bronze,
     make_hip_shroud_gunmetal,
@@ -160,6 +161,7 @@ def build_all_cad_and_sculpt(spec: EmbodimentSpec) -> dict[str, Any]:
     foot_claws = make_discrete_foot_claws()
     cad_parts["foot_right_bronze"] = foot_boot
     cad_parts["foot_left_bronze"] = foot_boot
+    cad_parts["foot_sole_plate"] = make_foot_sole_plate()
     cad_parts["foot_right_claws"] = foot_claws
     cad_parts["foot_left_claws"] = foot_claws
     cad_parts.update(make_single_foot_claws())
@@ -305,6 +307,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                 <site name="{side}_heel_site" pos="{sp['heel_x']:.4f} 0 {sp['sole_z']:.4f}" size="0.008"/>
                 <geom name="{side}_ankle_clevis" type="mesh" mesh="vis_ankle_clevis" material="gunmetal" contype="0" conaffinity="0"/>
                 <geom name="{side}_foot_bronze" type="mesh" mesh="vis_foot_{side}_bronze" material="bronze" contype="0" conaffinity="0"/>
+                <geom name="{side}_foot_sole_plate" type="mesh" mesh="vis_foot_sole_plate" material="bellows" contype="0" conaffinity="0"/>
                 <geom name="{side}_foot_claws" type="mesh" mesh="vis_foot_{side}_claws" material="chrome" contype="0" conaffinity="0"/>
                 <geom name="{side}_rubber_sole_pad" type="box" pos="{sp['pos'][0]:.4f} {sp_y:.4f} {sp['pos'][2]:.4f}" size="{sp['half_size'][0]:.4f} {sp['half_size'][1]:.4f} {sp['half_size'][2]:.4f}" friction="1.05 0.02 0.005" contype="1" conaffinity="1" group="3" rgba="0.1 0.8 0.3 0.0"/>
 {col_geoms(fk, f"{side}_foot", pos="0 0 0.008")}

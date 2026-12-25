@@ -11,6 +11,18 @@ Pokemon embodiments on Jetson Orin NX:
 
 from __future__ import annotations
 
+from pokebot_runtime.dialogue import (
+    BilingualLine,
+    DialogueEngine,
+    DialogueReply,
+    DialogueTurn,
+    LLMBackend,
+    LanguageMode,
+    OpenAICompatibleLLMBackend,
+    PersonaProfile,
+    RuleBasedBilingualBackend,
+    load_persona_profile,
+)
 from pokebot_runtime.lighting_controller import (
     COOL_WHITE_RGB,
     FAULT_RED_RGB,
@@ -22,6 +34,24 @@ from pokebot_runtime.lighting_controller import (
     LightingController,
     LightingState,
     ThermalTelemetry,
+)
+from pokebot_runtime.programmed_actions import (
+    DEFAULT_CONTROLLER_BUTTON_MAP,
+    DEFAULT_PROGRAMMED_ACTIONS,
+    DEFAULT_STIMULUS_MAP,
+    DEFAULT_VOICE_SKILL_MAP,
+    ActionDecision,
+    ActionOutcome,
+    ActionPhase,
+    ActionRequest,
+    ActiveActionState,
+    EnvironmentSnapshot,
+    LightingFeedback,
+    ProgrammedActionDispatcher,
+    ProgrammedActionSpec,
+    SpatialEnvelope,
+    TriggerSource,
+    load_programmed_actions_spec,
 )
 from pokebot_runtime.street_follower import (
     CompanionMode,
@@ -50,12 +80,38 @@ from pokebot_runtime.voice_wake import (
 )
 
 __all__ = [
+    "ActionDecision",
+    "ActionOutcome",
+    "ActionPhase",
+    "ActionRequest",
+    "ActiveActionState",
+    "BilingualLine",
     "COOL_WHITE_RGB",
+    "DEFAULT_CONTROLLER_BUTTON_MAP",
     "DEFAULT_HITMONLEE_CRY_WAV",
+    "DEFAULT_PROGRAMMED_ACTIONS",
+    "DEFAULT_STIMULUS_MAP",
+    "DEFAULT_VOICE_SKILL_MAP",
+    "DialogueEngine",
+    "DialogueReply",
+    "DialogueTurn",
+    "EnvironmentSnapshot",
     "FAULT_RED_RGB",
     "ICE_WHITE_RGB",
+    "LLMBackend",
+    "LanguageMode",
+    "LightingFeedback",
     "OFF_RGB",
+    "OpenAICompatibleLLMBackend",
+    "PersonaProfile",
+    "ProgrammedActionDispatcher",
+    "ProgrammedActionSpec",
+    "RuleBasedBilingualBackend",
+    "SpatialEnvelope",
+    "TriggerSource",
     "WARM_AMBER_RGB",
+    "load_persona_profile",
+    "load_programmed_actions_spec",
     "CompanionMode",
     "LidarScan",
     "LightingCommand",

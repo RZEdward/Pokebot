@@ -31,9 +31,9 @@
     },
     {
       "id": "ACT-05", "subsystem": "Hands", "part": "ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears)",
-      "qty": 8, "unit_mass_kg": 0.023, "unit_cost_usd": 50.0, "confidence": "CATALOG_LIST",
+      "qty": 12, "unit_mass_kg": 0.023, "unit_cost_usd": 50.0, "confidence": "CATALOG_LIST",
       "suppliers": ["ROBOTIS Direct", "Trossen Robotics", "Generation Robots (EU)", "RobotShop (UK/EU)"], "lead_time_weeks": "1-2",
-      "location": "2x Forearm Convergence + 6x Wrist Digit Flexion (Full Fist Clench)"
+      "location": "12x Independent 3-Finger Proximal + Distal Digit Actuators (6 per hand -> 34 Active DOF)"
     },
     {
       "id": "PWR-01", "subsystem": "Power", "part": "Molicel INR-21700-P45B Cells (13S4P = 52 cells, 842 Wh)",

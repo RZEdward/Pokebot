@@ -40,12 +40,15 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
     svc_rep = json.loads((rep / "serviceability_and_maintenance_audit.json").read_text(encoding="utf-8")) if (rep / "serviceability_and_maintenance_audit.json").exists() else {}
     dfm_rep = json.loads((rep / "dfm_clearance_audit.json").read_text(encoding="utf-8")) if (rep / "dfm_clearance_audit.json").exists() else {}
     fast_rep = json.loads((rep / "fastener_schedule.json").read_text(encoding="utf-8")) if (rep / "fastener_schedule.json").exists() else {}
+    play_rep = json.loads((rep / "workbench_playtest_report.json").read_text(encoding="utf-8")) if (rep / "workbench_playtest_report.json").exists() else {}
+    prog_rep = json.loads((rep / "programmed_actions_report.json").read_text(encoding="utf-8")) if (rep / "programmed_actions_report.json").exists() else {}
 
     s1 = _img_data_uri(ren / "sheet1_hero_turnaround.png")
     s2 = _img_data_uri(ren / "sheet2_articulation_poses.png")
     s3 = _img_data_uri(ren / "sheet3_engineering_closeups.png")
     s4_lowlight = _img_data_uri(ren / "sheet4_lowlight_lighting.png")
     s5_rom = _img_data_uri(ren / "sheet5_flexibility_rom_proof.png")
+    s6_playtest = _img_data_uri(ren / "sheet6_workbench_playtest.png")
     zone_sheet = _img_data_uri(ren / "zone_audit_sheet.png")
     overlay_img = _img_data_uri(ren / "overlay_3d_vs_locked_front.png")
     overlay_side = _img_data_uri(ren / "overlay_3d_vs_locked_side.png")
@@ -163,6 +166,46 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
         if s5_rom else ""
     )
 
+    play_sum = play_rep.get("summary", {})
+    play_passed = bool(play_rep.get("passed", False))
+    playtest_card = (
+        f"""
+  <div class="card">
+    <h2>Sheet 6 — Human Workbench Assembly &amp; Field-Service Playtest (3D Tool-Sweep &amp; Insertion Proof)</h2>
+    <p class="desc">Simulated real-human workbench assembly &amp; service walkthrough directly on exported 3D geometry: <strong>{'PASS' if play_passed else 'FAIL'}</strong> &nbsp;|&nbsp; Forward Assembly Insertion (Anti-Ship-in-a-Bottle): <code>{play_sum.get('assembly_steps_passed', '—')}</code> &nbsp;|&nbsp; 3D Hex-Key Tool-Access &amp; Coaxial Bolt Groups: <code>{play_sum.get('fastener_groups_passed', '—')}</code> &nbsp;|&nbsp; Field-Service Missions (M1–M6 incl. XT90-S hand reach): <code>{play_sum.get('field_service_missions_passed', '—')}</code> &nbsp;|&nbsp; Rigid Connector-Plug Pull-Through: <code>{play_sum.get('connector_plug_conduits_passed', '—')}</code>. Full first-person technician diary in <code>reports/workbench_playtest_log.md</code>.</p>
+    <img class="sheet" style="background:#0e121a;" src="{s6_playtest}" alt="Sheet 6 Human Workbench Assembly & Service Playtest"/>
+  </div>"""
+        if s6_playtest else ""
+    )
+
+    prog_strip = _img_data_uri(rep / "videos" / "programmed_actions_strip.png")
+    prog_card = ""
+    if prog_rep:
+        p_rows = ""
+        for sc in prog_rep.get("scenarios", []):
+            dec = sc.get("decision", "")
+            cls = "ok" if dec == "EXECUTE_FULL" else ("warn" if dec == "EXECUTE_REDUCED" else "bad")
+            p_rows += (
+                f"<tr><td><strong>{sc.get('display_name', '')}</strong></td>"
+                f"<td><code>{sc.get('trigger_source', '')}</code></td>"
+                f"<td><span class='pill {cls}'>{dec}</span></td>"
+                f"<td>{sc.get('voice_response', '')}</td>"
+                f"<td>{sc.get('max_tilt_deg', 0):.1f}° / {sc.get('self_collision_steps', 0)} hits</td></tr>"
+            )
+        p_sum = prog_rep.get("summary", {})
+        prog_card = f"""
+  <div class="card">
+    <h2>Checkpoint 1 Pillar 5 — Programmed Actions Framework (7 Core Actions + Environment Safety Degradation)</h2>
+    <p class="desc">Trigger-agnostic, environment-aware deterministic choreography (<strong>{p_sum.get('scenarios_passed', '—')} PASS</strong>): Voice, Controller Buttons, Visual/Touch/Audio Stimuli, and Free-Roam Idle with variable hold duration, auto-return to default stance, <code>EXECUTE_FULL / EXECUTE_REDUCED / REJECTED</code> safety gating, voice + monochrome lighting explanations, and JSONL audit logs (<code>reports/videos/programmed_actions_showcase.mp4</code>).</p>
+    {f'<img class="sheet" style="margin-bottom:14px;background:#0e121a;" src="{prog_strip}" alt="Checkpoint 1 Programmed Actions Contact Sheet"/>' if prog_strip else ''}
+    <div class="scroll-table">
+      <table>
+        <thead><tr><th>Programmed Action</th><th>Trigger Source</th><th>Env Decision</th><th>Voice Response &amp; Reason</th><th>Max Tilt / Self-Coll</th></tr></thead>
+        <tbody>{p_rows}</tbody>
+      </table>
+    </div>
+  </div>"""
+
     lowlight_card = (
         f"""
   <div class="card">
@@ -279,6 +322,8 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
     <img class="sheet" src="{s3}" alt="Sheet 3 Engineering Close-Ups"/>
   </div>
 {rom_proof_card}
+{playtest_card}
+{prog_card}
 {lowlight_card}
 {zone_audit_card}
 {overlay_card}

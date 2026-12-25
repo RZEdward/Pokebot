@@ -96,6 +96,8 @@ def generate_pipeline_html(
     img_overlay_side = _thumb_data_uri(spec.render_dir / "overlay_3d_vs_locked_side.png", 1200)
     img_overlay_rear = _thumb_data_uri(spec.render_dir / "overlay_3d_vs_locked_rear.png", 1200)
     img_zone_sheet = _thumb_data_uri(spec.render_dir / "zone_audit_sheet.png", 1500)
+    img_playtest_sheet = _thumb_data_uri(spec.render_dir / "sheet6_workbench_playtest.png", 1440)
+    img_rom_sheet = _thumb_data_uri(spec.render_dir / "sheet5_flexibility_rom_proof.png", 1440)
     img_mass_chart = _thumb_data_uri(spec.render_dir / "weight_load_distribution.png", 1440)
     img_motion_kf = _thumb_data_uri(spec.report_dir / "videos/motion_keyframes_strip.png", 1440)
 
@@ -593,6 +595,8 @@ def generate_pipeline_html(
     </div>
 
     {exploded_player_html}
+
+    {f'<div class="img-box" style="margin-top:16px;"><img src="{img_playtest_sheet}" alt="Sheet 6 Human Workbench Assembly & Service Playtest"/><div class="cap"><strong>Stage 6.5 Human Workbench Assembly &amp; Service Playtest (<code>workbench_playtest.py</code>):</strong> Real 3D swept part-insertion (11/11 PASS — zero ship-in-a-bottle traps), 3D hex-key shaft+handle tool envelopes &amp; coaxial bore raycasts (11/11 bolt groups PASS), 6 field-service missions (M1–M6 PASS incl. XT90-S hand reach), and 6/6 rigid terminated connector-plug pull-throughs. Full technician diary in <code>reports/workbench_playtest_log.md</code>.</div></div>' if img_playtest_sheet else ''}
 
     <div class="callout">
       <strong>Direct link to Stage 8 Simulation:</strong> Every subsystem mass in the 4 fabrication groups above (<strong>37.79 kg</strong> physical BOM) feeds directly into <a href="#s8">Stage 8's Weight &amp; Load Distribution Audit</a> so the MuJoCo &amp; Isaac Sim digital twin trains with the exact real-world inertia, center-of-mass height (<code>0.627 m</code>), and actuator torque limits of the hardware you order.

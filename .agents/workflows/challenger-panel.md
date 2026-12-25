@@ -51,12 +51,13 @@
 **Goal:** Verify the robot can actually be machined, printed, wired, bolted together with a hex key, and serviced in real life for `$15k–$20k`.
 
 **Inputs:**
-- `renders/sheet3_engineering_closeups.png` (including X-Ray)
-- `reports/dfm_clearance_audit.json`, `reports/supplier_import_verification.json`
+- `renders/sheet3_engineering_closeups.png` (including X-Ray) & `renders/sheet6_workbench_playtest.png`
+- `reports/dfm_clearance_audit.json`, `reports/rom_clearance_sweep.json`, `reports/supplier_import_verification.json`
+- `reports/serviceability_and_maintenance_audit.json`, `reports/workbench_playtest_report.json`, `reports/workbench_playtest_log.md`
 - `reports/fastener_schedule.json`, `reports/order_bom.csv`, `reports/mass_and_load_audit.json`
 
 **Mandatory Downstream Buildability Questions:**
-1. **Serviceability & Assembly Access:** Can a human actually reach every fastener, bolt clamshells around the 7075-T6 skeleton, route motor/LED cables without pinching, and slide out the battery pack cleanly?
+1. **Human Workbench Playtest & Serviceability:** Did `workbench_playtest.py` pass 100% on forward swept part insertion (zero ship-in-a-bottle traps!), 3D hex-key tool-envelope sweeps across every bolt group, coaxial clearance/tap/insert raycasts, XT90-S hand pinch-grip clearance, and terminated rigid connector-plug pull-through across all hollow spines & waist port? Can a human actually reach every fastener, bolt clamshells around the 7075-T6 skeleton, route terminated cables without snagging, and slide out the battery pack cleanly?
 2. **Manufacturing Feasibility:** Are 100% of `.step` files native-mm valid B-Rep, 100% of `.stl`/`.3mf` watertight (`>= 3.0 mm` walls), `0%` pairwise solid clashes, and `1` continuous connected spine load path?
 3. **Mass, Inertia & Structural Safety:** Does custom CAD + COTS mass stay within `±2%` of the MuJoCo XML inertial model, and do all structural links hold `SF >= 2.0` under `4g` landing/kick loads?
 4. **Styling vs. Hardware Conflicts:** Did any new visual styling update (flared shoulder hoods, wide boots, thicker fingers, faceted knees) silently introduce thin walls, unmachinable undercuts, or actuator interference?

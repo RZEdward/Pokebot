@@ -32,16 +32,25 @@ MATERIAL_DENSITY_KG_M3 = {
 
 
 COTS_REFERENCE_STEMS = {
-    "rs00_drum_y", "rs00_drum_z", "rs02_drum_y", "rs03_drum_x", "rs04_drum_y",
+    "rs00_drum_y", "rs00_drum_z", "rs02_drum_x", "rs02_drum_y", "rs03_drum_x", "rs04_drum_y",
     "battery_pack_13s4p", "electronics_stack", "realsense_d435i",
 }
 MASTER_UNSPLIT_REFERENCE_STEMS = {
-    "torso_monocoque_bronze", "pelvis_armor_bronze",
+    "torso_monocoque_bronze",
+    "pelvis_armor_bronze",
+    "ankle_collar_cranks",
+    "foot_left_claws",
+    "foot_right_claws",
+    "visor_gloss_black",
+    "eyes_glowing_white",
+    "eye_led_diffuser_plate",
 }
 PER_ROBOT_QTY_MAP = {
     "thigh_spine_7075": 2, "shank_spine_7075": 2, "upper_arm_spine_7075": 2, "forearm_spine_7075": 2,
     "thigh_bellows": 2, "shank_bellows": 2, "upper_arm_bellows": 2, "forearm_bellows": 2,
-    "hip_shroud_gunmetal": 2, "ankle_collar_cranks": 2, "ankle_rod_short": 2, "ankle_rod_long": 2, "ankle_clevis": 2,
+    "hip_shroud_gunmetal": 2, "ankle_collar_lower": 2, "knee_crank_yoke": 2,
+    "ankle_rod_short": 2, "ankle_rod_long": 2, "ankle_clevis": 2,
+    "foot_sole_plate": 2, "foot_claw_center": 2, "foot_claw_outer": 4,
     "finger_prox_bronze": 4, "finger_prox_joint": 4, "finger_dist_bronze": 4, "finger_dist_joint": 4,
     "thumb_prox_bronze": 2, "thumb_prox_joint": 2, "thumb_dist_bronze": 2, "thumb_dist_joint": 2,
 }
@@ -53,15 +62,23 @@ def classify_part(stem: str) -> tuple[str, str, str, str, str]:
     if s in COTS_REFERENCE_STEMS:
         return ("COTS_REF", "COTS Stand-In Envelope (DO NOT FABRICATE)", "Purchased Off-The-Shelf", "N/A", "See BOM (RobStride / NVIDIA / Intel / Molicel)")
     if s in MASTER_UNSPLIT_REFERENCE_STEMS:
-        return ("PA12_MJF", "Unsplit Master Reference (Order Split Clamshells Instead)", "Reference Assembly Only", "±0.30 mm", "Reference Only")
-    if "visor" in s or "eyes" in s or "window" in s or "diffuser" in s or "led_" in s or "tir_" in s:
+        if "visor" in s or "eye" in s or "diffuser" in s:
+            mcode = "PC_GLOSS"
+        elif "crank" in s or "collar" in s or "claw" in s:
+            mcode = "6061-T6"
+        else:
+            mcode = "PA12_MJF"
+        return (mcode, "Unsplit / Composite Reference (Order Split Parts Instead)", "Reference Assembly Only", "±0.30 mm", "Reference Only")
+    if "lift" in s:
+        return ("17-4PH_SS", "Forged / CNC Stainless (STEP)", "Passivated / Brushed", "±0.10 mm", "McMaster-Carr / Accu")
+    if "visor" in s or "eye" in s or "window" in s or "diffuser" in s or "led_" in s or "tir_" in s:
         return ("PC_GLOSS", "CNC / Cast Polycarbonate + LED Backlight", "Optical Gloss Black / Frosted Silicone Diffuser", "±0.15 mm", "PCBWay / Xometry")
+    if "sole_plate" in s:
+        return ("6061-T6", "CNC Milling (STEP) + Bonded 2 mm Shore 65A Tread", "Type-III Dark Gunmetal + Anti-Slip Tread", "±0.10 mm", "JLCPCB CNC / Xometry")
     if "spine" in s or "bridge" in s or "clevis" in s or "rod" in s:
         return ("7075-T6", "CNC 5-Axis Machining (STEP)", "Clear/Hard Anodize Type-III", "±0.10 mm", "JLCPCB CNC / Xometry")
     if "drum" in s or "crank" in s or "frame" in s or "joint" in s or "louver" in s or "collar" in s or "shroud" in s or "vent_backing" in s:
         return ("6061-T6", "CNC Turning/Milling (STEP)", "Type-III Hard Anodize Dark Gunmetal", "±0.05 mm", "JLCPCB CNC / PCBWay")
-    if "lift" in s:
-        return ("17-4PH_SS", "Forged / CNC Stainless (STEP)", "Passivated / Brushed", "±0.10 mm", "McMaster-Carr / Accu")
     if "bellows" in s:
         return ("TPU_90A_SLS", "SLS 3D Print Flexible (STL/3MF)", "Dyed Charcoal / Brushed Pewter Satin", "±0.35 mm", "JLCPCB / Xometry SLS")
     if "claw" in s:

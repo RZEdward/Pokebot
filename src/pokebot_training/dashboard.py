@@ -76,8 +76,44 @@ def generate_training_dashboard_html(
 
     motion_p = rep_dir / "motion_evaluation_report.json"
     oos_p = rep_dir / "oos_demo_report.json"
+    prog_p = rep_dir / "programmed_actions_report.json"
     motion = json.loads(motion_p.read_text(encoding="utf-8")) if motion_p.exists() else {}
     oos = json.loads(oos_p.read_text(encoding="utf-8")) if oos_p.exists() else {}
+    prog = json.loads(prog_p.read_text(encoding="utf-8")) if prog_p.exists() else {}
+
+    prog_html = ""
+    if prog:
+        pv_tag = ""
+        if prog.get("video_path") and (emb / prog["video_path"]).exists():
+            pv_href = _rel_href(out_p, emb / prog["video_path"])
+            pv_tag = f'<video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="{pv_href}" type="video/mp4"></video>'
+        p_rows = ""
+        for sc in prog.get("scenarios", []):
+            dec = sc.get("decision", "")
+            cls = "ok" if dec == "EXECUTE_FULL" else ("warn" if dec == "EXECUTE_REDUCED" else "fail")
+            p_rows += (
+                f"<tr><td><strong>{html.escape(sc.get('display_name', ''))}</strong></td>"
+                f"<td><code>{html.escape(sc.get('trigger_source', ''))}</code></td>"
+                f"<td><span class='badge {cls}'>{html.escape(dec)}</span></td>"
+                f"<td>{html.escape(sc.get('voice_response', ''))}</td>"
+                f"<td><code>{html.escape(sc.get('lighting_pattern', ''))}</code></td>"
+                f"<td>{sc.get('max_tilt_deg', 0):.1f}°</td></tr>"
+            )
+        p_sum = prog.get("summary", {})
+        prog_html = f"""
+  <h2>Checkpoint 1 Pillar 5 — Programmed Actions Showcase (Non-RL Deterministic Choreography + EN/中文 Voice)</h2>
+  <div class="card" style="margin-bottom:18px;">
+    <div class="card-head">
+      <h3>7 Programmed Actions + Bilingual EN/Mandarin Dialogue + Environment Safety Proofs</h3>
+      <span class="badge {'ok' if prog.get('passed') else 'warn'}">{html.escape(str(p_sum.get('scenarios_passed', '—')))} PASS</span>
+    </div>
+    <p class="muted">Trigger-agnostic (Voice EN + 中文/Pinyin, Buttons, Visual/Touch/Audio Stimuli, Free-Roam Idle) · Stateful ENTER→HOLD→RETURN lifecycle with mid-action safety watchdog · Pre-flight environment clearance checks (<code>EXECUTE_FULL / EXECUTE_REDUCED / REJECTED</code>) with bilingual voice, monochrome lighting pulses &amp; JSONL audit logs.</p>
+    {pv_tag}
+    <table style="margin-top:14px;">
+      <thead><tr><th>Action</th><th>Trigger</th><th>Decision</th><th>Voice Response</th><th>Lighting Cue</th><th>Max Tilt</th></tr></thead>
+      <tbody>{p_rows}</tbody>
+    </table>
+  </div>"""
 
     # Read any logged JSONL training telemetry if present
     tele_pts_rew: list[tuple[float, float]] = []
@@ -244,7 +280,8 @@ def generate_training_dashboard_html(
     </div>
   </div>
 
-  <h2>2. Live Training Telemetry &amp; Multi-Robot Progress</h2>
+  {prog_html}
+  <h2>2. Checkpoint 2 — Live RL Training Telemetry &amp; Multi-Robot Progress</h2>
   <div class="grid2">
     {_svg_line_chart(tele_pts_rew, "Mean Episode Reward", "pts", "#e8a86b")}
     {_svg_line_chart(tele_pts_vx, "Mean Forward Velocity", "m/s", "#56c4e8")}
@@ -263,17 +300,24 @@ def generate_training_dashboard_html(
   <div class="card">
     <p class="muted">Build arenas from declarative blueprints, 2D floorplan schematics, 3D iPhone LiDAR/Polycam scans (<code>.ply/.glb/.obj</code>), or street photos — and demo any saved policy live on your laptop:</p>
     <pre>$env:PYTHONPATH='src'
-# 1. Run 4-arena out-of-sample evaluation &amp; 2x2 parallel MP4 grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push)
+# 0. Launch LIVE Interactive Laptop 3D MuJoCo Voice Arena (English + Mandarin 中文 / Pinyin + Hotkeys 1-7!)
+.venv\\Scripts\\python.exe -m pokebot_training.cli voice-arena embodiments/hitmonlee_v2 --arena default --lang bilingual
+#    (Add --mic after `pip install faster-whisper` for live offline laptop microphone EN+ZH speech!)
+
+# 1. Run Checkpoint 1 Pillar 5 Programmed Actions Showcase (10/10 Full/Reduced/Rejected MP4 + Contact Sheet)
+.venv\\Scripts\\python.exe -m pokebot_training.cli programmed-actions embodiments/hitmonlee_v2
+
+# 2. Run 4-arena out-of-sample evaluation &amp; 2x2 parallel MP4 grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push)
 .venv\\Scripts\\python.exe -m pokebot_training.cli eval-oos embodiments/hitmonlee_v2
 
-# 2. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
+# 3. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
 .venv\\Scripts\\python.exe -m pokebot_training.cli demo embodiments/hitmonlee_v2 --arena sidewalk_obstacles --seed 777
 
-# 3. Rebuild all 7 PBR-textured MuJoCo arenas + render Photorealistic Cycles City Showcase
+# 4. Rebuild all 7 PBR-textured MuJoCo arenas + render Photorealistic Cycles City Showcase
 .venv\\Scripts\\python.exe -m pokebot_training.cli build-presets embodiments/hitmonlee_v2
 .venv\\Scripts\\python.exe -m pokebot_training.cli render-photoreal-cities embodiments/hitmonlee_v2
 
-# 4. Launch TensorBoard live telemetry curves during PPO training
+# 5. Launch TensorBoard live telemetry curves during PPO training (Checkpoint 2)
 .venv\\Scripts\\tensorboard.exe --logdir embodiments/hitmonlee_v2/reports/telemetry/tb</pre>
   </div>
 </div>
@@ -346,11 +390,12 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     s4_href = _rel_href(out_p, emb / "renders" / "sheet4_lowlight_lighting.png")
 
     previews = (
-        _img_card("Photorealistic City Deployment Targets (SG • HK • Tokyo)", root / "docs" / "training" / "city_arenas_photoreal_cycles.png", train_href)
+        _img_card("Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation", emb / "reports" / "videos" / "programmed_actions_strip.png", train_href)
+        + _img_card("Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)", emb / "renders" / "sheet6_workbench_playtest.png", vis_href)
+        + _img_card("Photorealistic City Deployment Targets (SG • HK • Tokyo)", root / "docs" / "training" / "city_arenas_photoreal_cycles.png", train_href)
         + _img_card("7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)", root / "docs" / "training" / "arenas_gallery.png", train_href)
         + _img_card("1:1 Front Concept Overlay", emb / "renders" / "overlay_3d_vs_locked_front.png", vis_href)
         + _img_card("Hero 4-View Cycles Turnaround", emb / "renders" / "sheet1_hero_turnaround.png", vis_href)
-        + _img_card("Stage 2.5 Material & Edge Diff Gate", emb / "renders" / "concept_vs_3d_diff_sheet.png", diff_img_href)
         + _img_card("Low-Light Activation & 5W TIR Torch", emb / "renders" / "sheet4_lowlight_lighting.png", s4_href)
     )
 
@@ -418,15 +463,14 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     </div>
   </div>
 
-  <h2>End-to-End Factory Pipeline (Stages 0 → 7)</h2>
+  <h2>Checkpoint Architecture (Checkpoint 1 Sign-Off → Checkpoint 2 RL)</h2>
   <div class="flow">
-    <div class="step"><b>Stage 0–1 · Concept Lock</b>Multi-view orthographic concept pack + CIE-LCh material palette.</div>
-    <div class="step"><b>Stage 1.5 · Anatomy Scan</b><code>concept_scanner.py</code> extracts millimeter material runs &amp; symmetry.</div>
-    <div class="step"><b>Stage 2 · B-Rep CAD</b>Deterministic OpenCASCADE NURBS CAD (<code>build123d</code>), 62 native-mm STEPs.</div>
-    <div class="step"><b>Stage 2.5 · Visual Diff</b>Ground-truth MatID + World-Normal creases + Clay edges + 3D Zone Locks.</div>
-    <div class="step"><b>Stage 3–4 · DFM &amp; BOM</b>Pairwise solid-clash gate, 1-solid spine, 129 fasteners, FreeCAD, blueprints.</div>
-    <div class="step"><b>Stage 5 · Companion OS</b>Offline voice wake, monochrome lighting + 5W TIR torch, UWB + 360° LiDAR.</div>
-    <div class="step"><b>Stage 6–7 · MuJoCo RL</b>Custom &amp; Scan-to-Arena builder, PPO training, out-of-sample interactive demo.</div>
+    <div class="step"><b>CP1 · 1. Visuals</b>1:1 Locked Concept B-Rep CAD, uniform 1.8 mm talon reveal, 9-zone Cycles QA, low-light 5W TIR optics.</div>
+    <div class="step"><b>CP1 · 2. Assemblability</b>15/15 swept insertion, 11/11 hex-key bolt groups, 129 real fasteners, zero ship-in-a-bottle traps.</div>
+    <div class="step"><b>CP1 · 3. Serviceability</b>6/6 field missions (battery swap, talon swap, knee/shoulder swaps), 7/7 rigid plug pull-through.</div>
+    <div class="step"><b>CP1 · 4. Exportability</b>66/66 FreeCAD-verified single-solid STEP + 54 .3mf + supplier BOM + MuJoCo MJCF + Isaac OpenUSD.</div>
+    <div class="step"><b>CP1 · 5. Programmed Actions</b>7 deterministic actions (Guard, Hayyaa, T-Pose, Crouch, Dab, Wave, UwU) + env-aware reduced/reject safety.</div>
+    <div class="step"><b>CP2 · Learned Actions (RL)</b>Unlocked after CP1 approval: natural gait, stairs, jumps, punching-bag dojo, CR7 Siuuu &amp; street follow.</div>
   </div>
 
   <h2>Primary Dashboards &amp; Engineering Portals</h2>

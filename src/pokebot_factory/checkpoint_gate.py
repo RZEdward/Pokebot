@@ -199,7 +199,28 @@ def verify_embodiment_checkpoint(
             blocking_failures.append(f"connectivity: floating limbs/armor detected ({conn})")
         checks["connectivity"] = {"passed": conn_ok, **conn}
 
-    # 5) Mass & Load Audit Presence (optional pass check if generated)
+    # 5) Human Workbench Assembly & Field-Service Playtest (FAIL-CLOSED!)
+    pt_path = rep_dir / "workbench_playtest_report.json"
+    if not pt_path.exists():
+        checks["workbench_playtest"] = {"passed": False, "fresh": False, "reason": "missing reports/workbench_playtest_report.json"}
+        blocking_failures.append("workbench_playtest: report missing (run `python -m pokebot_factory.cli playtest`)")
+    else:
+        pt_fresh = _check_freshness(pt_path, newest_stl_mtime)
+        pt = json.loads(pt_path.read_text(encoding="utf-8"))
+        pt_ok = bool(pt_fresh and pt.get("passed", False))
+        if not pt_fresh:
+            blocking_failures.append("workbench_playtest: STALE (STLs modified after workbench playtest)")
+        if not pt.get("passed", False):
+            for fl in pt.get("failures", ["Workbench playtest failed"]):
+                blocking_failures.append(f"workbench_playtest: {fl}")
+        checks["workbench_playtest"] = {
+            "passed": pt_ok,
+            "fresh": pt_fresh,
+            "summary": pt.get("summary", {}),
+            "failures": pt.get("failures", []),
+        }
+
+    # 6) Mass & Load Audit Presence (optional pass check if generated)
     mass_path = rep_dir / "mass_and_load_audit.json"
     if mass_path.exists():
         mdata = json.loads(mass_path.read_text(encoding="utf-8"))
@@ -209,6 +230,20 @@ def verify_embodiment_checkpoint(
         checks["mass_and_load_audit"] = {"passed": m_ok}
     else:
         checks["mass_and_load_audit"] = {"passed": True, "note": "not_generated_yet"}
+
+    # 7) Checkpoint 1 Pillar 5 — Programmed Actions Showcase (optional pass check if generated)
+    prog_path = rep_dir / "programmed_actions_report.json"
+    if prog_path.exists():
+        pdata = json.loads(prog_path.read_text(encoding="utf-8"))
+        p_ok = bool(pdata.get("passed", False))
+        if not p_ok:
+            blocking_failures.append("programmed_actions: Checkpoint 1 Programmed Actions showcase failed")
+        checks["programmed_actions"] = {
+            "passed": p_ok,
+            "summary": pdata.get("summary", {}),
+        }
+    else:
+        checks["programmed_actions"] = {"passed": True, "note": "not_generated_yet"}
 
     ready = len(blocking_failures) == 0
     status = {

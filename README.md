@@ -1,6 +1,49 @@
-# Project Hitmonlee
+# Pokebot — 151-Robot Hardware, CAD, Companion & RL Production Factory
 
-Simulation-first engineering workspace for a custom Hitmonlee-inspired humanoid robot.
+Production engineering workspace for full-scale physical Pokémon robots (`#001..#151`), led by flagship **Hitmonlee V2 Metallic (`#106`, `1.35 m`, `34-DOF`, `38.0 kg`)**.
+
+- **Central Factory Hub:** [`docs/index.html`](docs/index.html)
+- **Visual, CAD & Workbench Playtest Review:** [`docs/design/v2-metallic/visual-review.html`](docs/design/v2-metallic/visual-review.html)
+- **Physical Embodiment Pipeline Guide:** [`docs/factory/physical-build-pipeline.html`](docs/factory/physical-build-pipeline.html)
+- **Programmed Actions, Arenas & RL Dashboard:** [`docs/training/training-dashboard.html`](docs/training/training-dashboard.html)
+
+## Milestone Architecture
+
+- **Checkpoint 1 (Pre-RL Physical & Programmed Actions Sign-Off):**
+  1. **Visuals** — 1:1 locked-concept B-Rep CAD, 9-zone Cycles QA, uniform `1.8 mm` talon reveal, low-light monochrome LED + 5W TIR torch optics.
+  2. **Assemblability** — `15/15` swept insertion, `11/11` hex-key bolt groups, `129` real fasteners, zero ship-in-a-bottle traps.
+  3. **Serviceability** — `6/6` field-service missions (4-min battery swap, front-slide talon swap, open-top knee RS-04 swap, split torso clamshell), `7/7` rigid connector-plug pull-throughs.
+  4. **Exportability** — `66/66` FreeCAD-verified single-solid `.step`, `54` mm `.3mf`, 18-line supplier BOM, `34-DOF` MuJoCo MJCF + URDF + `twin_config.json` + fresh SHA-256 Isaac Sim OpenUSD handoff (`training_authority: false` fail-closed).
+  5. **Programmed Actions** — Trigger-agnostic, stateful, environment-aware framework (`guard`, `hayyaa`, `t_pose`, `crouch`, `dab`, `wave`, `uwu`) with English + Mandarin Chinese (中文 / Pinyin) voice & dialogue (`"Hitmonlee, Hayyaa"` / `"飞腿郎，哈呀"` / `"飞腿郎，卖萌"` / `"停"`), pluggable local/API LLM personality (`dialogue.py`), and `EXECUTE_FULL / EXECUTE_REDUCED / REJECTED` safety gating.
+- **Checkpoint 2 (Unlocked After Checkpoint 1 Approval):** Learned / RL actions (natural walking, stairs, jumps, punching-bag dojo, CR7 "Siuuu", street following).
+
+## Live Interactive Laptop Arena (Voice + Mandarin Practice + 3D MuJoCo)
+
+```powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m pokebot_training.cli voice-arena embodiments/hitmonlee_v2 --arena default --lang bilingual
+# Optional live offline laptop microphone STT (English + Mandarin):
+# .\.venv\Scripts\pip.exe install faster-whisper
+# .\.venv\Scripts\python.exe -m pokebot_training.cli voice-arena embodiments/hitmonlee_v2 --arena default --lang bilingual --mic
+```
+
+## Repository Structure
+
+```text
+Pokebot/
+├── src/
+│   ├── pokebot_factory/   # B-Rep CAD, 9-zone Cycles QA, DFM/ROM/Serviceability, 3D Workbench Playtest, BOM, FreeCAD verify
+│   ├── pokebot_runtime/   # Companion OS: Bilingual EN/ZH Voice Wake, Dialogue/LLM Engine, Programmed Actions, Lighting, Street Follower
+│   ├── pokebot_training/  # Programmed Actions MuJoCo Showcase, Live Voice Arena, Custom & Scan-to-Arena, RL & Dashboards
+│   └── robot_twin/        # Sim-to-Real CAN latency, IMU noise, I²t thermal tracker, Isaac Sim OpenUSD handoff
+├── embodiments/
+│   └── hitmonlee_v2/      # Self-contained #106 spec (incl. programmed_actions.json, persona.json), 66 STEPs, 54 3MFs, MJCF/URDF, renders, reports
+└── docs/                  # Central Factory Hub (`index.html`), Visual Review, Pipeline Guide & Training Dashboard
+```
+
+---
+
+## Historical Research Notes (Earlier Prototype Reference)
 
 Start with the [current design index](docs/design/README.md), [illustrated CAD/MuJoCo review](docs/design/full-appearance-review.html), and [current engineering checkpoint](docs/design/status/execution-checkpoint.md). The body is under design; the executable training models below are historical research embodiments, not the finished robot.
 

@@ -3,7 +3,7 @@ ACT-01,Actuators,"RobStride RS-04 QDD (120 Nm peak, 9:1, 48V)",Left/Right Hip Pi
 ACT-02,Actuators,"RobStride RS-03 QDD (60 Nm peak, 9:1, 48V)","Left/Right Hip Yaw, Hip Roll & Dual-Crank Ankles (4x)",8,0.88,7.04,250.0,2000.0,RobStride Direct,CATALOG_LIST
 ACT-03,Actuators,"RobStride RS-02 QDD (17 Nm peak, 7.75:1, 48V)",Left/Right Shoulder Pitch & Shoulder Roll (3rd Axis),4,0.405,1.62,228.0,912.0,RobStride Direct,CATALOG_LIST
 ACT-04,Actuators,"RobStride RS-00 QDD (14 Nm peak, 10:1, 48V)","Left/Right Shoulder Yaw, Elbow & Wrist Roll",6,0.31,1.86,198.0,1188.0,RobStride Direct,CATALOG_LIST
-ACT-05,Hands,"ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears)",2x Forearm Convergence + 6x Wrist Digit Flexion (Full Fist Clench),8,0.023,0.184,50.0,400.0,ROBOTIS Direct,CATALOG_LIST
+ACT-05,Hands,"ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears)",12x Independent 3-Finger Proximal + Distal Digit Actuators (6 per hand -> 34 Active DOF),12,0.023,0.276,50.0,600.0,ROBOTIS Direct,CATALOG_LIST
 PWR-01,Power,"Molicel INR-21700-P45B Cells (13S4P = 52 cells, 842 Wh)",Torso Z=1000 Rear-Pull Battery Cassette,52,0.07,3.64,6.5,338.0,NKON (EU),CATALOG_LIST
 PWR-02,Power,13S 120A Smart BMS + Nickel/Cell Holders + Fire-Retardant Pack Case + Charger,Battery Cassette Assembly,1,0.65,0.65,240.0,240.0,Jiabaida (JBD),ESTIMATE_TO_QUOTE
 PWR-03,Power,"48V PDB, Precharge Contactor, 150A Fuse, 57V OVP Brake Chopper + 2x100W Dump Resistors, Physical & RF E-Stop",Torso Rear Core Power Bay,1,0.75,0.75,290.0,290.0,Mouser,ESTIMATE_TO_QUOTE

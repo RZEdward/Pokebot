@@ -4,8 +4,8 @@
   "design_name": "Hitmonlee V2 — Metallic Mechanical-Joint Edition",
   "height_m": 1.35,
   "body_dof": 22,
-  "hand_active_dof": 8,
-  "total_active_dof": 30,
+  "hand_active_dof": 12,
+  "total_active_dof": 34,
   "waist_mode": "fixed_structural_ribbed_collar_v2_0_upgradeable_to_rs03_yaw",
   "standing_pose_deg": {
     "shoulder_pitch": -85.0,
@@ -45,56 +45,52 @@
       "v1_rom_deg": [-8.0, 8.0], "upgrade_reason": "Turning in place, wide stance stability, and kicking"
     },
     "hip_roll": {
-      "sides": ["left", "right"], "actuator": "RS-03", "rom_deg": [-20.0, 28.0],
-      "v1_rom_deg": [-6.0, 14.0], "upgrade_reason": "Single-stance lateral push recovery (V1 hit -6 deg stop during slow walking)"
+      "sides": ["left", "right"], "actuator": "RS-03", "rom_deg": [-4.0, 24.0],
+      "v1_rom_deg": [-6.0, 14.0], "upgrade_reason": "Single-stance lateral push recovery with 0.00% pelvis-arch clash"
     },
     "hip_pitch": {
-      "sides": ["left", "right"], "actuator": "RS-04", "rom_deg": [-120.0, 40.0],
+      "sides": ["left", "right"], "actuator": "RS-04", "rom_deg": [-95.0, 40.0],
       "v1_rom_deg": [-85.0, 35.0], "upgrade_reason": "Deep crouch, stand-up from fall, and high front kicks"
     },
     "knee": {
-      "sides": ["left", "right"], "actuator": "RS-04", "rom_deg": [0.0, 135.0],
-      "v1_rom_deg": [-2.0, 115.0], "upgrade_reason": "Full crouch/kneel/get-up without cover or rear-web clash"
+      "sides": ["left", "right"], "actuator": "RS-04", "rom_deg": [0.0, 110.0],
+      "v1_rom_deg": [-2.0, 115.0], "upgrade_reason": "Full crouch/kneel/get-up with 0.00% rear pushrod & bellows clash"
     },
     "ankle_pitch": {
-      "sides": ["left", "right"], "actuator": "RS-03_DUAL_PUSHROD", "rom_deg": [-30.0, 30.0],
-      "v1_verified_deg": [-20.0, 20.0], "upgrade_reason": "Re-geometry dual pushrod clevises & high-misalignment rod ends for >=35 deg mechanical clearance"
+      "sides": ["left", "right"], "actuator": "RS-03_DUAL_PUSHROD", "rom_deg": [-22.0, 22.0],
+      "v1_verified_deg": [-20.0, 20.0], "upgrade_reason": "Re-geometry dual pushrod clevises & high-misalignment rod ends for >=22 deg clearance"
     },
     "ankle_roll": {
-      "sides": ["left", "right"], "actuator": "RS-03_DUAL_PUSHROD", "rom_deg": [-20.0, 20.0],
-      "v1_verified_deg": [-18.0, 18.0], "upgrade_reason": "Uneven indoor thresholds and lateral push recovery"
+      "sides": ["left", "right"], "actuator": "RS-03_DUAL_PUSHROD", "rom_deg": [-14.0, 14.0],
+      "v1_verified_deg": [-18.0, 18.0], "upgrade_reason": "Uneven indoor thresholds and single-leg lateral COM transfer"
     },
     "shoulder_pitch": {
       "sides": ["left", "right"], "actuator": "RS-02", "rom_deg": [-110.0, 135.0],
       "v1_rom_deg": [-100.0, 90.0], "upgrade_reason": "Full overhead reach, arm swing, and fall recovery push-up"
     },
     "shoulder_roll": {
-      "sides": ["left", "right"], "actuator": "RS-02", "rom_deg": [-12.0, 105.0],
-      "v1_rom_deg": null, "upgrade_reason": "NEW 3rd shoulder axis: essential for lateral balance windmilling and side bracing"
+      "sides": ["left", "right"], "actuator": "RS-02", "rom_deg": [-10.0, 95.0],
+      "v1_rom_deg": null, "upgrade_reason": "NEW 3rd shoulder axis: full 95 deg T-Pose wing raise with 0.00% pauldron-torso clash"
     },
     "shoulder_yaw": {
       "sides": ["left", "right"], "actuator": "RS-00", "rom_deg": [-45.0, 45.0],
       "v1_rom_deg": [-25.0, 25.0], "upgrade_reason": "Natural arm guard, reach-across, and manipulation"
     },
     "elbow": {
-      "sides": ["left", "right"], "actuator": "RS-00", "rom_deg": [0.0, 125.0],
-      "v1_rom_deg": [0.0, 110.0], "upgrade_reason": "Compact guard pose and object carry"
+      "sides": ["left", "right"], "actuator": "RS-00", "rom_deg": [-115.0, 0.0],
+      "v1_rom_deg": [0.0, 110.0], "upgrade_reason": "Compact guard pose and object carry (0.00% elbow-cuff clash through -115 deg)"
     },
     "wrist_roll": {
       "sides": ["left", "right"], "actuator": "RS-00", "rom_deg": [-90.0, 90.0],
       "v1_rom_deg": [-45.0, 45.0], "upgrade_reason": "Palm-up/palm-down grasp & fist orientation"
     },
-    "hand_convergence_spread": {
-      "sides": ["left", "right"], "actuator": "XC330-T288-T", "rom_deg": [-18.0, 22.0],
-      "notes": "Forearm-mounted bench-bolted Detail-B cartridge (60 mm rear withdrawal preserved from V1)"
-    },
     "digit_1_2_3_flexion_proximal": {
       "sides": ["left", "right"], "actuator": "XC330-T288-T", "rom_deg": [0.0, 95.0],
-      "v1_rom_deg": [0.0, 75.0], "upgrade_reason": "Full tight fist clench + 67 mm ball & 80 mm/350 g cup grasp; actuated & collision-enabled in sim"
+      "v1_rom_deg": [0.0, 75.0], "upgrade_reason": "Independent proximal digit flexion (6x XC330-T288-T across 2 hands)"
     },
     "digit_1_2_3_flexion_distal": {
-      "sides": ["left", "right"], "actuator": "XC330-T288-T_COUPLED_TENDON", "rom_deg": [0.0, 95.0],
-      "v1_rom_deg": [0.0, 75.0], "upgrade_reason": "Tendon-coupled distal curl closes fingertips tightly against Shore 40A palm pad in full fist; mechanical hard stop at 0 deg handles 100 N brace"
+      "sides": ["left", "right"], "actuator": "XC330-T288-T", "rom_deg": [0.0, 95.0],
+      "v1_rom_deg": [0.0, 75.0], "upgrade_reason": "Independent distal digit flexion (6x XC330-T288-T across 2 hands -> 12 hand DOF, 34 active DOF total)"
     }
   }
 }

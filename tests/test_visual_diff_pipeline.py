@@ -276,6 +276,9 @@ def test_fail_closed_checkpoint_gate_blocks_red_and_stale_reports(tmp_path: Path
     trimesh.creation.box(extents=[0.1, 0.1, 0.1]).export(stl_p)
     (emb / "build" / "build_manifest.json").write_text(json.dumps({"connectivity": {"passed": True}}), encoding="utf-8")
     (emb / "reports" / "dfm_clearance_audit.json").write_text(json.dumps({"passed": True, "failures": []}), encoding="utf-8")
+    (emb / "reports" / "workbench_playtest_report.json").write_text(
+        json.dumps({"passed": True, "summary": {"assembly_steps_passed": "1/1"}, "failures": []}), encoding="utf-8"
+    )
 
     # 1) Red visual_diff_gate -> MUST block!
     (emb / "reports" / "visual_diff_gate.json").write_text(json.dumps({
@@ -395,3 +398,18 @@ def test_serviceability_battery_swap_and_zero_floating_islands_hitmonlee():
     assert rep["manufacturability_and_manifold"]["passed"], f"Manifold/floating-island failures: {rep['manufacturability_and_manifold']['failures']}"
     assert rep["cable_harness_routing"]["passed"], f"Cable harness routing failed: {rep['cable_harness_routing']['failures']}"
     assert rep["passed"], f"Serviceability audit failures: {rep['failures']}"
+
+
+def test_human_workbench_assembly_and_service_playtest_passes_hitmonlee():
+    """Verify 3D Human Workbench Playtest passes 14/14 swept assembly steps, 11/11 hex-key bolt groups, 6/6 missions & 7/7 connector plugs."""
+    from pokebot_factory.workbench_playtest import run_workbench_playtest
+
+    emb = Path("embodiments/hitmonlee_v2")
+    if not (emb / "build" / "meshes" / "foot_sole_plate.stl").exists():
+        pytest.skip("hitmonlee_v2 not built")
+    rep = run_workbench_playtest(emb)
+    assert rep["summary"]["assembly_steps_passed"] == "15/15", f"Assembly insertion failed: {rep['failures']}"
+    assert rep["summary"]["fastener_groups_passed"] == "11/11", f"Fastener tool-access failed: {rep['failures']}"
+    assert rep["summary"]["field_service_missions_passed"] == "6/6", f"Field-service mission failed: {rep['failures']}"
+    assert rep["summary"]["connector_plug_conduits_passed"] == "7/7", f"Connector plug snag: {rep['failures']}"
+    assert rep["passed"], f"Human workbench playtest failures: {rep['failures']}"

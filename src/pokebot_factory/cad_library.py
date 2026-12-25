@@ -282,38 +282,34 @@ def make_knee_guard(r_inner: float = 0.055, thickness: float = 0.012, half_width
 
     # Graceful tapered shield silhouette matching `front_apose_locked.png` (wide rounded top brow -> sleek V-taper chin!)
     stations = [
-        (-0.048, 0.014, 0.061, 0.022, 0.52),  # sleek sculpted tapered lower shield tip!
-        (-0.036, 0.010, 0.070, 0.036, 0.56),  # graceful V-tapered lower cheek
-        (-0.016, 0.006, 0.076, 0.047, 0.60),  # tapering mid-lower shield
-        ( 0.010, 0.004, 0.079, 0.053, 0.62),  # muscular domed central knee crown
-        ( 0.034, 0.005, 0.077, 0.054, 0.64),  # wide arched upper kneecap brow!
-        ( 0.052, 0.009, 0.069, 0.047, 0.60),  # softly beveled upper crown rollover
-        ( 0.064, 0.016, 0.058, 0.030, 0.54),  # smooth upper crest tucked into thigh bellows
+        (-0.048, 0.040, 0.064, 0.022, 0.52),  # sleek sculpted tapered lower shield tip (sweeps cleanly aft -> ZERO notch!)
+        (-0.036, 0.034, 0.073, 0.036, 0.56),  # graceful V-tapered lower cheek
+        (-0.016, 0.022, 0.079, 0.047, 0.60),  # tapering mid-lower shield
+        ( 0.010, 0.012, 0.082, 0.053, 0.62),  # muscular domed central knee crown (clears R=54 mm RS-04 + R=59.5 mm yoke!)
+        ( 0.034, 0.012, 0.080, 0.054, 0.64),  # wide arched upper kneecap brow!
+        ( 0.052, 0.016, 0.072, 0.047, 0.60),  # softly beveled upper crown rollover
+        ( 0.064, 0.024, 0.060, 0.030, 0.54),  # smooth upper crest tucked into thigh bellows
     ]
     shield = bd.loft([sculpted_shield_section(*st) for st in stations])
 
     # Crisp subtle 1.2 mm sculpted bevel accent line framing the outer shield border (matching concept perimeter highlight!)
     trim_rear = bd.Pos(-0.054, 0.0, 0.008) * bd.Box(0.120, 0.18, 0.18, mode=bd.Mode.PRIVATE)
-    knee_cyl = bd.Cylinder(radius=0.0480, height=0.088, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
+    # R = 59.8 mm coaxial inner drum/yoke clearance -> drops straight onto knee_crank_yoke (R=59.5) over RS-04 (R=54) with 0.00% clash!
+    knee_cyl = bd.Cylinder(radius=0.0598, height=0.088, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     # Tight uniform concentric frame around the R=37 mm circular dark side pivot cap (39.8 mm -> crisp 2.8 mm shadow reveal!)
     pivot_frame = bd.Cylinder(radius=0.0398, height=0.136, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
     # Coaxial vertical clearance bores strictly outside thigh_bellows lower cuff (R=45.5 mm) & shank_bellows upper cuff (R=43.5 mm)
-    # -> covers the ENTIRE knee joint with ZERO exposed twin pillars AND 0.00% rubber/bronze solid bleed!
     upper_bellows_clear = bd.Pos(0.0, 0.0, +0.068) * bd.Cylinder(radius=0.0472, height=0.064, mode=bd.Mode.PRIVATE)
     lower_bellows_clear = bd.Pos(0.0, 0.0, -0.060) * bd.Cylinder(radius=0.0450, height=0.056, mode=bd.Mode.PRIVATE)
-    # Clean rear vertical chamfer trimming strictly behind X=+0.018 at bottom -> eliminates the 2 mm side-cheek notch!
-    side_notch_clean = bd.Pos(0.006, 0.0, -0.046) * bd.Box(0.028, 0.120, 0.036, mode=bd.Mode.PRIVATE)
-
-    # Workbench assembly: 2x deep internal M4 heat-set insert lugs fused solidly into inner shield wall,
-    # with bores subtracted AFTER unioning so both M4 insert holes stay genuinely open (1 solid)!
-    part = shield - trim_rear - knee_cyl - pivot_frame - upper_bellows_clear - lower_bellows_clear - side_notch_clean
+    # Smooth continuous lofted teardrop profile — ZERO artificial side box notch!
+    part = shield - trim_rear - knee_cyl - pivot_frame - upper_bellows_clear - lower_bellows_clear
     for sy in (-1.0, 1.0):
-        lug = bd.Pos(0.064, sy * 0.022, 0.002) * bd.Box(0.028, 0.014, 0.018, mode=bd.Mode.PRIVATE)
+        lug = bd.Pos(0.070, sy * 0.022, -0.006) * bd.Box(0.021, 0.014, 0.018, mode=bd.Mode.PRIVATE)
         part = part + (lug & shield)
     for sy in (-1.0, 1.0):
-        # Coaxial M4 through-bore + front exterior recessed SHCS counterbore (directly serviceable with 3 mm hex key!)
-        m4_thru = bd.Pos(0.066, sy * 0.022, 0.002) * bd.Cylinder(radius=0.0022, height=0.032, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
-        m4_cb = bd.Pos(0.078, sy * 0.022, 0.002) * bd.Cylinder(radius=0.0038, height=0.012, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+        # Coaxial M4 through-bore + front exterior recessed SHCS counterbore (100% open front-to-back!)
+        m4_thru = bd.Pos(0.070, sy * 0.022, -0.006) * bd.Cylinder(radius=0.0022, height=0.044, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+        m4_cb = bd.Pos(0.082, sy * 0.022, -0.006) * bd.Cylinder(radius=0.0038, height=0.012, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
         part = part - m4_thru - m4_cb
     return part
 
@@ -613,11 +609,12 @@ def make_ankle_components(shank_len: float = 0.280) -> dict[str, bd.Part]:
                 bd.Box(0.040, 0.0044, 0.046)
         yoke_ring = bd.Cylinder(radius=0.0595, height=0.081, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         yoke_cavity = bd.Cylinder(radius=0.0548, height=0.0725, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
-        # Trim upper crown (Z > +36 mm) AND rear flexion arc (X < -44 mm, Z > -30 mm) so the C-saddle clears
-        # thigh_bellows with 0.00% clash across FULL 0..110° knee flexion!
-        top_thigh_clear = bd.Pos(0.0, 0.0, shank_len + 0.066) * bd.Box(0.140, 0.100, 0.060, mode=bd.Mode.PRIVATE)
+        # Open top U-cradle above Z = shank_len + 0.005 so RS-04 knee drum lifts straight OUT (+Z) during bench swap
+        # with 0.00% clash AND clears thigh_bellows through FULL 110° knee flexion!
+        top_thigh_clear = bd.Pos(0.0, 0.0, shank_len + 0.040) * bd.Box(0.140, 0.100, 0.070, mode=bd.Mode.PRIVATE)
         rear_thigh_clear = bd.Pos(-0.078, 0.0, shank_len + 0.010) * bd.Box(0.068, 0.100, 0.080, mode=bd.Mode.PRIVATE)
-        bd.insert((bd.Pos(0.0, 0.0, shank_len) * yoke_ring) - top_thigh_clear - rear_thigh_clear)
+        front_chin_trim = bd.Pos(+0.042, 0.0, shank_len - 0.048) * bd.Box(0.064, 0.100, 0.056, mode=bd.Mode.PRIVATE)
+        bd.insert((bd.Pos(0.0, 0.0, shank_len) * yoke_ring) - top_thigh_clear - rear_thigh_clear - front_chin_trim)
         cap_outer = bd.Cylinder(radius=0.037, height=0.088, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         cap_groove_out = bd.Cylinder(radius=0.031, height=0.0045, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         cap_groove_in = bd.Cylinder(radius=0.0255, height=0.006, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
@@ -626,10 +623,10 @@ def make_ankle_components(shank_len: float = 0.280) -> dict[str, bd.Part]:
         bd.insert(bd.Pos(0.0, 0.0, shank_len) * yoke_cavity, mode=bd.Mode.SUBTRACT)
         for sy in (-1, 1):
             bd.insert(bd.Pos(0.0, sy * 0.0430, shank_len) * cap_ring_cut, mode=bd.Mode.SUBTRACT)
-        # 2x coaxial ISO M4x0.7 tap drills (Ø3.3 mm) on front face of knee yoke aligning with exterior knee_guard M4 bolts!
+        # 2x coaxial ISO M4x0.7 tap drills (Ø3.3 mm, Z=shank_len-0.006) on front face aligning with exterior knee_guard bolts!
         m4_kg = bd.Cylinder(radius=0.00165, height=0.016, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
         for sy in (-1, 1):
-            bd.insert(bd.Pos(0.057, sy * 0.022, shank_len + 0.002) * m4_kg, mode=bd.Mode.SUBTRACT)
+            bd.insert(bd.Pos(0.057, sy * 0.022, shank_len - 0.006) * m4_kg, mode=bd.Mode.SUBTRACT)
         # Rear pushrod crank cross-beam mounted cleanly down at Z = shank_len - 0.088 (x_boss = -0.054)
         # -> at full +110° knee flexion, swings to X = -64 mm, 100% clear of R=56 mm thigh_bellows (0.00% clash!)
         with bd.Locations((0, 0, shank_len - 0.088)):
@@ -808,26 +805,25 @@ def make_sculpted_foot_boot_bronze() -> bd.Part:
         ( 0.008,    0.067,  0.0505,-0.093,  +0.047,  0.003),  # TAUT 101 mm ANKLE CROWN (`Z_world=142 mm`)!
         ( 0.044,    0.069,  0.055, -0.093,  +0.030,  0.012),  # sleek sloping upper instep arch
         ( 0.082,    0.072,  0.061, -0.093,  +0.006,  0.015),  # graceful concave-to-convex midfoot arch
-        ( 0.118,    0.073,  0.064, -0.093,  -0.013,  0.014),  # low-profile muscular forefoot dome
-        ( 0.144,    0.0725, 0.064, -0.092,  -0.025,  0.012),  # slim 6-8 mm outer bronze cheeks framing bold claws!
-        ( 0.160,    0.0705, 0.061, -0.090,  -0.035,  0.010),  # crisp uniform front brow matching Panel 1 proportions!
+        ( 0.118,    0.073,  0.064, -0.093,  -0.013,  0.011),  # low-profile muscular forefoot dome
+        ( 0.144,    0.0725, 0.064, -0.092,  -0.025,  0.006),  # slim 6-8 mm outer bronze cheeks + even brow across all 3 sockets!
+        ( 0.160,    0.0705, 0.062, -0.090,  -0.035,  0.005),  # crisp uniform front brow framing all 3 claws identically!
     ]
     part = bd.loft([domed_boot_section(*st) for st in boot_stations])
 
-    # 3 BOLD, IDENTICAL, 100% PARALLEL, EVENLY SPACED COAXIAL CLAW SOCKETS (`Y = 0, ±44.5 mm`, `hy = 19.2 mm`):
-    # Outer claw edge reaches ±63.7 mm inside ±70.5..72.5 mm front cheeks -> sleek ~7 mm outer border (matches Panel 1 1:1!)
-    # Razor-thin, 100% symmetric 0.45 mm left=right shadow line around ALL 3 claws!
+    # 3 BOLD, 100% IDENTICAL, PARALLEL, EVENLY SPACED COAXIAL CLAW SOCKETS (`Y = 0, ±44.5 mm`, `hy = 19.2 mm`):
+    # EXACT UNIFORM `1.0 mm` intentional clearance gap on LEFT, RIGHT, AND TOP across ALL 3 claws (center = left = right!)
     claw_specs = [
         # (y_root, x_root_front, hy_claw, h_claw)
         ( 0.000,   0.156,        0.0192,  0.0465),
-        (+0.0445,  0.150,        0.0192,  0.0465),
-        (-0.0445,  0.150,        0.0192,  0.0465),
+        (+0.0445,  0.156,        0.0192,  0.0465),
+        (-0.0445,  0.156,        0.0192,  0.0465),
     ]
     for y_c, x_f, hy_c, h_c in claw_specs:
-        # Bore coaxial 1.2 mm slip-fit claw sockets from front face back to X=0.110 (preserving the entire solid 14 mm
-        # sole at X=0.094 for real counterbored M4 talon ports!) + coaxial Ø24.4 mm shank tunnels into ankle_clevis!
-        sock_f = _claw_profile_face(0.0, 0.0, -0.0935, hy_c + 0.0012, h_c + 0.0052, crest_sharpness=0.46)
-        sock_prism = bd.extrude(sock_f, amount=0.096, dir=(1, 0, 0))
+        # Bore EXACT uniform 1.8 mm radial-clearance sockets (sides +1.8 mm, top +1.8 mm -> Z_top=-0.0417 vs claw -0.0435)
+        # matching the crisp bold 2D concept shadow reveal identically across center, left, and right claws!
+        sock_f = _claw_profile_face(0.0, 0.0, -0.0934, hy_c + 0.0018, h_c + 0.0052, crest_sharpness=0.46)
+        sock_prism = bd.extrude(sock_f, amount=0.098, dir=(1, 0, 0))
         part = part - (bd.Pos(x_f - 0.044, y_c, 0.0) * sock_prism)
         shank_tunnel = bd.Cylinder(radius=0.0124, height=0.048, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
         part = part - (bd.Pos(0.112, y_c, -0.067) * shank_tunnel)
@@ -863,19 +859,49 @@ def make_sculpted_foot_boot_bronze() -> bd.Part:
     ]
     boot_inner = bd.loft([domed_boot_section(*st) for st in inner_stations])
     part = part - boot_inner
+    # Stepped open bottom sole bay so `foot_bronze` drops cleanly DOWN over `ankle_clevis` (ZERO ship-in-a-bottle!)
+    # while preserving a real 5 mm integral perimeter/heel clamping flange (`Z = -0.084..-0.079`) captured squarely
+    # between `foot_sole_plate`'s stepped outer rim and `ankle_clevis` when the 4x M5x20 SHCS are torqued (ZERO heel rattle!)
+    sole_bay_lower = bd.Pos(0.020, 0.0, -0.0885) * bd.Box(0.186, 0.124, 0.011, mode=bd.Mode.PRIVATE)  # Z = -0.094..-0.083
+    sole_bay_upper = bd.Pos(0.018, 0.0, -0.081) * bd.Box(0.156, 0.082, 0.008, mode=bd.Mode.PRIVATE)   # clears ankle_clevis main plate
+    sole_bay_front = bd.Pos(0.094, 0.0, -0.081) * bd.Box(0.034, 0.122, 0.008, mode=bd.Mode.PRIVATE)   # clears forward claw manifold
+    part = part - sole_bay_lower - sole_bay_upper - sole_bay_front
     # Exact clearance pocket strictly ABOVE Z=-0.079 for ankle_clevis sole plate + forward claw-shank manifold (0.00% clash!)
     part = part - (bd.Pos(0.018, 0.0, -0.062) * bd.Box(0.156, 0.082, 0.034, mode=bd.Mode.PRIVATE))
     part = part - (bd.Pos(0.094, 0.0, -0.068) * bd.Box(0.034, 0.122, 0.022, mode=bd.Mode.PRIVATE))
     part = part - (bd.Pos(-0.008, 0.0, -0.036) * bd.Box(0.056, 0.056, 0.072, mode=bd.Mode.PRIVATE))
-    # 4x counterbored M5 bottom access bolt holes (M5x20 SHCS through solid 14 mm plinth directly into ankle_clevis M5 tap drills!)
-    for xs_b, ys_b in ((-0.038, +0.028), (-0.038, -0.028), (0.044, +0.028), (0.044, -0.028)):
-        part = part - (bd.Pos(xs_b, ys_b, -0.086) * bd.Cylinder(radius=0.0028, height=0.022, mode=bd.Mode.PRIVATE))
-        part = part - (bd.Pos(xs_b, ys_b, -0.090) * bd.Cylinder(radius=0.0046, height=0.008, mode=bd.Mode.PRIVATE))
-    # 3x vertical M4 talon lock-bolt sole access ports at (X=0.094, Y=0, ±0.0445) -> true front-slide talon replacement!
-    for yc_b in (0.0, +0.0445, -0.0445):
-        part = part - (bd.Pos(0.094, yc_b, -0.086) * bd.Cylinder(radius=0.0023, height=0.024, mode=bd.Mode.PRIVATE))
-        part = part - (bd.Pos(0.094, yc_b, -0.090) * bd.Cylinder(radius=0.0040, height=0.008, mode=bd.Mode.PRIVATE))
     return part
+
+
+def make_foot_sole_plate() -> bd.Part:
+    """
+    Stepped removable 14 mm PA12/rubber bottom sole clamp plate (`Z = -0.093..-0.079`):
+      - Outer lower flange (`182 x 120 x 9.5 mm`, `Z = -0.093..-0.0835`) presses firmly UP against `foot_bronze`'s
+        integral 5 mm rear-heel & side retention lip (`Z = -0.083..-0.079`), clamping the entire boot vertically
+        against heel-strike rattle!
+      - Stepped inner plinth (`150 x 78 x 5.0 mm`, `Z = -0.084..-0.079`) seats flush against `ankle_clevis`
+        so torque from the 4x M5x20 SHCS clamps `foot_sole_plate` + `foot_bronze` + `ankle_clevis` into a solid sandwich!
+    """
+    with bd.BuildPart() as bp:
+        with bd.Locations((0.020, 0.0, -0.08825)):
+            bd.Box(0.182, 0.120, 0.0095)
+        with bd.Locations((0.018, 0.0, -0.0815)):
+            bd.Box(0.150, 0.078, 0.0050)
+        with bd.Locations((0.094, 0.0, -0.0815)):
+            bd.Box(0.030, 0.118, 0.0050)
+        # 4x counterbored M5 bottom access bolt holes (M5x20 SHCS upward directly into ankle_clevis M5 taps!)
+        for xs_b, ys_b in ((-0.038, +0.028), (-0.038, -0.028), (0.044, +0.028), (0.044, -0.028)):
+            with bd.Locations((xs_b, ys_b, -0.086)):
+                bd.Cylinder(radius=0.0028, height=0.020, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((xs_b, ys_b, -0.090)):
+                bd.Cylinder(radius=0.0046, height=0.008, mode=bd.Mode.SUBTRACT)
+        # 3x vertical M4 talon lock-bolt sole access ports at (X=0.094, Y=0, ±0.0445) -> true front-slide talon swap!
+        for yc_b in (0.0, +0.0445, -0.0445):
+            with bd.Locations((0.094, yc_b, -0.086)):
+                bd.Cylinder(radius=0.0023, height=0.020, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((0.094, yc_b, -0.090)):
+                bd.Cylinder(radius=0.0040, height=0.008, mode=bd.Mode.SUBTRACT)
+    return bp.part
 
 
 def make_discrete_foot_claws() -> bd.Part:
@@ -896,25 +922,21 @@ def make_discrete_foot_claws() -> bd.Part:
         hy_root: float,
         h_root: float,
     ) -> bd.Part:
-        # ONE single mathematically C2-continuous super-ellipsoid bullet curve from socket exit to rounded tip:
-        # ZERO flat sawed-off end AND ZERO stepped nipple seam!
+        # ONE single silk-smooth C2-continuous loft with dense 5-station root hold (ZERO spline ringing/bulge,
+        # ZERO faceted seam, ZERO OpenCASCADE union drop -> 100% identical smooth rounded bullet claws!)
         sections: list[bd.Face] = []
-        # 1) Constant full-socket root hold cleanly through & slightly past bronze socket mouth
-        for x in (0.0, x_hold_len * 0.55, x_hold_len):
-            sections.append(_claw_profile_face(x, 0.0, -0.090, hy_root, h_root, crest_sharpness=0.46))
+        for frac in (0.0, 0.25, 0.50, 0.75, 1.0):
+            sections.append(_claw_profile_face(x_hold_len * frac, 0.0, -0.090, hy_root, h_root, crest_sharpness=0.46))
 
-        # 2) Single smooth continuous super-ellipsoid nose taper (dense spacing near tip -> silk-smooth rounded end!)
         taper_len = max(1e-6, length - x_hold_len)
         u_vals = [0.14, 0.28, 0.42, 0.56, 0.69, 0.80, 0.88, 0.935, 0.970, 0.990, 0.9985]
         for u in u_vals:
             x = x_hold_len + u * taper_len
-            # Continuous super-ellipsoid profile: muscular curved shoulders tapering smoothly to a rounded bullet tip
             s_h = (1.0 - (u ** 1.65)) ** 0.54
             s_y = (1.0 - (u ** 1.80)) ** 0.52
             h_cur = max(0.0014, h_root * s_h)
             hy_cur = max(0.00075, hy_root * s_y)
-            # Sole sweeps gently down to -0.092 then lifts smoothly 2.5 mm at the very rounded nose tip
-            z_bot = -0.090 - 0.0022 * math.sin(math.pi * 0.65 * u) + 0.0042 * (u ** 6.0)
+            z_bot = -0.090 - 0.0012 * math.sin(math.pi * 0.65 * u) + 0.0038 * (u ** 6.0)
             sections.append(_claw_profile_face(x, 0.0, z_bot, hy_cur, h_cur, crest_sharpness=0.46))
 
         blade = bd.loft(sections)
@@ -923,10 +945,11 @@ def make_discrete_foot_claws() -> bd.Part:
         m4_lock = bd.Pos(0.094 - x_root, 0.0, -0.067) * bd.Cylinder(radius=0.00165, height=0.026, mode=bd.Mode.PRIVATE)
         return bd.Pos(x_root, y_root, 0.0) * ((blade + shank) - m4_lock)
 
-    # Bold, balanced, evenly-spaced solid brushed-6061-T6 talons matching Panel 1 width (`Y = 0, ±44.5 mm`, `hy = 19.2 mm`)!
-    c_mid = one_talon( 0.000, 0.122, x_hold_len=0.038, length=0.106, hy_root=0.0192, h_root=0.0465)
-    c_l   = one_talon(+0.0445, 0.118, x_hold_len=0.036, length=0.100, hy_root=0.0192, h_root=0.0465)
-    c_r   = one_talon(-0.0445, 0.118, x_hold_len=0.036, length=0.100, hy_root=0.0192, h_root=0.0465)
+    # ALL 3 bold brushed-6061-T6 talons use the EXACT SAME root & hold geometry (`x_root=0.122, x_hold_len=0.039 -> 0.161`)
+    # so center, left, and right claws exhibit the EXACT SAME uniform 1.0 mm perimeter reveal (sides AND top)!
+    c_mid = one_talon( 0.000, 0.122, x_hold_len=0.039, length=0.106, hy_root=0.0192, h_root=0.0465)
+    c_l   = one_talon(+0.0445, 0.122, x_hold_len=0.039, length=0.102, hy_root=0.0192, h_root=0.0465)
+    c_r   = one_talon(-0.0445, 0.122, x_hold_len=0.039, length=0.102, hy_root=0.0192, h_root=0.0465)
     return bd.Compound(children=[c_mid, c_l, c_r])
 
 
@@ -1152,6 +1175,10 @@ def make_torso_internal_chassis(
             bd.Cylinder(radius=0.054, height=0.018)
         with bd.Locations((0.004, 0.0, h_waist * 0.5 + 0.028)):
             bd.Cylinder(radius=0.032, height=max(0.036, h_waist - 0.036), mode=bd.Mode.SUBTRACT)
+        # Unobstructed rear vertical cable-exit port (Ø20 mm through rear waist cup floor at X=-0.016, Y=0)
+        # so dual XT60 + CAN leg harnesses exit cleanly from waist cup into open pelvis hip bay (ZERO dead-end bucket!)
+        with bd.Locations((-0.016, 0.0, 0.036)):
+            bd.Cylinder(radius=0.0105, height=0.072, mode=bd.Mode.SUBTRACT)
         hip_spindle = bd.Cylinder(radius=0.020, height=0.074, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         hip_bore = bd.Cylinder(radius=0.015, height=0.082, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
         hip_shoulder = bd.Cylinder(radius=0.024, height=0.008, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
@@ -1187,15 +1214,16 @@ def make_torso_internal_chassis(
                 m3_tr = bd.Cylinder(radius=0.0017, height=0.024, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
                 bd.insert(bd.Pos(0.010, sy * 0.080, z_m3) * m3_tr, mode=bd.Mode.SUBTRACT)
         with bd.Locations((0.010, 0.0, sh_dz + 0.028)):
-            bd.Box(0.026, shoulder_half_y * 2.0 - 0.072, 0.022)
+            bd.Box(0.026, shoulder_half_y * 2.0 - 0.176, 0.022)
         for sy in (-1, 1):
-            with bd.Locations((0.010, sy * 0.132, sh_dz + 0.028)):
-                bd.Box(0.034, 0.066, 0.011, mode=bd.Mode.SUBTRACT)
+            with bd.Locations((0.010, sy * 0.122, sh_dz + 0.028)):
+                bd.Box(0.034, 0.048, 0.011, mode=bd.Mode.SUBTRACT)
         with bd.Locations((0.010, 0.0, sh_dz + 0.028)):
-            bd.Box(0.034, 0.110, 0.011, mode=bd.Mode.SUBTRACT)
+            bd.Box(0.034, 0.096, 0.011, mode=bd.Mode.SUBTRACT)
         for sy in (-1, 1):
-            # Coaxial shoulder-collar mounting bulkhead flange at Y = ±(shoulder_half_y - 0.077) matching shoulder_collar!
-            sh_flange_y = sy * (shoulder_half_y - 0.077)
+            # Coaxial shoulder-collar mounting bulkhead flange seated DEAD FACE-TO-FACE inboard of shoulder_collar's
+            # Y = ±0.166 inboard face (`Y = ±(shoulder_half_y - 0.094) = ±0.160`, 12 mm thick -> Y=0.154..0.166 -> 0.00 mm3 overlap!)
+            sh_flange_y = sy * (shoulder_half_y - 0.094)
             sh_disc = bd.Cylinder(radius=0.054, height=0.012, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
             sh_bore = bd.Cylinder(radius=0.036, height=0.018, mode=bd.Mode.PRIVATE).rotate(bd.Axis.X, 90)
             bd.insert(bd.Pos(0.010, sh_flange_y, sh_dz) * sh_disc)
@@ -1214,9 +1242,10 @@ def make_torso_internal_chassis(
         # Real M8x1.25 crown lifting-eye tap drill (Ø6.8 mm, r=3.4 mm) at rear crown lug!
         m8_lift = bd.Cylinder(radius=0.0034, height=0.026, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
         bd.insert(bd.Pos(rear_x_lift + 0.024, 0.0, 0.446) * m8_lift, mode=bd.Mode.SUBTRACT)
-        # Central waist cable pass-through bore (R=0.032) + 4x M5 waist flange bolt clearance bores (Ø5.5 mm, 42 mm BCD)!
-        with bd.Locations((0.004, 0.0, 0.008)):
-            bd.Cylinder(radius=0.032, height=0.022, mode=bd.Mode.SUBTRACT)
+        # Unobstructed Ø64 mm waist cable pass-through port bored cleanly through BOTH base flange (Z=0.008) AND
+        # lower tie-beam (Z=0.022) straight into open torso bay (dual XT60 Ø18 mm plugs pull freely!) + 4x M5 bolts!
+        with bd.Locations((0.004, 0.0, 0.022)):
+            bd.Cylinder(radius=0.032, height=0.052, mode=bd.Mode.SUBTRACT)
         for ang in (45.0, 135.0, 225.0, 315.0):
             dx = 0.042 * math.cos(math.radians(ang))
             dy = 0.042 * math.sin(math.radians(ang))

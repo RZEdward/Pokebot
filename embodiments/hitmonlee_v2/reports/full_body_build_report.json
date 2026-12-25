@@ -26,7 +26,7 @@
         "sole_z": -0.095
       }
     },
-    "n_step_parts": 65,
+    "n_step_parts": 66,
     "step_parts": [
       "ankle_clevis.step",
       "ankle_collar_lower.step",
@@ -46,6 +46,7 @@
       "foot_claw_outer.step",
       "foot_left_bronze.step",
       "foot_right_bronze.step",
+      "foot_sole_plate.step",
       "forearm_bellows.step",
       "forearm_spine_7075.step",
       "gantry_lifting_eye.step",
@@ -101,7 +102,7 @@
     "n_bodies": 35,
     "n_joints": 35,
     "n_actuators": 34,
-    "n_geoms": 121,
+    "n_geoms": 123,
     "pose_audit": [
       {
         "pose": "standing",
@@ -154,14 +155,14 @@
         {
           "parent": "pelvis",
           "child": "torso",
-          "min_surface_dist_mm": 0.0,
+          "min_surface_dist_mm": 0.1,
           "max_allowed_mm": 2.0,
           "connected": true
         },
         {
           "parent": "torso",
           "child": "left_shoulder_pitch_link",
-          "min_surface_dist_mm": 0.58,
+          "min_surface_dist_mm": 0.56,
           "max_allowed_mm": 2.0,
           "connected": true
         },
@@ -238,7 +239,7 @@
         {
           "parent": "torso",
           "child": "right_shoulder_pitch_link",
-          "min_surface_dist_mm": 0.17,
+          "min_surface_dist_mm": 0.64,
           "max_allowed_mm": 2.0,
           "connected": true
         },
@@ -343,7 +344,7 @@
         {
           "parent": "left_shank",
           "child": "left_foot",
-          "min_surface_dist_mm": 0.33,
+          "min_surface_dist_mm": 0.75,
           "max_allowed_mm": 2.0,
           "connected": true
         },
@@ -378,7 +379,7 @@
         {
           "parent": "right_shank",
           "child": "right_foot",
-          "min_surface_dist_mm": 0.33,
+          "min_surface_dist_mm": 0.75,
           "max_allowed_mm": 2.0,
           "connected": true
         }
@@ -438,14 +439,14 @@
         {
           "armor_geom": "left_knee_guard",
           "body": "left_shank",
-          "min_host_dist_mm": 0.64,
+          "min_host_dist_mm": 0.55,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "left_foot_bronze",
           "body": "left_foot",
-          "min_host_dist_mm": 0.05,
+          "min_host_dist_mm": 0.75,
           "max_allowed_mm": 3.0,
           "attached": true
         },
@@ -459,14 +460,14 @@
         {
           "armor_geom": "right_knee_guard",
           "body": "right_shank",
-          "min_host_dist_mm": 0.64,
+          "min_host_dist_mm": 0.55,
           "max_allowed_mm": 3.0,
           "attached": true
         },
         {
           "armor_geom": "right_foot_bronze",
           "body": "right_foot",
-          "min_host_dist_mm": 0.05,
+          "min_host_dist_mm": 0.75,
           "max_allowed_mm": 3.0,
           "attached": true
         }

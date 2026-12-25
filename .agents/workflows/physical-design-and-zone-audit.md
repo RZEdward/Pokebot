@@ -48,7 +48,7 @@ Before writing or modifying ANY exterior B-Rep geometry:
    - Then run `cli preview-zone embodiments/<robot_id> --zone <zone_id>` (`~20s`) to check shaded lighting & bore/medallion clearance before the full studio pass.
 4. **Mandatory Blender `EDGE_SPLIT (34°)` Auto-Smooth & Automated Mechanical Gates:**
    - Apply `EDGE_SPLIT (34°)` to every imported CAD STL.
-   - Run `verify_supplier_imports()` (100% native-mm STEP + watertight `.3mf` + FreeCAD PASS), `check_zero_floating_connectivity()`, `run_assembly_and_joinery_audit()`, and `generate_fastener_schedule_and_manual()` (true pairwise solid-clash & 1-solid spine DFM gate).
+   - Run `verify_supplier_imports()` (100% single-solid native-mm STEP + `<5%` STEP-vs-STL volume parity + watertight `.3mf` + FreeCAD PASS), `check_zero_floating_connectivity()`, `run_assembly_and_joinery_audit()`, `generate_fastener_schedule_and_manual()` (true pairwise solid-clash + full-MJCF-limit bidirectional ROM sweep + 1-solid spine DFM gate), `run_serviceability_and_maintenance_audit()`, AND the **3D Human Workbench Assembly & Field-Service Playtest** (`cli playtest embodiments/<robot_id>` + `render_playtest_sheet.py` -> `reports/workbench_playtest_report.json`, `reports/workbench_playtest_log.md`, `renders/sheet6_workbench_playtest.png`: anti-ship-in-a-bottle swept part insertion, 3D hex-key shaft+handle tool envelopes, coaxial clearance/tap/insert raycasts, hand pinch-grip clearance, and rigid terminated connector-plug pull-through).
 
 ---
 

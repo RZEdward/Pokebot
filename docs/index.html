@@ -41,24 +41,23 @@
     <h1>Pokebot — 151-Robot Production Factory Hub</h1>
     <p class="muted">Single end-to-end portal from Locked 2D Concept → Stage 1.5 Anatomy Scanner → Deterministic B-Rep CAD &amp; DFM → Companion Brain → MuJoCo Training &amp; Custom Scan-to-Arena Demos. Active Flagship: <strong>Hitmonlee V2 Metallic (#106 · 1.35 m · 34-DOF)</strong>.</p>
     <div class="kpis">
-      <div class="kpi"><div class="val">62/62</div><div class="lbl">Native-mm CNC STEP + FreeCAD</div></div>
-      <div class="kpi"><div class="val">$14,818</div><div class="lbl">Supplier-Backed BOM Base</div></div>
-      <div class="kpi"><div class="val">37.97 kg (+0.06%)</div><div class="lbl">BOM vs MuJoCo Mass Parity</div></div>
-      <div class="kpi"><div class="val">0.863 / 0.909</div><div class="lbl">Front Overlay Whole / Upper IoU</div></div>
-      <div class="kpi"><div class="val">CHECK / CHECK</div><div class="lbl">3/3 Vertical Landmarks / DFM Gate</div></div>
-      <div class="kpi"><div class="val">BLOCKED (0 items)</div><div class="lbl">Fail-Closed Checkpoint Gate</div></div>
+      <div class="kpi"><div class="val">66/66</div><div class="lbl">Native-mm CNC STEP + FreeCAD</div></div>
+      <div class="kpi"><div class="val">$15,018</div><div class="lbl">Supplier-Backed BOM Base</div></div>
+      <div class="kpi"><div class="val">38.07 kg (-0.18%)</div><div class="lbl">BOM vs MuJoCo Mass Parity</div></div>
+      <div class="kpi"><div class="val">0.856 / 0.893</div><div class="lbl">Front Overlay Whole / Upper IoU</div></div>
+      <div class="kpi"><div class="val">PASS / PASS</div><div class="lbl">3/3 Vertical Landmarks / DFM Gate</div></div>
+      <div class="kpi"><div class="val">BLOCKED (5 items)</div><div class="lbl">Fail-Closed Checkpoint Gate</div></div>
     </div>
   </div>
 
-  <h2>End-to-End Factory Pipeline (Stages 0 → 7)</h2>
+  <h2>Checkpoint Architecture (Checkpoint 1 Sign-Off → Checkpoint 2 RL)</h2>
   <div class="flow">
-    <div class="step"><b>Stage 0–1 · Concept Lock</b>Multi-view orthographic concept pack + CIE-LCh material palette.</div>
-    <div class="step"><b>Stage 1.5 · Anatomy Scan</b><code>concept_scanner.py</code> extracts millimeter material runs &amp; symmetry.</div>
-    <div class="step"><b>Stage 2 · B-Rep CAD</b>Deterministic OpenCASCADE NURBS CAD (<code>build123d</code>), 62 native-mm STEPs.</div>
-    <div class="step"><b>Stage 2.5 · Visual Diff</b>Ground-truth MatID + World-Normal creases + Clay edges + 3D Zone Locks.</div>
-    <div class="step"><b>Stage 3–4 · DFM &amp; BOM</b>Pairwise solid-clash gate, 1-solid spine, 129 fasteners, FreeCAD, blueprints.</div>
-    <div class="step"><b>Stage 5 · Companion OS</b>Offline voice wake, monochrome lighting + 5W TIR torch, UWB + 360° LiDAR.</div>
-    <div class="step"><b>Stage 6–7 · MuJoCo RL</b>Custom &amp; Scan-to-Arena builder, PPO training, out-of-sample interactive demo.</div>
+    <div class="step"><b>CP1 · 1. Visuals</b>1:1 Locked Concept B-Rep CAD, uniform 1.8 mm talon reveal, 9-zone Cycles QA, low-light 5W TIR optics.</div>
+    <div class="step"><b>CP1 · 2. Assemblability</b>15/15 swept insertion, 11/11 hex-key bolt groups, 129 real fasteners, zero ship-in-a-bottle traps.</div>
+    <div class="step"><b>CP1 · 3. Serviceability</b>6/6 field missions (battery swap, talon swap, knee/shoulder swaps), 7/7 rigid plug pull-through.</div>
+    <div class="step"><b>CP1 · 4. Exportability</b>66/66 FreeCAD-verified single-solid STEP + 54 .3mf + supplier BOM + MuJoCo MJCF + Isaac OpenUSD.</div>
+    <div class="step"><b>CP1 · 5. Programmed Actions</b>7 deterministic actions (Guard, Hayyaa, T-Pose, Crouch, Dab, Wave, UwU) + env-aware reduced/reject safety.</div>
+    <div class="step"><b>CP2 · Learned Actions (RL)</b>Unlocked after CP1 approval: natural gait, stairs, jumps, punching-bag dojo, CR7 Siuuu &amp; street follow.</div>
   </div>
 
   <h2>Primary Dashboards &amp; Engineering Portals</h2>
@@ -71,7 +70,7 @@
     <div class="card">
       <div class="card-head"><h3>Hitmonlee V2 Visual &amp; CAD Review</h3><span class="pill">CYCLES + X-RAY</span></div>
       <p class="muted">Hero 4-view turnaround, 1:1 concept overlays, 9-zone zoomed audit sheet, engineering closeups, low-light 5W TIR torch showcase, and assembly manual.</p>
-      <p><a href="design/v2-metallic/visual-review.html">Open Visual Review Dashboard →</a> · <a href="../embodiments/embodiments/hitmonlee_v2/reports/assembly_manual.md">Assembly Manual</a></p>
+      <p><a href="design/v2-metallic/visual-review.html">Open Visual Review Dashboard →</a> · <a href="../embodiments/hitmonlee_v2/reports/assembly_manual.md">Assembly Manual</a></p>
     </div>
     <div class="card">
       <div class="card-head"><h3>Training, Arenas &amp; Out-of-Sample Demos</h3><span class="pill blue">TWO-TIER SIM</span></div>
@@ -82,14 +81,36 @@
 
   <h2>Latest Visual Proof Gallery</h2>
   <div class="preview-grid"><a class="preview" href="training/training-dashboard.html">
+          <div class="p-title">Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation</div>
+          <img src="../embodiments/hitmonlee_v2/reports/videos/programmed_actions_strip.png?v=1798213433" alt="Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation"/>
+        </a><a class="preview" href="design/v2-metallic/visual-review.html">
+          <div class="p-title">Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)</div>
+          <img src="../embodiments/hitmonlee_v2/renders/sheet6_workbench_playtest.png?v=1798213512" alt="Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)"/>
+        </a><a class="preview" href="training/training-dashboard.html">
           <div class="p-title">Photorealistic City Deployment Targets (SG • HK • Tokyo)</div>
           <img src="training/city_arenas_photoreal_cycles.png?v=1798139278" alt="Photorealistic City Deployment Targets (SG • HK • Tokyo)"/>
         </a><a class="preview" href="training/training-dashboard.html">
           <div class="p-title">7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)</div>
           <img src="training/arenas_gallery.png?v=1798158055" alt="7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)"/>
+        </a><a class="preview" href="design/v2-metallic/visual-review.html">
+          <div class="p-title">1:1 Front Concept Overlay</div>
+          <img src="../embodiments/hitmonlee_v2/renders/overlay_3d_vs_locked_front.png?v=1798194670" alt="1:1 Front Concept Overlay"/>
+        </a><a class="preview" href="design/v2-metallic/visual-review.html">
+          <div class="p-title">Hero 4-View Cycles Turnaround</div>
+          <img src="../embodiments/hitmonlee_v2/renders/sheet1_hero_turnaround.png?v=1798199184" alt="Hero 4-View Cycles Turnaround"/>
+        </a><a class="preview" href="../embodiments/hitmonlee_v2/renders/sheet4_lowlight_lighting.png?v=1798195145">
+          <div class="p-title">Low-Light Activation &amp; 5W TIR Torch</div>
+          <img src="../embodiments/hitmonlee_v2/renders/sheet4_lowlight_lighting.png?v=1798195145" alt="Low-Light Activation &amp; 5W TIR Torch"/>
         </a></div>
 
   
+        <div class="card" style="margin-top:18px;">
+          <div class="card-head">
+            <h3>Live Preview — Hitmonlee V2 Out-of-Sample 4-Arena Parallel MuJoCo Demo</h3>
+            <a href="training/training-dashboard.html">Open Full Training &amp; Demo Dashboard →</a>
+          </div>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../embodiments/hitmonlee_v2/reports/videos/oos_demos/oos_2x2_parallel_demo_grid.mp4?v=1798158312" type="video/mp4"></video>
+        </div>
 
   <h2>Repository Map (151-Robot Scalable Architecture)</h2>
   <pre>Pokebot/

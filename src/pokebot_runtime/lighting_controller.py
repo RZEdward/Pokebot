@@ -187,6 +187,13 @@ class LightingController:
         self._louver_pwm: float = 0.0
         self._torch_thermal_capped: bool = False
 
+        # Non-blocking transient feedback pulse overlay (Programmed Actions confirm/reduced/reject cues)
+        self._pulse_rgb: RGB = COOL_WHITE_RGB
+        self._pulse_blinks: int = 0
+        self._pulse_duration_s: float = 0.0
+        self._pulse_elapsed_s: float = 0.0
+        self._pulse_active: bool = False
+
     @property
     def state(self) -> LightingState:
         return self._state
@@ -224,6 +231,25 @@ class LightingController:
 
         self._enter_state(target)
         return self._state
+
+    @property
+    def feedback_pulse_active(self) -> bool:
+        return self._pulse_active
+
+    def trigger_feedback_pulse(
+        self,
+        rgb: RGB,
+        blink_count: int = 1,
+        duration_s: float = 0.85,
+    ) -> None:
+        """Overlay a non-blocking monochrome feedback pulse (e.g. reduced/rejected action cue)."""
+        if self._estop_latched:
+            return
+        self._pulse_rgb = rgb
+        self._pulse_blinks = max(0, int(blink_count))
+        self._pulse_duration_s = max(0.15, float(duration_s))
+        self._pulse_elapsed_s = 0.0
+        self._pulse_active = True
 
     def trigger_activate(self) -> LightingState:
         """Trigger the signature wake-up sweep (`ACTIVATING -> ACTIVE`)."""
@@ -491,6 +517,22 @@ class LightingController:
             self._hip_knee_pwm = _smooth_step(self._hip_knee_pwm, target_hip_knee_pwm, dt, rate)
             self._louver_rgb = _smooth_rgb(self._louver_rgb, target_louver_rgb, dt, rate * 1.2)
             self._louver_pwm = _smooth_step(self._louver_pwm, target_louver_pwm, dt, rate * 1.2)
+
+        # 5b. Overlay transient Programmed Action feedback pulse (non-blocking, skipped on E-stop)
+        if self._pulse_active and not instant_override:
+            self._pulse_elapsed_s += dt
+            if self._pulse_elapsed_s >= self._pulse_duration_s:
+                self._pulse_active = False
+            else:
+                u = self._pulse_elapsed_s / max(self._pulse_duration_s, 1e-6)
+                if self._pulse_blinks <= 0:
+                    # Smooth single confirmation swell
+                    env_p = math.sin(math.pi * u)
+                else:
+                    env_p = max(0.0, math.sin(math.pi * self._pulse_blinks * u))
+                self._shoulder_rgb = _lerp_rgb(self._shoulder_rgb, self._pulse_rgb, 0.85 * env_p)
+                self._shoulder_pwm = _clamp(max(self._shoulder_pwm, 0.30 + 0.62 * env_p))
+                self._eye_oled_rgb = _lerp_rgb(self._eye_oled_rgb, self._pulse_rgb, 0.55 * env_p)
 
         self._torch_thermal_capped = torch_capped
         return self._current_command()

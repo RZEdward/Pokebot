@@ -11,7 +11,7 @@ This repository is a **151-Robot Hardware, CAD, Simulation & RL Production Facto
    - **NEVER** present floating/detached limbs (`connectivity.py` 100% PASS) or flat-gray EEVEE metallic renders (Cycles + studio softbox only).
 2. **Engineering, Safety & Training Lock** (`.agents/rules/02-engineering-and-safety.md`)
    - `training_authority` is **strictly fail-closed (`false`)** until explicit user visual & assembly approval.
-   - Maintain real supplier-backed BOM, mass parity (`±2%`), `4g` FEA (`SF >= 2.0`), `41/41` B-Rep `.step` + watertight `.3mf`, and `0` self-collisions across full ROM.
+   - Maintain real supplier-backed BOM, mass parity (`±2%`), `4g` FEA (`SF >= 2.0`), 100% single-solid B-Rep `.step` + watertight `.3mf` (`FreeCAD` verified), `0` self-collisions across full ROM (`rom_clearance_sweep.json`), **100% PASS on the 3D Human Workbench Assembly & Field-Service Playtest** (`pokebot-factory playtest` -> `workbench_playtest_report.json`, `workbench_playtest_log.md`, `sheet6_workbench_playtest.png`: anti-ship-in-a-bottle swept insertion, 3D hex-key tool envelopes, coaxial tap/insert checks, hand reach & rigid connector-plug pull-through).
    - Zero `tmp/` dependencies in active embodiments; never kill or touch the user's open FreeCAD GUI.
 3. **151-Robot Factory Architecture & Naming** (`.agents/rules/03-factory-architecture-and-naming.md`)
    - Keep `embodiments/<robot_id>/` self-contained and uniform across `#001..#151`.

@@ -41,6 +41,11 @@ class SkillCommand(str, Enum):
     FOLLOW_UWB = "FOLLOW_UWB"
     MARTIAL_GUARD = "MARTIAL_GUARD"
     FRONT_KICK = "FRONT_KICK"
+    T_POSE = "T_POSE"
+    CROUCH = "CROUCH"
+    DAB = "DAB"
+    WAVE = "WAVE"
+    UWU = "UWU"
     SAFE_STOP = "SAFE_STOP"
     STANDBY = "STANDBY"
 
@@ -260,50 +265,167 @@ def generate_hitmonlee_cry_wav(
 
 def _clean_text(text: str) -> str:
     lowered = text.lower().strip()
-    cleaned = re.sub(r"[^a-z0-9\s]", " ", lowered)
+    # Preserve ASCII letters/digits AND Simplified/Traditional CJK characters for Mandarin commands!
+    cleaned = re.sub(r"[^a-z0-9\u4e00-\u9fff\s]", " ", lowered)
     return re.sub(r"\s+", " ", cleaned).strip()
 
 
-# Canonical phrase dictionary (longest/most specific phrases checked first).
+# Canonical bilingual (English + Mandarin Chinese + Pinyin) phrase dictionary
+# (longest / most specific phrases checked first).
 _COMMAND_PHRASES: list[tuple[str, SkillCommand]] = [
+    # Lighting / Torch (手电筒 / 开灯 / 关灯)
     ("torch off", SkillCommand.TORCH_OFF),
     ("lights off", SkillCommand.TORCH_OFF),
     ("light off", SkillCommand.TORCH_OFF),
     ("flashlight off", SkillCommand.TORCH_OFF),
     ("beam off", SkillCommand.TORCH_OFF),
+    ("关手电筒", SkillCommand.TORCH_OFF),
+    ("关灯", SkillCommand.TORCH_OFF),
+    ("guan deng", SkillCommand.TORCH_OFF),
     ("lights on", SkillCommand.TORCH_ON),
     ("light on", SkillCommand.TORCH_ON),
     ("torch on", SkillCommand.TORCH_ON),
     ("flashlight on", SkillCommand.TORCH_ON),
     ("beam on", SkillCommand.TORCH_ON),
+    ("开手电筒", SkillCommand.TORCH_ON),
+    ("开灯", SkillCommand.TORCH_ON),
+    ("kai deng", SkillCommand.TORCH_ON),
     ("torch", SkillCommand.TORCH_TOGGLE),
     ("flashlight", SkillCommand.TORCH_TOGGLE),
+    ("手电筒", SkillCommand.TORCH_TOGGLE),
+    ("shou dian tong", SkillCommand.TORCH_TOGGLE),
+    # Activate / Wake (激活 / 启动 / 醒来)
     ("activate", SkillCommand.STAND_READY),
     ("wake up", SkillCommand.STAND_READY),
     ("power on", SkillCommand.STAND_READY),
     ("stand ready", SkillCommand.STAND_READY),
+    ("激活", SkillCommand.STAND_READY),
+    ("启动", SkillCommand.STAND_READY),
+    ("醒来", SkillCommand.STAND_READY),
+    ("ji huo", SkillCommand.STAND_READY),
+    ("qi dong", SkillCommand.STAND_READY),
+    # Follow (跟我来 / 跟着我)
     ("follow me", SkillCommand.FOLLOW_UWB),
     ("follow", SkillCommand.FOLLOW_UWB),
     ("walk with me", SkillCommand.FOLLOW_UWB),
     ("come with me", SkillCommand.FOLLOW_UWB),
+    ("跟我来", SkillCommand.FOLLOW_UWB),
+    ("跟着我", SkillCommand.FOLLOW_UWB),
+    ("跟我走", SkillCommand.FOLLOW_UWB),
+    ("gen wo lai", SkillCommand.FOLLOW_UWB),
+    ("gen zhe wo", SkillCommand.FOLLOW_UWB),
+    # Guard (防御 / 格挡 / 防守)
     ("fight stance", SkillCommand.MARTIAL_GUARD),
     ("fighting stance", SkillCommand.MARTIAL_GUARD),
     ("guard stance", SkillCommand.MARTIAL_GUARD),
     ("martial guard", SkillCommand.MARTIAL_GUARD),
     ("guard", SkillCommand.MARTIAL_GUARD),
+    ("格斗防御", SkillCommand.MARTIAL_GUARD),
+    ("防御", SkillCommand.MARTIAL_GUARD),
+    ("格挡", SkillCommand.MARTIAL_GUARD),
+    ("防守", SkillCommand.MARTIAL_GUARD),
+    ("架势", SkillCommand.MARTIAL_GUARD),
+    ("fang yu", SkillCommand.MARTIAL_GUARD),
+    ("ge dang", SkillCommand.MARTIAL_GUARD),
+    # Hayyaa / High Kick (哈呀 / 飞腿 / 高踢 / 踢腿)
     ("front kick", SkillCommand.FRONT_KICK),
     ("high kick", SkillCommand.FRONT_KICK),
+    ("hayyaa", SkillCommand.FRONT_KICK),
+    ("hi yaa", SkillCommand.FRONT_KICK),
+    ("haiya", SkillCommand.FRONT_KICK),
+    ("hiyah", SkillCommand.FRONT_KICK),
+    ("hiya", SkillCommand.FRONT_KICK),
+    ("haya", SkillCommand.FRONT_KICK),
     ("kick", SkillCommand.FRONT_KICK),
+    ("哈呀", SkillCommand.FRONT_KICK),
+    ("飞腿", SkillCommand.FRONT_KICK),
+    ("高踢", SkillCommand.FRONT_KICK),
+    ("踢腿", SkillCommand.FRONT_KICK),
+    ("出腿", SkillCommand.FRONT_KICK),
+    ("ha ya", SkillCommand.FRONT_KICK),
+    ("fei tui", SkillCommand.FRONT_KICK),
+    ("ti tui", SkillCommand.FRONT_KICK),
+    # T-Pose (T字姿势 / 展臂)
+    ("t pose", SkillCommand.T_POSE),
+    ("tpose", SkillCommand.T_POSE),
+    ("wings out", SkillCommand.T_POSE),
+    ("t字姿势", SkillCommand.T_POSE),
+    ("t字", SkillCommand.T_POSE),
+    ("展臂", SkillCommand.T_POSE),
+    ("张开双臂", SkillCommand.T_POSE),
+    ("zhan bi", SkillCommand.T_POSE),
+    # Crouch (蹲下 / 深蹲)
+    ("crouch", SkillCommand.CROUCH),
+    ("squat", SkillCommand.CROUCH),
+    ("duck", SkillCommand.CROUCH),
+    ("深蹲", SkillCommand.CROUCH),
+    ("蹲下", SkillCommand.CROUCH),
+    ("下蹲", SkillCommand.CROUCH),
+    ("shen dun", SkillCommand.CROUCH),
+    ("dun xia", SkillCommand.CROUCH),
+    # Dab (达布 / 摆酷 / 斜摆)
+    ("hit a dab", SkillCommand.DAB),
+    ("do a dab", SkillCommand.DAB),
+    ("dab", SkillCommand.DAB),
+    ("炫酷斜摆", SkillCommand.DAB),
+    ("达布", SkillCommand.DAB),
+    ("摆酷", SkillCommand.DAB),
+    ("斜摆", SkillCommand.DAB),
+    ("da bu", SkillCommand.DAB),
+    ("bai ku", SkillCommand.DAB),
+    # Wave (挥手 / 你好 / 打招呼)
+    ("say hello", SkillCommand.WAVE),
+    ("say hi", SkillCommand.WAVE),
+    ("wave", SkillCommand.WAVE),
+    ("hello", SkillCommand.WAVE),
+    ("挥手", SkillCommand.WAVE),
+    ("打招呼", SkillCommand.WAVE),
+    ("你好", SkillCommand.WAVE),
+    ("哈喽", SkillCommand.WAVE),
+    ("hui shou", SkillCommand.WAVE),
+    ("ni hao", SkillCommand.WAVE),
+    # UwU (卖萌 / 害羞 / 可爱)
+    ("cute pose", SkillCommand.UWU),
+    ("shy pose", SkillCommand.UWU),
+    ("ooh woo", SkillCommand.UWU),
+    ("oo woo", SkillCommand.UWU),
+    ("uwu", SkillCommand.UWU),
+    ("卖萌", SkillCommand.UWU),
+    ("害羞", SkillCommand.UWU),
+    ("可爱", SkillCommand.UWU),
+    ("呜呜", SkillCommand.UWU),
+    ("mai meng", SkillCommand.UWU),
+    ("hai xiu", SkillCommand.UWU),
+    # Standby / Rest (待机 / 休息)
     ("stand down", SkillCommand.STANDBY),
     ("sleep", SkillCommand.STANDBY),
     ("rest", SkillCommand.STANDBY),
     ("standby", SkillCommand.STANDBY),
+    ("待机", SkillCommand.STANDBY),
+    ("休息", SkillCommand.STANDBY),
+    ("dai ji", SkillCommand.STANDBY),
+    ("xiu xi", SkillCommand.STANDBY),
+    # Stop (停 / 停止 / 别动)
     ("freeze", SkillCommand.SAFE_STOP),
     ("halt", SkillCommand.SAFE_STOP),
     ("stop", SkillCommand.SAFE_STOP),
+    ("停止", SkillCommand.SAFE_STOP),
+    ("停下", SkillCommand.SAFE_STOP),
+    ("别动", SkillCommand.SAFE_STOP),
+    ("停", SkillCommand.SAFE_STOP),
+    ("ting zhi", SkillCommand.SAFE_STOP),
 ]
 
-_EMERGENCY_STOP_PHRASES = frozenset({"stop", "freeze", "halt"})
+# Priority stop/cancel/negation tokens checked BEFORE any action phrase
+# so "Hitmonlee, stop kick" or "飞腿郎，别踢腿 / 停" NEVER fires FRONT_KICK!
+_STOP_OR_CANCEL_RE = re.compile(
+    r"(?:\b(?:emergency\s+stop|stop|halt|freeze|cancel|abort|don\s*t|do\s+not|ting\s*zhi|bie\s*dong|bu\s*yao)\b"
+    r"|紧急停止|停止|停下|别动|取消|不要|别踢|停)"
+)
+_EMERGENCY_STOP_UNADDRESSED_RE = re.compile(
+    r"(?:\b(?:emergency\s+stop|stop|freeze|halt|ting\s*zhi|bie\s*dong)\b|紧急停止|停止|停下|别动|停)"
+)
+_EMERGENCY_STOP_PHRASES = frozenset({"stop", "freeze", "halt", "停", "停止", "停下", "别动"})
 
 
 class WakeWordRouter:
@@ -324,6 +446,7 @@ class WakeWordRouter:
         fuzzy_threshold: float = 0.78,
         allow_unaddressed_stop: bool = True,
         wake_window_s: float = 5.0,
+        custom_phrases: list[tuple[str, SkillCommand]] | None = None,
     ) -> None:
         self.wake_word = _clean_text(wake_word)
         self.robot_id = robot_id
@@ -332,12 +455,20 @@ class WakeWordRouter:
         self.wake_window_s = float(wake_window_s)
         self.wake_detector = wake_detector
         self.stt_backend = stt_backend
-        self.activate_audio_path = activate_audio_path or DEFAULT_HITMONLEE_CRY_WAV
+        self._phrases = list(custom_phrases or []) + list(_COMMAND_PHRASES)
+        if activate_audio_path is not None:
+            self.activate_audio_path: Path | None = activate_audio_path
+        elif robot_id == "hitmonlee_v2" or self.wake_word == "hitmonlee":
+            self.activate_audio_path = DEFAULT_HITMONLEE_CRY_WAV
+        else:
+            self.activate_audio_path = (
+                _REPO_ROOT / "embodiments" / robot_id / "assets" / "audio" / f"{robot_id}_activate_cry.wav"
+            )
 
         if wake_aliases is not None:
             self.wake_aliases = tuple(_clean_text(a) for a in wake_aliases if _clean_text(a))
         elif self.wake_word == "hitmonlee":
-            # Common offline Whisper-tiny phonetic transcriptions of "Hitmonlee"
+            # English + Mandarin Chinese (飞腿郎 / 沙瓦郎) + Pinyin + Whisper phonetic aliases
             self.wake_aliases = (
                 "hitmonlee",
                 "hit mon lee",
@@ -345,6 +476,12 @@ class WakeWordRouter:
                 "hit monly",
                 "hitmon lee",
                 "it mon lee",
+                "飞腿郎",
+                "沙瓦郎",
+                "fei tui lang",
+                "sha wa lang",
+                "feituilang",
+                "shawalang",
             )
         else:
             self.wake_aliases = (self.wake_word,)
@@ -356,12 +493,15 @@ class WakeWordRouter:
         if not cleaned:
             return False, "", 0.0
 
-        # 1. Exact alias prefix match (longest first)
+        # 1. Exact alias prefix match (longest first; handles CJK & spaceless EN+CJK code-switching!)
         for alias in sorted(self.wake_aliases, key=len, reverse=True):
             if cleaned == alias:
                 return True, "", 1.0
             if cleaned.startswith(alias + " "):
                 return True, cleaned[len(alias) :].strip(), 1.0
+            if cleaned.startswith(alias) and len(cleaned) > len(alias):
+                if any("\u4e00" <= ch <= "\u9fff" for ch in alias) or ("\u4e00" <= cleaned[len(alias)] <= "\u9fff"):
+                    return True, cleaned[len(alias) :].strip(), 1.0
 
         # 2. Fuzzy match on first 1..3 tokens against wake word / aliases
         tokens = cleaned.split()
@@ -393,15 +533,23 @@ class WakeWordRouter:
         if not command_text:
             return SkillCommand.NONE, 0.0
 
-        # 1. Exact / substring phrase priority match
-        for phrase, skill in _COMMAND_PHRASES:
-            if command_text == phrase or re.search(rf"\b{re.escape(phrase)}\b", command_text):
+        # 0. Safety-first: stop/cancel/negation ALWAYS wins over any action phrase
+        #    (e.g., "Hitmonlee, stop kick" or "Hitmonlee, don't kick" -> SAFE_STOP!)
+        if _STOP_OR_CANCEL_RE.search(command_text):
+            return SkillCommand.SAFE_STOP, 1.0
+
+        # 1. Exact / substring phrase priority match (CJK uses direct substring since Chinese has no spaces)
+        for phrase, skill in self._phrases:
+            if any("\u4e00" <= ch <= "\u9fff" for ch in phrase):
+                if phrase in command_text:
+                    return skill, 1.0
+            elif command_text == phrase or re.search(rf"\b{re.escape(phrase)}\b", command_text):
                 return skill, 1.0
 
         # 2. Deterministic fuzzy fallback for noisy offline Whisper-tiny output
         best_skill = SkillCommand.NONE
         best_score = 0.0
-        for phrase, skill in _COMMAND_PHRASES:
+        for phrase, skill in self._phrases:
             score = difflib.SequenceMatcher(None, command_text, phrase).ratio()
             if score > best_score:
                 best_score = score
@@ -432,7 +580,16 @@ class WakeWordRouter:
             return LightingState.TORCH
         if skill == SkillCommand.STANDBY:
             return LightingState.STANDBY
-        if skill in (SkillCommand.FOLLOW_UWB, SkillCommand.MARTIAL_GUARD, SkillCommand.FRONT_KICK):
+        if skill in (
+            SkillCommand.FOLLOW_UWB,
+            SkillCommand.MARTIAL_GUARD,
+            SkillCommand.FRONT_KICK,
+            SkillCommand.T_POSE,
+            SkillCommand.CROUCH,
+            SkillCommand.DAB,
+            SkillCommand.WAVE,
+            SkillCommand.UWU,
+        ):
             return LightingState.ACTIVE
         return None
 
@@ -445,8 +602,14 @@ class WakeWordRouter:
         now_s: float = 0.0,
         wake_already_confirmed: bool = False,
         apply_lighting: bool = True,
+        defer_action_safety: bool = False,
     ) -> VoiceAction:
-        """Route a transcribed phrase into a safety-checked `VoiceAction`."""
+        """Route a transcribed phrase into a safety-checked `VoiceAction`.
+
+        Set `defer_action_safety=True` when forwarding to `ProgrammedActionDispatcher`
+        so safety gating (`EXECUTE_FULL / EXECUTE_REDUCED / REJECTED`) and lighting
+        feedback have a single authoritative owner.
+        """
         cleaned = _clean_text(transcript)
         safety_ctx = safety or SafetyContext()
 
@@ -463,9 +626,9 @@ class WakeWordRouter:
 
         command_text = remainder if wake_from_text else cleaned
 
-        # Allow unaddressed emergency stop ("stop", "freeze") for public-street safety
+        # Allow unaddressed emergency stop ("stop", "stop now", "emergency stop", "freeze") for public-street safety
         if not wake_detected:
-            if self.allow_unaddressed_stop and command_text in _EMERGENCY_STOP_PHRASES:
+            if self.allow_unaddressed_stop and _EMERGENCY_STOP_UNADDRESSED_RE.search(command_text):
                 return VoiceAction(
                     matched=True,
                     wake_detected=False,
@@ -513,13 +676,13 @@ class WakeWordRouter:
                 confidence=0.0,
             )
 
-        # Safety gates
+        # Safety gates (optionally deferred to ProgrammedActionDispatcher so there is no split-brain)
         executed = True
         rejection_reason: str | None = None
         if safety_ctx.estop_active and skill not in (SkillCommand.SAFE_STOP, SkillCommand.STANDBY):
             executed = False
             rejection_reason = "E-stop active"
-        elif skill == SkillCommand.FRONT_KICK:
+        elif not defer_action_safety and skill == SkillCommand.FRONT_KICK:
             kick_ok, reason = safety_ctx.check_kick_safe()
             if not kick_ok:
                 executed = False

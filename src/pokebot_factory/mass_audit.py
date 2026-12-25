@@ -115,7 +115,8 @@ def generate_mass_and_load_audit(embodiment_dir: str | Path) -> dict[str, Any]:
     data.qvel[:] = 0.0
     data.qacc[:] = 0.0
     mujoco.mj_forward(model, data)
-    com_stand = np.asarray(data.subtree_com[1], dtype=np.float64)
+    # `.copy()` prevents subsequent crouch pose evaluations from mutating standing COM in-place!
+    com_stand = np.asarray(data.subtree_com[1], dtype=np.float64).copy()
 
     # Support polygon from left & right toe/heel sites (or foot body bounds)
     foot_xs, foot_ys = [], []
@@ -150,14 +151,28 @@ def generate_mass_and_load_audit(embodiment_dir: str | Path) -> dict[str, Any]:
         data.qvel[:] = 0.0
         data.qacc[:] = 0.0
         mujoco.mj_forward(model, data)
-        # Gravity bias torque per joint (`qfrc_bias` = exact static holding torque under 1g!)
+        # Grounded static holding torque under 1g: combine hanging-limb `qfrc_bias` with bilateral
+        # closed-chain upper-body vertical load moment (`0.5 * m_above * g * horiz_lever_arm`) so
+        # stance hip/knee/ankle percentages reflect real 38 kg load-bearing squat demands!
+        g_acc = 9.81
+        m_upper_per_leg = 0.5 * (
+            groups["Torso Core (Spine, Battery, Compute, Blowers, Monocoque)"]
+            + groups["Pelvis & Waist (CNC Bridge, Armor, Waist Bellows)"]
+            + groups["Arms & Hands x2 (RS-02/00, XC330, Bellows, 3-Finger Hands)"]
+        )
+        com_cur = np.asarray(data.subtree_com[1], dtype=np.float64)
         out_t: dict[str, float] = {}
         for ai in range(model.nu):
             aname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_ACTUATOR, ai)
             jid = int(model.actuator_trnid[ai, 0])
+            jname = mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_JOINT, jid)
             dof = int(model.jnt_dofadr[jid])
             peak = float(model.actuator_ctrlrange[ai, 1])
             tau = abs(float(data.qfrc_bias[dof]))
+            if any(k in jname for k in ("hip_pitch", "knee", "ankle_pitch")):
+                jpos = data.xanchor[jid]
+                lever_x = abs(float(com_cur[0] - jpos[0]))
+                tau = max(tau, m_upper_per_leg * g_acc * lever_x)
             out_t[aname] = round((tau / max(peak, 1e-6)) * 100.0, 2)
         return out_t
 

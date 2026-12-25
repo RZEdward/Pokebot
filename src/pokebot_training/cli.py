@@ -8,8 +8,10 @@ from pathlib import Path
 from .arenas import ArenaConfig, compile_arena_xml
 from .dashboard import generate_factory_hub_html, generate_training_dashboard_html
 from .demo_runner import launch_interactive_demo, run_out_of_sample_eval
+from .interactive_voice_arena import launch_interactive_voice_arena
 from .photoreal_arena import render_photoreal_city_showcase
 from .preset_arenas import build_all_preset_arenas
+from .programmed_actions_sim import run_programmed_actions_showcase
 from .scan_to_arena import (
     compile_blueprint_to_mjcf,
     scan_3d_to_arena,
@@ -75,6 +77,17 @@ def main(argv: list[str] | None = None) -> int:
     p_city.add_argument("embodiment_dir", type=Path)
     p_city.add_argument("--out", type=Path, default=None, help="Output path for stitched hero PNG")
     p_city.add_argument("--samples", type=int, default=44)
+
+    p_prog = sub.add_parser("programmed-actions", help="Run Checkpoint 1 Pillar 5 Programmed Actions showcase & safety proofs")
+    p_prog.add_argument("embodiment_dir", type=Path)
+    p_prog.add_argument("--no-video", action="store_true")
+
+    p_va = sub.add_parser("voice-arena", help="Launch live interactive 3D MuJoCo arena + bilingual EN/ZH voice/text console")
+    p_va.add_argument("embodiment_dir", type=Path)
+    p_va.add_argument("--arena", default="default")
+    p_va.add_argument("--lang", default="bilingual", choices=("en", "zh", "bilingual", "auto"))
+    p_va.add_argument("--mic", action="store_true", help="Enable offline laptop microphone STT (requires faster-whisper)")
+    p_va.add_argument("--no-tts", action="store_true", help="Disable spoken laptop TTS audio output")
 
     args = parser.parse_args(argv)
     if args.cmd == "eval-oos":
@@ -159,6 +172,25 @@ def main(argv: list[str] | None = None) -> int:
         generate_training_dashboard_html(emb, repo_root / "docs" / "training" / "training-dashboard.html")
         generate_factory_hub_html(repo_root, embodiment_id=emb.name)
         print(f"[PhotorealCity] Rendered {res['showcase_png']} (samples={res['samples']})")
+        return 0
+
+    if args.cmd == "programmed-actions":
+        emb = args.embodiment_dir.resolve()
+        repo_root = emb.parents[1]
+        res = run_programmed_actions_showcase(emb, render_video=not args.no_video)
+        generate_training_dashboard_html(emb, repo_root / "docs" / "training" / "training-dashboard.html")
+        generate_factory_hub_html(repo_root, embodiment_id=emb.name)
+        print(f"[ProgrammedActions] passed={res['passed']} summary={res['summary']}")
+        return 0 if res["passed"] else 1
+
+    if args.cmd == "voice-arena":
+        launch_interactive_voice_arena(
+            args.embodiment_dir,
+            arena=args.arena,
+            language=args.lang,
+            enable_mic=args.mic,
+            enable_tts=not args.no_tts,
+        )
         return 0
 
     return 1

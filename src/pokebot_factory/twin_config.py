@@ -28,20 +28,20 @@ def _drive_spec_for_joint(jname: str, j_range: np.ndarray, neutral: float, limit
     max_sym = max(0.05, min(neutral - low, high - neutral))
 
     if "hip_pitch" in jname or "knee" in jname:
-        kp, kd, rated, noload, want_span = 420.0, 32.0, 15.0, 21.0, 0.70
+        kp, kd, rated, noload, want_span = 420.0, 32.0, 16.0, 20.94, 0.70
     elif "hip_roll" in jname or "hip_yaw" in jname:
-        kp, kd, rated, noload, want_span = 320.0, 24.0, 18.0, 25.0, 0.35
+        kp, kd, rated, noload, want_span = 320.0, 24.0, 16.0, 20.42, 0.35
     elif "ankle_pitch" in jname:
-        kp, kd, rated, noload, want_span = 260.0, 20.0, 12.0, 18.0, 0.45
+        kp, kd, rated, noload, want_span = 260.0, 20.0, 16.0, 20.42, 0.45
     elif "ankle_roll" in jname:
-        kp, kd, rated, noload, want_span = 200.0, 16.0, 12.0, 18.0, 0.30
+        kp, kd, rated, noload, want_span = 200.0, 16.0, 16.0, 20.42, 0.30
+    elif "shoulder_yaw" in jname or "elbow" in jname or "wrist" in jname:
+        kp, kd, rated, noload, want_span = 38.0, 4.0, 24.0, 32.99, 0.75
     elif "shoulder" in jname:
-        kp, kd, rated, noload, want_span = 45.0, 4.5, 30.0, 42.9, 0.75
-    elif "elbow" in jname or "wrist" in jname:
-        kp, kd, rated, noload, want_span = 32.0, 3.2, 22.0, 33.0, 0.75
+        kp, kd, rated, noload, want_span = 55.0, 5.5, 32.0, 42.94, 0.75
     else:
-        # XC330-T288-T finger servos (0.92 / 0.60 Nm)
-        kp, kd, rated, noload, want_span = 2.8, 0.12, 8.0, 12.0, 0.80
+        # XC330-T288-T finger servos (0.92 Nm, 6.81 rad/s no-load datasheet speed)
+        kp, kd, rated, noload, want_span = 2.8, 0.12, 5.2, 6.81, 0.80
 
     # Ensure neutral ± action_span stays strictly inside joint limits (and handle 0-bound joints cleanly!)
     if neutral - low < 0.05 or high - neutral < 0.05:
@@ -156,7 +156,7 @@ def generate_twin_config(
     cfg: dict[str, Any] = {
         "schema_version": 2,
         "robot_id": spec.robot_id,
-        "display_name": f"{spec.robot_id} (30-DOF Connected Cycles Production Twin)",
+        "display_name": f"{spec.robot_id} ({model.nu}-DOF Connected Cycles Production Twin)",
         "status": "VERIFIED_PRODUCTION_DIGITAL_TWIN",
         "training_authority": bool(training_authority),
         "training_authority_note": authorization_note,

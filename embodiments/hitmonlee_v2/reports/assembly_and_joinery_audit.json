@@ -115,7 +115,7 @@
           "has_stl": true,
           "has_step": true,
           "step_valid_brep": true,
-          "has_3mf": false,
+          "has_3mf": true,
           "watertight_stl": true,
           "faces": 62702
         },
@@ -135,7 +135,7 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 18956
+          "faces": 18908
         },
         {
           "part_id": "battery_pack_13s4p",
@@ -450,7 +450,7 @@
           "step_valid_brep": true,
           "has_3mf": false,
           "watertight_stl": true,
-          "faces": 9312
+          "faces": 10148
         },
         {
           "part_id": "waist_bellows",
@@ -575,7 +575,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 36168
+          "faces": 36982
         },
         {
           "part_id": "knee_guard_right",
@@ -584,7 +584,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 36168
+          "faces": 36982
         },
         {
           "part_id": "rs04_drum_y",
@@ -620,7 +620,7 @@
           "step_valid_brep": null,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 8908
+          "faces": 12090
         },
         {
           "part_id": "ankle_rod_short",
@@ -666,7 +666,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 99476
+          "faces": 96622
         },
         {
           "part_id": "foot_right_bronze",
@@ -675,7 +675,7 @@
           "step_valid_brep": true,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 99476
+          "faces": 96622
         },
         {
           "part_id": "foot_left_claws",
@@ -684,7 +684,7 @@
           "step_valid_brep": null,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 89726
+          "faces": 25934
         },
         {
           "part_id": "foot_right_claws",
@@ -693,7 +693,7 @@
           "step_valid_brep": null,
           "has_3mf": true,
           "watertight_stl": true,
-          "faces": 89726
+          "faces": 25934
         },
         {
           "part_id": "ankle_clevis",

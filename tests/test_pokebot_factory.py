@@ -26,7 +26,7 @@ def test_load_hitmonlee_v2_embodiment_schema():
     spec = load_embodiment(HITMONLEE_DIR)
     assert spec.robot_id == "hitmonlee_v2"
     assert spec.height_m == pytest.approx(1.35, abs=0.01)
-    assert spec.kinematics["total_active_dof"] == 30
+    assert spec.kinematics["total_active_dof"] == 34
 
 
 def test_cad_library_generates_valid_solids():
