@@ -839,7 +839,7 @@
     },
     {
       "mission_id": "M4_shoulder_rs02_swap",
-      "title": "Shoulder RS-02 Swap (Pauldron X-Axis M3 Access + Spine Bulkhead Coaxial Alignment)",
+      "title": "Shoulder RS-02 Swap (Pauldron X-Axis M3 Access + Battery Out First -> Spine Bulkhead 4x M4)",
       "passed": true
     },
     {

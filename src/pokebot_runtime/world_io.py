@@ -22,6 +22,7 @@ from enum import Enum
 from pokebot_runtime.lighting_controller import LightingController, LightingState
 from pokebot_runtime.pixel_display import EyePixelMode, PixelDisplayController, RearPixelMode
 from pokebot_runtime.programmed_actions import EnvironmentSnapshot
+from pokebot_runtime.vision_health import LensHealthReport, VisionHealthMonitor
 
 
 class SurfaceClass(str, Enum):
@@ -180,14 +181,17 @@ class WorldIOHub:
         *,
         lighting: LightingController | None = None,
         pixel_display: PixelDisplayController | None = None,
+        vision_health: VisionHealthMonitor | None = None,
     ) -> None:
         self.lighting = lighting or LightingController()
         self.pixel_display = pixel_display or PixelDisplayController()
+        self.vision_health = vision_health or VisionHealthMonitor()
         self.last_lux: float = 250.0
         self.suggest_torch: bool = False
         self.internal_rh_pct: float = 48.0
         self.moisture_warning: bool = False
         self.last_sound_doa_deg: float | None = None
+        self.last_lens_reports: dict[str, LensHealthReport] = {}
 
     def ingest_ambient_lux(self, lux: float) -> tuple[float, bool]:
         """Process VEML7700 ambient light -> auto-dim OLEDs and flag dark-alley Torch suggestion."""
@@ -196,14 +200,42 @@ class WorldIOHub:
         self.suggest_torch = self.last_lux < 8.0 and (self.lighting.state != LightingState.TORCH)
         return scale, self.suggest_torch
 
+    def ingest_camera_health(
+        self,
+        camera_id: str,
+        frame,
+        *,
+        ambient_temp_c: float = 32.0,
+        ambient_rh_pct: float = 82.0,
+        lens_temp_c: float = 30.0,
+        camera_moving: bool = False,
+    ) -> LensHealthReport:
+        """Run `VisionHealthMonitor` on a camera frame and sync rear alert if lens needs wiping."""
+        rep = self.vision_health.assess_frame(
+            camera_id,
+            frame,
+            ambient_temp_c=ambient_temp_c,
+            ambient_rh_pct=ambient_rh_pct,
+            lens_temp_c=lens_temp_c,
+            camera_moving=camera_moving,
+        )
+        self.last_lens_reports[camera_id] = rep
+        if not rep.healthy_for_vision_stimuli:
+            self.pixel_display.rear_mode = RearPixelMode.STATUS_HUD
+            self.pixel_display.rear_label = "WIPE LENS"
+        return rep
+
     def ingest_internal_climate(self, humidity_rh_pct: float, temp_c: float) -> bool:
-        """Process SHT40 inside torso air intake -> early SG/HK rain-mist condensation warning."""
+        """Process SHT40 inside torso air intake -> early SG/HK rain-mist warning with clean recovery."""
         self.internal_rh_pct = float(humidity_rh_pct)
+        was_warn = self.moisture_warning
         self.moisture_warning = self.internal_rh_pct >= 85.0 or (self.internal_rh_pct >= 78.0 and temp_c < 22.0)
         if self.moisture_warning:
             self.pixel_display.eye_mode = EyePixelMode.WARN_ALERT
             self.pixel_display.rear_mode = RearPixelMode.STATUS_HUD
             self.pixel_display.rear_label = f"MOISTURE {self.internal_rh_pct:.0f}%"
+        elif was_warn and self.internal_rh_pct < 72.0:
+            self.pixel_display.sync_for_action(None)
         return self.moisture_warning
 
     def ingest_sound_doa(self, azimuth_deg: float, confidence: float = 0.9) -> float | None:
@@ -242,6 +274,11 @@ class WorldIOHub:
         """Fuse multi-wave clearances (LiDAR + 60GHz mmWave + glass ToF + D435i + FLIR) fail-closed."""
         if estop_active:
             self.pixel_display.set_estop(True)
+            self.lighting.trigger_estop()
+        else:
+            self.pixel_display.set_estop(False)
+            if self.lighting.state == LightingState.FAULT_ESTOP:
+                self.lighting.clear_estop()
         return EnvironmentSnapshot(
             front_clearance_m=clearances.fused_front_m,
             left_clearance_m=clearances.lidar_left_m,

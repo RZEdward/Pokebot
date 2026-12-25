@@ -87,6 +87,7 @@ from pokebot_runtime.voice_wake import (
     WhisperTinyBackend,
     generate_hitmonlee_cry_wav,
 )
+from pokebot_runtime.vision_health import LensHealthReport, VisionHealthMonitor
 from pokebot_runtime.world_io import (
     FootSoleState,
     MultiWaveClearance,
@@ -122,6 +123,7 @@ __all__ = [
     "LIGHTING_COLOR_PRESETS",
     "LLMBackend",
     "LanguageMode",
+    "LensHealthReport",
     "LightingFeedback",
     "MultiWaveClearance",
     "OFF_RGB",
@@ -138,6 +140,7 @@ __all__ = [
     "TactileAssessment",
     "TactileFingerSample",
     "TriggerSource",
+    "VisionHealthMonitor",
     "WARM_AMBER_RGB",
     "WorldIOHub",
     "classify_touched_surface",

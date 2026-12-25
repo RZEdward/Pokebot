@@ -48,7 +48,7 @@
 | `M1_trackside_battery_swap` | 4-Min Trackside 13S4P Battery Swap (4x M4 Hatch + XT90-S Hand Reach + -X Slide) | `PASS` |
 | `M2_front_slide_foot_talon_swap` | Field Foot Talon Swap (3x Sole M4 Ports + Front +X Pull Without Unbolting Foot) | `PASS` |
 | `M3_knee_rs04_bench_swap` | Knee RS-04 Swap (Front 2x M4 Knee Guard Access + Guard Pull + Drum Clearance) | `PASS` |
-| `M4_shoulder_rs02_swap` | Shoulder RS-02 Swap (Pauldron X-Axis M3 Access + Spine Bulkhead Coaxial Alignment) | `PASS` |
+| `M4_shoulder_rs02_swap` | Shoulder RS-02 Swap (Pauldron X-Axis M3 Access + Battery Out First -> Spine Bulkhead 4x M4) | `PASS` |
 | `M5_torso_clamshell_electronics_service` | Torso Clamshell Split & Orin NX/Blower Bench Service (6x Rear M4x25 + Rear Shell Pull) | `PASS` |
 | `M6_terminated_connector_plug_pull` | Terminated Rigid Connector-Plug Pull-Through (7/7 Hollow Conduits & Pelvis Waist-to-Hip Port) | `PASS` |
 

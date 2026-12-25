@@ -3,48 +3,53 @@
   "height_m": 1.35,
   "bom_summary": {
     "line_items": 20,
-    "total_mass_kg": 38.583,
-    "base_cost_usd": 16860.0,
-    "all_in_15pct_contingency_usd": 19389.0,
+    "total_mass_kg": 38.955,
+    "base_cost_usd": 17909.0,
+    "all_in_15pct_contingency_usd": 20595.35,
     "vendor_breakdown": {
+      "RobStride Direct (Ships to SG 5-10d)": {
+        "line_count": 2,
+        "total_cost_usd": 3300.0,
+        "total_mass_kg": 12.72
+      },
       "RobStride Direct": {
-        "line_count": 4,
-        "total_cost_usd": 5400.0,
-        "total_mass_kg": 16.2
+        "line_count": 2,
+        "total_cost_usd": 2100.0,
+        "total_mass_kg": 3.48
       },
       "ROBOTIS Direct": {
         "line_count": 1,
         "total_cost_usd": 600.0,
         "total_mass_kg": 0.276
       },
-      "NKON (EU)": {
+      "SG/Regional UN38.3 Pack Assembler": {
         "line_count": 1,
-        "total_cost_usd": 338.0,
+        "total_cost_usd": 390.0,
         "total_mass_kg": 3.64
       },
-      "Jiabaida (JBD)": {
+      "Jiabaida (JBD 200A)": {
         "line_count": 1,
-        "total_cost_usd": 240.0,
-        "total_mass_kg": 0.65
+        "total_cost_usd": 295.0,
+        "total_mass_kg": 0.72
       },
-      "Mouser": {
-        "line_count": 3,
-        "total_cost_usd": 1125.0,
-        "total_mass_kg": 2.32
-      },
-      "Mouser (Mean Well / Murata / Vicor)": {
+      "Mouser SG": {
         "line_count": 1,
-        "total_cost_usd": 232.0,
-        "total_mass_kg": 0.58
+        "total_cost_usd": 435.0,
+        "total_mass_kg": 0.92
       },
-      "JLCCNC": {
+      "Mouser SG (Mean Well / Murata / Cincon)": {
+        "line_count": 1,
+        "total_cost_usd": 460.0,
+        "total_mass_kg": 0.7
+      },
+      "JLCCNC (Ships to SG 5-7d)": {
         "line_count": 1,
         "total_cost_usd": 2600.0,
         "total_mass_kg": 6.8
       },
-      "Misumi (UK/EU/US)": {
+      "Misumi Singapore": {
         "line_count": 1,
-        "total_cost_usd": 950.0,
+        "total_cost_usd": 960.0,
         "total_mass_kg": 1.95
       },
       "JLCPCB 3D (MJF PA12)": {
@@ -54,30 +59,30 @@
       },
       "JLCPCB / PCBWay (SLS TPU)": {
         "line_count": 1,
-        "total_cost_usd": 540.0,
+        "total_cost_usd": 570.0,
         "total_mass_kg": 1.35
       },
-      "Seeed Studio (reComputer)": {
+      "Seeed Studio": {
         "line_count": 1,
-        "total_cost_usd": 1055.0,
-        "total_mass_kg": 0.6
+        "total_cost_usd": 1145.0,
+        "total_mass_kg": 0.62
       },
-      "Intel RealSense / Mouser": {
+      "DigiKey SG": {
+        "line_count": 3,
+        "total_cost_usd": 1639.0,
+        "total_mass_kg": 1.499
+      },
+      "Unitree Official / Lazada SG": {
         "line_count": 1,
-        "total_cost_usd": 755.0,
-        "total_mass_kg": 0.22
+        "total_cost_usd": 1210.0,
+        "total_mass_kg": 0.338
       },
-      "Unitree Direct / RoboticsCenter": {
+      "Waveshare / Cytron SG": {
         "line_count": 1,
-        "total_cost_usd": 835.0,
-        "total_mass_kg": 0.312
+        "total_cost_usd": 355.0,
+        "total_mass_kg": 0.392
       },
-      "Mouser (Melexis / Bosch / NXP)": {
-        "line_count": 1,
-        "total_cost_usd": 340.0,
-        "total_mass_kg": 0.135
-      },
-      "Misumi / Motedis (EU/UK 4040 Extrusion)": {
+      "Misumi Singapore (4040 Extrusion)": {
         "line_count": 1,
         "total_cost_usd": 500.0,
         "total_mass_kg": 0.0

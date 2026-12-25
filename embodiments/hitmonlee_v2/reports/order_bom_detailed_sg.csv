@@ -1,0 +1,36 @@
+line_id,subsystem,mpn_or_part,qty,unit_cost_usd,ext_cost_usd,ext_mass_kg,primary_sg_supplier,lead_time_weeks
+ACT-01,Actuators,"RobStride RS-04 QDD (120 Nm peak, 9:1, 48V)",4,325.0,1300.0,5.68,RobStride Direct (Ships to SG 5-10d),2-4
+ACT-02,Actuators,"RobStride RS-03 QDD (60 Nm peak, 9:1, 48V)",8,250.0,2000.0,7.04,RobStride Direct (Ships to SG 5-10d),2-4
+ACT-03,Actuators,"RobStride RS-02 QDD (17 Nm peak, 7.75:1, 48V)",4,228.0,912.0,1.62,RobStride Direct,2-4
+ACT-04,Actuators,"RobStride RS-00 QDD (14 Nm peak, 10:1, 48V)",6,198.0,1188.0,1.86,RobStride Direct,2-4
+ACT-05,Hands,"ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears)",12,50.0,600.0,0.276,ROBOTIS Direct,1-2
+PWR-01,Power,"Molicel INR-21700-P45B 13S4P UN38.3 Certified Pack (52 cells, 842 Wh, regionally assembled for SG DG compliance)",52,7.5,390.0,3.64,SG/Regional UN38.3 Pack Assembler,2-4
+PWR-02,Power,13S 200A Smart BMS (matches 140A cont / 200A peak) + Nickel/Cell Holders + Fire-Retardant Pack Case + SG Safety Mark 230V/50Hz 54.6V Charger,1,295.0,295.0,0.72,Jiabaida (JBD 200A),2-3
+PWR-03,Power & Safety Service,"48V PDB, Precharge w/ Timeout Interlock, 150A Fuse, 57V OVP Chopper + 2x 2.0-Ohm 150W Pulse Dump Resistors + 58V TVS + 4400uF Bus Bank, External IP65 IDEC E-Stop + IMDA 433.92/920-925MHz RF E-Stop, SHT40, Weipu SP21 30A Charge w/ 20A Fuse & Drive-Inhibit + IP67 USB-C/RJ45",1,435.0,435.0,0.92,Mouser SG,2-3
+PWR-04,Power (5-Rail Isolated DC-DC),"5x Industrial Isolated DC-DC Bricks (19V 5A Compute, 11.1V 10A Trimmed Hands, 5V 8A Clean Sensors, 12V 3A LC-Filtered LiDAR, 12V 12A Lighting/Audio/Fans)",5,92.0,460.0,0.7,Mouser SG (Mean Well / Murata / Cincon),1-2
+STR-01,Structure & CNC,"CNC 6061-T6 / 7075-T6 Internal Spine, Pelvis Bridge, Hip/Knee/Ankle/Shoulder/Elbow/Hand Hubs (Type-III Gunmetal Anodize) + Through-Visor Optical Baffle Tubes",1,2600.0,2600.0,6.8,JLCCNC (Ships to SG 5-7d),2-4
+BRG-01,Bearings & Linkage,"Angular-Contact & Thin-Section Bearings, Ground Shafts, Aurora Rod Ends, Pushrod Tubes, ISO A2-70 Fasteners, Compression Latches & Brass Inserts",1,960.0,960.0,1.95,Misumi Singapore,1-3
+EXT-01,Exterior Armor,Vapor-Smoothed MJF PA12 Armor Shells + 2K Satin-Bronze Metallic Coating (Masked Internal RF & Capacitive Touch Windows),1,1350.0,1350.0,3.55,JLCPCB 3D (MJF PA12),2-4
+EXT-02,"Compliant Sleeves, Seals & Pads",SLS TPU 90A Charcoal Corrugated Bellows + Smoked PC Visor w/ Clear Torch Apertures + EPDM O-Ring Seals + IP67 Hydrophobic ePTFE Membranes + Silica Desiccant Breather + Shore 40A Grip Pads + Bolt-On Shore 65A Rubber Soles,1,570.0,570.0,1.35,JLCPCB / PCBWay (SLS TPU),2-3
+CMP-01,Compute & Comms,NVIDIA Jetson Orin NX 16GB + Carrier + 512GB NVMe + 4-ch CAN-FD + Industrial 4-Port USB3 Hub + STM32 Watchdog + Intel AX210 Wi-Fi 6E/BT 5.3 + Quectel RM520N-GL 5G M.2 w/ USB3 Key-B Carrier + u-blox MAX-M10S GNSS & Taoglas Antennas,1,1145.0,1145.0,0.62,Seeed Studio,1-2
+WIR-01,Wiring & High-SP Tropical Cooling,"High-Flex Silicone Power/CAN/USB-Coax Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x Delta BFB0512HH 50x50x20mm High-SP Centrifugal Blowers (1.2 inH2O), MG Chemicals 422C Conformal Coat, Gantry M8 Lifting Eye",1,475.0,475.0,1.14,DigiKey SG,1-2
+RIG-01,Commissioning Rig (Off-Robot),Overhead Safety Gantry Frame (4040 Extrusion) + Winch/Tether Harness + Single-Joint Bench Test Fixture,1,500.0,500.0,0.0,Misumi Singapore (4040 Extrusion),1-2
+SEN-01:cam_front_stereo,Camera (Forward Stereo CSI-2),"2x Sony IMX708 / RPi Cam Mod 3 Wide (120 deg HDR, parallel 0-deg vergence, <180mm CSI-2)",2,35.0,70.0,0.04,Element14 SG / Arducam / Cytron SG,1-3
+SEN-01:cam_flank_360,Camera (Side Flank USB-UVC 360 Completion),2x Arducam 140 deg Starlight USB-UVC Micro-Cameras (OV9281/IMX291 USB2),2,35.0,70.0,0.024,Element14 SG / Arducam / Cytron SG,1-3
+SEN-01:cam_rear_wide,Camera (Rear Wide USB-UVC),1x Arducam 150 deg Low-Light USB-UVC Wide Camera,1,45.0,45.0,0.018,Element14 SG / Arducam / Cytron SG,1-3
+SEN-01:cam_floor_depth,Camera (Floor & Stairs Depth),"Intel RealSense D435i (Active IR Stereo Depth + RGB + IMU, -52 deg pitch)",1,330.0,330.0,0.072,DigiKey SG / Mouser SG,1-3
+SEN-02:cam_thermal_lwir,Camera (Thermal LWIR),"FLIR Lepton 3.5 (500-0771-01, <9Hz) + PureThermal Mini + AR-Coated 12mm Ge Window",1,445.0,445.0,0.022,DigiKey SG (500-0771-01) + SparkFun + Thorlabs SG (12mm Ge Win),1-3
+SEN-01:cam_wrist_inspect_right,Camera (Right-Wrist Close-Up Inspection — GPT-Ada Pattern),"1x Arducam Ultra-Mini USB-UVC Micro-Camera (15x15x6 mm, 5 g, high-flex shielded USB2)",1,29.0,29.0,0.005,Element14 SG / Arducam / Cytron SG,1-3
+SEN-02:lidar_360_chest,LiDAR (Front/Side 3D Hemispherical — Native 12V),"Unitree 4D LiDAR L2 (75x75x65 mm, 230 g, 12V 10W typ/13W peak, ~210 deg clear chest arc)",1,450.0,450.0,0.23,Unitree Official / Lazada SG,1-3
+SEN-02:radar_60ghz_mmwave,Radar (2x TI IWR6843 60 GHz All-Weather Point-Cloud),2x Texas Instruments IWR6843AOPEVM 60 GHz 3D Point-Cloud Radars (Front + Rear),2,95.0,190.0,0.036,DigiKey SG / Mouser SG,1-3
+SEN-02:proximity_glass_tof,Proximity (Glass / Bumper ToF),2x ST VL53L8CX 8x8 Multi-Zone ToF (Front + Rear),2,15.0,30.0,0.015,DigiKey SG / Mouser SG,1-3
+SEN-02:uwb_owner_tracker,UWB Tracker (Owner Follower),2x Qorvo DWM3000 UWB Anchors (23x13mm) + 1x Pocket Owner UWB Fob,3,31.67,95.0,0.035,DigiKey SG / Mouser SG,1-3
+LGT-01:mic_array_4ch,Microphone (360-deg Beamforming),"Seeed ReSpeaker XMOS XVF3800 4-Mic Far-Field Array (108x108x18 mm, Hardware AEC + DoA)",1,65.0,65.0,0.045,Seeed Studio / Mouser SG,1-3
+LGT-01:speaker_15w_sealed,Speaker (IP65 Waterproof Voice & Cry),"Visaton K50WP IP65 Waterproof 50mm Driver (50x50x22 mm, 45g) + TAS5805M 15W Class-D Amp in 150cc Sealed Box",1,45.0,45.0,0.11,DigiKey SG / Mouser SG,1-3
+LGT-01:lighting_rgbw_torch_and_eyes,"Lighting, CC Torches & Living AMOLED Eyes",2x Waveshare ESP32-S3-AMOLED-1.64 (280x456 True-Black Living Eyes) + 2x Cree XHP50.3 HI w/ Mean Well LDD-1000H CC Drivers & Through-Visor Baffle Tubes + 940nm IR Ring + 12V WS2814 RGBW COB Rings + 8W Anti-Fog Heater,1,215.0,215.0,0.215,Waveshare / Cytron SG,1-3
+LGT-01:pixel_screen_rear,Pixel Screen (Stealth Dead-Front 128x128 Back OLED),Waveshare 1.5in 128x128 High-Contrast RGB OLED behind Smoked Rear Upper Bay (Z=428mm),1,25.0,25.0,0.02,Waveshare / Cytron SG,1-3
+LGT-01:lux_ambient,Light Sensor (Baffled Ambient Lux),"Vishay VEML7700 Digital Ambient Lux Sensor (0-120k lux, baffled micro-aperture)",1,5.0,5.0,0.002,DigiKey SG / Mouser SG,1-3
+SEN-03:touch_body_capacitive,Touch Sensor (Invisible Body Capacitive),MPR121 12-ch Capacitive Controller + 3x Internal Copper-Foil Flex Electrodes,3,6.67,20.0,0.025,DigiKey SG / Mouser SG,1-3
+SEN-03:tactile_fingertips_and_palms,Force & Tactile Sensor (6 Fingertips + 2 Palms),6x Custom 8x12mm JLCPCB Flex PCBs (MLX90393 + BMP390) + 2x Palm FSR Grip Pads,8,21.25,170.0,0.03,JLCPCB Flex PCBA + DigiKey SG (MLX90393/BMP390),1-3
+SEN-03:force_foot_soles,Force Sensor (8x Hermetically Sealed Foot-Sole CoP),"8x Tekscan FlexiForce A201-100 (0.203mm thin, 51mm trimmed, epoxy edge-sealed IP67)",8,21.25,170.0,0.08,DigiKey SG / Mouser SG,1-3
+SEN-01:imu_dual_redundant,IMU (Dual-Redundant Balance),Xsens MTi-3 Primary IMU + Bosch BMI088 Backup IMU (lever-arm compensated voting),2,130.0,260.0,0.025,DigiKey SG / Mouser SG,1-3

@@ -17,8 +17,6 @@ from .checkpoint_gate import verify_embodiment_checkpoint
 from .concept_scanner import scan_concept_pack
 from .dashboard import generate_visual_review_html
 from .dfm_audit import generate_fastener_schedule_and_manual
-from .hitmonlee_builder import build_hitmonlee_v2
-from .import_verify import verify_supplier_imports
 from .mass_audit import generate_mass_and_load_audit
 from .pipeline_guide import generate_pipeline_html
 from .serviceability_audit import run_serviceability_and_maintenance_audit
@@ -130,6 +128,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if pt["passed"] else 1
 
     if args.cmd == "build":
+        from .hitmonlee_builder import build_hitmonlee_v2
+        from .import_verify import verify_supplier_imports
+
         summary = build_hitmonlee_v2(emb_dir)
         imp = verify_supplier_imports(emb_dir, export_3mf=True, build_fcstd=True)
         print(f"  Supplier import gate: passed={imp['passed']} | STEP={imp['step_summary']['valid']}/{imp['step_summary']['total']} | 3MF={imp['mesh_summary']['exported_3mf_mm_count']} | FreeCAD={imp['freecad_assembly'].get('passed')}")

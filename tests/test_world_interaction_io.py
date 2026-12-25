@@ -16,6 +16,7 @@ from pokebot_runtime import (
     RearPixelMode,
     SurfaceClass,
     TactileFingerSample,
+    VisionHealthMonitor,
     WorldIOHub,
     classify_touched_surface,
     compute_foot_sole_state,
@@ -29,16 +30,20 @@ EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"
 
 def test_world_interaction_io_audit_100pct_pass_and_mujoco_parity() -> None:
     rep = audit_world_interaction_io(EMB_DIR, render_sheet=False)
-    assert rep["all_pass"], f"World I/O audit failed: {rep['checks']} missing={rep['missing_mujoco_items']}"
+    assert rep["all_pass"], f"World I/O audit failed: {rep['checks']} cams={rep['camera_self_occlusion']} cad={rep['cad_3d_packaging_fit']}"
     assert rep["coverage_360_pct"]["visible_rgb_and_nir"] == 100.0
-    assert rep["coverage_360_pct"]["lidar_905nm"] == 100.0
-    assert rep["coverage_360_pct"]["mmwave_60ghz"] == 100.0
+    assert rep["coverage_360_pct"]["fused_360_spatial"] == 100.0
+    assert rep["coverage_360_pct"]["mmwave_60ghz_3d_radar"] == 100.0
     assert rep["coverage_360_pct"]["audio_4mic_doa"] == 100.0
     assert rep["coverage_360_pct"]["uwb_follower"] == 100.0
     assert rep["mass_parity_error_pct"] <= 0.2
     assert rep["near_foot_blind_gap_ahead_of_claws_m"] <= 0.15
-    assert rep["mujoco_counts"]["cameras"] >= 10
-    assert rep["mujoco_counts"]["sensors"] >= 24
+    assert rep["mujoco_counts"]["onboard_robot_cameras"] == 8
+    assert rep["mujoco_counts"]["sensors"] == 24
+    assert rep["checks"]["camera_zero_self_occlusion_pass"] is True
+    assert rep["checks"]["torch_camera_baffle_pass"] is True
+    assert rep["checks"]["live_foot_sole_grf_pass"] is True
+    assert len(rep["power_rails"]) == 5
     for rail in rep["power_rails"]:
         assert rail["pass"], f"Power rail overloaded: {rail}"
 
@@ -107,18 +112,75 @@ def test_glass_door_mmwave_fusion_lux_rain_touch_and_pixel_displays() -> None:
     # 360-deg 4-mic DoA wraps cleanly to [-180, 180]
     assert hub.ingest_sound_doa(225.0, confidence=0.92) == -135.0
 
-    # Render pixel bitmaps (non-empty RGB arrays) + verify E-stop crimson overrides both screens
-    eye_bm = render_eye_oled_bitmap(EyePixelMode.UWU_HEARTS)
-    rear_bm = render_rear_matrix_bitmap(RearPixelMode.STREET_PASS_LEFT)
-    assert eye_bm.shape == (32, 64, 3) and int(eye_bm.sum()) > 0
-    assert rear_bm.shape == (64, 128, 3) and int(rear_bm.sum()) > 0
-    assert int(render_rear_matrix_bitmap(RearPixelMode.STEALTH_OFF).sum()) == 0
+    # Render pixel bitmaps (native scalable + real bitmap text) + verify E-stop overrides BOTH lights & screens
+    eye_bm = render_eye_oled_bitmap(EyePixelMode.UWU_HEARTS, width=240, height=128)
+    rear_bm = render_rear_matrix_bitmap(RearPixelMode.STREET_PASS_LEFT, width=128, height=128)
+    assert eye_bm.shape == (128, 240, 3) and int(eye_bm.sum()) > 0
+    assert rear_bm.shape == (128, 128, 3) and int(rear_bm.sum()) > 0
+    assert int(render_rear_matrix_bitmap(RearPixelMode.STEALTH_OFF, width=128, height=128).sum()) == 0
 
-    pixels.set_estop(True)
+    snap_estop = hub.build_fused_environment_snapshot(MultiWaveClearance(), timestamp_s=1.5, estop_active=True)
+    assert snap_estop.estop_active is True
     st = pixels.current_state()
     assert st.estop_override and st.eye_mode == EyePixelMode.ESTOP_CRIMSON and st.rear_mode == RearPixelMode.ESTOP_CRIMSON
+    assert lighting.state.value == "FAULT_ESTOP"
 
-    # SG/HK rain-mist condensation warning triggers sensor_health_ok=False
+    # SG/HK rain-mist condensation warning triggers sensor_health_ok=False (and recovers cleanly once dry!)
     assert hub.ingest_internal_climate(89.0, 26.0) is True
     snap_wet = hub.build_fused_environment_snapshot(MultiWaveClearance(), timestamp_s=2.0)
     assert snap_wet.sensor_health_ok is False
+    assert hub.ingest_internal_climate(60.0, 28.0) is False
+
+
+def test_singapore_vision_health_antifog_blur_rejection_and_living_amoled_eyes() -> None:
+    mon = VisionHealthMonitor()
+
+    # 1. Clean stationary indoor doorway (90% smooth wall + crisp door edge) must NEVER falsely trigger smudge!
+    doorway = np.full((64, 64), 165, dtype=np.uint8)
+    doorway[:, 22:42] = 55
+    r1 = mon.assess_frame("cam_eye_left", doorway, ambient_temp_c=24.0, ambient_rh_pct=55.0, lens_temp_c=25.0)
+    r2 = mon.assess_frame("cam_eye_left", doorway, ambient_temp_c=24.0, ambient_rh_pct=55.0, lens_temp_c=25.0)
+    assert r1.healthy_for_vision_stimuli and r2.healthy_for_vision_stimuli and not r2.is_smudged
+
+    # 2. Near-black night uint8 frame (values 0..1) must NEVER rescale to fake glare=1.0!
+    night = np.ones((64, 64), dtype=np.uint8)
+    r_night = mon.assess_frame("cam_night", night, ambient_temp_c=28.0, ambient_rh_pct=75.0, lens_temp_c=30.0)
+    assert r_night.glare_fraction == 0.0 and not r_night.is_glared
+
+    # 3. Sharp outdoor street frame + universal cross-modal check (blocks ghost wave AND ghost visual_obstacle!)
+    rng = np.random.default_rng(42)
+    sharp = rng.integers(30, 220, size=(64, 64), dtype=np.uint8)
+    rep_ok = mon.assess_frame("cam_street", sharp, ambient_temp_c=33.0, ambient_rh_pct=82.0, lens_temp_c=36.0)
+    assert rep_ok.healthy_for_vision_stimuli and not rep_ok.engage_antifog_heater
+    ok_stim, _ = mon.validate_visual_stimulus(rep_ok, stimulus_name="owner_wave", lidar_or_mmwave_corroborated=True, consecutive_frames=2)
+    assert ok_stim is True
+    ok_ghost_wave, _ = mon.validate_visual_stimulus(rep_ok, stimulus_name="Owner_Wave", lidar_or_mmwave_corroborated=False, thermal_person_corroborated=False, consecutive_frames=2)
+    ok_ghost_obs, _ = mon.validate_visual_stimulus(rep_ok, stimulus_name="visual_obstacle", lidar_or_mmwave_corroborated=False, consecutive_frames=2)
+    assert ok_ghost_wave is False and ok_ghost_obs is False
+
+    # 4. AC-mall (22C lens) -> 34C / 90% RH Singapore outdoor -> fogged + anti-fog heater ON -> shuts OFF cleanly once warmed!
+    foggy = np.full((64, 64), 140, dtype=np.uint8)
+    rep_fog = mon.assess_frame("cam_street", foggy, ambient_temp_c=34.0, ambient_rh_pct=90.0, lens_temp_c=22.0)
+    assert rep_fog.is_fogged_or_blurred and rep_fog.engage_antifog_heater and not rep_fog.healthy_for_vision_stimuli
+    assert mon.antifog_heater_on is True
+    rep_warm = mon.assess_frame("cam_street", sharp, ambient_temp_c=34.0, ambient_rh_pct=90.0, lens_temp_c=39.0)
+    assert rep_warm.healthy_for_vision_stimuli and not rep_warm.engage_antifog_heater and mon.antifog_heater_on is False
+
+    # 5. Living AMOLED eye wake-up eyelid curve + DoA pupil gaze + 19-module 3D CAD fit + 8 onboard cams
+    px = PixelDisplayController()
+    assert px.wake_eyelid_curve(0.0) == 0.0
+    assert 0.3 < px.wake_eyelid_curve(0.28) < 0.7
+    assert px.wake_eyelid_curve(0.94) < 0.2
+    assert px.wake_eyelid_curve(1.3) == 1.0
+    gx, _ = px.set_gaze_from_doa(30.0)
+    assert gx == 0.5
+    bm_closed = render_eye_oled_bitmap(EyePixelMode.CANON_U_EYES, width=200, height=100, eyelid_open=0.0)
+    bm_open = render_eye_oled_bitmap(EyePixelMode.CANON_U_EYES, width=200, height=100, eyelid_open=1.0, gaze_xy=(0.5, 0.0))
+    assert int(bm_open.sum()) > 5 * int(bm_closed.sum())
+
+    rep_io = audit_world_interaction_io(EMB_DIR, render_sheet=False)
+    assert rep_io["checks"]["cad_3d_packaging_fit_pass"] is True
+    assert rep_io["checks"]["singapore_35c_thermal_pass"] is True
+    assert len(rep_io["cad_3d_packaging_fit"]) == 19
+    assert rep_io["mujoco_counts"]["onboard_robot_cameras"] == 8
+

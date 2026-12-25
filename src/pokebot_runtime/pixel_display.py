@@ -1,12 +1,16 @@
-"""Expressive Micro-OLED Pixel Eyes & Stealth Dead-Front 128x64 Rear Pixel Matrix Controller.
+"""Expressive Scalable AMOLED Pixel Eyes & Stealth Dead-Front Rear Pixel Matrix Controller.
 
 Reusable across all 151 Pokebots:
-  - Eye Micro-OLEDs stay 100% canon Hitmonlee white U-eyes in normal mode, and
-    switch seamlessly on cue to pixel expressions (UwU hearts, Hayyaa fierce,
-    sleep Zzz, audio equalizer, amber alert, torch beam).
-  - Rear 128x64 dead-front smoked panel is completely invisible when OFF
-    (STEALTH_OFF), and lights up on demand with battery/temp/IP telemetry,
-    Mandarin practice flashcards, live voice equalizer, or Tokyo/SG street signs.
+  - Renders smoothly at ANY native resolution (e.g., 64x32 preview OR native
+    280x456 / 456x280 Waveshare ESP32-S3-AMOLED-1.64 eye panels via normalized
+    vector geometry — zero blocky low-res upscaling!).
+  - Supports paired Left/Right rendering (`render_eye_pair`) so symmetric modes
+    (like fierce Hayyaa brow slits) mirror properly while text modes (`Zzz`) stay upright.
+  - Supports living animated eyelid opening (`wake_eyelid_curve`), natural blinks,
+    and voice-DoA / face-tracking pupil gaze (`set_gaze_from_doa`).
+  - Rear dead-front pixel display (`128x128` Waveshare 1.5" RGB OLED or `128x64`)
+    renders real numeric battery/temp telemetry and real bitmap text/Mandarin labels
+    directly onto the pixel buffer (stays 100% invisible when `STEALTH_OFF`).
   - E-stop / thermal fault ALWAYS overrides both screens to crimson warning.
 """
 
@@ -14,8 +18,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from enum import Enum
+from pathlib import Path
 
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 
 
 class EyePixelMode(str, Enum):
@@ -48,113 +54,152 @@ class PixelDisplayState:
     rear_rgb: tuple[int, int, int]
     brightness_scale: float
     rear_label: str
+    eyelid_open: float = 1.0
+    gaze_xy: tuple[float, float] = (0.0, 0.0)
     estop_override: bool = False
 
 
-def _draw_rect(buf: np.ndarray, x0: int, y0: int, x1: int, y1: int, col: tuple[int, int, int]) -> None:
-    h, w, _ = buf.shape
-    xa, xb = max(0, x0), min(w, x1)
-    ya, yb = max(0, y0), min(h, y1)
-    if xb > xa and yb > ya:
-        buf[ya:yb, xa:xb] = col
+def _load_font(size: int, cjk: bool = False):
+    cands = (
+        [r"C:\Windows\Fonts\msyhbd.ttc", r"C:\Windows\Fonts\simhei.ttf", r"C:\Windows\Fonts\segoeuib.ttf"]
+        if cjk
+        else [r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"]
+    )
+    for p in cands:
+        if Path(p).exists():
+            try:
+                return ImageFont.truetype(p, max(8, int(size)))
+            except Exception:
+                pass
+    return ImageFont.load_default()
 
 
 def render_eye_oled_bitmap(
     mode: EyePixelMode,
     *,
     color: tuple[int, int, int] = (238, 246, 255),
-    width: int = 64,
-    height: int = 32,
+    width: int = 240,
+    height: int = 128,
     phase: float = 0.0,
+    eyelid_open: float = 1.0,
+    gaze_xy: tuple[float, float] = (0.0, 0.0),
+    side: str = "left",
 ) -> np.ndarray:
-    """Render a crisp pixel-art frame (`H x W x 3` uint8) for one Hitmonlee Micro-OLED eye."""
-    buf = np.zeros((height, width, 3), dtype=np.uint8)
+    """Render a crisp resolution-independent frame (`H x W x 3` uint8) for one AMOLED eye.
+
+    Works identically at preview (`64x32`), medium (`240x128`), or native Waveshare
+    `1.64"` AMOLED (`456x280` landscape) resolution!
+    """
+    im = Image.new("RGB", (width, height), (0, 0, 0))
+    dr = ImageDraw.Draw(im)
+    lid = max(0.0, min(1.0, float(eyelid_open)))
+    gx = max(-1.0, min(1.0, float(gaze_xy[0])))
+    gy = max(-1.0, min(1.0, float(gaze_xy[1])))
+    w, h = float(width), float(height)
+    is_right = side.lower().startswith("r")
 
     if mode == EyePixelMode.ESTOP_CRIMSON:
         c = (255, 42, 42)
-        for i in range(6, 26):
-            _draw_rect(buf, 16 + i, i, 20 + i, i + 3, c)
-            _draw_rect(buf, 46 - i, i, 50 - i, i + 3, c)
-        return buf
+        lw = max(2, int(round(min(w, h) * 0.14)))
+        dr.line([(w * 0.22, h * 0.18), (w * 0.78, h * 0.82)], fill=c, width=lw)
+        dr.line([(w * 0.78, h * 0.18), (w * 0.22, h * 0.82)], fill=c, width=lw)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.CANON_U_EYES:
-        # Sharp almond-U white eye silhouette matching locked V2 concept
-        for y in range(6, 26):
-            for x in range(14, 50):
-                nx = (x - 32.0) / 15.0
-                ny = (y - 16.0) / 9.5
-                if nx * nx + ny * ny <= 1.0:
-                    # Carve the iconic upper brow slit + inner pupil notch
-                    if y < 13 and abs(x - 32) < 5:
-                        continue
-                    buf[y, x] = color
-        return buf
+        if lid <= 0.04:
+            dr.rectangle([w * 0.24, h * 0.48, w * 0.76, h * 0.54], fill=(85, 102, 125))
+            return np.asarray(im, dtype=np.uint8)
+        cx = w * (0.50 + 0.08 * gx)
+        cy = h * (0.52 + 0.08 * gy)
+        rx = w * 0.30
+        ry = max(h * 0.06, h * 0.32 * lid)
+        dr.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=color)
+        # Iconic Hitmonlee upper-brow slant & inner pupil cutout (scales smoothly at any DPI!)
+        px = w * (0.50 + 0.11 * gx)
+        nw = w * 0.085
+        nh = ry * 0.92
+        dr.ellipse([px - nw, cy - ry * 1.15, px + nw, cy - ry * 1.15 + nh], fill=(0, 0, 0))
+        # Subtle angry/determined brow slant (mirrors cleanly left vs right)
+        slant = h * 0.14 * lid
+        if not is_right:
+            dr.polygon([(0, 0), (w, 0), (w, cy - ry + slant), (0, cy - ry * 0.85)], fill=(0, 0, 0))
+        else:
+            dr.polygon([(0, 0), (w, 0), (w, cy - ry * 0.85), (0, cy - ry + slant)], fill=(0, 0, 0))
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.UWU_HEARTS:
         c = (255, 118, 186)
-        heart = [
-            "  ####    ####  ",
-            " ######  ###### ",
-            "################",
-            "################",
-            " ############## ",
-            "  ############  ",
-            "   ##########   ",
-            "    ########    ",
-            "     ######     ",
-            "      ####      ",
-            "       ##       ",
-        ]
-        ox, oy = 16, 5
-        for ry, row in enumerate(heart):
-            for rx, ch in enumerate(row):
-                if ch == "#":
-                    _draw_rect(buf, ox + rx * 2, oy + ry * 2, ox + rx * 2 + 2, oy + ry * 2 + 2, c)
-        return buf
+        r = min(w, h) * 0.22
+        cy = h * 0.38
+        dr.ellipse([w * 0.50 - 1.75 * r, cy - r, w * 0.50 + 0.25 * r, cy + r], fill=c)
+        dr.ellipse([w * 0.50 - 0.25 * r, cy - r, w * 0.50 + 1.75 * r, cy + r], fill=c)
+        dr.polygon([(w * 0.50 - 1.72 * r, cy + 0.15 * r), (w * 0.50 + 1.72 * r, cy + 0.15 * r), (w * 0.50, h * 0.86)], fill=c)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.UWU_CHEVRONS:
         c = (255, 145, 205)
-        for k in range(10):
-            _draw_rect(buf, 18 + k * 2, 7 + k, 22 + k * 2, 10 + k, c)
-            _draw_rect(buf, 18 + k * 2, 23 - k, 22 + k * 2, 26 - k, c)
-        return buf
+        lw = max(2, int(round(min(w, h) * 0.12)))
+        if not is_right:
+            dr.line([(w * 0.28, h * 0.22), (w * 0.72, h * 0.50), (w * 0.28, h * 0.78)], fill=c, width=lw)
+        else:
+            dr.line([(w * 0.72, h * 0.22), (w * 0.28, h * 0.50), (w * 0.72, h * 0.78)], fill=c, width=lw)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.HAYYAA_FIERCE:
         c = (255, 92, 48)
-        for x in range(10, 54):
-            u = (x - 10) / 44.0
-            yc = int(12 + 8 * u)
-            _draw_rect(buf, x, yc - 3, x + 1, yc + 4, c)
-        return buf
+        lw = max(3, int(round(h * 0.22)))
+        if not is_right:
+            dr.line([(w * 0.15, h * 0.32), (w * 0.85, h * 0.64)], fill=c, width=lw)
+        else:
+            dr.line([(w * 0.85, h * 0.32), (w * 0.15, h * 0.64)], fill=c, width=lw)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.SLEEP_ZZZ:
         c = (155, 195, 255)
-        _draw_rect(buf, 16, 18, 48, 21, (100, 145, 210))
-        # Cute pixel 'Z'
-        _draw_rect(buf, 36, 5, 48, 7, c)
-        for k in range(6):
-            _draw_rect(buf, 46 - k * 2, 7 + k, 48 - k * 2, 9 + k, c)
-        _draw_rect(buf, 36, 13, 48, 15, c)
-        return buf
+        lw = max(2, int(round(h * 0.10)))
+        dr.line([(w * 0.22, h * 0.62), (w * 0.78, h * 0.62)], fill=(100, 145, 210), width=lw)
+        # Always upright 'Z' on both left & right eyes (never backwards!)
+        dr.line([(w * 0.54, h * 0.16), (w * 0.78, h * 0.16), (w * 0.54, h * 0.44), (w * 0.78, h * 0.44)], fill=c, width=max(1, lw // 2))
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.THINKING_EQ:
         c = (120, 220, 255)
-        heights = [8, 16, 22, 14, 20, 10]
-        for idx, h_bar in enumerate(heights):
-            hb = max(4, int(h_bar * (0.7 + 0.3 * np.sin(phase * 6.0 + idx))))
-            x0 = 12 + idx * 7
-            _draw_rect(buf, x0, 16 - hb // 2, x0 + 4, 16 + hb // 2, c)
-        return buf
+        heights = [0.24, 0.50, 0.70, 0.44, 0.62, 0.30]
+        bw = w * 0.08
+        for idx, hf in enumerate(heights):
+            hb = max(h * 0.12, h * hf * (0.7 + 0.3 * float(np.sin(phase * 6.0 + idx))))
+            x0 = w * (0.16 + idx * 0.12)
+            dr.rectangle([x0, h * 0.5 - hb * 0.5, x0 + bw, h * 0.5 + hb * 0.5], fill=c)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.WARN_ALERT:
         c = (255, 178, 48)
-        _draw_rect(buf, 29, 5, 35, 19, c)
-        _draw_rect(buf, 29, 22, 35, 27, c)
-        return buf
+        dr.rectangle([w * 0.44, h * 0.14, w * 0.56, h * 0.62], fill=c)
+        dr.rectangle([w * 0.44, h * 0.72, w * 0.56, h * 0.88], fill=c)
+        return np.asarray(im, dtype=np.uint8)
 
-    # TORCH_BEAM
-    _draw_rect(buf, 8, 4, 56, 28, (255, 255, 255))
-    return buf
+    dr.rectangle([w * 0.12, h * 0.12, w * 0.88, h * 0.88], fill=(255, 255, 255))
+    return np.asarray(im, dtype=np.uint8)
+
+
+def render_eye_pair(
+    mode: EyePixelMode,
+    *,
+    color: tuple[int, int, int] = (238, 246, 255),
+    width_per_eye: int = 240,
+    height: int = 128,
+    phase: float = 0.0,
+    eyelid_open: float = 1.0,
+    gaze_xy: tuple[float, float] = (0.0, 0.0),
+) -> tuple[np.ndarray, np.ndarray]:
+    """Render properly oriented `(left_eye_rgb, right_eye_rgb)` frames for both AMOLED panels."""
+    left = render_eye_oled_bitmap(
+        mode, color=color, width=width_per_eye, height=height, phase=phase, eyelid_open=eyelid_open, gaze_xy=gaze_xy, side="left"
+    )
+    right = render_eye_oled_bitmap(
+        mode, color=color, width=width_per_eye, height=height, phase=phase, eyelid_open=eyelid_open, gaze_xy=gaze_xy, side="right"
+    )
+    return left, right
 
 
 def render_rear_matrix_bitmap(
@@ -165,94 +210,114 @@ def render_rear_matrix_bitmap(
     label: str = "READY",
     color: tuple[int, int, int] = (232, 168, 107),
     width: int = 128,
-    height: int = 64,
+    height: int = 128,
     phase: float = 0.0,
 ) -> np.ndarray:
-    """Render a crisp `128x64` pixel matrix frame for the stealth dead-front rear service flap."""
-    buf = np.zeros((height, width, 3), dtype=np.uint8)
+    """Render a native `128x128` (Waveshare 1.5" RGB OLED) dead-front rear flap pixel frame with real text."""
+    im = Image.new("RGB", (width, height), (0, 0, 0))
     if mode == RearPixelMode.STEALTH_OFF:
-        return buf
+        return np.asarray(im, dtype=np.uint8)
+
+    dr = ImageDraw.Draw(im)
+    w, h = float(width), float(height)
+    f_sm = _load_font(int(h * 0.13), cjk=False)
+    f_md = _load_font(int(h * 0.18), cjk=True)
 
     if mode == RearPixelMode.ESTOP_CRIMSON:
         c = (255, 42, 42)
-        _draw_rect(buf, 2, 2, width - 2, 6, c)
-        _draw_rect(buf, 2, height - 6, width - 2, height - 2, c)
-        _draw_rect(buf, 58, 14, 70, 38, c)
-        _draw_rect(buf, 58, 44, 70, 52, c)
-        return buf
+        dr.rectangle([2, 2, w - 3, h * 0.08], fill=c)
+        dr.rectangle([2, h * 0.92, w - 3, h - 3], fill=c)
+        dr.text((w * 0.16, h * 0.34), "E-STOP", fill=c, font=_load_font(int(h * 0.22), cjk=False))
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == RearPixelMode.STATUS_HUD:
-        # Border + pixel battery gauge + thermal bar
-        _draw_rect(buf, 4, 4, width - 4, 6, (50, 75, 105))
-        _draw_rect(buf, 4, height - 6, width - 4, height - 4, (50, 75, 105))
-        # Battery icon & fill
-        _draw_rect(buf, 10, 14, 64, 34, (140, 165, 195))
-        _draw_rect(buf, 12, 16, 62, 32, (0, 0, 0))
-        _draw_rect(buf, 64, 19, 68, 29, (140, 165, 195))
-        fill_w = int(46 * max(0.0, min(1.0, battery_pct / 100.0)))
+        dr.rectangle([4, 4, w - 5, 6], fill=(55, 82, 118))
+        dr.rectangle([4, h - 7, w - 5, h - 5], fill=(55, 82, 118))
+        # Battery bar + real numeric readout
+        dr.rectangle([10, h * 0.14, w * 0.56, h * 0.34], outline=(145, 170, 200), width=2)
+        fill_w = max(2, int((w * 0.46 - 6) * max(0.0, min(1.0, battery_pct / 100.0))))
         b_col = (56, 224, 134) if battery_pct >= 30.0 else (255, 155, 50)
-        _draw_rect(buf, 14, 18, 14 + fill_w, 30, b_col)
-        # Thermal mini-bar
-        t_frac = max(0.0, min(1.0, (temp_c - 20.0) / 70.0))
+        dr.rectangle([13, h * 0.14 + 3, 13 + fill_w, h * 0.34 - 3], fill=b_col)
+        dr.text((w * 0.62, h * 0.17), f"{battery_pct:.0f}%", fill=b_col, font=f_sm)
+        # Thermal readout + bar
         t_col = (95, 200, 255) if temp_c < 65.0 else (255, 110, 55)
-        _draw_rect(buf, 10, 42, 10 + int(106 * t_frac), 50, t_col)
-        # Active Wi-Fi/5G signal bars (top right)
-        for i in range(4):
-            bh = 5 + i * 4
-            _draw_rect(buf, 86 + i * 8, 34 - bh, 91 + i * 8, 34, color)
-        return buf
+        dr.text((10, h * 0.44), f"TEMP {temp_c:.0f}C", fill=t_col, font=f_sm)
+        dr.text((10, h * 0.66), "5G + UWB OK", fill=color, font=f_sm)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == RearPixelMode.VOICE_EQUALIZER:
-        for i in range(14):
-            amp = int(8 + 22 * abs(np.sin(phase * 5.0 + i * 0.55)))
-            x0 = 8 + i * 8
-            _draw_rect(buf, x0, 32 - amp, x0 + 5, 32 + amp, color)
-        return buf
+        n_bars = 12
+        for i in range(n_bars):
+            amp = h * (0.10 + 0.34 * abs(float(np.sin(phase * 5.0 + i * 0.55))))
+            x0 = w * (0.08 + i * 0.072)
+            dr.rectangle([x0, h * 0.5 - amp, x0 + w * 0.045, h * 0.5 + amp], fill=color)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == RearPixelMode.STREET_PASS_LEFT:
         c = (96, 228, 164)
-        # Bold pixel left-pointing chevron arrow for Tokyo/SG sidewalks!
-        for k in range(18):
-            _draw_rect(buf, 22 + k, 32 - k, 28 + k, 32 - k + 4, c)
-            _draw_rect(buf, 22 + k, 32 + k - 4, 28 + k, 32 + k, c)
-        _draw_rect(buf, 34, 28, 106, 36, c)
-        return buf
+        lw = max(4, int(h * 0.08))
+        dr.line([(w * 0.45, h * 0.22), (w * 0.18, h * 0.46), (w * 0.45, h * 0.70)], fill=c, width=lw)
+        dr.line([(w * 0.22, h * 0.46), (w * 0.84, h * 0.46)], fill=c, width=lw)
+        dr.text((w * 0.14, h * 0.76), "PASS LEFT", fill=c, font=f_sm)
+        return np.asarray(im, dtype=np.uint8)
 
     if mode == RearPixelMode.HAPPY_EMOTE:
         c = (255, 132, 198)
-        # Cute pixel (^ _ ^) face + cheeks
-        for k in range(8):
-            _draw_rect(buf, 24 + k * 2, 24 - k, 27 + k * 2, 27 - k, c)
-            _draw_rect(buf, 40 + k * 2, 17 + k, 43 + k * 2, 20 + k, c)
-            _draw_rect(buf, 72 + k * 2, 24 - k, 75 + k * 2, 27 - k, c)
-            _draw_rect(buf, 88 + k * 2, 17 + k, 91 + k * 2, 20 + k, c)
-        _draw_rect(buf, 54, 42, 74, 46, (255, 220, 140))
-        return buf
+        lw = max(3, int(h * 0.06))
+        dr.line([(w * 0.16, h * 0.48), (w * 0.30, h * 0.32), (w * 0.44, h * 0.48)], fill=c, width=lw)
+        dr.line([(w * 0.56, h * 0.48), (w * 0.70, h * 0.32), (w * 0.84, h * 0.48)], fill=c, width=lw)
+        dr.line([(w * 0.42, h * 0.68), (w * 0.58, h * 0.68)], fill=(255, 220, 140), width=lw)
+        return np.asarray(im, dtype=np.uint8)
 
-    # MANDARIN_CARD: stylized pixel border + accent underline (text rendered cleanly in PIL/OLED font layer)
-    _draw_rect(buf, 6, 6, width - 6, 9, color)
-    _draw_rect(buf, 6, height - 9, width - 6, height - 6, color)
-    _draw_rect(buf, 14, 46, width - 14, 50, (120, 210, 255))
-    return buf
+    # MANDARIN_CARD: draws the actual `label` string directly onto the OLED pixel buffer!
+    dr.rectangle([6, 6, w - 7, 10], fill=color)
+    dr.rectangle([6, h - 11, w - 7, h - 7], fill=color)
+    dr.text((12, h * 0.34), label[:14], fill=(255, 218, 152), font=f_md)
+    dr.rectangle([12, h * 0.72, w - 13, h * 0.76], fill=(120, 210, 255))
+    return np.asarray(im, dtype=np.uint8)
 
 
 class PixelDisplayController:
-    """Coordinates Hitmonlee's expressive Micro-OLED eyes & stealth dead-front rear matrix."""
+    """Coordinates Hitmonlee's living AMOLED eyes & stealth dead-front rear matrix."""
 
-    def __init__(self) -> None:
+    def __init__(self, *, default_rear_stealth: bool = True) -> None:
         self.eye_mode: EyePixelMode = EyePixelMode.CANON_U_EYES
-        self.rear_mode: RearPixelMode = RearPixelMode.STEALTH_OFF
+        self.default_rear_stealth = bool(default_rear_stealth)
+        self.rear_mode: RearPixelMode = RearPixelMode.STEALTH_OFF if default_rear_stealth else RearPixelMode.STATUS_HUD
         self.eye_rgb: tuple[int, int, int] = (238, 246, 255)
         self.rear_rgb: tuple[int, int, int] = (232, 168, 107)
         self.brightness_scale: float = 1.0
-        self.rear_label: str = "STEALTH"
+        self.rear_label: str = "STEALTH" if default_rear_stealth else "READY"
+        self.eyelid_open: float = 1.0
+        self.gaze_xy: tuple[float, float] = (0.0, 0.0)
         self._estop_active: bool = False
 
     def set_estop(self, active: bool) -> None:
         self._estop_active = bool(active)
 
+    def set_gaze_from_doa(self, azimuth_deg: float, pitch_deg: float = 0.0) -> tuple[float, float]:
+        """Smoothly aim AMOLED pupils toward whoever just spoke (from 4-mic XMOS DoA)."""
+        gx = max(-1.0, min(1.0, float(azimuth_deg) / 60.0))
+        gy = max(-1.0, min(1.0, -float(pitch_deg) / 35.0))
+        self.gaze_xy = (round(gx, 3), round(gy, 3))
+        return self.gaze_xy
+
+    def wake_eyelid_curve(self, t_since_activate_s: float) -> float:
+        """Natural living wake-up eyelid curve: sleepy slit -> open -> quick life blink -> alert!"""
+        t = float(t_since_activate_s)
+        if t <= 0.0:
+            self.eyelid_open = 0.0
+        elif t < 0.55:
+            u = t / 0.55
+            self.eyelid_open = u * u * (3.0 - 2.0 * u)
+        elif 0.85 <= t <= 1.03:
+            u = abs(t - 0.94) / 0.09
+            self.eyelid_open = min(1.0, max(0.08, u))
+        else:
+            self.eyelid_open = 1.0
+        return round(self.eyelid_open, 3)
+
     def set_ambient_lux(self, lux: float) -> float:
-        """Auto-dim pixel OLEDs indoors so they are never blinding, boost in bright sun."""
         if lux < 8.0:
             self.brightness_scale = 0.35
         elif lux < 120.0:
@@ -265,8 +330,9 @@ class PixelDisplayController:
         """Automatically match eye expression & rear pixel display to the active Programmed Action."""
         if not action_id:
             self.eye_mode = EyePixelMode.CANON_U_EYES
-            self.rear_mode = RearPixelMode.STATUS_HUD
-            self.rear_label = "READY"
+            self.eye_rgb = (238, 246, 255)
+            self.rear_mode = RearPixelMode.STEALTH_OFF if self.default_rear_stealth else RearPixelMode.STATUS_HUD
+            self.rear_label = "STEALTH" if self.default_rear_stealth else "READY"
             return self.current_state()
 
         aid = action_id.lower()
@@ -274,7 +340,7 @@ class PixelDisplayController:
             self.eye_mode = EyePixelMode.UWU_HEARTS
             self.eye_rgb = (255, 118, 186)
             self.rear_mode = RearPixelMode.MANDARIN_CARD if mandarin_hint else RearPixelMode.HAPPY_EMOTE
-            self.rear_label = mandarin_hint or "UwU 卖萌"
+            self.rear_label = mandarin_hint or "卖萌 UwU"
         elif aid in ("hayyaa", "guard"):
             self.eye_mode = EyePixelMode.HAYYAA_FIERCE
             self.eye_rgb = (255, 92, 48)
@@ -293,6 +359,7 @@ class PixelDisplayController:
         return self.current_state()
 
     def set_stealth_rear(self, enabled: bool = True) -> PixelDisplayState:
+        self.default_rear_stealth = bool(enabled)
         self.rear_mode = RearPixelMode.STEALTH_OFF if enabled else RearPixelMode.STATUS_HUD
         self.rear_label = "STEALTH" if enabled else "STATUS"
         return self.current_state()
@@ -306,6 +373,8 @@ class PixelDisplayController:
                 rear_rgb=(255, 42, 42),
                 brightness_scale=1.0,
                 rear_label="E-STOP ACTIVE",
+                eyelid_open=1.0,
+                gaze_xy=(0.0, 0.0),
                 estop_override=True,
             )
         return PixelDisplayState(
@@ -315,5 +384,7 @@ class PixelDisplayController:
             rear_rgb=self.rear_rgb,
             brightness_scale=self.brightness_scale,
             rear_label=self.rear_label,
+            eyelid_open=self.eyelid_open,
+            gaze_xy=self.gaze_xy,
             estop_override=False,
         )

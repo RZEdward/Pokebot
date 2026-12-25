@@ -124,7 +124,7 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
     cam_ramp.color_ramp.elements[1].position = 0.90
     cam_ramp.color_ramp.elements[1].color = (0.005, 0.007, 0.012, 1.0)
     bg_cam = wnt.nodes.new("ShaderNodeBackground")
-    bg_cam.inputs["Strength"].default_value = 0.80
+    bg_cam.inputs["Strength"].default_value = 0.0
 
     refl_ramp = wnt.nodes.new("ShaderNodeValToRGB")
     refl_ramp.color_ramp.elements[0].position = 0.0
@@ -136,7 +136,7 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
     refl_ramp.color_ramp.elements[1].position = 0.90
     refl_ramp.color_ramp.elements[1].color = (0.04, 0.05, 0.07, 1.0)
     bg_refl = wnt.nodes.new("ShaderNodeBackground")
-    bg_refl.inputs["Strength"].default_value = 0.22
+    bg_refl.inputs["Strength"].default_value = 0.0
 
     lp = wnt.nodes.new("ShaderNodeLightPath")
     w_mix = wnt.nodes.new("ShaderNodeMixShader")
@@ -164,9 +164,9 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
         lo.rotation_euler = (Vector(target) - lo.location).to_track_quat("-Z", "Y").to_euler()
         return lo
 
-    key_light = add_area("NightGrazingKey", (2.3, -1.7, 2.3), (0.0, 0.0, 0.78), 14.0, 1.1, (1.0, 0.92, 0.84), spread_deg=82.0)
-    add_area("MoonRimLeft", (-2.1, 1.8, 2.7), (0.0, 0.0, 0.92), 75.0, 0.90, (0.72, 0.85, 1.0), spread_deg=68.0)
-    add_area("MoonRimRight", (-1.9, -2.0, 2.4), (0.0, 0.0, 0.88), 52.0, 0.90, (0.80, 0.90, 1.0), spread_deg=72.0)
+    key_light = add_area("NightGrazingKey", (2.3, -1.7, 2.3), (0.0, 0.0, 0.78), 0.0, 1.1, (1.0, 0.92, 0.84), spread_deg=82.0)
+    rim_left = add_area("MoonRimLeft", (-2.1, 1.8, 2.7), (0.0, 0.0, 0.92), 0.0, 0.90, (0.72, 0.85, 1.0), spread_deg=68.0)
+    rim_right = add_area("MoonRimRight", (-1.9, -2.0, 2.4), (0.0, 0.0, 0.88), 0.0, 0.90, (0.80, 0.90, 1.0), spread_deg=72.0)
 
     # 4. Separate cascading COB LED diffuser materials + dynamic OLED U-eye material
     def make_led_mat(name: str, color: tuple[float, float, float], strength: float):
@@ -184,13 +184,19 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
     m_knee, b_knee = make_led_mat("LedKneeCascade", (0.74, 0.89, 1.0), 0.0)
     m_eye, eye_bsdf = make_led_mat("EyeOLEDActivate", (0.02, 0.025, 0.035), 0.0)
 
-    # Bind our dynamic OLED material directly onto `torso_eyes` so eyes start 100% DARK asleep in STANDBY!
+    # Bind our dynamic OLED material directly onto `torso_eyes` so eyes start 100% DARK asleep in STANDBY
+    # AND capture original vertex Z coordinates so eyelids smoothly peel open + blink like living AMOLED eyes!
+    eye_meshes = []
     for obj in scene.objects:
         nm = obj.name.lower()
         if ("torso_eyes" in nm or "eyes_glowing" in nm or "eye_left" in nm or "eye_right" in nm) and "lift" not in nm:
             if obj.type == "MESH":
                 obj.data.materials.clear()
                 obj.data.materials.append(m_eye)
+                orig_z = [float(v.co.z) for v in obj.data.vertices]
+                if orig_z:
+                    zc = 0.5 * (min(orig_z) + max(orig_z))
+                    eye_meshes.append((obj, zc, orig_z))
 
     # Subtle recessed visor point light so glowing eyes cast real soft bounce onto the smoked brow lip
     ld_visor = bpy.data.lights.new("VisorEyeGlowBounce", type="POINT")
@@ -257,72 +263,88 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
     for i in range(n_frames):
         t = i / float(fps)
 
-        # Smooth activation timeline (STANDBY 0..0.85s -> ACTIVATING 0.85..2.05s -> ACTIVE 2.05..4.50s)
-        u_eye = _smoothstep((t - 0.85) / 0.42)
+        # Smooth activation timeline (STANDBY 0..0.85s -> ACTIVATING 0.85..2.05s -> ACTIVE 2.05..4.20s)
+        u_eye = _smoothstep((t - 0.85) / 0.55)
         u_sh = _smoothstep((t - 1.02) / 0.48)
         u_hip = _smoothstep((t - 1.24) / 0.48)
         u_knee = _smoothstep((t - 1.46) / 0.48)
         u_pose = _smoothstep((t - 0.95) / 1.05)
 
-        # Subtle surge peak during wake-up sweep, settling into calm luxury monochrome glow
-        eye_surge = math.exp(-((t - 1.22) / 0.22) ** 2) * 5.0
-        eye_str = 0.05 + 8.6 * u_eye + eye_surge * u_eye
+        # Living AMOLED eyelid aperture: closed sleeping slit -> peels open like a real eye -> crisp life blink @ 2.35s!
+        blink = 1.0
+        if 2.22 <= t <= 2.48:
+            blink = min(1.0, max(0.10, abs(t - 2.35) / 0.13))
+        lid_open = (0.06 + 0.94 * u_eye) * blink
+        for e_obj, zc, orig_z in eye_meshes:
+            for v, oz in zip(e_obj.data.vertices, orig_z):
+                v.co.z = zc + (oz - zc) * lid_open
+            e_obj.data.update()
+
+        # Subtle surge peak during wake-up sweep (0.0 in complete darkness -> blazing AMOLED white!)
+        eye_surge = math.exp(-((t - 1.22) / 0.22) ** 2) * 5.5
+        eye_str = (9.2 * u_eye + eye_surge * u_eye) * (0.30 + 0.70 * blink)
         if eye_bsdf is not None:
             eye_bsdf.inputs["Emission Color"].default_value = (0.88, 0.95, 1.0, 1.0)
             eye_bsdf.inputs["Emission Strength"].default_value = eye_str
             eye_bsdf.inputs["Base Color"].default_value = (
-                0.04 + 0.88 * u_eye,
-                0.05 + 0.90 * u_eye,
-                0.07 + 0.93 * u_eye,
+                0.01 + 0.91 * u_eye,
+                0.01 + 0.93 * u_eye,
+                0.01 + 0.96 * u_eye,
                 1.0,
             )
-        ld_visor.energy = 0.45 * u_eye + 0.35 * eye_surge * 0.2 * u_eye
+        ld_visor.energy = (1.15 * u_eye + 0.45 * eye_surge * 0.25 * u_eye) * (0.30 + 0.70 * blink)
 
-        # Standby gentle warm-amber breath -> crisp ice-white monochrome activation!
-        breath = 0.20 + 0.16 * (0.5 * (1.0 + math.sin(2.0 * math.pi * 0.55 * t)))
+        # Complete pitch darkness before t=0.85s (tiny faint amber standby breath on shoulders only)
+        u_env = _smoothstep((t - 0.90) / 1.15)
+        bg_cam.inputs["Strength"].default_value = 0.45 * u_env
+        bg_refl.inputs["Strength"].default_value = 0.16 * u_env
+        key_light.data.energy = 24.0 * u_env
+        rim_left.data.energy = 68.0 * u_env
+        rim_right.data.energy = 46.0 * u_env
+
+        breath = 0.06 + 0.08 * (0.5 * (1.0 + math.sin(2.0 * math.pi * 0.55 * t)))
         sh_col = (
             (1.0 - u_sh) * 1.00 + u_sh * 0.74,
             (1.0 - u_sh) * 0.62 + u_sh * 0.89,
             (1.0 - u_sh) * 0.22 + u_sh * 1.00,
             1.0,
         )
-        sh_surge = math.exp(-((t - 1.40) / 0.24) ** 2) * 3.2
+        sh_surge = math.exp(-((t - 1.40) / 0.24) ** 2) * 3.5
         b_sh.inputs["Base Color"].default_value = sh_col
         b_sh.inputs["Emission Color"].default_value = sh_col
-        b_sh.inputs["Emission Strength"].default_value = (1.0 - u_sh) * breath + u_sh * (7.2 + sh_surge)
+        b_sh.inputs["Emission Strength"].default_value = (1.0 - u_sh) * breath + u_sh * (8.2 + sh_surge)
 
-        hip_surge = math.exp(-((t - 1.62) / 0.24) ** 2) * 2.5
-        b_hip.inputs["Emission Strength"].default_value = u_hip * (6.8 + hip_surge)
+        hip_surge = math.exp(-((t - 1.62) / 0.24) ** 2) * 2.8
+        b_hip.inputs["Emission Strength"].default_value = u_hip * (7.6 + hip_surge)
 
-        knee_surge = math.exp(-((t - 1.84) / 0.24) ** 2) * 2.5
-        b_knee.inputs["Emission Strength"].default_value = u_knee * (6.8 + knee_surge)
+        knee_surge = math.exp(-((t - 1.84) / 0.24) ** 2) * 2.8
+        b_knee.inputs["Emission Strength"].default_value = u_knee * (7.6 + knee_surge)
 
-        # Grazing bronze key rises subtly as Hitmonlee powers online
-        key_light.data.energy = 14.0 + 18.0 * u_pose
-
-        # Subtle physical wake-up tension (relaxed standby -> alert athletic ready stance!)
+        # Snap cleanly from relaxed pitch-dark standby -> iconic BOXING MARTIAL GUARD STANCE!
         apply_pose(
             joints,
             pushrods,
             {
                 "left_shoulder_roll": 10.0 + 6.0 * u_pose,
-                "right_shoulder_roll": -(10.0 + 6.0 * u_pose),
-                "left_shoulder_pitch": -4.0 - 12.0 * u_pose,
-                "right_shoulder_pitch": -4.0 - 12.0 * u_pose,
-                "left_elbow": -6.0 - 18.0 * u_pose,
-                "right_elbow": -6.0 - 18.0 * u_pose,
-                "left_hip_pitch": -3.0 * u_pose,
-                "right_hip_pitch": -3.0 * u_pose,
-                "left_knee": 6.0 * u_pose,
-                "right_knee": 6.0 * u_pose,
-                "left_ankle_pitch": -3.0 * u_pose,
-                "right_ankle_pitch": -3.0 * u_pose,
-                "left_digit1_prox": 10.0 + 26.0 * u_pose,
-                "left_digit2_prox": 10.0 + 28.0 * u_pose,
-                "left_digit3_prox": 10.0 + 30.0 * u_pose,
-                "right_digit1_prox": 10.0 + 26.0 * u_pose,
-                "right_digit2_prox": 10.0 + 28.0 * u_pose,
-                "right_digit3_prox": 10.0 + 30.0 * u_pose,
+                "right_shoulder_roll": -(10.0 + 8.0 * u_pose),
+                "left_shoulder_pitch": -4.0 - 46.0 * u_pose,
+                "right_shoulder_pitch": -4.0 - 40.0 * u_pose,
+                "left_shoulder_yaw": -22.0 * u_pose,
+                "right_shoulder_yaw": +22.0 * u_pose,
+                "left_elbow": -6.0 - 86.0 * u_pose,
+                "right_elbow": -6.0 - 92.0 * u_pose,
+                "left_hip_pitch": -11.0 * u_pose,
+                "right_hip_pitch": -11.0 * u_pose,
+                "left_knee": 21.0 * u_pose,
+                "right_knee": 21.0 * u_pose,
+                "left_ankle_pitch": -10.0 * u_pose,
+                "right_ankle_pitch": -10.0 * u_pose,
+                "left_digit1_prox": 10.0 + 68.0 * u_pose,
+                "left_digit2_prox": 10.0 + 74.0 * u_pose,
+                "left_digit3_prox": 10.0 + 76.0 * u_pose,
+                "right_digit1_prox": 10.0 + 68.0 * u_pose,
+                "right_digit2_prox": 10.0 + 74.0 * u_pose,
+                "right_digit3_prox": 10.0 + 76.0 * u_pose,
             },
         )
 
@@ -383,11 +405,11 @@ def compose_activate_mp4(emb_dir: Path, frames_dir: Path, *, fps: int = 16) -> t
 
             # Sleek translucent top-left telemetry pill
             if t < 0.85:
-                st_txt, st_col = "STANDBY  •  LOW-LIGHT SLEEP", (245, 178, 92, 235)
+                st_txt, st_col = "STANDBY  •  COMPLETE DARKNESS", (245, 178, 92, 235)
             elif t < 2.05:
-                st_txt, st_col = "ACTIVATING  •  MONOCHROME IGNITION SWEEP", (165, 224, 255, 245)
+                st_txt, st_col = "ACTIVATING  •  LIVING EYES + HALO CASCADE", (165, 224, 255, 245)
             else:
-                st_txt, st_col = "ACTIVE  •  READY STANCE ONLINE", (126, 236, 178, 245)
+                st_txt, st_col = "ACTIVE  •  MARTIAL GUARD STANCE ONLINE", (126, 236, 178, 245)
 
             dr.rounded_rectangle([(18, 16), (430, 48)], radius=8, fill=(10, 14, 22, 175), outline=(54, 70, 94, 170))
             dr.text((32, 23), st_txt, fill=st_col, font=f_badge)
@@ -440,16 +462,30 @@ def compose_activate_mp4(emb_dir: Path, frames_dir: Path, *, fps: int = 16) -> t
     return final_mp4, keyframe_png
 
 
-def render_activate_lowlight_video(embodiment_dir: str | Path, *, fps: int = 16, duration_s: float = 4.2, samples: int = 12) -> tuple[Path, Path]:
-    from pokebot_factory.cli import find_blender
+def _find_blender_exe() -> Path:
+    for cand in (
+        Path(r"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"),
+        Path(r"C:\Program Files\Blender Foundation\Blender 5.0\blender.exe"),
+        Path(r"C:\Program Files\Blender Foundation\Blender 4.4\blender.exe"),
+        Path(r"C:\Program Files\Blender Foundation\Blender 4.3\blender.exe"),
+        Path(r"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe"),
+    ):
+        if cand.exists():
+            return cand
+    found = shutil.which("blender")
+    if found:
+        return Path(found)
+    raise FileNotFoundError("Blender executable not found on PATH or standard install dirs.")
 
+
+def render_activate_lowlight_video(embodiment_dir: str | Path, *, fps: int = 16, duration_s: float = 4.2, samples: int = 12) -> tuple[Path, Path]:
     emb = Path(embodiment_dir).resolve()
     frames_dir = emb / "renders" / "_tmp_activate_frames"
     if frames_dir.exists():
         shutil.rmtree(frames_dir, ignore_errors=True)
     frames_dir.mkdir(parents=True, exist_ok=True)
 
-    bl = find_blender()
+    bl = _find_blender_exe()
     cmd = [
         str(bl),
         "--background",

@@ -1,8 +1,8 @@
 {
-  "schema_version": "hitmonlee-v2-power-thermal-comms-1.1",
+  "schema_version": "hitmonlee-v2-power-thermal-comms-2.0",
   "recorded_utc": "2026-12-25",
   "power": {
-    "pack_topology": "13S4P Molicel INR-21700-P45B",
+    "pack_topology": "13S4P Molicel INR-21700-P45B (UN38.3 regionally assembled pack for Singapore compliance)",
     "nominal_voltage_v": 46.8,
     "full_charge_voltage_v": 54.6,
     "cutoff_voltage_v": 39.0,
@@ -12,32 +12,34 @@
     "energy_wh": 842.4,
     "continuous_discharge_a": 140.0,
     "peak_discharge_a": 200.0,
-    "bms": "13S 120A Smart BMS (JBD / Daly UART/CAN telemetry, cell balancing, OCP/UVP/OVP/OTP)",
+    "bms": "13S 200A Smart BMS (JBD/Daly 200A UART/CAN telemetry — exceeds 140A continuous & 150A main fuse so zero mid-stride OCP cutoff!)",
     "safety_protection": {
-      "precharge": "Soft-start anti-spark precharge resistor (22 Ohm 10W) + main contactor/MOSFET switch",
+      "precharge": "Soft-start anti-spark precharge resistor (22 Ohm 25W pulse) with STM32 500ms timeout interlock (aborts if contactor fails to close)",
       "main_fuse": "150A ANL / MIDI bolt-down main fuse at pack positive terminal",
       "regen_ovp_clamp": {
         "clamp_trigger_v": 57.0,
         "driver_ovp_ceiling_v": 60.0,
-        "chopper_topology": "Dedicated MOSFET brake chopper + 2x 1.0 Ohm 100W aluminum-housed wirewound dump resistors in parallel (0.5 Ohm, 200W continuous / 2 kW 1 s pulse)",
-        "max_dump_current_a": 114.0,
-        "max_dump_power_w": 6498.0
+        "chopper_topology": "Dedicated MOSFET brake chopper + 2x 2.0 Ohm 150W aluminum-housed pulse dump resistors in parallel (1.0 Ohm, 300W continuous / 3.5 kW 1 s pulse) + 4400 uF low-ESR bus cap bank + 58V SMBJ TVS array",
+        "max_dump_current_a": 57.0,
+        "max_dump_power_w": 3249.0
       },
-      "estop": "Dual-layer: recessed physical red mushroom E-stop on rear upper torso + 433/915 MHz fail-safe wireless RF E-stop cutting main contactor coil",
-      "weather_protection": "IP54 street readiness: hydrophobic ePTFE acoustic membranes on mic/speaker ports, conformal-coated PCBs, SHT40 internal moisture/humidity watchdog, flush captive magnetic rear charge & debug flap"
+      "estop": "External unobstructed ISO 13850 IP65 mushroom E-stop (IDEC XN1E) on rear upper collar (above Z=410mm battery hatch) + IMDA-Singapore-legal 433.92 MHz (<=10mW) / 920-925 MHz / 2.4 GHz fail-safe wireless RF E-stop cutting main contactor coil",
+      "charge_port_safety": "Mechanically latched IP67 Weipu SP21 2-pin 30A charge port (above battery hatch) with dedicated 20A charge fuse, reverse-polarity MOSFET protection, hardware charger-connected drive-inhibit interlock, and Singapore Safety Mark 230V/50Hz BS 1363 54.6V charger",
+      "weather_protection": "IP54+ tropical Singapore readiness: compression-latched EPDM O-ring grooves, IP67 hydrophobic ePTFE membranes, MG Chemicals 422C conformal coat, replaceable silica desiccant breather, SHT40 dew-point fan-inhibit interlock, 8W hysteresis anti-fog visor/D435i heater"
     },
     "dc_dc_rails": [
-      { "rail": "19V_COMPUTE", "input_v": "36-60V", "output_v": 19.0, "rated_a": 5.0, "load": "Jetson Orin NX 16GB (25-40W) + NVMe + Wi-Fi 6E/BT 5.3 + Quectel M.2 5G/LTE" },
-      { "rail": "11.1V_HANDS", "input_v": "36-60V", "output_v": 11.1, "rated_a": 10.0, "load": "12x ROBOTIS XC330-T288-T finger servos (6/hand) + 2x forearm STM32 Dynamixel/tactile bridges" },
-      { "rail": "5V_CLEAN_SENSORS", "input_v": "36-60V", "output_v": 5.0, "rated_a": 6.0, "load": "360-deg Starlight cams (5x), RealSense D435i, Unitree L2 LiDAR, FLIR Lepton 3.5, 2x 60GHz mmWave, 2x VL53L8CX, 2x UWB, XMOS 4-Mic, Dual IMU, 6x Tactile Fingertips, 8x Foot Force Pucks, MPR121, GNSS, Lux, SHT40, 128x64 Rear Pixel OLED & Micro-OLED Eyes" },
-      { "rail": "12V_LGT_AUDIO", "input_v": "36-60V", "output_v": 12.0, "rated_a": 10.0, "load": "2x Baffled 5W 6000K TIR Eye Torches, 940nm Stealth IR Ring, Addressable RGBW (SK6812/COB) Joint/Louver Rings, TAS5805M 15W Speaker Amp & 2x 40mm PWM Blowers" }
+      { "rail": "19V_COMPUTE", "input_v": "36-60V", "output_v": 19.0, "rated_a": 5.0, "load": "Jetson Orin NX 16GB + NVMe + Wi-Fi 6E/BT 5.3 + Industrial USB3 Hub + Quectel RM520N-GL 5G M.2 (USB3 Key-B carrier)" },
+      { "rail": "11.1V_HANDS", "input_v": "36-60V", "output_v": 11.1, "rated_a": 10.0, "load": "12x ROBOTIS XC330-T288-T finger servos (6/hand, trimmed 11.1V brick) + 2x forearm STM32 Dynamixel/tactile bridges" },
+      { "rail": "5V_CLEAN_SENSORS", "input_v": "36-60V", "output_v": 5.0, "rated_a": 8.0, "load": "2x Front CSI IMX708, 4x USB-UVC micro-cams (flanks/rear/wrist), D435i, FLIR Lepton 3.5+PureThermal Mini, 2x TI IWR6843 60GHz radars, 2x VL53L8CX, 2x UWB, ReSpeaker XMOS XVF3800, Dual IMU, 6x Tactile Fingertips, 8x Foot Force, MPR121, GNSS, Lux, SHT40, 2x AMOLED Eyes & 128x128 Rear OLED" },
+      { "rail": "12V_CLEAN_LIDAR", "input_v": "36-60V", "output_v": 12.0, "rated_a": 3.0, "load": "Unitree 4D LiDAR L2 (native 12V, 10W typ / 13W peak, LC-filtered clean rail isolated from speaker & LED PWM)" },
+      { "rail": "12V_LGT_AUDIO_COOL", "input_v": "36-60V", "output_v": 12.0, "rated_a": 12.0, "load": "2x Mean Well LDD-1000H CC drivers + 2x 5W Cree torches, 12V WS2814 RGBW COB rings, 940nm IR CC ring, 8W anti-fog heater, TAS5805M 15W IP65 Visaton speaker & 2x Delta BFB0512HH 50x50x20mm high-SP centrifugal blowers" }
     ],
-    "battery_extraction": "Rear -X straight pull from Z=1000 mm bay behind bolted rear service hatch (400 mm clear corridor), plus flush upper-back IP67 charge & USB-C/RJ45 service flap for daily charging without unbolting"
+    "battery_extraction": "Rear -X straight pull from Z=162..310 mm bay behind bolted rear service hatch (400 mm clear corridor). All rear service/charge/OLED/E-stop hardware sits strictly ABOVE Z=410 mm so trackside battery swap has ZERO tethered umbilical cables."
   },
   "comms_and_compute": {
-    "main_compute": "NVIDIA Jetson Orin NX 16GB (up to 100 TOPS, carrier board with M.2 NVMe, M.2 5G/LTE & PCIe/USB CAN-FD)",
-    "wireless_stack": "Intel AX210 Wi-Fi 6E + Bluetooth 5.3 (gamepad override/OTA) + Quectel RM520N-GL M.2 5G/LTE (standalone street cloud LLM) + u-blox MAX-M10S GNSS + 2x Qorvo DWM3000 UWB Anchors",
-    "safety_watchdog_mcu": "STM32G4 / Teensy 4.1 hardware watchdog cutting contactor if compute heartbeat stalls >50 ms",
+    "main_compute": "NVIDIA Jetson Orin NX 16GB (up to 100 TOPS, 2x CSI-2 for short front stereo + Industrial 4-port USB3 Hub for 4x USB-UVC flank/rear/wrist cams, D435i, PureThermal Mini, ReSpeaker & Quectel M.2 5G USB3 Key-B carrier)",
+    "wireless_stack": "Intel AX210 Wi-Fi 6E + BT 5.3 + Quectel RM520N-GL 5G/LTE + u-blox MAX-M10S GNSS + 2x Qorvo DWM3000 UWB Anchors + IMDA-legal 433.92/920-925MHz RF E-stop",
+    "safety_watchdog_mcu": "STM32G4 / Teensy 4.1 hardware watchdog cutting contactor if compute heartbeat stalls >50 ms, plus precharge timeout & dew-point fan-inhibit interlocks",
     "can_bus_topology": {
       "bitrate_bps": 1000000,
       "control_rate_hz": 500,
@@ -48,21 +50,21 @@
         { "channel": "can2_left_arm", "nodes": 5, "joints": ["left_shoulder_pitch", "left_shoulder_roll", "left_shoulder_yaw", "left_elbow", "left_wrist"] },
         { "channel": "can3_right_arm", "nodes": 5, "joints": ["right_shoulder_pitch", "right_shoulder_roll", "right_shoulder_yaw", "right_elbow", "right_wrist"] }
       ],
-      "hand_buses": "2x local 1 Mbps Dynamixel TTL buses (left/right, 6 servos + 3 tactile fingertips + palm FSR per hand) bridged to Jetson via USB/UART"
+      "hand_buses": "2x local 1 Mbps Dynamixel TTL buses (6 servos + 3 tactile fingertips + palm FSR per hand) + 1x shielded USB2 micro-coax for right-wrist inspection cam"
     }
   },
   "thermal": {
-    "limb_strategy": "Exposed dark-gunmetal Type-III anodized 6061-T6 joint drums thermally bonded via 3 W/mK silicone TIM pads directly to RobStride stator backs — ambient natural + walking-motion convection",
-    "torso_strategy": "Dedicated lower-rear cool intake grille + upper-rear warm exhaust grille driven by 2x 40x40x20 mm PWM high-static-pressure blowers (Sunon MagLev / Noctua) cooling Jetson Orin NX heatsink, PDB, 4x DC-DCs, 5G modem, and brake dump resistors",
-    "telemetry": "Every RobStride motor reports live winding/MOSFET temp over CAN; BMS reports 4x pack NTCs; SHT40 reports internal humidity/dew-point; Jetson reports SoC temp; firmware enforces soft torque derate at 85 C and hard safe-stop at 100 C"
+    "limb_strategy": "Exposed dark-gunmetal Type-III anodized 6061-T6 joint drums thermally bonded via 3 W/mK silicone TIM pads directly to RobStride stator backs",
+    "torso_strategy": "2x Delta BFB0512HH 50x50x20mm high-static-pressure centrifugal blowers (1.20 inH2O SP -> ~16.2 CFM net through IP54 hydrophobic mesh & downward rain-shedding louvers) holding internal air <=46.1C steady / <=50.0C peak at 35C Singapore outdoor ambient, with SHT40 dew-point fan-inhibit interlock on AC-to-outdoor transitions",
+    "telemetry": "Every RobStride motor reports live winding/MOSFET temp over CAN; 200A BMS reports 4x pack NTCs; SHT40 reports internal humidity/dew-point; Jetson reports SoC temp; firmware enforces soft torque derate at 85 C and hard safe-stop at 100 C"
   },
   "sensing_and_commissioning": {
-    "primary_imu": "Dual-redundant Xsens MTi-3 + Bosch BMI088 IMU on tuned silicone vibration-isolation grommets rigid to aluminum torso core near COM",
-    "vision_360_and_thermal": "2x IMX708 front wide stereo (optically baffled via black O-ring tubes from 5W eye torches) + 2x flush shoulder-port shadow-collar micro-cams + 1x rear louver 150 deg wide cam + 1x FLIR Lepton 3.5 LWIR thermal behind 8 mm Ge visor window + 940nm stealth IR ring",
-    "near_foot_vision": "1x Intel RealSense D435i (downward-angled 40 deg behind flush lower-chest hard-coated smoked window) eliminating the floor/stairs/curbs blind spot (0.2-5.5 m)",
-    "spatial_and_all_weather": "Unitree 4D LiDAR L2 (360x90 deg flush smoked waist collar) + 2x internal 60 GHz mmWave radars (front/rear masked PA12 windows, zero cutouts) + 2x VL53L8CX glass-door ToF pinholes + 2x Qorvo DWM3000 UWB anchors",
-    "tactile_and_force": "6x 3-axis Hall (MLX90393) + barometric tactile fingertips + 2x palm FSRs + MPR121 internal capacitive body touch (crown pat + L/R shoulder tap) + 8x 500 Hz foot-sole force/CoP pucks",
-    "audio_and_pixel_screens": "XMOS XVF3800 4-mic 360-deg DoA + hardware AEC array behind IP54 brow ePTFE ports + sealed 150 cc 15W waist-firing speaker + expressive full-color Micro-OLED pixel eyes + stealth dead-front 128x64 rear service-flap pixel matrix + VEML7700 ambient lux",
-    "gantry_lift_point": "Load-rated M8 forged steel/7075 lifting eye (D-ring) bolted directly into top aluminum shoulder spine, accessible via small removable rear crown plug for overhead safety gantry bring-up"
+    "primary_imu": "Dual-redundant Xsens MTi-3 + Bosch BMI088 IMU (with lever-arm alpha x r compensation) on tuned vibration-isolation grommets rigid to aluminum torso core",
+    "vision_360_and_thermal": "2x IMX708 front parallel stereo CSI-2 (<180mm, through-visor baffled from 5W torches) + 2x USB-UVC brow-flank cams (0% arm occlusion) + 1x USB-UVC rear louver 150 deg cam + 1x Arducam USB-UVC right-wrist close-up cam (GPT-Ada pattern) + FLIR Lepton 3.5/PureThermal Mini 2.5mm behind 12mm AR Ge window + 940nm stealth IR ring",
+    "near_foot_vision": "1x Intel RealSense D435i (-52 deg pitch at [172, 0, 105] mm -> true floor strike 0.311 m = 7.9 cm ahead of claws!)",
+    "spatial_and_all_weather": "Unitree 4D LiDAR L2 (12V, ~210 deg front+sides chest arc) fused with 2x internal TI IWR6843AOPEVM 60 GHz point-cloud radars (front+rear masked PA12 windows -> honest 360-deg rain/glass spatial coverage) + 2x VL53L8CX glass ToF + 2x Qorvo DWM3000 UWB anchors",
+    "tactile_and_force": "6x 8x12mm JLCPCB MLX90393+BMP390 tactile fingertips + 2x palm FSRs + MPR121 internal capacitive body touch (crown + L/R shoulders) + 8x hermetically sealed FlexiForce A201-100 500 Hz foot-sole force/CoP pucks",
+    "audio_and_pixel_screens": "ReSpeaker XMOS XVF3800 4-mic disk in crown (Z=480mm) + Visaton K50WP IP65 waterproof speaker in 150cc chest box + 2x Waveshare ESP32-S3-AMOLED-1.64 living animated eyes + Waveshare 1.5in 128x128 dead-front rear OLED (Z=428mm above battery hatch) + baffled VEML7700 ambient lux",
+    "gantry_lift_point": "Load-rated M8 forged steel/7075 lifting eye bolted directly into top aluminum shoulder spine"
   }
 }
