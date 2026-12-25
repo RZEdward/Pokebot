@@ -63,6 +63,11 @@
   <h2>Primary Dashboards &amp; Engineering Portals</h2>
   <div class="nav-grid">
     <div class="card">
+      <div class="card-head"><h3>Vision, 5-Layer Stack &amp; Future-Proofing</h3><span class="pill blue">NORTH STAR</span></div>
+      <p class="muted">Industry-standard L0–L4 humanoid stack mapped to Pokebot + hardware modularity, drop-in Jetson Thor / 5-finger wrist flanges, and reserved internal expansion bays (E1–E5) for general physical intelligence.</p>
+      <p><a href="VISION_AND_ARCHITECTURE.md">5-Layer Architecture →</a> · <a href="architecture/future-proofing-and-modularity.md">Future-Proofing &amp; Bays</a></p>
+    </div>
+    <div class="card">
       <div class="card-head"><h3>Physical Embodiment Pipeline Guide</h3><span class="pill">STAGES 0–5</span></div>
       <p class="muted">Complete visual walkthrough of turning a Pokémon sprite/concept into a buildable Physical Embodiment: exploded hardware assembly, parts-by-vendor breakdown, weight/load balance, and unit vs total BOM costing.</p>
       <p><a href="factory/physical-build-pipeline.html">Open Physical Embodiment Pipeline →</a></p>
@@ -85,9 +90,18 @@
   </div>
 
   <h2>Latest Visual Proof Gallery</h2>
-  <div class="preview-grid"><a class="preview" href="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight_strip.png?v=1798226203">
+  <div class="preview-grid"><a class="preview" href="VISION_AND_ARCHITECTURE.md">
+          <div class="p-title">North Star — 5-Layer Humanoid Intelligence Stack (Graphify Map)</div>
+          <img src="architecture/diagrams/five_layer_stack_architecture.png?v=1798228947" alt="North Star — 5-Layer Humanoid Intelligence Stack (Graphify Map)"/>
+        </a><a class="preview" href="architecture/future-proofing-and-modularity.md">
+          <div class="p-title">Future-Proofing — Hardware Modularity &amp; Reserved Expansion Bays</div>
+          <img src="architecture/diagrams/hardware_modularity_and_expansion_map.png?v=1798228948" alt="Future-Proofing — Hardware Modularity &amp; Reserved Expansion Bays"/>
+        </a><a class="preview" href="training/training-dashboard.html">
+          <div class="p-title">Checkpoint 2 — 9-Skill Learned RL &amp; Athletic Suite (Tier 1A PBR MuJoCo)</div>
+          <img src="../embodiments/hitmonlee_v2/reports/videos/checkpoint2_skills_grid.png?v=1798230118" alt="Checkpoint 2 — 9-Skill Learned RL &amp; Athletic Suite (Tier 1A PBR MuJoCo)"/>
+        </a><a class="preview" href="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight_strip.png?v=1798227057">
           <div class="p-title">Pitch-Dark -&gt; Staggered Boxing Guard &quot;Hitmonlee, Activate&quot; (Cycles + Living Eyes)</div>
-          <img src="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight_strip.png?v=1798226203" alt="Pitch-Dark -&gt; Staggered Boxing Guard &quot;Hitmonlee, Activate&quot; (Cycles + Living Eyes)"/>
+          <img src="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight_strip.png?v=1798227057" alt="Pitch-Dark -&gt; Staggered Boxing Guard &quot;Hitmonlee, Activate&quot; (Cycles + Living Eyes)"/>
         </a><a class="preview" href="../embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png?v=1798226081">
           <div class="p-title">Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails &amp; Pixel Screens</div>
           <img src="../embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png?v=1798226081" alt="Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails &amp; Pixel Screens"/>
@@ -97,15 +111,6 @@
         </a><a class="preview" href="design/v2-metallic/visual-review.html">
           <div class="p-title">Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)</div>
           <img src="../embodiments/hitmonlee_v2/renders/sheet6_workbench_playtest.png?v=1798213512" alt="Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)"/>
-        </a><a class="preview" href="training/training-dashboard.html">
-          <div class="p-title">Photorealistic City Deployment Targets (SG • HK • Tokyo)</div>
-          <img src="training/city_arenas_photoreal_cycles.png?v=1798139278" alt="Photorealistic City Deployment Targets (SG • HK • Tokyo)"/>
-        </a><a class="preview" href="training/training-dashboard.html">
-          <div class="p-title">7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)</div>
-          <img src="training/arenas_gallery.png?v=1798158055" alt="7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)"/>
-        </a><a class="preview" href="design/v2-metallic/visual-review.html">
-          <div class="p-title">1:1 Front Concept Overlay</div>
-          <img src="../embodiments/hitmonlee_v2/renders/overlay_3d_vs_locked_front.png?v=1798194670" alt="1:1 Front Concept Overlay"/>
         </a><a class="preview" href="design/v2-metallic/visual-review.html">
           <div class="p-title">Hero 4-View Cycles Turnaround</div>
           <img src="../embodiments/hitmonlee_v2/renders/sheet1_hero_turnaround.png?v=1798199184" alt="Hero 4-View Cycles Turnaround"/>
@@ -117,7 +122,7 @@
             <h3>Low-Light Reveal — "Hitmonlee, Activate" (Cycles Night Studio + Synthesized Wake Cry Audio)</h3>
             <span class="pill">RGBW LGT-01</span>
           </div>
-          <video controls playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight.mp4?v=1798226203" type="video/mp4"></video>
+          <video controls playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../embodiments/hitmonlee_v2/reports/videos/hitmonlee_activate_lowlight.mp4?v=1798227057" type="video/mp4"></video>
         </div>
         <div class="card" style="margin-top:18px;">
           <div class="card-head">

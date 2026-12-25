@@ -720,3 +720,96 @@ def run_programmed_actions_showcase(
     }
     (rep_dir / "programmed_actions_report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
     return report
+
+
+def record_action_qpos_trajectory(
+    embodiment_dir: str | Path,
+    action_id: str,
+    *,
+    fps: int = 20,
+    hold_s: float = 1.4,
+) -> tuple[np.ndarray, int]:
+    """Run a single Programmed Action in full 500 Hz MuJoCo physics and return `(qpos_seq, fps)` for Cycles replay."""
+    emb = Path(embodiment_dir).resolve()
+    sim_xml = emb / "build" / f"{emb.name}_metallic.xml"
+    env = HitmonleeWalkEnv(sim_xml, episode_seconds=8.0, randomize=False)
+    j2i = {n: i for i, n in enumerate(env.all_joints)}
+    dispatcher = ProgrammedActionDispatcher.from_embodiment(emb)
+    req = ActionRequest(action_id=action_id, trigger_source=TriggerSource.VOICE, requested_hold_s=hold_s, timestamp_s=0.0)
+    open_env = EnvironmentSnapshot.nominal_open_room()
+    outcome = dispatcher.evaluate_and_dispatch(req, open_env)
+    q_peak, _ = _make_pose_targets(
+        outcome.action_id,
+        outcome.variant,
+        0.5 * hold_s,
+        hold_s,
+        env.neutral_q,
+        j2i,
+        scale_factor=outcome.scale_factor,
+    )
+
+    mujoco.mj_resetDataKeyframe(env.model, env.data, env.stand_key_id)
+    env.data.qvel[:] = 0.0
+    mujoco.mj_forward(env.model, env.data)
+    env.thermal.reset()
+
+    dt_ctrl = env.dt
+    stride = max(1, int(round(1.0 / (fps * dt_ctrl))))
+    n_steps = int(math.ceil((outcome.total_duration_s + 0.4) / dt_ctrl))
+    q_frames: list[np.ndarray] = []
+
+    for step_i in range(n_steps):
+        st = dispatcher.tick(dt_ctrl, open_env)
+        com_y_target = 0.0
+        single_leg_left = False
+        if st.phase == ActionPhase.ENTER:
+            alpha = _smoothstep(st.phase_elapsed_s / max(st.enter_s, 1e-4))
+            q_tgt = (1.0 - alpha) * env.neutral_q + alpha * q_peak
+            if outcome.action_id == "guard":
+                u_s = float(np.clip(st.phase_elapsed_s / max(st.enter_s, 1e-4), 0.0, 1.0))
+                step_lift = (math.sin(math.pi * u_s) ** 1.6) * outcome.scale_factor
+                q_tgt[j2i["left_hip_pitch"]] -= 0.24 * step_lift
+                q_tgt[j2i["left_knee"]] += 0.36 * step_lift
+                q_tgt[j2i["left_ankle_pitch"]] -= 0.08 * step_lift
+                com_y_target = 0.42 * step_lift * float(env.data.xpos[env.rfoot_bid][1])
+        elif st.phase == ActionPhase.HOLD:
+            q_tgt, _ = _make_pose_targets(
+                outcome.action_id, outcome.variant, st.phase_elapsed_s, st.hold_s, env.neutral_q, j2i, scale_factor=outcome.scale_factor
+            )
+        elif st.phase == ActionPhase.RETURN:
+            alpha = _smoothstep(st.phase_elapsed_s / max(st.return_s, 1e-4))
+            q_tgt = (1.0 - alpha) * q_peak + alpha * env.neutral_q
+            if outcome.action_id == "guard":
+                u_r = float(np.clip(st.phase_elapsed_s / max(st.return_s, 1e-4), 0.0, 1.0))
+                ret_lift = (math.sin(math.pi * u_r) ** 1.8) * outcome.scale_factor
+                q_tgt[j2i["left_hip_pitch"]] -= 0.14 * ret_lift
+                q_tgt[j2i["left_knee"]] += 0.22 * ret_lift
+                com_y_target = 0.28 * ret_lift * float(env.data.xpos[env.rfoot_bid][1])
+        else:
+            q_tgt = env.neutral_q.copy()
+
+        rl, pf, _ = _attitude_from_quat(env.data.qpos[3:7])
+        av = env.data.qvel[3:6]
+        com = env.data.subtree_com[env.pelvis_bid]
+        lf = env.data.xpos[env.lfoot_bid]
+        rf = env.data.xpos[env.rfoot_bid]
+        supp_x = 0.5 * (float(lf[0]) + float(rf[0])) + 0.045
+        supp_y = com_y_target if abs(com_y_target) > 1e-4 else 0.5 * (float(lf[1]) + float(rf[1]))
+        pc = float(np.clip(+0.55 * pf + 0.08 * float(av[1]) + 1.80 * (float(com[0]) - supp_x), -0.24, 0.24))
+        rc = float(np.clip(-0.45 * rl - 0.07 * float(av[0]) - 2.40 * (float(com[1]) - supp_y), -0.22, 0.22))
+        q_cmd = q_tgt.copy()
+        q_cmd[j2i["left_ankle_pitch"]] += pc
+        q_cmd[j2i["left_ankle_roll"]] += rc
+        q_cmd[j2i["right_ankle_pitch"]] += pc
+        q_cmd[j2i["right_ankle_roll"]] += rc
+        q_cmd = np.clip(q_cmd, env.all_ranges[:, 0], env.all_ranges[:, 1])
+
+        for _sub in range(env.decimation):
+            tau = np.clip(env.kp * (q_cmd - env.data.qpos[env.all_qpos_ids]) - env.kd * env.data.qvel[env.all_qvel_ids], -env.peak_nm, env.peak_nm)
+            env.data.ctrl[:] = env.thermal.apply(tau, float(env.model.opt.timestep))
+            mujoco.mj_step(env.model, env.data)
+
+        if step_i % stride == 0:
+            q_frames.append(env.data.qpos.copy())
+
+    return np.asarray(q_frames, dtype=np.float64), fps

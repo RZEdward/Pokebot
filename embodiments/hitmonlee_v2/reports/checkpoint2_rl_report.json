@@ -1,0 +1,121 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "checkpoint": "checkpoint_2_learned_actions_rl",
+  "training_authority": true,
+  "all_passed": true,
+  "skills_passed": "9/9",
+  "grid_rel": "reports/videos/checkpoint2_skills_grid.png",
+  "skills": [
+    {
+      "skill_id": "walk_omni",
+      "title": "1. Natural Athletic Omni-Walk (PPO)",
+      "policy_type": "PPO + VecNormalize",
+      "train_seconds": 0.0,
+      "passed": true,
+      "distance_m": 3.33,
+      "peak_clearance_cm": 7.5,
+      "max_temp_c": 31.3,
+      "video_rel": "reports/videos/cp2_walk_omni.mp4",
+      "cycles_bundle_rel": "policies/walk_omni/replay_bundle.npz",
+      "summary": "Walked +3.33m (straight + gentle curve + brisk stride) on 38.955 kg build, clearance 7.5cm, fell=False."
+    },
+    {
+      "skill_id": "push_balance",
+      "title": "2. 360° Push & Wet-Tile Balance (PPO)",
+      "policy_type": "PPO + VecNormalize",
+      "train_seconds": 0.0,
+      "passed": true,
+      "max_tilt_deg": 9.8,
+      "video_rel": "reports/videos/cp2_push_balance.mp4",
+      "cycles_bundle_rel": "policies/push_balance/replay_bundle.npz",
+      "summary": "Survived 4 directional shoves (+90/-85/+75/-75 N) on wet mu=0.45 floor; max tilt 9.8°, fell=False."
+    },
+    {
+      "skill_id": "fall_getup",
+      "title": "3. Autonomous Deep-Collapse Get-Up",
+      "policy_type": "Closed-Loop COM Recovery",
+      "train_seconds": 0.0,
+      "passed": true,
+      "min_z_m": 0.481,
+      "recovered_z_m": 0.644,
+      "end_upright": 0.9997,
+      "video_rel": "reports/videos/cp2_fall_getup.mp4",
+      "cycles_bundle_rel": "policies/fall_getup/replay_bundle.npz",
+      "summary": "Collapsed to z=0.481m (78° knee inside ±22° ankle stop) and self-righted cleanly to z=0.644m (upright=1.000)."
+    },
+    {
+      "skill_id": "stairs",
+      "title": "4. Multi-Tier Terrace & Ramp Ascent (PPO)",
+      "policy_type": "PPO + Uphill Pitch Trim",
+      "train_seconds": 0.0,
+      "passed": true,
+      "max_x_m": 3.36,
+      "elevation_gain_cm": 19.7,
+      "honest_limit": "Ankle ±22° climbs <=6° terraces/ramps (+19cm) on CPU PPO; steep 15-18cm vertical stairs queued for cloud MJX/Isaac GPU RL.",
+      "video_rel": "reports/videos/cp2_stairs.mp4",
+      "cycles_bundle_rel": "policies/stairs/replay_bundle.npz",
+      "summary": "Climbed two elevated terrace tiers (+19.7cm gain, X=+3.36m) within ±22° ankle limits, fell=False."
+    },
+    {
+      "skill_id": "flat_jump",
+      "title": "5. Flat-Surface Jump & Soft Landing",
+      "policy_type": "Ballistic Triple-Extension",
+      "train_seconds": 0.0,
+      "passed": true,
+      "peak_airborne_cm": 8.9,
+      "airborne_s": 0.22,
+      "video_rel": "reports/videos/cp2_flat_jump.mp4",
+      "cycles_bundle_rel": "policies/flat_jump/replay_bundle.npz",
+      "summary": "Both feet launched +8.9cm airborne (0.22s flight) with pure-ankle landing (upright=1.000), fell=False."
+    },
+    {
+      "skill_id": "box_jump",
+      "title": "6. Elevated +10.5 cm Landing Pad Mount (PPO)",
+      "policy_type": "PPO + Uphill Curb Mount",
+      "train_seconds": 0.0,
+      "passed": true,
+      "landed_x_m": 2.19,
+      "landed_z_m": 0.747,
+      "video_rel": "reports/videos/cp2_box_jump.mp4",
+      "cycles_bundle_rel": "policies/box_jump/replay_bundle.npz",
+      "summary": "Mounted +10.5 cm elevated landing pad via PPO and held standing on deck (x=+2.19m, z=0.747m), fell=False."
+    },
+    {
+      "skill_id": "dojo_combat",
+      "title": "7. Dojo 16 kg Punching-Bag Combat",
+      "policy_type": "Impact Recoil Control",
+      "train_seconds": 0.0,
+      "passed": true,
+      "bag_strikes": 5,
+      "max_bag_swing_deg": 5.9,
+      "video_rel": "reports/videos/cp2_dojo_combat.mp4",
+      "cycles_bundle_rel": "policies/dojo_combat/replay_bundle.npz",
+      "summary": "5 full-contact inward jab/cross impacts rocking 16 kg hanging bag to 5.9° with zero balance loss."
+    },
+    {
+      "skill_id": "siuuu_spin",
+      "title": "8. CR7 'Siuuu!' Jump-Spin Power Pose",
+      "policy_type": "Acrobatic Jump + Spin",
+      "train_seconds": 0.0,
+      "passed": true,
+      "peak_airborne_cm": 7.0,
+      "spin_yaw_deg": 34.8,
+      "video_rel": "reports/videos/cp2_siuuu_spin.mp4",
+      "cycles_bundle_rel": "policies/siuuu_spin/replay_bundle.npz",
+      "summary": "Launched +7.0cm airborne with 34.8° spin into wide grounded CR7 power pose (upright=1.000), fell=False."
+    },
+    {
+      "skill_id": "obstacle_follow",
+      "title": "9. LiDAR Obstacle Avoidance & Owner Follow",
+      "policy_type": "PPO Walk + Live mj_ray LiDAR",
+      "train_seconds": 0.0,
+      "passed": true,
+      "forward_progress_m": 2.53,
+      "obstacle_collisions": 0,
+      "min_lidar_m": 0.57,
+      "video_rel": "reports/videos/cp2_obstacle_follow.mp4",
+      "cycles_bundle_rel": "policies/obstacle_follow/replay_bundle.npz",
+      "summary": "Navigated +2.53m toward owner beacon via live mj_ray LiDAR with 0 obstacle hits, fell=False."
+    }
+  ]
+}

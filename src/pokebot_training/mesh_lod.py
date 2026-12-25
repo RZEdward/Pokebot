@@ -131,6 +131,15 @@ def ensure_interactive_lod_xml(
     for el in to_remove:
         asset_el.remove(el)
 
+    # Apply Tier 1A High-Craft PBR Studio Metallic Styling (satin-bronze specular, reflective slate, 3-point lights)
+    from .pbr_showcase import apply_pbr_showcase_styling
+
+    apply_pbr_showcase_styling(
+        root,
+        tex_dir=base_mesh_dir / "textures_pbr",
+        override_floor_and_sky=True,
+    )
+
     ET.indent(tree, space="  ")
     tree.write(str(out_xml), encoding="utf-8", xml_declaration=True)
     return out_xml

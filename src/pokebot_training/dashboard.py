@@ -396,14 +396,18 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     proc_md_href = _rel_href(out_p, emb / "reports" / "procurement_master_sourcing_sg_sz.md")
     bom_csv_href = _rel_href(out_p, emb / "reports" / "order_bom_detailed_sg.csv")
     act_strip_href = _rel_href(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")
+    vision_href = _rel_href(out_p, root / "docs" / "VISION_AND_ARCHITECTURE.md")
+    future_href = _rel_href(out_p, root / "docs" / "architecture" / "future-proofing-and-modularity.md")
+    diag_stack_p = root / "docs" / "architecture" / "diagrams" / "five_layer_stack_architecture.png"
+    diag_mod_p = root / "docs" / "architecture" / "diagrams" / "hardware_modularity_and_expansion_map.png"
     previews = (
-        _img_card("Pitch-Dark -> Staggered Boxing Guard \"Hitmonlee, Activate\" (Cycles + Living Eyes)", emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png", act_strip_href)
+        _img_card("North Star — 5-Layer Humanoid Intelligence Stack (Graphify Map)", diag_stack_p, vision_href)
+        + _img_card("Future-Proofing — Hardware Modularity & Reserved Expansion Bays", diag_mod_p, future_href)
+        + _img_card("Checkpoint 2 — 9-Skill Learned RL & Athletic Suite (Tier 1A PBR MuJoCo)", emb / "reports" / "videos" / "checkpoint2_skills_grid.png", train_href)
+        + _img_card("Pitch-Dark -> Staggered Boxing Guard \"Hitmonlee, Activate\" (Cycles + Living Eyes)", emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png", act_strip_href)
         + _img_card("Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails & Pixel Screens", emb / "reports" / "sheet7_world_interaction_io.png", s7_href)
         + _img_card("Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation", emb / "reports" / "videos" / "programmed_actions_strip.png", train_href)
         + _img_card("Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)", emb / "renders" / "sheet6_workbench_playtest.png", vis_href)
-        + _img_card("Photorealistic City Deployment Targets (SG • HK • Tokyo)", root / "docs" / "training" / "city_arenas_photoreal_cycles.png", train_href)
-        + _img_card("7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)", root / "docs" / "training" / "arenas_gallery.png", train_href)
-        + _img_card("1:1 Front Concept Overlay", emb / "renders" / "overlay_3d_vs_locked_front.png", vis_href)
         + _img_card("Hero 4-View Cycles Turnaround", emb / "renders" / "sheet1_hero_turnaround.png", vis_href)
     )
 
@@ -496,6 +500,11 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
 
   <h2>Primary Dashboards &amp; Engineering Portals</h2>
   <div class="nav-grid">
+    <div class="card">
+      <div class="card-head"><h3>Vision, 5-Layer Stack &amp; Future-Proofing</h3><span class="pill blue">NORTH STAR</span></div>
+      <p class="muted">Industry-standard L0–L4 humanoid stack mapped to Pokebot + hardware modularity, drop-in Jetson Thor / 5-finger wrist flanges, and reserved internal expansion bays (E1–E5) for general physical intelligence.</p>
+      <p><a href="{vision_href}">5-Layer Architecture →</a> · <a href="{future_href}">Future-Proofing &amp; Bays</a></p>
+    </div>
     <div class="card">
       <div class="card-head"><h3>Physical Embodiment Pipeline Guide</h3><span class="pill">STAGES 0–5</span></div>
       <p class="muted">Complete visual walkthrough of turning a Pokémon sprite/concept into a buildable Physical Embodiment: exploded hardware assembly, parts-by-vendor breakdown, weight/load balance, and unit vs total BOM costing.</p>

@@ -148,20 +148,33 @@ def sync_downstream_sim_artifacts(embodiment_dir: str | Path) -> dict[str, Any]:
         ET.indent(utree, space="  ")
         utree.write(str(urdf_path), encoding="utf-8", xml_declaration=True)
 
-    # 2. Refresh build_manifest.json SHA-256 (keeping training_authority strictly False!)
+    # 2. Refresh build_manifest.json SHA-256 (strictly fail-closed False unless explicit human CP1 approval JSON exists)
+    approval_p = emb / "spec" / "checkpoint1_approval.json"
+    auth_ok = False
+    auth_note = "FAIL_CLOSED_PENDING_VISUAL_APPROVAL"
+    if approval_p.exists():
+        try:
+            ap = json.loads(approval_p.read_text(encoding="utf-8"))
+            if bool(ap.get("training_authority", False)):
+                auth_ok = True
+                auth_note = str(ap.get("authorization_note", "APPROVED_CHECKPOINT_1_BY_USER"))
+        except Exception:
+            auth_ok = False
+
     manifest_p = emb / "build" / "build_manifest.json"
     if manifest_p.exists():
         man = json.loads(manifest_p.read_text(encoding="utf-8"))
         man["model_sha256"] = hashlib.sha256(xml_path.read_bytes()).hexdigest()
-        man["training_authority"] = False
+        man["training_authority"] = auth_ok
+        man["training_authority_note"] = auth_note
         man["total_mass_kg"] = round(float(np.sum(mj_model.body_mass)), 4)
         manifest_p.write_text(json.dumps(man, indent=2), encoding="utf-8")
 
     # 3. Refresh Isaac Sim OpenUSD handoff bundle, twin config, mass audit & accounting pack
     isaac_out = emb / "build" / "isaac_usd_handoff"
     if urdf_path.exists():
-        prepare_isaac_export_bundle(urdf_path, isaac_out)
-    generate_twin_config(emb)
+        prepare_isaac_export_bundle(urdf_path, isaac_out, training_authority=auth_ok)
+    generate_twin_config(emb, training_authority=auth_ok, authorization_note=auth_note)
     ma = generate_mass_and_load_audit(emb)
     generate_accounting_pack(emb)
 

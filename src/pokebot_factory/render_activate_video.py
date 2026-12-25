@@ -355,13 +355,13 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
             },
         )
 
-        # Smooth cinematic hero camera: starts FULL-BODY head-to-claws reflected on wet slate,
-        # then smoothly pushes in & arcs toward upper torso & glowing U-eyes with generous crown headroom!
+        # Smooth cinematic hero camera: keeps FULL-BODY head-to-claws reflected on wet slate
+        # cleanly in frame all the way through the staggered boxing Guard Stance step-forward!
         u_cam = _smoothstep(t / duration_s)
-        az_deg = -32.0 + 24.0 * u_cam
-        dist = 3.45 - 0.80 * u_cam
-        cam_z = 0.82 + 0.14 * u_cam
-        tgt_z = 0.69 + 0.14 * u_cam
+        az_deg = -32.0 + 22.0 * u_cam
+        dist = 3.62 - 0.24 * u_cam
+        cam_z = 0.80 + 0.04 * u_cam
+        tgt_z = 0.65 + 0.03 * u_cam
         cx = dist * math.cos(math.radians(az_deg))
         cy = dist * math.sin(math.radians(az_deg))
         aim(cam, (cx, cy, cam_z), (0.0, 0.0, tgt_z), lens=38.0)

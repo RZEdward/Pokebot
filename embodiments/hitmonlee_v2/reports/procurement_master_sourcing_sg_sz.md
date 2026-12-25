@@ -2,7 +2,7 @@
 
 **Status:** 100% Live-Verified Purchasable & Contract-Manufacturable (Zero Fantasy Parts)
 **Delivery Hub:** Singapore (Global + Shenzhen Direct via DHL / FedEx / SF Express / Cainiao Air)
-**Verified Total Budget:** **`$17,954` USD Base** (**`$20,647` USD** w/ 15% contingency) — OR **`~$16,900` USD Base (`~$19,435` All-In)** when sourcing RobStride actuators direct from the **灵足时代 Taobao Official Enterprise Store**!
+**Verified Total Budget:** **`$17,944` USD Base** (**`$20,636` USD** w/ 15% contingency) — OR **`~$16,900` USD Base (`~$19,435` All-In)** when sourcing RobStride actuators direct from the **灵足时代 Taobao Official Enterprise Store**!
 
 ---
 

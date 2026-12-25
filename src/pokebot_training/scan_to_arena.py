@@ -1091,6 +1091,10 @@ def compile_blueprint_to_mjcf(
         existing_cam.set("pos", cam_pos_str)
         existing_cam.set("xyaxes", cam_axes_str)
 
+    from .pbr_showcase import apply_pbr_showcase_styling
+
+    apply_pbr_showcase_styling(root, tex_dir=dst.parent / "textures_pbr", override_floor_and_sky=False)
+
     tree.write(dst, encoding="utf-8", xml_declaration=False)
     return {
         "arena_xml": str(dst),

@@ -145,19 +145,49 @@
   <h2>4. Saved Motion Policy Evaluation Suite</h2>
   <div class="grid3">
         <div class="card">
-          <div class="card-head"><h3>1. Quiet Standing &amp; Push Recovery (PPO)</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">15s quiet stand + recovered up to 20.8 N*s horizontal torso push (CAN 2ms delay). Honest limit: Tips over without stepping at &gt;= 25.6 N*s.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/01_standing_push_recovery.mp4?v=1798188336" type="video/mp4"></video>
+          <div class="card-head"><h3>1. Natural Athletic Omni-Walk (PPO)</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Walked +3.33m (straight + gentle curve + brisk stride) on 38.955 kg build, clearance 7.5cm, fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_walk_omni.mp4?v=1798229993" type="video/mp4"></video>
         </div>
         <div class="card">
-          <div class="card-head"><h3>2. Athletic Forward Walking Locomotion (PPO + VecNormalize)</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Walked +6.96 m over 12.0s (mean 0.60 m/s vs 0.45 cmd, 19 left strides, peak swing clearance 6.0 cm, drift -0.66 m, peak torque 100%). Untrained 0.75 m/s stress: +7.24 m / 10.0s (held).</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/02_simple_walking_motion.mp4?v=1798157907" type="video/mp4"></video>
+          <div class="card-head"><h3>2. 360° Push &amp; Wet-Tile Balance (PPO)</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Survived 4 directional shoves (+90/-85/+75/-75 N) on wet mu=0.45 floor; max tilt 9.8°, fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_push_balance.mp4?v=1798230011" type="video/mp4"></video>
         </div>
         <div class="card">
-          <div class="card-head"><h3>3. Active 3-Finger Fist Clench &amp; Martial-Arts Squat</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Dynamic squat down to 0.559 m (67.1 deg knee), active XC330 3-finger fist clench to 92.4 deg + strike + return to stand; min upright 0.9967, 0 self-collisions.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/03_martial_fist_and_crouch.mp4?v=1798157998" type="video/mp4"></video>
+          <div class="card-head"><h3>3. Autonomous Deep-Collapse Get-Up</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Collapsed to z=0.481m (78° knee inside ±22° ankle stop) and self-righted cleanly to z=0.644m (upright=1.000).</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_fall_getup.mp4?v=1798230023" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>4. Multi-Tier Terrace &amp; Ramp Ascent (PPO)</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Climbed two elevated terrace tiers (+19.7cm gain, X=+3.36m) within ±22° ankle limits, fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_stairs.mp4?v=1798230044" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>5. Flat-Surface Jump &amp; Soft Landing</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Both feet launched +8.9cm airborne (0.22s flight) with pure-ankle landing (upright=1.000), fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_flat_jump.mp4?v=1798230054" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>6. Elevated +10.5 cm Landing Pad Mount (PPO)</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Mounted +10.5 cm elevated landing pad via PPO and held standing on deck (x=+2.19m, z=0.747m), fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_box_jump.mp4?v=1798230072" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>7. Dojo 16 kg Punching-Bag Combat</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">5 full-contact inward jab/cross impacts rocking 16 kg hanging bag to 5.9° with zero balance loss.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_dojo_combat.mp4?v=1798230087" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>8. CR7 &#x27;Siuuu!&#x27; Jump-Spin Power Pose</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Launched +7.0cm airborne with 34.8° spin into wide grounded CR7 power pose (upright=1.000), fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_siuuu_spin.mp4?v=1798230098" type="video/mp4"></video>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>9. LiDAR Obstacle Avoidance &amp; Owner Follow</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Navigated +2.53m toward owner beacon via live mj_ray LiDAR with 0 obstacle hits, fell=False.</p>
+          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_obstacle_follow.mp4?v=1798230118" type="video/mp4"></video>
         </div></div>
   <div class="card"><h3>Motion Evaluation Keyframes</h3><img src="../../embodiments/hitmonlee_v2/reports/videos/motion_keyframes_strip.png?v=1798157999" style="width:100%;border-radius:10px;margin-top:8px;"/></div>
   

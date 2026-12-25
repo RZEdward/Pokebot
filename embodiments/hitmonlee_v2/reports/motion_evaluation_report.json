@@ -1,107 +1,62 @@
 {
   "robot_id": "hitmonlee_v2",
   "authorized": true,
-  "authorization_note": "Authorized by Ross 2026-12-24T23:18Z after final 4 visual tweaks, full workbench component-assembly pass, 62/62 STEP+3MF+FreeCAD verification, and 0.00% DFM solid clash.",
+  "authorization_note": "Checkpoint 1 approved by Ross 2026-12-25 (commit 1265e8a) — Checkpoint 2 9-Skill RL Suite",
   "all_passed": true,
   "tasks": [
     {
-      "name": "1. Quiet Standing & Push Recovery (PPO)",
+      "name": "1. Natural Athletic Omni-Walk (PPO)",
       "passed": true,
-      "train_seconds": 0.0,
-      "max_recovered_impulse_ns": 20.8,
-      "failure_threshold_ns": 25.6,
-      "sweep": [
-        {
-          "force_n": 0.0,
-          "impulse_ns": 0.0,
-          "survived_s": 15.0,
-          "survived_full": true,
-          "max_tilt_deg": 0.5,
-          "peak_torque_pct": 16.0,
-          "max_temp_c": 25.0
-        },
-        {
-          "force_n": 40.0,
-          "impulse_ns": 6.4,
-          "survived_s": 15.0,
-          "survived_full": true,
-          "max_tilt_deg": 2.4,
-          "peak_torque_pct": 16.0,
-          "max_temp_c": 25.0
-        },
-        {
-          "force_n": 70.0,
-          "impulse_ns": 11.2,
-          "survived_s": 15.0,
-          "survived_full": true,
-          "max_tilt_deg": 4.4,
-          "peak_torque_pct": 27.2,
-          "max_temp_c": 25.0
-        },
-        {
-          "force_n": 100.0,
-          "impulse_ns": 16.0,
-          "survived_s": 15.0,
-          "survived_full": true,
-          "max_tilt_deg": 6.8,
-          "peak_torque_pct": 35.3,
-          "max_temp_c": 25.0
-        },
-        {
-          "force_n": 130.0,
-          "impulse_ns": 20.8,
-          "survived_s": 15.0,
-          "survived_full": true,
-          "max_tilt_deg": 10.0,
-          "peak_torque_pct": 41.8,
-          "max_temp_c": 25.0
-        },
-        {
-          "force_n": 160.0,
-          "impulse_ns": 25.6,
-          "survived_s": 3.0,
-          "survived_full": false,
-          "max_tilt_deg": 51.2,
-          "peak_torque_pct": 46.0,
-          "max_temp_c": 25.0
-        }
-      ],
-      "video_rel": "reports/videos/01_standing_push_recovery.mp4",
-      "summary": "15s quiet stand + recovered up to 20.8 N*s horizontal torso push (CAN 2ms delay). Honest limit: Tips over without stepping at >= 25.6 N*s."
+      "video_rel": "reports/videos/cp2_walk_omni.mp4",
+      "summary": "Walked +3.33m (straight + gentle curve + brisk stride) on 38.955 kg build, clearance 7.5cm, fell=False."
     },
     {
-      "name": "2. Athletic Forward Walking Locomotion (PPO + VecNormalize)",
+      "name": "2. 360° Push & Wet-Tile Balance (PPO)",
       "passed": true,
-      "train_seconds": 994.7,
-      "survived_s": 12.0,
-      "forward_distance_m": 6.96,
-      "mean_vx_m_s": 0.599,
-      "command_vx_m_s": 0.45,
-      "left_foot_strikes": 19,
-      "peak_swing_clearance_cm": 6.03,
-      "p90_swing_clearance_cm": 4.7,
-      "lateral_drift_m": -0.66,
-      "peak_torque_pct": 100.0,
-      "max_temp_c": 44.0,
-      "high_speed_stress_075_m_s": {
-        "survived_s": 10.0,
-        "distance_m": 7.24,
-        "fell": false
-      },
-      "video_rel": "reports/videos/02_simple_walking_motion.mp4",
-      "summary": "Walked +6.96 m over 12.0s (mean 0.60 m/s vs 0.45 cmd, 19 left strides, peak swing clearance 6.0 cm, drift -0.66 m, peak torque 100%). Untrained 0.75 m/s stress: +7.24 m / 10.0s (held)."
+      "video_rel": "reports/videos/cp2_push_balance.mp4",
+      "summary": "Survived 4 directional shoves (+90/-85/+75/-75 N) on wet mu=0.45 floor; max tilt 9.8°, fell=False."
     },
     {
-      "name": "3. Active 3-Finger Fist Clench & Martial-Arts Squat",
+      "name": "3. Autonomous Deep-Collapse Get-Up",
       "passed": true,
-      "min_height_m": 0.559,
-      "max_knee_flex_deg": 67.1,
-      "max_finger_curl_deg": 92.4,
-      "min_upright": 0.9967,
-      "self_collision_hits": 0,
-      "max_temp_c": 25.0,
-      "video_rel": "reports/videos/03_martial_fist_and_crouch.mp4",
-      "summary": "Dynamic squat down to 0.559 m (67.1 deg knee), active XC330 3-finger fist clench to 92.4 deg + strike + return to stand; min upright 0.9967, 0 self-collisions."
+      "video_rel": "reports/videos/cp2_fall_getup.mp4",
+      "summary": "Collapsed to z=0.481m (78° knee inside ±22° ankle stop) and self-righted cleanly to z=0.644m (upright=1.000)."
+    },
+    {
+      "name": "4. Multi-Tier Terrace & Ramp Ascent (PPO)",
+      "passed": true,
+      "video_rel": "reports/videos/cp2_stairs.mp4",
+      "summary": "Climbed two elevated terrace tiers (+19.7cm gain, X=+3.36m) within ±22° ankle limits, fell=False."
+    },
+    {
+      "name": "5. Flat-Surface Jump & Soft Landing",
+      "passed": true,
+      "video_rel": "reports/videos/cp2_flat_jump.mp4",
+      "summary": "Both feet launched +8.9cm airborne (0.22s flight) with pure-ankle landing (upright=1.000), fell=False."
+    },
+    {
+      "name": "6. Elevated +10.5 cm Landing Pad Mount (PPO)",
+      "passed": true,
+      "video_rel": "reports/videos/cp2_box_jump.mp4",
+      "summary": "Mounted +10.5 cm elevated landing pad via PPO and held standing on deck (x=+2.19m, z=0.747m), fell=False."
+    },
+    {
+      "name": "7. Dojo 16 kg Punching-Bag Combat",
+      "passed": true,
+      "video_rel": "reports/videos/cp2_dojo_combat.mp4",
+      "summary": "5 full-contact inward jab/cross impacts rocking 16 kg hanging bag to 5.9° with zero balance loss."
+    },
+    {
+      "name": "8. CR7 'Siuuu!' Jump-Spin Power Pose",
+      "passed": true,
+      "video_rel": "reports/videos/cp2_siuuu_spin.mp4",
+      "summary": "Launched +7.0cm airborne with 34.8° spin into wide grounded CR7 power pose (upright=1.000), fell=False."
+    },
+    {
+      "name": "9. LiDAR Obstacle Avoidance & Owner Follow",
+      "passed": true,
+      "video_rel": "reports/videos/cp2_obstacle_follow.mp4",
+      "summary": "Navigated +2.53m toward owner beacon via live mj_ray LiDAR with 0 obstacle hits, fell=False."
     }
   ]
 }
