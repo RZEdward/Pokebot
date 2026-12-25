@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "default_robot_id": "hitmonlee_v2",
+  "scheduler": {
+    "l0_hz": 500,
+    "l1_hz": 50,
+    "l2_hz": 20,
+    "l3_vla_hz": 10,
+    "l4_brain_hz": 2,
+    "l0_command_max_age_ms": 60.0,
+    "l0_jitter_warn_ms": 2.0,
+    "l0_jitter_fail_ms": 5.0
+  },
+  "telemetry": {
+    "sse_hz": 10,
+    "flight_ring_seconds": 30,
+    "flight_log_hz": 100,
+    "radar_sectors": 16,
+    "logs_root": "logs",
+    "demos_root": "data/demos"
+  },
+  "security": {
+    "default_owner_pin": "106106",
+    "session_ttl_seconds": 43200,
+    "max_failed_pin_attempts": 5,
+    "lockout_base_seconds": 15,
+    "audit_log_rel": "logs/security_audit/companion_auth.jsonl"
+  },
+  "ota": {
+    "releases_root": "data/ota_releases",
+    "max_boot_failures_before_rollback": 2
+  }
+}

@@ -26,3 +26,11 @@ embodiments/*/concept/_drafts/
 embodiments/*/sculpt/*_4view.glb
 embodiments/*/build/meshes_vis_lod/
 embodiments/*/build/*_interactive.xml
+data/
+logs/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.last_known_good.json
+embodiments/*/reports/wifi_profiles.json
+embodiments/*/reports/*_flight_recorder.jsonl

@@ -14,16 +14,21 @@ conda activate pokebot
 
 ```text
 entrypoints/
-├── voice_arena.py            # Live 60 FPS PBR 3D MuJoCo Voice & Mandarin Arena (hands-free mic ON!)
-├── train_checkpoint2.py      # Checkpoint 2: Verify all 9 un-cheated RL envs & evaluate saved policies
+├── open_hub.py                 # Refresh all 4 HTML portals & open docs/index.html (Purpose, Architecture & Dual Roadmap)
+├── launch_companion_app.py     # Launch Hitmonlee Live Web Companion Dashboard (Telemetry, Actions, EN/中文 Chat, QR Wi-Fi, Capabilities)
+├── run_owner_playtest.py       # 28-Scenario Real Owner Day-in-the-Life Playtest across Layers L0 -> L4
+├── bench_bringup.py            # Day-1 Workbench Boot POST & single-joint gantry bring-up verification
+├── run_cp3_stimulus_suite.py   # Checkpoint 3: Full Sense -> Stimulus -> Response Matrix & Priority Behavior Tree suite
+├── run_cp4_chaining_demo.py    # Checkpoint 4: Multi-Room SG Apartment Arena & Action Chaining interrupt demo
+├── voice_arena.py              # Live 60 FPS PBR 3D MuJoCo Voice & Mandarin Arena (hands-free mic ON!)
+├── train_checkpoint2.py        # Checkpoint 2: Verify all 9 un-cheated RL envs & evaluate saved policies
 ├── export_gpu_training_pack.py # Package self-contained Cloud GPU RL training archive (RunPod/Lambda/Vast)
-├── render_demo_cycles.py     # Tier 1B: Render any MuJoCo physics rollout in Blender Cycles photoreal MP4
-├── audit_world_io.py         # Audit 360° Sensors, Tactile Fingers, Power Rails, MuJoCo Parity & Sheet 7
-├── run_actions_showcase.py   # 10-scenario Programmed Actions physics & MP4 showcase
-├── render_activate_video.py  # Low-light "Hitmonlee, Activate" Blender Cycles MP4 + audio
-├── run_playtest.py           # 3D Human Workbench Assembly & Field-Service Playtest
-├── verify_embodiment.py      # Full CAD / BOM / DFM / Checkpoint verification gates
-└── open_hub.py               # Refresh all 4 HTML portals & open docs/index.html
+├── render_demo_cycles.py       # Tier 1B: Render any MuJoCo physics rollout in Blender Cycles photoreal MP4
+├── audit_world_io.py           # Audit 360° Sensors, Tactile Fingers, Power Rails, MuJoCo Parity & Sheet 7
+├── run_actions_showcase.py     # 10-scenario Programmed Actions physics & MP4 showcase
+├── render_activate_video.py    # Low-light "Hitmonlee, Activate" Blender Cycles MP4 + audio
+├── run_playtest.py             # 3D Human Workbench Assembly & Field-Service Playtest
+└── verify_embodiment.py        # Full CAD / BOM / DFM / Checkpoint verification gates
 ```
 
 ### Quick Examples

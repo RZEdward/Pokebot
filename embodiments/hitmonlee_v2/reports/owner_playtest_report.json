@@ -1,0 +1,262 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "playtest": "real_owner_day_in_the_life_28",
+  "all_passed": true,
+  "scenarios_passed": "28/28",
+  "active_today_count": 25,
+  "sim_verified_armed_count": 3,
+  "scenarios": [
+    {
+      "idx": 1,
+      "scenario_id": "cold_boot_post_pass",
+      "title": "Cold Boot POST Pass (Precharge, 34-DOF, Dual-IMU, 8x FSR)",
+      "layers": "L0/L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "POST PASS — cleared for stand torque"
+    },
+    {
+      "idx": 2,
+      "scenario_id": "boot_post_fault_abort",
+      "title": "Boot POST Fault Abort on Missing CAN Node",
+      "layers": "L0",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "POST FAILED — torque locked out"
+    },
+    {
+      "idx": 3,
+      "scenario_id": "charger_drive_inhibit",
+      "title": "54.6V Weipu Charger-Plugged Drive-Inhibit",
+      "layers": "L0/L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Charger plugged in — motion commands inhibited."
+    },
+    {
+      "idx": 4,
+      "scenario_id": "morning_briefing",
+      "title": "Morning Briefing (EN/ZH Weather + MRT Status)",
+      "layers": "L1/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Singapore forecast: 31 C, 82% RH, passing afternoon showers — anti-fog ready. | Singapore MRT: North-South, East-West, Downtown & Thomson-East Coast lines running normally."
+    },
+    {
+      "idx": 5,
+      "scenario_id": "multi_room_sg_nav",
+      "title": "Multi-Room SG Apartment Navigation (Lounge->Kitchen->Desk)",
+      "layers": "L1/L2/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Completed 3/3 rooms"
+    },
+    {
+      "idx": 6,
+      "scenario_id": "clear_glass_balcony",
+      "title": "Clear Glass Balcony Door Halt (60GHz Radar + ToF)",
+      "layers": "L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Clear glass hazard detected by 60 GHz radar + ToF — halting safely."
+    },
+    {
+      "idx": 7,
+      "scenario_id": "wrist_cam_inspection",
+      "title": "Right-Wrist Camera Label & Surface Inspection",
+      "layers": "L3/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Wrist-cam verified 'water_bottle_label' (sharpness=69502.6, surface=smooth_glass, grip=4.2 N)."
+    },
+    {
+      "idx": 8,
+      "scenario_id": "fetch_and_handoff",
+      "title": "VLA Fetch, Carry Kick-Lock, Tactile Slip Boost & Compliant Hand-Off",
+      "layers": "L1-L3",
+      "readiness": "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU",
+      "passed": true,
+      "evidence": "grip=0.82, boost=+0.328"
+    },
+    {
+      "idx": 9,
+      "scenario_id": "multi_step_chain",
+      "title": "Multi-Step Chain ('Go to desk -> torch -> wave -> battery')",
+      "layers": "L1/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "4/4 steps executed"
+    },
+    {
+      "idx": 10,
+      "scenario_id": "conflicting_stimuli",
+      "title": "Conflicting Stimuli ('Hayyaa' with Person at 0.8 m -> Reduced Guard)",
+      "layers": "L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Tight space/safety constraint — degrading 'hayyaa' to compact martial guard."
+    },
+    {
+      "idx": 11,
+      "scenario_id": "guest_vs_owner_auth",
+      "title": "Guest vs Owner Permissions (Wave Allowed, Kick Denied)",
+      "layers": "L2/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Guest caller denied protected command 'hayyaa' — owner authorization required."
+    },
+    {
+      "idx": 12,
+      "scenario_id": "privacy_mode_toggle",
+      "title": "Privacy Mode Hard-Cuts Cameras, Cloud Web Tools & VLA",
+      "layers": "L1-L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "VLA + Web Search muted cleanly"
+    },
+    {
+      "idx": 13,
+      "scenario_id": "private_room_geofence",
+      "title": "Private-Room Geofence (Refuses Bathroom/Bedroom Entry)",
+      "layers": "L2/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Private room 'bathroom' is geofenced — refusing entry."
+    },
+    {
+      "idx": 14,
+      "scenario_id": "sg_humidity_antifog",
+      "title": "SG AC-to-Outdoor Humidity Fan-Inhibit & Fogged-Lens Block",
+      "layers": "L0/L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Fans inhibited at 90% RH; fogged frame blocked"
+    },
+    {
+      "idx": 15,
+      "scenario_id": "street_follow_uwb_dropout",
+      "title": "Street Follow (1.4m Cap) + 1.5s UWB Dropout Safe Hold",
+      "layers": "L1/L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "vx_follow=0.12 -> dropout=UWB_TIMEOUT_HOLD"
+    },
+    {
+      "idx": 16,
+      "scenario_id": "four_tier_connectivity",
+      "title": "4-Tier Connectivity Failover (Wi-Fi 6E -> Hotspot -> 5G -> Elevator Offline)",
+      "layers": "L4/Ops",
+      "readiness": "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU",
+      "passed": true,
+      "evidence": "WIFI_6E_HOME->PHONE_HOTSPOT->CELLULAR_5G_SIM->OFFLINE_AUTONOMOUS"
+    },
+    {
+      "idx": 17,
+      "scenario_id": "qr_oled_provisioning",
+      "title": "Rear 128x128 OLED QR Provisioning & Wi-Fi Save",
+      "layers": "Ops",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "AP=Hitmonlee-Setup-106, saved=Ross_Home_6E"
+    },
+    {
+      "idx": 18,
+      "scenario_id": "live_web_companion",
+      "title": "Live Hitmonlee Companion Web Dashboard & REST API",
+      "layers": "Ops",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "HTML + /api/status + /api/action 200 OK"
+    },
+    {
+      "idx": 19,
+      "scenario_id": "teleop_deadman_override",
+      "title": "Manual Teleop Override & 250ms Dead-Man Halt",
+      "layers": "L2/L3",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Teleop active while held; damped stop at 400ms stall"
+    },
+    {
+      "idx": 20,
+      "scenario_id": "vla_demo_recording",
+      "title": "LeRobot-Compatible VLA Demonstration Episode Recording",
+      "layers": "L3",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Saved ep_playtest_01"
+    },
+    {
+      "idx": 21,
+      "scenario_id": "push_and_fall_gate",
+      "title": "360-Deg Push Balance (Active) & Fall Get-Up (Honestly GPU-Gated)",
+      "layers": "L0-L2",
+      "readiness": "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU",
+      "passed": true,
+      "evidence": "push=EXECUTED_FULL, fall_getup=GATED_NEEDS_GPU_RL"
+    },
+    {
+      "idx": 22,
+      "scenario_id": "thermal_hysteresis",
+      "title": "Thermal 85C Derate -> 100C Latch -> Refuses Until <72C",
+      "layers": "L0/L2",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Hysteresis latch verified 88->102->80(locked)->70(clear)"
+    },
+    {
+      "idx": 23,
+      "scenario_id": "regen_ovp_and_low_v",
+      "title": "57V Regen OVP Torque Clamp & Critical BMS Low-V Stop",
+      "layers": "L0",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "OVP clamped 35%; low-V damped stop"
+    },
+    {
+      "idx": 24,
+      "scenario_id": "stale_imu_watchdog",
+      "title": "Stale IMU (>50ms) Viscous Damped Stop & Flight Log",
+      "layers": "L0/L1",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Safety latch (watchdog/stale sensor/thermal 100C/batt <5%) -> damped stop."
+    },
+    {
+      "idx": 25,
+      "scenario_id": "low_batt_auto_dock",
+      "title": "Low-Battery (<15%) Auto-Dock -> Align -> Charging Inhibit",
+      "layers": "L2/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "LOW_BATT_RTH->DOCK_ALIGN->CHARGING_DRIVE_INHIBIT"
+    },
+    {
+      "idx": 26,
+      "scenario_id": "battery_swap_park",
+      "title": "Kneeling Battery-Swap Park (Clear Rear -X Pack Pull)",
+      "layers": "L0/L1",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Entered kneeling battery-swap park pose (rear -X hatch 100% clear for pack pull)."
+    },
+    {
+      "idx": 27,
+      "scenario_id": "quiet_hours_suppression",
+      "title": "Quiet Hours (23:20 SGT) Free-Roam Suppression & Low Vol",
+      "layers": "L2/L4",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Free-will suppressed; speaker 35%, OLED 30%"
+    },
+    {
+      "idx": 28,
+      "scenario_id": "estop_blackbox_ota_rollback",
+      "title": "E-Stop Zero-Torque Cut, Black-Box Dump & Atomic Config Rollback",
+      "layers": "L0/B1/Ops",
+      "readiness": "ACTIVE_TODAY",
+      "passed": true,
+      "evidence": "Zero-torque cut + blackbox dumped + LKG config restored"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "hal_backend": "mujoco",
+  "post_passed": true,
+  "checks": [
+    {
+      "name": "precharge_500ms_interlock",
+      "passed": true,
+      "detail": "Bus caps precharged (51.2 V nominal)."
+    },
+    {
+      "name": "actuators_34dof_ping",
+      "passed": true,
+      "detail": "34/34 nodes online."
+    },
+    {
+      "name": "dual_imu_agreement",
+      "passed": true,
+      "detail": "Delta=0.25 deg, age=0.0 ms."
+    },
+    {
+      "name": "stm32_50ms_watchdog",
+      "passed": true,
+      "detail": "Watchdog heartbeat nominal."
+    },
+    {
+      "name": "foot_sole_8x_fsr_check",
+      "passed": true,
+      "detail": "L=0.0N R=0.0N nominal."
+    },
+    {
+      "name": "estop_loop_clear",
+      "passed": true,
+      "detail": "Hardware + RF E-Stop clear."
+    }
+  ]
+}

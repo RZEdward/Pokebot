@@ -27,7 +27,7 @@ from .schema import load_embodiment
 
 def find_freecadcmd() -> Path | None:
     candidates = [
-        Path(r"C:\Users\ross\AppData\Local\Programs\FreeCAD 1.1\bin\freecadcmd.exe"),
+        Path.home() / "AppData" / "Local" / "Programs" / "FreeCAD 1.1" / "bin" / "freecadcmd.exe",
         Path(r"C:\Program Files\FreeCAD 1.0\bin\freecadcmd.exe"),
     ]
     for p in candidates:

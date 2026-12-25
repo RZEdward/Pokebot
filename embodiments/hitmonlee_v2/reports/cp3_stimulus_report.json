@@ -1,0 +1,68 @@
+{
+  "robot_id": "hitmonlee_v2",
+  "checkpoint": "checkpoint_3_stimulus_matrix_and_bt",
+  "all_passed": true,
+  "scenarios_passed": "10/10",
+  "scenarios": [
+    {
+      "scenario": "clear_glass_balcony_halt",
+      "passed": true,
+      "bt_mode": "GLASS_HALT",
+      "detail": "Clear glass hazard detected by 60 GHz radar + ToF \u2014 halting safely."
+    },
+    {
+      "scenario": "conflicting_hayyaa_person_close",
+      "passed": true,
+      "bt_mode": "EXECUTE_REDUCED",
+      "detail": "Tight space/safety constraint \u2014 degrading 'hayyaa' to compact martial guard."
+    },
+    {
+      "scenario": "guest_vs_owner_auth",
+      "passed": true,
+      "bt_mode": "REJECTED",
+      "detail": "Guest caller denied protected command 'hayyaa' \u2014 owner authorization required."
+    },
+    {
+      "scenario": "private_room_geofence",
+      "passed": true,
+      "bt_mode": "REJECTED",
+      "detail": "Private room 'bathroom' is geofenced \u2014 refusing entry."
+    },
+    {
+      "scenario": "carry_object_slip_and_kick_lock",
+      "passed": true,
+      "bt_mode": "REJECTED",
+      "detail": "High-energy skill 'hayyaa' locked by active safety/carry/wet/quiet constraint."
+    },
+    {
+      "scenario": "teleop_250ms_deadman",
+      "passed": true,
+      "bt_mode": "DAMPED_STOP",
+      "detail": "Teleop dead-man switch released or >250 ms stale \u2014 halting immediately."
+    },
+    {
+      "scenario": "quiet_hours_free_roam_suppressed",
+      "passed": true,
+      "bt_mode": "STAND_IDLE",
+      "detail": "Free-roam suppressed (quiet hours / low battery / geofence)."
+    },
+    {
+      "scenario": "privacy_and_sg_humidity_inhibit",
+      "passed": true,
+      "bt_mode": "REJECTED",
+      "detail": "Privacy Mode active \u2014 remote VLA task blocked."
+    },
+    {
+      "scenario": "low_battery_auto_dock",
+      "passed": true,
+      "bt_mode": "AUTO_DOCK",
+      "detail": "Battery low (12%) \u2014 returning to charging dock."
+    },
+    {
+      "scenario": "stale_imu_50ms_damped_stop",
+      "passed": true,
+      "bt_mode": "DAMPED_STOP",
+      "detail": "Safety latch (watchdog/stale sensor/thermal 100C/batt <5%) -> damped stop."
+    }
+  ]
+}

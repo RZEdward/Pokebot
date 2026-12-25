@@ -3,9 +3,9 @@ requires = ["setuptools>=75", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "hitmonlee-sim"
-version = "0.1.0"
-description = "Simulation-first robotics research workspace for Project Hitmonlee"
+name = "pokebot"
+version = "0.2.0"
+description = "151-Robot Hardware, CAD, Simulation, RL & 5-Layer Humanoid Companion OS Factory"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 license = { text = "MIT" }
@@ -25,15 +25,19 @@ design = ["scipy>=1.14,<2", "pillow>=11,<14", "matplotlib>=3.10,<4"]
 collision-design = ["coacd==1.0.11"]
 cad-qa = ["cadquery-ocp==8.0.1.1.0"]
 speech = ["sounddevice>=0.5,<1", "vosk>=0.3.45,<1"]
+edge-deploy = ["onnx>=1.16", "onnxruntime>=1.18"]
+datasets = ["pyarrow>=15", "h5py>=3.10", "mcap>=1.1", "qrcode>=7.4"]
 
 [project.scripts]
+pokebot = "pokebot_os.cli:main"
+pokebot-factory = "pokebot_factory.cli:main"
+pokebot-training = "pokebot_training.cli:main"
 robot-twin-train = "robot_twin.train:main"
 robot-twin-evaluate = "robot_twin.evaluate:main"
 robot-twin-train-locomotion = "robot_twin.train_locomotion:main"
 robot-twin-evaluate-locomotion = "robot_twin.evaluate_locomotion_reference:main"
 robot-twin-evaluate-locomotion-policy = "robot_twin.evaluate_locomotion_policy:main"
 robot-twin-monitor = "robot_twin.monitor:main"
-pokebot-factory = "pokebot_factory.cli:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -46,9 +50,8 @@ robot_twin = ["robot_config.json", "models/*.xml", "static/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-norecursedirs = ["_archive", "tmp", "runs", "build", "dist"]
+norecursedirs = ["_archive", "tmp", "runs", "build", "dist", "data", "logs"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-

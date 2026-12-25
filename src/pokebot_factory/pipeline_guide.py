@@ -130,8 +130,8 @@ def generate_pipeline_html(
         for b in cots_items
     )
 
-    # Optional inspiration crop (safely skipped if outside workspace sandbox)
-    insp_path = Path(r"C:\Users\ross\Downloads\singapore_pyrography_megagameboy_sofa.jpg")
+    # Optional inspiration crop (safely skipped if absent)
+    insp_path = Path.home() / "Downloads" / "singapore_pyrography_megagameboy_sofa.jpg"
     img_insp = ""
     try:
         if insp_path.exists():
