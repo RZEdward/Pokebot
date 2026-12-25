@@ -98,6 +98,11 @@
       "enabled": true,
       "requires": "none",
       "description": "Local Hitmonlee Companion Web Dashboard (telemetry, chat, actions, capability toggles, Wi-Fi setup)."
+    },
+    "ops_zenoh_transport": {
+      "enabled": false,
+      "requires": "zenoh_router_multi_board",
+      "description": "Optional Zenoh distributed pub/sub bridge for tetherless Wi-Fi/5G telemetry & fleet debugging."
     }
   },
   "safety_and_owner_policy": {

@@ -77,6 +77,26 @@ class MuJoCoRobotHAL:
         self.lfoot_gids = {g for g in range(self.model.ngeom) if int(self.model.geom_bodyid[g]) == self.lfoot_bid}
         self.rfoot_gids = {g for g in range(self.model.ngeom) if int(self.model.geom_bodyid[g]) == self.rfoot_bid}
 
+        # Resolve real MJCF sensor addresses (dual IMU + all 8 sole FSR touch sensors!)
+        self._sensor_adr: dict[str, tuple[int, int]] = {}
+        for sname in (
+            "torso_gyro",
+            "torso_accel",
+            "torso_backup_gyro",
+            "torso_backup_accel",
+            "sole_l_toe_in",
+            "sole_l_toe_out",
+            "sole_l_heel_in",
+            "sole_l_heel_out",
+            "sole_r_toe_in",
+            "sole_r_toe_out",
+            "sole_r_heel_in",
+            "sole_r_heel_out",
+        ):
+            sid = mujoco.mj_name2id(self.model, mujoco.mjtObj.mjOBJ_SENSOR, sname)
+            if sid >= 0:
+                self._sensor_adr[sname] = (int(self.model.sensor_adr[sid]), int(self.model.sensor_dim[sid]))
+
         mujoco.mj_resetDataKeyframe(self.model, self.data, self.stand_key_id)
         mujoco.mj_forward(self.model, self.data)
         self._neutral_q = self.data.qpos[self._qpos_ids].copy()
@@ -196,16 +216,33 @@ class MuJoCoRobotHAL:
         )
         return POSTReport(passed=passed, checks=tuple(checks), drive_inhibited=drive_inhibited, summary=summary)
 
+    def _read_sensor(self, name: str) -> np.ndarray | None:
+        info = self._sensor_adr.get(name)
+        if info is None:
+            return None
+        adr, dim = info
+        return self.data.sensordata[adr : adr + dim].copy()
+
     def _read_sole_quadrants(self) -> tuple[tuple[float, float, float, float], tuple[float, float, float, float]]:
+        """Read all 8 real MJCF sole touch sensors (works on floor, wet tiles, stairs & plyo boxes!)."""
+        l_names = ("sole_l_toe_in", "sole_l_toe_out", "sole_l_heel_in", "sole_l_heel_out")
+        r_names = ("sole_r_toe_in", "sole_r_toe_out", "sole_r_heel_in", "sole_r_heel_out")
+        if all(n in self._sensor_adr for n in (*l_names, *r_names)):
+            lq = tuple(round(max(0.0, float(self._read_sensor(n)[0])), 2) for n in l_names)  # type: ignore[index]
+            rq = tuple(round(max(0.0, float(self._read_sensor(n)[0])), 2) for n in r_names)  # type: ignore[index]
+            return lq, rq  # type: ignore[return-value]
+
+        # Fallback only if custom MJCF omits touch sensors: sum contacts against ANY non-robot world geom
         l_fz = 0.0
         r_fz = 0.0
         cf = np.zeros(6)
         for ci in range(self.data.ncon):
             c = self.data.contact[ci]
             g1, g2 = int(c.geom1), int(c.geom2)
-            if g1 == self.floor_gid:
+            b1, b2 = int(self.model.geom_bodyid[g1]), int(self.model.geom_bodyid[g2])
+            if b1 == 0:
                 other = g2
-            elif g2 == self.floor_gid:
+            elif b2 == 0:
                 other = g1
             else:
                 continue
@@ -215,9 +252,7 @@ class MuJoCoRobotHAL:
                 l_fz += fz
             elif other in self.rfoot_gids:
                 r_fz += fz
-        lq = (round(l_fz * 0.25, 2),) * 4
-        rq = (round(r_fz * 0.25, 2),) * 4
-        return lq, rq
+        return (round(l_fz * 0.25, 2),) * 4, (round(r_fz * 0.25, 2),) * 4
 
     def read_observation(self) -> RobotObservation:
         t = float(self.data.time)
@@ -233,13 +268,29 @@ class MuJoCoRobotHAL:
             online_mask=tuple(self.online_mask),
             timestamp_s=t,
         )
+        # Read REAL MJCF primary & backup IMU gyro + accelerometer sensors!
+        g_pri = self._read_sensor("torso_gyro")
+        a_pri = self._read_sensor("torso_accel")
+        g_bak = self._read_sensor("torso_backup_gyro")
+        a_bak = self._read_sensor("torso_backup_accel")
+        gyro = tuple(float(x) for x in (g_pri if g_pri is not None else self.data.qvel[3:6]))
+        accel = tuple(float(x) for x in (a_pri if a_pri is not None else np.array([0.0, 0.0, 9.81])))
+
+        # Compute real dual-IMU disagreement from primary vs backup accel vectors (plus any fault injection)
+        disagree_deg = float(self.dual_imu_disagreement_deg)
+        if a_pri is not None and a_bak is not None:
+            na, nb = float(np.linalg.norm(a_pri)), float(np.linalg.norm(a_bak))
+            if na > 1.0 and nb > 1.0:
+                cos_ab = float(np.clip(np.dot(a_pri, a_bak) / (na * nb), -1.0, 1.0))
+                meas_deg = float(np.degrees(np.arccos(cos_ab)))
+                disagree_deg = max(disagree_deg, meas_deg)
+
         q_wxyz = tuple(float(x) for x in self.data.qpos[3:7])
-        gyro = tuple(float(x) for x in self.data.qvel[3:6])
         imu = IMUReading(
             quat_wxyz=q_wxyz,  # type: ignore[arg-type]
             gyro_rad_s=gyro,  # type: ignore[arg-type]
-            accel_m_s2=(0.0, 0.0, 9.81),
-            dual_imu_disagreement_deg=self.dual_imu_disagreement_deg,
+            accel_m_s2=accel,  # type: ignore[arg-type]
+            dual_imu_disagreement_deg=round(disagree_deg, 3),
             timestamp_s=t - self.injected_imu_age_s,
         )
         l_sole, r_sole = self._read_sole_quadrants()
@@ -252,6 +303,10 @@ class MuJoCoRobotHAL:
             right_sole_n=r_sole,
             root_pos_m=(float(self.data.qpos[0]), float(self.data.qpos[1]), float(self.data.qpos[2])),
             timestamp_s=t,
+            extra={
+                "backup_gyro": tuple(float(x) for x in g_bak) if g_bak is not None else gyro,
+                "backup_accel": tuple(float(x) for x in a_bak) if a_bak is not None else accel,
+            },
         )
 
     def apply_command(self, cmd: JointCommand, *, now_s: float | None = None) -> RobotObservation:
