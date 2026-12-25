@@ -9,7 +9,7 @@
   "all_passed": false,
   "skills_passed": "3/9",
   "skills_awaiting_gpu_rl": 6,
-  "elapsed_s": 32.4,
+  "elapsed_s": 27.3,
   "gpu_train_command": "python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 2000000 --device cuda",
   "grid_rel": "reports/videos/checkpoint2_skills_grid.png",
   "skills": [

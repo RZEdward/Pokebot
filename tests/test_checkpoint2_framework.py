@@ -36,33 +36,29 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"
 
 
-def test_watertight_hero_lod_shells_not_dented() -> None:
-    """Every exterior hero armor OBJ in meshes_vis_lod/ must remain 100% watertight (no dented torso lip!)."""
+def test_all_54_visual_lod_meshes_undecimated_and_watertight() -> None:
+    """Every visual OBJ in meshes_vis_lod/ must preserve 100% of CAD triangles & closed manifold topology.
+
+    Prevents any future regression where decimation (`fast_simplification`) crushes corrugated bellows,
+    visible RobStride motor drums, or exterior bronze armor shells into faceted/cut-up polygons.
+    """
     lod_dir = EMB_DIR / "build" / "meshes_vis_lod"
+    src_dir = EMB_DIR / "build" / "meshes"
     assert lod_dir.exists(), f"Missing {lod_dir}"
-    required_hero_objs = [
-        "torso_monocoque_bronze.obj",
-        "pelvis_armor_bronze.obj",
-        "visor_gloss_black.obj",
-        "eyes_glowing_white.obj",
-        "shoulder_pauldron_left.obj",
-        "shoulder_pauldron_right.obj",
-        "knee_guard_left.obj",
-        "knee_guard_right.obj",
-        "foot_left_bronze.obj",
-        "foot_right_bronze.obj",
-        "foot_left_claws.obj",
-        "foot_right_claws.obj",
-        "elbow_cuff_left.obj",
-        "elbow_cuff_right.obj",
-        "hip_armor_cap_left.obj",
-        "hip_armor_cap_right.obj",
-    ]
-    for fname in required_hero_objs:
-        p = lod_dir / fname
-        assert p.exists(), f"Missing hero LOD mesh: {p}"
-        mesh = trimesh.load(str(p), force="mesh")
-        assert mesh.is_watertight, f"Hero LOD shell {fname} is NOT watertight (decimation tore holes/dents!)"
+    objs = sorted(lod_dir.glob("*.obj"))
+    assert len(objs) >= 50, f"Expected all visual CAD OBJs in {lod_dir}, found {len(objs)}"
+
+    for obj_p in objs:
+        mesh = trimesh.load(str(obj_p), force="mesh")
+        src_stl = src_dir / f"{obj_p.stem}.stl"
+        if src_stl.exists():
+            src_m = trimesh.load(str(src_stl), force="mesh")
+            assert len(mesh.faces) == len(src_m.faces), (
+                f"Visual mesh {obj_p.name} was decimated ({len(mesh.faces)} != {len(src_m.faces)} CAD faces)!"
+            )
+        # Auto-Smooth OBJ splits vertex normals along >=35 deg sharp CNC creases; merge normals to verify manifold topology
+        mesh.merge_vertices(merge_tex=True, merge_norm=True)
+        assert mesh.is_watertight, f"Visual mesh {obj_p.name} is NOT watertight!"
 
 
 def test_training_authority_fail_closed(tmp_path: Path) -> None:
