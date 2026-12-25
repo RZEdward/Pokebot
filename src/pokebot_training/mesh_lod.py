@@ -17,12 +17,25 @@ from pathlib import Path
 import trimesh
 
 
-def _decimate_to_smooth_obj(src: Path, dst_obj: Path, *, max_faces: int, agg: int = 6) -> tuple[int, int]:
-    """Decimate `src` STL and export smooth-shaded `.obj` (with vertex normals `vn`) for fast 60 FPS MuJoCo."""
+def _decimate_to_smooth_obj(
+    src: Path,
+    dst_obj: Path,
+    *,
+    max_faces: int,
+    agg: int = 6,
+    preserve_watertight: bool = False,
+) -> tuple[int, int]:
+    """Decimate `src` STL and export smooth-shaded `.obj` (with vertex normals `vn`) for fast 60 FPS MuJoCo.
+
+    When `preserve_watertight=True` (all hero exterior armor shells), any decimation that breaks
+    watertightness (which pinches/dents shell rims!) is rejected and the untouched CAD mesh is
+    exported cleanly with smooth vertex normals instead.
+    """
     mesh = trimesh.load(str(src), force="mesh")
     orig_faces = int(len(mesh.faces))
+    src_wt = bool(mesh.is_watertight)
     dec = mesh
-    if orig_faces > max_faces:
+    if orig_faces > max_faces and not (preserve_watertight and max_faces <= 0):
         try:
             import fast_simplification
             import numpy as np
@@ -35,13 +48,18 @@ def _decimate_to_smooth_obj(src: Path, dst_obj: Path, *, max_faces: int, agg: in
                 agg=agg,
             )
             if len(f_out) >= 12:
-                dec = trimesh.Trimesh(vertices=v_out, faces=f_out, process=True)
+                cand = trimesh.Trimesh(vertices=v_out, faces=f_out, process=True)
+                # Reject decimation if it tore holes/dents into a watertight hero armor shell!
+                if preserve_watertight and src_wt and (not cand.is_watertight):
+                    dec = mesh
+                else:
+                    dec = cand
         except Exception:
             dec = mesh
     else:
         dec.merge_vertices()
 
-    # Export .obj with smooth vertex normals so curved armor stays silky-smooth at ~10-20x fewer triangles!
+    # Export .obj with smooth vertex normals so curved armor stays silky-smooth!
     obj_text = dec.export(file_type="obj", include_normals=True)
     dst_obj.write_text(obj_text, encoding="utf-8")
     return orig_faces, int(len(dec.faces))
@@ -92,7 +110,27 @@ def ensure_interactive_lod_xml(
     lod_dir = base_mesh_dir / "meshes_vis_lod"
     lod_dir.mkdir(parents=True, exist_ok=True)
 
-    hero_keywords = ("torso_monocoque", "visor", "eyes", "foot_left_bronze", "foot_right_bronze", "foot_left_claws", "foot_right_claws", "pelvis_armor", "shoulder_pauldron", "knee_guard")
+    hero_keywords = (
+        "torso_monocoque",
+        "visor",
+        "eyes",
+        "foot_left_bronze",
+        "foot_right_bronze",
+        "foot_left_claws",
+        "foot_right_claws",
+        "pelvis_armor",
+        "shoulder_pauldron",
+        "shoulder_collar",
+        "knee_guard",
+        "elbow_cuff",
+        "hip_armor_cap",
+        "hip_shroud",
+        "hand_palm_bronze",
+        "finger_prox_bronze",
+        "finger_dist_bronze",
+        "thumb_prox_bronze",
+        "thumb_dist_bronze",
+    )
     internal_keywords = ("spine_7075", "rs00_", "rs02_", "rs03_", "rs04_", "battery", "electronics", "pelvis_bridge", "sole_plate", "clevis", "collar_cranks", "palm_frame")
 
     to_remove: list[ET.Element] = []
@@ -117,14 +155,22 @@ def ensure_interactive_lod_xml(
                 continue
             dst_obj = lod_dir / f"{src_stl.stem}.obj"
             low_name = mname.lower()
+            is_hero = any(k in low_name for k in hero_keywords)
             if any(k in low_name for k in internal_keywords):
-                target_faces, agg_val = max_faces_internal, 8
-            elif any(k in low_name for k in hero_keywords):
-                target_faces, agg_val = max_faces_hero, 5
+                target_faces, agg_val, keep_wt = max_faces_internal, 8, False
+            elif is_hero:
+                # Never dent/tear watertight hero armor shells!
+                target_faces, agg_val, keep_wt = 0, 3, True
             else:
-                target_faces, agg_val = max_faces_per_mesh, 6
+                target_faces, agg_val, keep_wt = max_faces_per_mesh, 6, False
             if force_rebuild or not dst_obj.exists() or dst_obj.stat().st_mtime < src_stl.stat().st_mtime:
-                _decimate_to_smooth_obj(src_stl, dst_obj, max_faces=target_faces, agg=agg_val)
+                _decimate_to_smooth_obj(
+                    src_stl,
+                    dst_obj,
+                    max_faces=target_faces,
+                    agg=agg_val,
+                    preserve_watertight=keep_wt,
+                )
             rel_lod = dst_obj.relative_to(base_mesh_dir).as_posix()
             mesh_el.attrib["file"] = rel_lod
 

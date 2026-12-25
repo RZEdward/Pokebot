@@ -1,0 +1,98 @@
+"""Export a minimal, self-contained Cloud GPU Training Pack for RunPod / Lambda / Vast.ai.
+
+Usage:
+    conda activate pokebot
+    python entrypoints/export_gpu_training_pack.py
+    python entrypoints/export_gpu_training_pack.py --out embodiments/hitmonlee_v2/reports/hitmonlee_v2_gpu_pack.zip
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import zipfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+SRC_DIR = REPO_ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
+
+
+def export_gpu_pack(robot_id: str, out_zip: Path) -> Path:
+    from pokebot_training.checkpoint2_rl import require_checkpoint1_training_authority
+    from pokebot_training.cp2_envs import ALL_CP2_SKILLS, ensure_cp2_arena_xml
+
+    emb = (REPO_ROOT / "embodiments" / robot_id).resolve()
+    require_checkpoint1_training_authority(emb)
+
+    # Ensure all 9 un-cheated arena XMLs exist before packaging
+    for sid in ALL_CP2_SKILLS:
+        ensure_cp2_arena_xml(sid, emb)
+
+    include_globs = [
+        "environment.yml",
+        "tools/gpu_train_cp2.py",
+        "entrypoints/train_checkpoint2.py",
+        "docs/training/cloud-gpu-rl-guide.md",
+        "src/pokebot_factory/__init__.py",
+        "src/pokebot_factory/motion_suite.py",
+        "src/pokebot_factory/render_mujoco_cycles.py",
+        "src/pokebot_training/__init__.py",
+        "src/pokebot_training/cp2_envs.py",
+        "src/pokebot_training/checkpoint2_rl.py",
+        "src/pokebot_training/mesh_lod.py",
+        "src/pokebot_training/pbr_showcase.py",
+        "src/robot_twin/**/*.py",
+        f"embodiments/{robot_id}/spec/*.json",
+        f"embodiments/{robot_id}/build/build_manifest.json",
+        f"embodiments/{robot_id}/build/{robot_id}_metallic.xml",
+        f"embodiments/{robot_id}/build/{robot_id}_metallic_interactive.xml",
+        f"embodiments/{robot_id}/build/arenas/cp2_*.xml",
+        f"embodiments/{robot_id}/build/meshes_vis_lod/*.obj",
+        f"embodiments/{robot_id}/build/collision_meshes/*.stl",
+        f"embodiments/{robot_id}/build/textures_pbr/*.png",
+        f"embodiments/{robot_id}/policies/*/policy.zip",
+        f"embodiments/{robot_id}/policies/*/vecnorm.pkl",
+    ]
+
+    files_to_pack: set[Path] = set()
+    for pattern in include_globs:
+        for p in REPO_ROOT.glob(pattern):
+            if p.is_file():
+                files_to_pack.add(p.resolve())
+
+    out_zip.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for f in sorted(files_to_pack):
+            zf.write(f, arcname=f.relative_to(REPO_ROOT).as_posix())
+
+    size_mb = out_zip.stat().st_size / (1024 * 1024)
+    print(f"[GPU-PACK] Exported {len(files_to_pack)} files ({size_mb:.1f} MB) -> {out_zip}")
+    print("[GPU-PACK] On your Cloud GPU box (RTX 4090 / A100), run:")
+    print("  unzip hitmonlee_v2_gpu_pack.zip -d pokebot && cd pokebot")
+    print("  pip install mujoco gymnasium stable-baselines3 torch trimesh imageio pillow")
+    print("  python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 2000000 --device cuda")
+    return out_zip
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Export self-contained Cloud GPU RL training archive")
+    parser.add_argument("--robot", default="hitmonlee_v2")
+    parser.add_argument(
+        "--out",
+        default=None,
+        help="Output zip path (default: embodiments/<robot>/reports/<robot>_gpu_pack.zip)",
+    )
+    args = parser.parse_args()
+    out_zip = (
+        Path(args.out).resolve()
+        if args.out
+        else (REPO_ROOT / "embodiments" / args.robot / "reports" / f"{args.robot}_gpu_pack.zip")
+    )
+    export_gpu_pack(args.robot, out_zip)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

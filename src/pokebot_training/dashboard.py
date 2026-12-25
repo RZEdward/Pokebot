@@ -132,7 +132,13 @@ def generate_training_dashboard_html(
     # Build motion task cards
     task_cards_html = ""
     for t in motion.get("tasks", []):
-        badge = '<span class="badge ok">PASS</span>' if t.get("passed") else '<span class="badge warn">IN PROGRESS</span>'
+        st = t.get("status", "PASS" if t.get("passed") else "BENCHMARK_READY_NEEDS_GPU_RL")
+        if t.get("passed") or st == "PASS":
+            badge = '<span class="badge ok">PASS</span>'
+        elif st == "BENCHMARK_READY_NEEDS_GPU_RL":
+            badge = '<span class="badge warn">GPU RL READY</span>'
+        else:
+            badge = '<span class="badge fail">FAIL</span>'
         vid_tag = ""
         if t.get("video_rel") and (emb / t["video_rel"]).exists():
             href = _rel_href(out_p, emb / t["video_rel"])
@@ -315,7 +321,14 @@ python entrypoints/render_activate_video.py
 # 4. Run 3D Human Workbench Assembly &amp; Field-Service Playtest (15/15 + 11/11 + 6/6 + 7/7)
 python entrypoints/run_playtest.py
 
-# 5. Refresh All 4 HTML Portals &amp; Open Central Factory Hub
+# 5. Fast Honest Verification of All 9 Un-Cheated Checkpoint 2 RL Environments (Zero Fake Passes)
+python entrypoints/train_checkpoint2.py --verify-framework
+
+# 6. Export Self-Contained Cloud GPU RL Pack (RunPod / Lambda / Vast.ai RTX 4090 / A100)
+python entrypoints/export_gpu_training_pack.py
+# On Cloud GPU: python tools/gpu_train_cp2.py --skill all --n-envs 32 --device cuda
+
+# 7. Refresh All 4 HTML Portals &amp; Open Central Factory Hub
 python entrypoints/open_hub.py</pre>
   </div>
 </div>
@@ -388,6 +401,7 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     pipe_href = _rel_href(out_p, root / "docs" / "factory" / "physical-build-pipeline.html")
     vis_href = _rel_href(out_p, root / "docs" / "design" / "v2-metallic" / "visual-review.html")
     train_href = _rel_href(out_p, root / "docs" / "training" / "training-dashboard.html")
+    gpu_guide_href = _rel_href(out_p, root / "docs" / "training" / "cloud-gpu-rl-guide.md")
     manual_href = _rel_href(out_p, emb / "reports" / "assembly_manual.md")
     diff_img_href = _rel_href(out_p, emb / "renders" / "concept_vs_3d_diff_sheet.png")
     s4_href = _rel_href(out_p, emb / "renders" / "sheet4_lowlight_lighting.png")
@@ -518,7 +532,7 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     <div class="card">
       <div class="card-head"><h3>Training, Arenas &amp; Out-of-Sample Demos</h3><span class="pill blue">TWO-TIER SIM</span></div>
       <p class="muted"><strong>Tier A:</strong> Fast 500 Hz CPU MuJoCo physics with <code>priority="1"</code> friction-matched street textures &amp; 360° LiDAR. <strong>Tier B:</strong> Genuine photorealistic city targets (SG/HK/Tokyo) + real Sketchfab/Polycam <code>.glb</code> 3D scan &amp; street-photo texture import.</p>
-      <p><a href="{train_href}">Open Training &amp; Demo Dashboard →</a></p>
+      <p><a href="{train_href}">Open Training &amp; Demo Dashboard →</a> · <a href="{gpu_guide_href}">Cloud GPU RL Guide</a></p>
     </div>
     <div class="card">
       <div class="card-head"><h3>Bilingual Procurement Playbook (EN + 中文)</h3><span class="pill">SHENZHEN → SG</span></div>

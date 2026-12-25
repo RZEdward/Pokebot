@@ -15,7 +15,8 @@ conda activate pokebot
 ```text
 entrypoints/
 ├── voice_arena.py            # Live 60 FPS PBR 3D MuJoCo Voice & Mandarin Arena (hands-free mic ON!)
-├── train_checkpoint2.py      # Checkpoint 2: Train & evaluate all 9 learned RL skills + PBR MP4s
+├── train_checkpoint2.py      # Checkpoint 2: Verify all 9 un-cheated RL envs & evaluate saved policies
+├── export_gpu_training_pack.py # Package self-contained Cloud GPU RL training archive (RunPod/Lambda/Vast)
 ├── render_demo_cycles.py     # Tier 1B: Render any MuJoCo physics rollout in Blender Cycles photoreal MP4
 ├── audit_world_io.py         # Audit 360° Sensors, Tactile Fingers, Power Rails, MuJoCo Parity & Sheet 7
 ├── run_actions_showcase.py   # 10-scenario Programmed Actions physics & MP4 showcase

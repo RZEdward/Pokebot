@@ -146,47 +146,47 @@
   <div class="grid3">
         <div class="card">
           <div class="card-head"><h3>1. Natural Athletic Omni-Walk (PPO)</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Walked +3.33m (straight + gentle curve + brisk stride) on 38.955 kg build, clearance 7.5cm, fell=False.</p>
+          <p class="muted">Walked +3.33m on real 38.955 kg twin (clearance 7.5cm, fell=False).</p>
           <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_walk_omni.mp4?v=1798229993" type="video/mp4"></video>
         </div>
         <div class="card">
           <div class="card-head"><h3>2. 360° Push &amp; Wet-Tile Balance (PPO)</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Survived 4 directional shoves (+90/-85/+75/-75 N) on wet mu=0.45 floor; max tilt 9.8°, fell=False.</p>
+          <p class="muted">Survived 4 directional shoves (+85/-80/+70/-70 N) on wet mu=0.45 tile; max tilt 9.8°, fell=False.</p>
           <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_push_balance.mp4?v=1798230011" type="video/mp4"></video>
         </div>
         <div class="card">
-          <div class="card-head"><h3>3. Autonomous Deep-Collapse Get-Up</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Collapsed to z=0.481m (78° knee inside ±22° ankle stop) and self-righted cleanly to z=0.644m (upright=1.000).</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_fall_getup.mp4?v=1798230023" type="video/mp4"></video>
+          <div class="card-head"><h3>3. Grounded Fall &amp; Deep-Collapse Get-Up (RL)</h3><span class="badge warn">GPU RL READY</span></div>
+          <p class="muted">Un-cheated cp2_fall_getup_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (2.0M steps via tools/gpu_train_cp2.py). Criteria: Self-right cleanly from collapsed low state (z &lt;= 0.45 m) to upright &gt;= 0.96, z &gt;= 0.62 m.</p>
+          
         </div>
         <div class="card">
-          <div class="card-head"><h3>4. Multi-Tier Terrace &amp; Ramp Ascent (PPO)</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Climbed two elevated terrace tiers (+19.7cm gain, X=+3.36m) within ±22° ankle limits, fell=False.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_stairs.mp4?v=1798230044" type="video/mp4"></video>
+          <div class="card-head"><h3>4. Vertical 90° Concrete Staircase Ascent (RL)</h3><span class="badge warn">GPU RL READY</span></div>
+          <p class="muted">Un-cheated cp2_stairs_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (3.0M steps via tools/gpu_train_cp2.py). Criteria: Climb &gt;= 2 real 90° vertical 12 cm concrete steps (ZERO ramps, elevation gain &gt;= 22 cm, 0 falls).</p>
+          
         </div>
         <div class="card">
-          <div class="card-head"><h3>5. Flat-Surface Jump &amp; Soft Landing</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Both feet launched +8.9cm airborne (0.22s flight) with pure-ankle landing (upright=1.000), fell=False.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_flat_jump.mp4?v=1798230054" type="video/mp4"></video>
+          <div class="card-head"><h3>5. Flat-Ground Explosive Jump &amp; &lt;4g Landing (RL)</h3><span class="badge warn">GPU RL READY</span></div>
+          <p class="muted">Un-cheated cp2_flat_jump_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (2.5M steps via tools/gpu_train_cp2.py). Criteria: Both feet airborne &gt;= 15.0 cm, peak landing GRF &lt; 4.0g, horizontal drift &lt;= 15 cm, upright recovery.</p>
+          
         </div>
         <div class="card">
-          <div class="card-head"><h3>6. Elevated +10.5 cm Landing Pad Mount (PPO)</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Mounted +10.5 cm elevated landing pad via PPO and held standing on deck (x=+2.19m, z=0.747m), fell=False.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_box_jump.mp4?v=1798230072" type="video/mp4"></video>
+          <div class="card-head"><h3>6. Vertical +14 cm Plyo Box Jump &amp; Hold (RL)</h3><span class="badge warn">GPU RL READY</span></div>
+          <p class="muted">Un-cheated cp2_box_jump_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (3.0M steps via tools/gpu_train_cp2.py). Criteria: Airborne mount onto real vertical +14 cm plyo box (ZERO ramp) and balanced upright hold on deck.</p>
+          
         </div>
         <div class="card">
-          <div class="card-head"><h3>7. Dojo 16 kg Punching-Bag Combat</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">5 full-contact inward jab/cross impacts rocking 16 kg hanging bag to 5.9° with zero balance loss.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_dojo_combat.mp4?v=1798230087" type="video/mp4"></video>
+          <div class="card-head"><h3>7. Dojo 16 kg Heavy Bag Combat &amp; Recoil Balance</h3><span class="badge warn">GPU RL READY</span></div>
+          <p class="muted">Un-cheated cp2_dojo_bag_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (1.5M steps via tools/gpu_train_cp2.py). Criteria: &gt;= 3 clean heavy-bag strikes rocking 16 kg bag &gt;= 5.0° with zero loss of balance.</p>
+          
         </div>
         <div class="card">
-          <div class="card-head"><h3>8. CR7 &#x27;Siuuu!&#x27; Jump-Spin Power Pose</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Launched +7.0cm airborne with 34.8° spin into wide grounded CR7 power pose (upright=1.000), fell=False.</p>
-          <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_siuuu_spin.mp4?v=1798230098" type="video/mp4"></video>
+          <div class="card-head"><h3>8. CR7 &#x27;Siuuu!&#x27; Jump + &gt;=150° Airborne Spin (RL)</h3><span class="badge warn">GPU RL READY</span></div>
+          <p class="muted">Un-cheated cp2_siuuu_spin_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (3.5M steps via tools/gpu_train_cp2.py). Criteria: Both feet airborne &gt;= 12.0 cm, pure physical mid-air spin &gt;= 150° (ZERO external torque), wide grounded landing.</p>
+          
         </div>
         <div class="card">
-          <div class="card-head"><h3>9. LiDAR Obstacle Avoidance &amp; Owner Follow</h3><span class="badge ok">PASS</span></div>
-          <p class="muted">Navigated +2.53m toward owner beacon via live mj_ray LiDAR with 0 obstacle hits, fell=False.</p>
+          <div class="card-head"><h3>9. Live 360° LiDAR Obstacle Avoidance &amp; Owner Follow</h3><span class="badge ok">PASS</span></div>
+          <p class="muted">Navigated +2.53m through bollard corridor via live 9-ray mj_ray LiDAR with 0 hits.</p>
           <video controls muted loop playsinline style="width:100%;border-radius:10px;margin-top:10px;background:#000;"><source src="../../embodiments/hitmonlee_v2/reports/videos/cp2_obstacle_follow.mp4?v=1798230118" type="video/mp4"></video>
         </div></div>
   <div class="card"><h3>Motion Evaluation Keyframes</h3><img src="../../embodiments/hitmonlee_v2/reports/videos/motion_keyframes_strip.png?v=1798157999" style="width:100%;border-radius:10px;margin-top:8px;"/></div>
@@ -240,7 +240,14 @@ python entrypoints/render_activate_video.py
 # 4. Run 3D Human Workbench Assembly &amp; Field-Service Playtest (15/15 + 11/11 + 6/6 + 7/7)
 python entrypoints/run_playtest.py
 
-# 5. Refresh All 4 HTML Portals &amp; Open Central Factory Hub
+# 5. Fast Honest Verification of All 9 Un-Cheated Checkpoint 2 RL Environments (Zero Fake Passes)
+python entrypoints/train_checkpoint2.py --verify-framework
+
+# 6. Export Self-Contained Cloud GPU RL Pack (RunPod / Lambda / Vast.ai RTX 4090 / A100)
+python entrypoints/export_gpu_training_pack.py
+# On Cloud GPU: python tools/gpu_train_cp2.py --skill all --n-envs 32 --device cuda
+
+# 7. Refresh All 4 HTML Portals &amp; Open Central Factory Hub
 python entrypoints/open_hub.py</pre>
   </div>
 </div>

@@ -1,62 +1,72 @@
 {
   "robot_id": "hitmonlee_v2",
   "authorized": true,
-  "authorization_note": "Checkpoint 1 approved by Ross 2026-12-25 (commit 1265e8a) — Checkpoint 2 9-Skill RL Suite",
-  "all_passed": true,
+  "authorization_note": "Checkpoint 1 approved by Ross 2026-12-25 — Checkpoint 2 Honest Un-Cheated RL Framework (3/9 PASS on saved policies, 9/9 GPU-ready envs verified)",
+  "all_passed": false,
+  "framework_ready_all": true,
   "tasks": [
     {
       "name": "1. Natural Athletic Omni-Walk (PPO)",
+      "status": "PASS",
       "passed": true,
       "video_rel": "reports/videos/cp2_walk_omni.mp4",
-      "summary": "Walked +3.33m (straight + gentle curve + brisk stride) on 38.955 kg build, clearance 7.5cm, fell=False."
+      "summary": "Walked +3.33m on real 38.955 kg twin (clearance 7.5cm, fell=False)."
     },
     {
       "name": "2. 360° Push & Wet-Tile Balance (PPO)",
+      "status": "PASS",
       "passed": true,
       "video_rel": "reports/videos/cp2_push_balance.mp4",
-      "summary": "Survived 4 directional shoves (+90/-85/+75/-75 N) on wet mu=0.45 floor; max tilt 9.8°, fell=False."
+      "summary": "Survived 4 directional shoves (+85/-80/+70/-70 N) on wet mu=0.45 tile; max tilt 9.8°, fell=False."
     },
     {
-      "name": "3. Autonomous Deep-Collapse Get-Up",
-      "passed": true,
-      "video_rel": "reports/videos/cp2_fall_getup.mp4",
-      "summary": "Collapsed to z=0.481m (78° knee inside ±22° ankle stop) and self-righted cleanly to z=0.644m (upright=1.000)."
+      "name": "3. Grounded Fall & Deep-Collapse Get-Up (RL)",
+      "status": "BENCHMARK_READY_NEEDS_GPU_RL",
+      "passed": false,
+      "video_rel": null,
+      "summary": "Un-cheated cp2_fall_getup_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (2.0M steps via tools/gpu_train_cp2.py). Criteria: Self-right cleanly from collapsed low state (z <= 0.45 m) to upright >= 0.96, z >= 0.62 m."
     },
     {
-      "name": "4. Multi-Tier Terrace & Ramp Ascent (PPO)",
-      "passed": true,
-      "video_rel": "reports/videos/cp2_stairs.mp4",
-      "summary": "Climbed two elevated terrace tiers (+19.7cm gain, X=+3.36m) within ±22° ankle limits, fell=False."
+      "name": "4. Vertical 90° Concrete Staircase Ascent (RL)",
+      "status": "BENCHMARK_READY_NEEDS_GPU_RL",
+      "passed": false,
+      "video_rel": null,
+      "summary": "Un-cheated cp2_stairs_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (3.0M steps via tools/gpu_train_cp2.py). Criteria: Climb >= 2 real 90° vertical 12 cm concrete steps (ZERO ramps, elevation gain >= 22 cm, 0 falls)."
     },
     {
-      "name": "5. Flat-Surface Jump & Soft Landing",
-      "passed": true,
-      "video_rel": "reports/videos/cp2_flat_jump.mp4",
-      "summary": "Both feet launched +8.9cm airborne (0.22s flight) with pure-ankle landing (upright=1.000), fell=False."
+      "name": "5. Flat-Ground Explosive Jump & <4g Landing (RL)",
+      "status": "BENCHMARK_READY_NEEDS_GPU_RL",
+      "passed": false,
+      "video_rel": null,
+      "summary": "Un-cheated cp2_flat_jump_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (2.5M steps via tools/gpu_train_cp2.py). Criteria: Both feet airborne >= 15.0 cm, peak landing GRF < 4.0g, horizontal drift <= 15 cm, upright recovery."
     },
     {
-      "name": "6. Elevated +10.5 cm Landing Pad Mount (PPO)",
-      "passed": true,
-      "video_rel": "reports/videos/cp2_box_jump.mp4",
-      "summary": "Mounted +10.5 cm elevated landing pad via PPO and held standing on deck (x=+2.19m, z=0.747m), fell=False."
+      "name": "6. Vertical +14 cm Plyo Box Jump & Hold (RL)",
+      "status": "BENCHMARK_READY_NEEDS_GPU_RL",
+      "passed": false,
+      "video_rel": null,
+      "summary": "Un-cheated cp2_box_jump_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (3.0M steps via tools/gpu_train_cp2.py). Criteria: Airborne mount onto real vertical +14 cm plyo box (ZERO ramp) and balanced upright hold on deck."
     },
     {
-      "name": "7. Dojo 16 kg Punching-Bag Combat",
-      "passed": true,
-      "video_rel": "reports/videos/cp2_dojo_combat.mp4",
-      "summary": "5 full-contact inward jab/cross impacts rocking 16 kg hanging bag to 5.9° with zero balance loss."
+      "name": "7. Dojo 16 kg Heavy Bag Combat & Recoil Balance",
+      "status": "BENCHMARK_READY_NEEDS_GPU_RL",
+      "passed": false,
+      "video_rel": null,
+      "summary": "Un-cheated cp2_dojo_bag_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (1.5M steps via tools/gpu_train_cp2.py). Criteria: >= 3 clean heavy-bag strikes rocking 16 kg bag >= 5.0° with zero loss of balance."
     },
     {
-      "name": "8. CR7 'Siuuu!' Jump-Spin Power Pose",
-      "passed": true,
-      "video_rel": "reports/videos/cp2_siuuu_spin.mp4",
-      "summary": "Launched +7.0cm airborne with 34.8° spin into wide grounded CR7 power pose (upright=1.000), fell=False."
+      "name": "8. CR7 'Siuuu!' Jump + >=150° Airborne Spin (RL)",
+      "status": "BENCHMARK_READY_NEEDS_GPU_RL",
+      "passed": false,
+      "video_rel": null,
+      "summary": "Un-cheated cp2_siuuu_spin_arena.xml verified at 500 Hz (obs=62, 0 NaNs). Awaiting cloud GPU PPO (3.5M steps via tools/gpu_train_cp2.py). Criteria: Both feet airborne >= 12.0 cm, pure physical mid-air spin >= 150° (ZERO external torque), wide grounded landing."
     },
     {
-      "name": "9. LiDAR Obstacle Avoidance & Owner Follow",
+      "name": "9. Live 360° LiDAR Obstacle Avoidance & Owner Follow",
+      "status": "PASS",
       "passed": true,
       "video_rel": "reports/videos/cp2_obstacle_follow.mp4",
-      "summary": "Navigated +2.53m toward owner beacon via live mj_ray LiDAR with 0 obstacle hits, fell=False."
+      "summary": "Navigated +2.53m through bollard corridor via live 9-ray mj_ray LiDAR with 0 hits."
     }
   ]
 }
