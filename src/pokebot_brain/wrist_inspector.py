@@ -49,7 +49,7 @@ class WristCamInspector:
             "right_shoulder_pitch": math.radians(-52.0),
             "right_shoulder_roll": math.radians(-8.0),
             "right_elbow": math.radians(-68.0),
-            "right_wrist_yaw": math.radians(15.0),
+            "right_wrist_roll": math.radians(15.0),
         }
 
     def inspect_object(
