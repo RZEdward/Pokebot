@@ -25,7 +25,7 @@ def _sample_single_geom_points(
     model: mujoco.MjModel,
     data: mujoco.MjData,
     gid: int,
-    max_pts: int = 1200,
+    max_pts: int = 2400,
 ) -> np.ndarray:
     gtype = int(model.geom_type[gid])
     gpos = data.geom_xpos[gid]
@@ -41,12 +41,12 @@ def _sample_single_geom_points(
         verts = np.asarray(model.mesh_vert[vadr : vadr + vnum], dtype=np.float64)
         faces = np.asarray(model.mesh_face[fadr : fadr + fnum], dtype=np.int64)
         m = trimesh.Trimesh(vertices=verts, faces=faces, process=False)
-        n_surf = min(max_pts, max(400, int(m.area * 25000)))
+        n_surf = min(max_pts, max(800, int(m.area * 35000)))
         try:
-            pts_local, _ = trimesh.sample.sample_surface(m, n_surf)
+            pts_local, _ = trimesh.sample.sample_surface(m, n_surf, seed=42)
         except Exception:
             pts_local = verts
-        v_sub = verts[:: max(1, len(verts) // 400)] if len(verts) > 400 else verts
+        v_sub = verts[:: max(1, len(verts) // 600)] if len(verts) > 600 else verts
         pts_comb = np.vstack([np.asarray(pts_local, dtype=np.float64), v_sub])
         return pts_comb @ gmat.T + gpos
     elif gtype in (

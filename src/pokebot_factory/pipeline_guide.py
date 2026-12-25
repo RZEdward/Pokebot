@@ -128,16 +128,19 @@ def generate_pipeline_html(
         for b in cots_items
     )
 
-    # Optional inspiration crop
+    # Optional inspiration crop (safely skipped if outside workspace sandbox)
     insp_path = Path(r"C:\Users\ross\Downloads\singapore_pyrography_megagameboy_sofa.jpg")
     img_insp = ""
-    if insp_path.exists():
-        im = Image.open(insp_path).convert("RGB")
-        w, h = im.size
-        crop = im.crop((int(w * 0.77), int(h * 0.34), w, int(h * 0.99)))
-        buf = io.BytesIO()
-        crop.save(buf, format="JPEG", quality=88)
-        img_insp = f"data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
+    try:
+        if insp_path.exists():
+            im = Image.open(insp_path).convert("RGB")
+            w, h = im.size
+            crop = im.crop((int(w * 0.77), int(h * 0.34), w, int(h * 0.99)))
+            buf = io.BytesIO()
+            crop.save(buf, format="JPEG", quality=88)
+            img_insp = f"data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
+    except Exception:
+        img_insp = ""
 
     pose_rows = "".join(
         f"<tr><td><code>{p['pose']}</code></td><td>{len(p['self_collisions'])} hits</td>"

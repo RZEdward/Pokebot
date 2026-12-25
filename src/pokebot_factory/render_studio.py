@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 ANKLE_Z = 0.095
 KNEE_Z = 0.375
@@ -138,8 +138,8 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     scene = bpy.context.scene
     setup_cycles_studio(scene, samples=32 if xray else 36)
 
-    # Calibrated deep warm satin anodized cocoa-bronze & satin brushed titanium talons (ZERO cheap mirror foil!)
-    m_bronze = make_pbr("SatinBronze", (0.188, 0.102, 0.062), 0.82, 0.30, alpha=0.18 if xray else 1.0, coat=0.12)
+    # Calibrated satin brushed anodized champagne-bronze metal (high metallic sheen, crisp specular — ZERO clay look!)
+    m_bronze = make_pbr("SatinBronze", (0.215, 0.126, 0.080), 0.90, 0.22, alpha=0.18 if xray else 1.0, coat=0.18)
     m_gunmetal = make_pbr("DarkGunmetal", (0.042, 0.045, 0.050), 0.88, 0.26)
     m_bellows = make_pbr("BronzedGunmetalBellows", (0.095, 0.074, 0.060), 0.80, 0.27, alpha=0.14 if xray else 1.0, coat=0.10)
     m_waist_bellows = make_pbr("MatteWaistBellows", (0.020, 0.021, 0.023), 0.22, 0.50, alpha=0.14 if xray else 1.0)
@@ -214,12 +214,12 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         joints[f"{side}_knee"] = shank
         joints[f"{side}_ankle"] = foot
 
-        # --- ARMS & ACTIVE 3-FINGER HANDS (0.0 mm gap via shoulder_collar!) ---
+        # --- ARMS & ACTIVE 3-FINGER HANDS (0.0 mm gap via shoulder_collar; pauldron rotates WITH sh_r!) ---
         sh_p = make_empty(scene, f"{side}_sh_p", torso, (0.010, sy * SHOULDER_HALF_Y, SHOULDER_Z - WAIST_Z))
         import_stl(mesh_dir, f"{side}_sh_collar", f"shoulder_collar_{side}.stl", m_gunmetal, sh_p)
-        import_stl(mesh_dir, f"{side}_sh_drum", "rs02_drum_y.stl", m_gunmetal, sh_p)
-        import_stl(mesh_dir, f"{side}_pauldron", f"shoulder_pauldron_{side}.stl", m_bronze, sh_p)
+        import_stl(mesh_dir, f"{side}_sh_drum", "rs02_drum_x.stl", m_gunmetal, sh_p)
         sh_r = make_empty(scene, f"{side}_sh_r", sh_p)
+        import_stl(mesh_dir, f"{side}_pauldron", f"shoulder_pauldron_{side}.stl", m_bronze, sh_r)
         uarm = make_empty(scene, f"{side}_sh_y", sh_r)
         import_stl(mesh_dir, f"{side}_uarm_spine", "upper_arm_spine_7075.stl", m_cnc, uarm, (0, 0, -UPPER_ARM_LEN))
         import_stl(mesh_dir, f"{side}_uarm_bellows", "upper_arm_bellows.stl", m_bellows, uarm, (0, 0, -UPPER_ARM_LEN))
@@ -237,7 +237,7 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
         import_stl(mesh_dir, f"{side}_palm_f", f"hand_palm_frame{suf}.stl", m_gunmetal, hand)
 
         p_in = -0.009 if side == "left" else 0.009
-        d1p = make_empty(scene, f"{side}_d1p", hand, (0.026, p_in * 1.9, -0.046))
+        d1p = make_empty(scene, f"{side}_d1p", hand, (0.039, p_in * 2.0, -0.046))
         import_stl(mesh_dir, f"{side}_d1p_b", "thumb_prox_bronze.stl", m_bronze, d1p)
         import_stl(mesh_dir, f"{side}_d1p_j", "thumb_prox_joint.stl", m_gunmetal, d1p)
         d1d = make_empty(scene, f"{side}_d1d", d1p, (0, 0, -0.042))
@@ -316,11 +316,8 @@ def apply_pose(joints, pushrod_pairs, pose: dict):
         for d in ("d1p", "d1d"):
             deg_v = float(pose.get(f"{side}_{d}", 20.0))
             ang = math.radians(deg_v)
-            if deg_v < 45.0 and d == "d1p":
-                # Natural opposable athletic thumb abduction in relaxed A-pose matching front_apose_locked.png!
-                joints[f"{side}_{d}"].rotation_euler = (cs * math.radians(46.0), -math.radians(10.0), 0.0)
-            else:
-                joints[f"{side}_{d}"].rotation_euler = (cs * ang * 0.70, +ang * 0.50, 0.0)
+            # 100% IDENTICAL to hitmonlee_v2_metallic.xml single-axis palmar flexion hinge (ZERO phantom 2nd-axis tilt!)
+            joints[f"{side}_{d}"].rotation_euler = (cs * ang, 0.0, 0.0)
         for d in ("d2p", "d2d", "d3p", "d3d"):
             ang = math.radians(pose.get(f"{side}_{d}", 26.0))
             joints[f"{side}_{d}"].rotation_euler = (cs * ang, 0.0, 0.0)

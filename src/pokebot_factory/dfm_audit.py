@@ -114,6 +114,158 @@ def _check_pairwise_solid_clash(
     }
 
 
+def check_full_rom_cad_clashes(
+    embodiment_dir: str | Path,
+    *,
+    max_clash_pct: float = 2.0,
+) -> dict[str, Any]:
+    """
+    Universal Full-ROM Articulated 3D Solid-Clash Sweep Gate (`#001..#151`):
+    Uses exact MuJoCo forward kinematics (`mj_kinematics`) across the full working rotational
+    range of every major joint (shoulder roll/pitch, elbow, hip pitch/roll, knee, ankle) to verify
+    that rigid exterior armor shells NEVER physically block or collide with adjacent limbs/shells
+    when articulated! Emits `reports/rom_clearance_sweep.json`.
+    """
+    import math as _math
+    import mujoco
+
+    spec = load_embodiment(embodiment_dir)
+    xmls = sorted(spec.build_dir.glob("*.xml"))
+    if not xmls:
+        return {"passed": False, "reason": "missing compiled MJCF xml", "checks": [], "failures": ["missing xml"]}
+    model = mujoco.MjModel.from_xml_path(str(xmls[0]))
+    data = mujoco.MjData(model)
+
+    mesh_cache: dict[str, trimesh.Trimesh] = {}
+
+    def _geom_world_mesh(geom_name: str) -> trimesh.Trimesh | None:
+        gid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, geom_name)
+        if gid < 0:
+            return None
+        mid = int(model.geom_dataid[gid])
+        if mid < 0:
+            return None
+        if mid not in mesh_cache:
+            # Read exact MuJoCo-centered mesh vertices & faces so `data.geom_xpos`/`geom_xmat` align 100.000%
+            # (raw STLs on disk are NOT shifted by MuJoCo's internal `mesh_pos` COM offset!)
+            v0 = int(model.mesh_vertadr[mid])
+            vn = int(model.mesh_vertnum[mid])
+            f0 = int(model.mesh_faceadr[mid])
+            fn = int(model.mesh_facenum[mid])
+            verts = np.asarray(model.mesh_vert[v0 : v0 + vn], dtype=np.float64).copy()
+            faces = np.asarray(model.mesh_face[f0 : f0 + fn], dtype=np.int32).copy()
+            mesh_cache[mid] = trimesh.Trimesh(vertices=verts, faces=faces, process=True)
+        m = mesh_cache[mid].copy()
+        tf = np.eye(4, dtype=np.float64)
+        tf[:3, :3] = data.geom_xmat[gid].reshape(3, 3)
+        tf[:3, 3] = data.geom_xpos[gid]
+        m.apply_transform(tf)
+        return m
+
+    def _set_pose(joint_deg: dict[str, float]) -> None:
+        mujoco.mj_resetData(model, data)
+        data.qpos[2] = 0.655
+        data.qpos[3] = 1.0
+        for jn, deg in joint_deg.items():
+            jid = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, jn)
+            if jid >= 0:
+                data.qpos[int(model.jnt_qposadr[jid])] = _math.radians(deg)
+        mujoco.mj_kinematics(model, data)
+
+    # Full-MJCF-Limit Bidirectional ROM sweep table (BOTH left & right sides, true min/max MJCF limits,
+    # coupled multi-axis poses, AND all 3 active digits + distal tips — ZERO truncated angles or one-sided hiding!)
+    sweep_cases = [
+        # --- SHOULDERS (true MJCF limits: roll -10..+95°, pitch -110..+135°, yaw ±45°) ---
+        ("left_sh_roll_0deg_arm_vs_pauldron",       {"left_shoulder_roll": 0.0},   "left_uarm_bellows", "left_pauldron", 0.8),
+        ("left_sh_roll_95deg_arm_vs_pauldron",      {"left_shoulder_roll": 95.0},  "left_uarm_bellows", "left_pauldron", 0.8),
+        ("right_sh_roll_-95deg_arm_vs_pauldron",    {"right_shoulder_roll": -95.0},"right_uarm_bellows","right_pauldron", 0.8),
+        ("left_sh_roll_0deg_pauldron_vs_collar",    {"left_shoulder_roll": 0.0},   "left_pauldron",     "left_sh_collar", 0.8),
+        ("left_sh_roll_16deg_pauldron_vs_collar",   {"left_shoulder_roll": 16.0},  "left_pauldron",     "left_sh_collar", 0.8),
+        ("left_sh_roll_45deg_pauldron_vs_collar",   {"left_shoulder_roll": 45.0},  "left_pauldron",     "left_sh_collar", 0.8),
+        ("left_sh_roll_95deg_pauldron_vs_collar",   {"left_shoulder_roll": 95.0},  "left_pauldron",     "left_sh_collar", 1.0),
+        ("right_sh_roll_-95deg_pauldron_vs_collar", {"right_shoulder_roll": -95.0},"right_pauldron",    "right_sh_collar", 1.0),
+        ("left_sh_roll_0deg_pauldron_vs_drum",      {"left_shoulder_roll": 0.0},   "left_pauldron",     "left_sh_drum",  0.8),
+        ("left_sh_roll_95deg_pauldron_vs_drum",     {"left_shoulder_roll": 95.0},  "left_pauldron",     "left_sh_drum",  0.8),
+        ("left_sh_roll_95deg_pauldron_vs_torso",    {"left_shoulder_roll": 95.0},  "left_pauldron",     "torso_shell",   0.8),
+        ("left_sh_adduct_-10deg_uarm_vs_torso",     {"left_shoulder_roll": -10.0}, "left_uarm_bellows", "torso_shell",   1.0),
+        ("left_sh_pitch_-110deg_pau_vs_torso",      {"left_shoulder_pitch": -110.0, "left_shoulder_roll": 8.0}, "left_pauldron", "torso_shell", 0.8),
+        ("left_sh_pitch_+135deg_pau_vs_torso",      {"left_shoulder_pitch": 135.0,  "left_shoulder_roll": 8.0}, "left_pauldron", "torso_shell", 0.8),
+        ("left_sh_coupled_p-90_r95_pau_collar",     {"left_shoulder_pitch": -90.0,  "left_shoulder_roll": 95.0}, "left_pauldron", "left_sh_collar", 1.0),
+        ("left_sh_yaw_+45deg_uarm_vs_pauldron",     {"left_shoulder_yaw": 45.0,     "left_shoulder_roll": 45.0}, "left_uarm_bellows", "left_pauldron", 0.8),
+        # --- ELBOWS (true MJCF limit: -115°..0°) ---
+        ("left_elbow_-115deg_uarm_vs_cuff",         {"left_elbow": -115.0},        "left_uarm_bellows", "left_elbow_cuff", 1.2),
+        ("right_elbow_-115deg_uarm_vs_cuff",        {"right_elbow": -115.0},       "right_uarm_bellows","right_elbow_cuff", 1.2),
+        ("left_elbow_-115deg_farm_vs_cuff",         {"left_elbow": -115.0},        "left_farm_bellows", "left_elbow_cuff", 0.8),
+        # --- WRISTS & ALL 3 ACTIVE FINGERS + DISTAL TIPS (true MJCF limits: ±90°, 0..95°) ---
+        ("left_wrist_+90deg_palm_vs_farm",          {"left_wrist_roll": 90.0},     "left_palm_bronze",  "left_farm_bellows", 0.8),
+        ("left_fist_95_d1p_vs_palm",                {"left_digit1_prox": 95.0, "left_digit1_dist": 95.0}, "left_d1p_b", "left_palm_bronze", 1.0),
+        ("left_fist_95_d1d_vs_palm",                {"left_digit1_prox": 95.0, "left_digit1_dist": 95.0}, "left_d1d_b", "left_palm_bronze", 1.0),
+        ("left_fist_95_d2p_vs_palm",                {"left_digit2_prox": 95.0, "left_digit2_dist": 95.0}, "left_d2p_b", "left_palm_bronze", 1.0),
+        ("left_fist_95_d2d_vs_palm",                {"left_digit2_prox": 95.0, "left_digit2_dist": 95.0}, "left_d2d_b", "left_palm_bronze", 1.0),
+        ("left_fist_95_d3p_vs_palm",                {"left_digit3_prox": 95.0, "left_digit3_dist": 95.0}, "left_d3p_b", "left_palm_bronze", 1.0),
+        ("left_fist_95_d3d_vs_palm",                {"left_digit3_prox": 95.0, "left_digit3_dist": 95.0}, "left_d3d_b", "left_palm_bronze", 1.0),
+        ("left_fist_90_thumb_vs_index",             {"left_digit1_prox": 90.0, "left_digit1_dist": 90.0, "left_digit2_prox": 90.0, "left_digit2_dist": 90.0}, "left_d1d_b", "left_d2d_b", 1.0),
+        ("right_fist_95_d1p_vs_palm",               {"right_digit1_prox": 95.0, "right_digit1_dist": 95.0}, "right_d1p_b", "right_palm_bronze", 1.0),
+        ("right_fist_95_d1d_vs_palm",               {"right_digit1_prox": 95.0, "right_digit1_dist": 95.0}, "right_d1d_b", "right_palm_bronze", 1.0),
+        ("right_fist_95_d2p_vs_palm",               {"right_digit2_prox": 95.0, "right_digit2_dist": 95.0}, "right_d2p_b", "right_palm_bronze", 1.0),
+        ("right_fist_90_thumb_vs_index",            {"right_digit1_prox": 90.0, "right_digit1_dist": 90.0, "right_digit2_prox": 90.0, "right_digit2_dist": 90.0}, "right_d1d_b", "right_d2d_b", 1.0),
+        # --- HIPS & BILATERAL ADDUCTION (true MJCF limits: pitch -95..+40°, roll -4..+24°, yaw ±25°, BOTH sides) ---
+        ("left_hip_pitch_-95deg_thigh_vs_pelvis",   {"left_hip_pitch": -95.0},     "left_thigh_bellows","pelvis_armor",  1.5),
+        ("left_hip_pitch_+40deg_thigh_vs_pelvis",   {"left_hip_pitch": 40.0},      "left_thigh_bellows","pelvis_armor",  1.5),
+        ("left_hip_roll_+24deg_cap_vs_pelvis",      {"left_hip_roll": 24.0},       "left_hip_armor_cap","pelvis_armor",  1.2),
+        ("right_hip_roll_-24deg_cap_vs_pelvis",     {"right_hip_roll": -24.0},     "right_hip_armor_cap","pelvis_armor", 1.2),
+        ("bilateral_hip_adduct_-4deg_feet_clash",   {"left_hip_roll": -4.0, "right_hip_roll": 4.0}, "left_foot_bronze", "right_foot_bronze", 0.5),
+        ("bilateral_hip_adduct_-4deg_shanks_clash", {"left_hip_roll": -4.0, "right_hip_roll": 4.0}, "left_shank_bellows", "right_shank_bellows", 0.5),
+        ("left_hip_coupled_kick_cap_vs_pelvis",     {"left_hip_pitch": -95.0, "left_hip_roll": 20.0}, "left_hip_armor_cap", "pelvis_armor", 1.2),
+        ("left_hip_yaw_+25deg_thigh_vs_pelvis",     {"left_hip_yaw": 25.0, "left_hip_pitch": -45.0}, "left_thigh_bellows", "pelvis_armor", 1.2),
+        # --- KNEES (true MJCF limit: 0..+110°, including thigh vs shank & ankle_cranks!) ---
+        ("left_knee_+110deg_guard_vs_thigh",        {"left_knee": 110.0},          "left_knee_guard",   "left_thigh_bellows", 1.0),
+        ("left_knee_+110deg_guard_vs_shank",        {"left_knee": 110.0},          "left_knee_guard",   "left_shank_bellows", 1.0),
+        ("left_knee_+110deg_thigh_vs_shank",        {"left_knee": 110.0},          "left_thigh_bellows","left_shank_bellows", 1.0),
+        ("left_knee_+110deg_cranks_vs_thigh",       {"left_knee": 110.0},          "left_ankle_cranks", "left_thigh_bellows", 1.0),
+        # --- ANKLES & FEET (true MJCF limits: pitch ±22°, roll ±14°, BOTH sides + claws) ---
+        ("left_ankle_+22p_+14r_foot_vs_shank",      {"left_ankle_pitch": 22.0, "left_ankle_roll": 14.0}, "left_foot_bronze", "left_shank_bellows", 1.2),
+        ("left_ankle_-22p_-14r_foot_vs_shank",      {"left_ankle_pitch": -22.0, "left_ankle_roll": -14.0}, "left_foot_bronze", "left_shank_bellows", 1.2),
+        ("right_ankle_+22p_-14r_foot_vs_shank",     {"right_ankle_pitch": 22.0, "right_ankle_roll": -14.0}, "right_foot_bronze", "right_shank_bellows", 1.2),
+        ("left_foot_claws_vs_boot",                 {},                            "left_foot_claws",   "left_foot_bronze", 1.0),
+        ("right_foot_claws_vs_boot",                {},                            "right_foot_claws",  "right_foot_bronze", 1.0),
+        # --- TRUNK / WAIST ---
+        ("waist_bellows_vs_torso",                  {},                            "waist_bellows",     "torso_shell",   0.8),
+        ("waist_bellows_vs_pelvis",                 {},                            "waist_bellows",     "pelvis_armor",  0.8),
+    ]
+
+    checks: list[dict[str, Any]] = []
+    failures: list[str] = []
+    for label, pose, ga, gb, lim in sweep_cases:
+        _set_pose(pose)
+        ma = _geom_world_mesh(ga)
+        mb = _geom_world_mesh(gb)
+        if ma is None or mb is None:
+            continue
+        pts_a, _ = trimesh.sample.sample_surface(ma, 800, seed=42)
+        pts_b, _ = trimesh.sample.sample_surface(mb, 800, seed=43)
+        pct_ab = round(float(mb.contains(pts_a).mean() * 100.0), 2)
+        pct_ba = round(float(ma.contains(pts_b).mean() * 100.0), 2)
+        pct = max(pct_ab, pct_ba)
+        ok = bool(pct <= lim)
+        if not ok:
+            failures.append(f"ROM CLASH [{label}]: max(A_in_B={pct_ab}%, B_in_A={pct_ba}%)={pct}% > {lim}% ({ga} vs {gb})")
+        checks.append({
+            "case": label, "pose_deg": pose, "geom_a": ga, "geom_b": gb,
+            "a_in_b_pct": pct_ab, "b_in_a_pct": pct_ba, "clash_pct": pct, "max_pct": lim, "passed": ok,
+        })
+
+    report = {
+        "robot_id": spec.robot_id,
+        "passed": len(failures) == 0,
+        "checked_poses": len(checks),
+        "failures": failures,
+        "checks": checks,
+    }
+    (spec.report_dir / "rom_clearance_sweep.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    return report
+
+
 def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[str, Any]:
     """
     Generate:
@@ -186,17 +338,20 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
         ("battery_pack_13s4p", "electronics_stack", (0.0, 0.0, 0.0), 0.5),
         ("torso_spine_7075", "electronics_stack", (0.0, 0.0, 0.0), 0.5),
         ("rs04_drum_y", "hip_shroud_gunmetal", (0.0, 0.0, 0.0), 1.0),
-        ("rs02_drum_y", "shoulder_collar_left", (0.0, 0.0, 0.0), 1.0),
-        ("ankle_clevis", "foot_left_bronze", (0.0, 0.0, 0.0), 4.0),
+        ("rs02_drum_x", "shoulder_collar_left", (0.0, 0.0, 0.0), 1.0),
+        ("ankle_clevis", "foot_left_bronze", (0.0, 0.0, 0.0), 1.0),
         ("hand_palm_frame", "hand_palm_bronze", (0.0, 0.0, 0.0), 4.0),
-        ("pelvis_bridge_7075", "pelvis_front_clamshell", (0.0, 0.0, 0.0), 3.0),
-        ("pelvis_bridge_7075", "pelvis_rear_clamshell", (0.0, 0.0, 0.0), 3.0),
+        ("pelvis_bridge_7075", "pelvis_front_clamshell", (0.0, 0.0, 0.0), 0.5),
+        ("pelvis_bridge_7075", "pelvis_rear_clamshell", (0.0, 0.0, 0.0), 0.5),
+        ("torso_battery_hatch", "torso_rear_clamshell", (0.0, 0.0, 0.0), 0.5),
+        ("knee_crank_yoke", "rs04_drum_y", (0.0, 0.0, -0.280), 0.5),
         # Exterior-to-Exterior physical seam clearance checks (ZERO rubber/armor bleed-through!)
         ("knee_guard_left", "thigh_bellows", (0.0, 0.0, 0.0), 0.5),
         ("knee_guard_left", "shank_bellows", (0.0, 0.0, 0.280), 0.5),
         ("foot_left_bronze", "shank_bellows", (0.0, 0.0, 0.0), 0.5),
         ("hip_shroud_gunmetal", "thigh_bellows", (0.0, 0.0, 0.280), 1.5),
         ("shoulder_pauldron_left", "torso_monocoque_bronze", (0.010, 0.254, 0.305), 0.5),
+        ("upper_arm_bellows", "shoulder_pauldron_left", (0.0, 0.0, -0.215), 0.5),
     ]
     pairwise_clashes = []
     for a_id, b_id, off_a, lim in clash_specs:
@@ -213,6 +368,11 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
         if spine_components != 1:
             failures.append(f"torso_spine_7075 has {spine_components} disconnected solids (must be 1 continuous load path!)")
 
+    # 2d. Full-ROM Articulated 3D Solid-Clash Sweep (verifies zero chainsaw-needed joint blockers!)
+    rom_sweep = check_full_rom_cad_clashes(embodiment_dir)
+    if not rom_sweep["passed"]:
+        failures.extend(rom_sweep["failures"])
+
     dfm_report = {
         "robot_id": spec.robot_id,
         "passed": len(failures) == 0,
@@ -220,6 +380,7 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
         "torso_spine_connected_solids": spine_components,
         "containment_checks": containment_results,
         "pairwise_solid_clashes": pairwise_clashes,
+        "rom_clearance_sweep": rom_sweep,
         "split_clamshell_checks": clamshell_results,
     }
     (rep_dir / "dfm_clearance_audit.json").write_text(json.dumps(dfm_report, indent=2), encoding="utf-8")
@@ -229,8 +390,10 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
     zone_cfg = json.loads(zone_spec_p.read_text(encoding="utf-8")) if zone_spec_p.exists() else {"zones": []}
     fastener_items = [
         {"spec": "M8 × 25 mm Forged Shoulder Bolt & Lifting Bail Hardware (17-4PH / 12.9)", "qty": 1, "tool": "6 mm hex key", "torque_nm": 18.0, "locations": "Gantry lifting O-ring directly into 7075-T6 torso spine crown lug (1×)"},
-        {"spec": "M5 × 16 mm ISO 4762 SHCS (12.9 Alloy Steel)", "qty": 20, "tool": "4 mm hex key", "torque_nm": 5.5, "locations": "Rigid 7075-T6 torso-to-pelvis waist flange (4×), Foot boots to 7075-T6 sole clevis (8×), Ankle/Knee yoke tie bolts (8×)"},
-        {"spec": "M4 × 12 mm ISO 4762 SHCS (A2-70 Stainless)", "qty": 50, "tool": "3 mm hex key", "torque_nm": 2.6, "locations": "Torso clamshell perimeter (6×), Rear battery hatch captive bolts (4×), Pelvis clamshells (4×), Hip caps (8×), Knee guards (4×), Foot talons (6×), RobStride RS-04/RS-03 flanges (18×)"},
+        {"spec": "M5 × 20 mm ISO 4762 SHCS (12.9 Alloy Steel)", "qty": 20, "tool": "4 mm hex key", "torque_nm": 5.5, "locations": "Rigid 7075-T6 torso-to-pelvis waist flange (4×), Foot boots through 14 mm sole plinth into ankle_clevis M5 taps (8×), Ankle/Knee yoke tie bolts (8×)"},
+        {"spec": "M4 × 25 mm ISO 4762 SHCS (A2-70 Stainless)", "qty": 6, "tool": "3 mm hex key", "torque_nm": 2.6, "locations": "Rear-accessible Torso clamshell perimeter through rear counterbores into front M4 inserts (6×, >=8 mm thread engagement)"},
+        {"spec": "M4 × 20 mm ISO 4762 SHCS (A2-70 Stainless)", "qty": 10, "tool": "3 mm hex key", "torque_nm": 2.6, "locations": "Rear-accessible Pelvis clamshell bolts (4×), Foot talon vertical cross-lock bolts through sole ports into drilled shanks (6×)"},
+        {"spec": "M4 × 14 mm ISO 4762 SHCS (A2-70 Stainless)", "qty": 34, "tool": "3 mm hex key", "torque_nm": 2.6, "locations": "Rear battery hatch captive exterior bolts into rear clamshell receivers (4×), Hip caps (8×), Knee guards (4×), RobStride RS-04/RS-03 flanges (18×)"},
         {"spec": "M3 × 10 mm ISO 4762 SHCS (A2-70 Stainless)", "qty": 36, "tool": "2.5 mm hex key", "torque_nm": 1.2, "locations": "Shoulder pauldrons (8×), Elbow cuffs (4×), Visor bezel bosses (4×), Blowers/electronics tray (8×), RobStride RS-02/RS-00 flanges (12×)"},
         {"spec": "M2.5 × 8 mm ISO 4762 SHCS (A2-70 Stainless)", "qty": 22, "tool": "2.0 mm hex key", "torque_nm": 0.6, "locations": "Wrist gauntlets (8×), Dorsal palm armor plates (6×, 3/hand), Finger joint clevis locks (8×)"},
         {"spec": "Brass Heat-Set Threaded Inserts (M3/M4 Ruthex/McMaster)", "qty": 54, "tool": "Soldering iron + insert tip", "torque_nm": None, "locations": "Installed into PA12 MJF bronze armor bosses (torso, pelvis, pauldrons, hips, knees, elbows, hands)"},
@@ -240,7 +403,7 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
     ]
     schedule = {
         "robot_id": spec.robot_id,
-        "total_fastener_count": sum(item["qty"] for item in fastener_items[:5]),
+        "total_fastener_count": sum(item["qty"] for item in fastener_items[:7]),
         "required_tools": ["2.0 / 2.5 / 3.0 / 4.0 / 6.0 mm metric hex keys", "Torque screwdriver (0.5–6 Nm) + torque wrench (18 Nm)", "Soldering iron w/ M3 & M4 heat-set tips", "Snap-ring pliers"],
         "items": fastener_items,
         "zone_joinery_map": [
@@ -282,8 +445,8 @@ def generate_fastener_schedule_and_manual(embodiment_dir: str | Path) -> dict[st
         "2. **Core Skeleton & Pelvis Bridge:** Bolt `torso_spine_7075` directly onto `pelvis_bridge_7075` via the rigid 4× M5 waist flange (matches rigid torso-pelvis weld in MJCF; 0 waist actuators) and slide the flexible thin-walled `waist_bellows` over the central column.",
         "3. **Legs & Closed-Chain Ankles:** Bolt `RS-04` hip/knee drums to `thigh_spine_7075` & `shank_spine_7075`, slide `thigh_bellows` & `shank_bellows` into retention collars, link `ankle_collar_cranks` to `ankle_clevis` via twin `ankle_rod_short/long` pushrods, then seat `foot_*_bronze` + `foot_*_claws` with 4× M5 SHCS per foot.",
         "4. **Arms & Active 3-Finger Hands:** Mount `RS-02` shoulders + `shoulder_collar_*`, `upper_arm_spine_7075`, `RS-00` elbows, `forearm_spine_7075`, `RS-00` wrists, and tendon-routed 3-finger hands (`hand_palm_frame` + `hand_palm_bronze` + articulated phalanges).",
-        "5. **Internal Electronics, Audio & Lighting:** Install Jetson Orin NX + PDB + 57 V OVP chopper (`electronics_stack`), twin 40 mm exhaust blowers + `rear_vent_backing`, `realsense_d435i`, `LGT-01` OLED/5W TIR eye module + recessed monochrome COB halos + 15 W speaker/MEMS mic, and route CAN harnesses along spine clips.",
-        "6. **Clamshell Closure & Quick-Swap Battery:** Close `pelvis_front_clamshell` + `pelvis_rear_clamshell` (4× M4), close `torso_front_clamshell` (pre-fitted with `visor_gloss_black` & `eyes_glowing_white`) + `torso_rear_clamshell` (6× M4 + EPDM cord), slide in the `13S4P 842 Wh` battery cartridge, and lock `torso_battery_hatch` with 4× captive M4 screws.",
+        "5. **Internal Electronics, Audio & Lighting:** Install Jetson Orin NX + PDB + 57 V OVP chopper (`electronics_stack`), twin 40 mm exhaust blowers, `realsense_d435i`, `LGT-01` OLED/5W TIR eye module + recessed monochrome COB halos + 15 W speaker/MEMS mic, and route CAN harnesses straight through the axial bores of all four hollow 7075-T6 limb spines.",
+        "6. **Clamshell Closure & Quick-Swap Battery:** Close `pelvis_front_clamshell` + `pelvis_rear_clamshell` (4× M4×20 from exterior rear pockets), close `torso_front_clamshell` (pre-fitted with `visor_left/right` & `eye_left/right`) + `torso_rear_clamshell` (6× M4×25 from exterior rear pockets + EPDM cord), slide in the `13S4P 842 Wh` battery cartridge straight along `-X`, and lock `torso_battery_hatch` (pre-fitted with `rear_vent_backing`) with 4× exterior captive M4×14 screws.",
         "",
         "## 4. Per-Zone Joinery & Tool Access Reference",
         "| Zone | Parent Structure | Fastening Method | Service / Tool Access |",

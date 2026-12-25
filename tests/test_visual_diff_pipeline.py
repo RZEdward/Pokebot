@@ -369,3 +369,29 @@ def test_part_overlay_rasterizer_projects_front_and_side(tmp_path: Path):
     assert int(m_front.sum()) > 5000 and int(m_side.sum()) > 6000
     # Side view (X=160 mm) must be wider than Front view (Y=120 mm)
     assert int(m_side.sum()) > int(m_front.sum())
+
+
+def test_full_rom_articulated_clash_sweep_passes_hitmonlee():
+    """Verify real MuJoCo-FK 37-pose Full-ROM 3D solid-clash sweep passes across every joint & coupled pose."""
+    from pokebot_factory.dfm_audit import check_full_rom_cad_clashes
+
+    emb = Path("embodiments/hitmonlee_v2")
+    if not (emb / "build" / "hitmonlee_v2_metallic.xml").exists():
+        pytest.skip("hitmonlee_v2 not built")
+    rep = check_full_rom_cad_clashes(emb)
+    assert rep["checked_poses"] >= 35
+    assert rep["passed"], f"Full-ROM articulated clash failures: {rep['failures']}"
+
+
+def test_serviceability_battery_swap_and_zero_floating_islands_hitmonlee():
+    """Verify 3D swept battery quick-swap, zero floating solid islands across all 63 parts, and <35% cable harness fill."""
+    from pokebot_factory.serviceability_audit import run_serviceability_and_maintenance_audit
+
+    emb = Path("embodiments/hitmonlee_v2")
+    if not (emb / "build" / "meshes" / "torso_battery_hatch.stl").exists():
+        pytest.skip("hitmonlee_v2 not built")
+    rep = run_serviceability_and_maintenance_audit(emb)
+    assert rep["battery_quick_swap"]["passed"], f"Battery extraction failed: {rep['battery_quick_swap']}"
+    assert rep["manufacturability_and_manifold"]["passed"], f"Manifold/floating-island failures: {rep['manufacturability_and_manifold']['failures']}"
+    assert rep["cable_harness_routing"]["passed"], f"Cable harness routing failed: {rep['cable_harness_routing']['failures']}"
+    assert rep["passed"], f"Serviceability audit failures: {rep['failures']}"

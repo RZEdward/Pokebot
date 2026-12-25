@@ -46,7 +46,7 @@
         "electronics_stack"
       ],
       "parent_structure": "torso_spine_7075",
-      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x M4 SHCS into 7075-T6 bulkhead flanges; battery hatch secured by 4x M4 captive quarter-turn fasteners; 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
+      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing bolted to inner hatch face); 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
       "clamshell_or_access": "Rear battery door lifts off in <20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum.",
       "concept_deviation_notes": "Lifting O-ring uses machined 17-4PH circular bail seated in recessed oval pocket; zero protruding AI nub/horn above pocket.",
       "visual_acceptance_criteria": [

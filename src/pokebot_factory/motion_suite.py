@@ -83,7 +83,8 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         mjcf_path: str | Path,
         *,
         cmd_vx: float = 0.45,
-        gait_freq_hz: float = 1.45,
+        cmd_yaw: float = 0.0,
+        gait_freq_hz: float = 1.15,
         episode_seconds: float = 12.0,
         randomize: bool = True,
         push_prob: float = 0.0,
@@ -97,6 +98,7 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         self.dt = float(self.model.opt.timestep) * self.decimation
         self.max_steps = int(round(episode_seconds / self.dt))
         self.cmd_vx = float(cmd_vx)
+        self.cmd_yaw = float(cmd_yaw)
         self.gait_freq_hz = float(gait_freq_hz)
         self.randomize = bool(randomize)
         self.push_prob = float(push_prob)
@@ -171,6 +173,7 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         self.phase_offset = 0.0
         self.prev_action = np.zeros(len(self.ctrl_idx), dtype=np.float64)
         self.cur_cmd_vx = self.cmd_vx
+        self.cur_cmd_yaw = self.cmd_yaw
         self.peak_torque_frac = 0.0
         self.prev_root_x = 0.0
 
@@ -218,7 +221,7 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
             g_b = g_b + self.np_random.normal(0.0, 0.005, size=3)
         phi = 2.0 * math.pi * self.gait_freq_hz * self.data.time + self.phase_offset
         clk = np.array([math.sin(phi), math.cos(phi)], dtype=np.float64)
-        cmd = np.array([self.cur_cmd_vx, 0.0, 0.0], dtype=np.float64)
+        cmd = np.array([self.cur_cmd_vx, 0.0, self.cur_cmd_yaw], dtype=np.float64)
         q_rel = self.data.qpos[self.all_qpos_ids[self.ctrl_idx]] - self.neutral_q[self.ctrl_idx]
         qd = self.data.qvel[self.all_qvel_ids[self.ctrl_idx]] * 0.1
         return np.concatenate([g_b, v_b, w_b * 0.25, cmd, clk, q_rel, qd, self.prev_action]).astype(np.float32)
@@ -238,12 +241,23 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
             self.model.body_mass[:] = self.base_mass
             self.model.geom_friction[:] = self.base_fric
             self.phase_offset = 0.0
-        if options and "cmd_vx" in options:
-            self.cur_cmd_vx = float(options["cmd_vx"])
+        if options and ("cmd_vx" in options or "cmd_yaw" in options):
+            self.cur_cmd_vx = float(options.get("cmd_vx", self.cmd_vx))
+            self.cur_cmd_yaw = float(options.get("cmd_yaw", self.cmd_yaw))
         elif self.randomize and self.randomize_cmd:
-            self.cur_cmd_vx = float(self.np_random.choice([0.0, 0.28, 0.45, 0.56]))
+            cmd_choices = [
+                (0.00, 0.00),
+                (0.30, 0.00),
+                (0.45, 0.00),
+                (0.55, 0.00),
+                (0.38, +0.42),
+                (0.38, -0.42),
+            ]
+            ci = int(self.np_random.integers(0, len(cmd_choices)))
+            self.cur_cmd_vx, self.cur_cmd_yaw = cmd_choices[ci]
         else:
             self.cur_cmd_vx = float(self.cmd_vx)
+            self.cur_cmd_yaw = float(self.cmd_yaw)
         self.data.xfrc_applied[:] = 0.0
         mujoco.mj_forward(self.model, self.data)
         self.steps = 0
@@ -268,10 +282,10 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         v_b = R.T @ self.data.qvel[0:3]
         w_b = R.T @ self.data.qvel[3:6]
 
-        walking = abs(self.cur_cmd_vx) >= 0.02
-        ramp = min(1.0, self.data.time / 0.55) if walking else 0.0
-        vx_scale = float(np.clip(self.cur_cmd_vx / 0.45, -1.0, 1.4))
-        lean_fwd = 0.095 * ramp * vx_scale
+        walking = (abs(self.cur_cmd_vx) >= 0.02) or (abs(self.cur_cmd_yaw) >= 0.04)
+        ramp = min(1.0, self.data.time / 0.65) if walking else 0.0
+        vx_scale = float(np.clip(self.cur_cmd_vx / 0.45, -1.0, 1.35))
+        lean_fwd = 0.075 * ramp * vx_scale
         dp = 0.55 * (g_b[0] - lean_fwd) + 0.12 * w_b[1] + (0.08 * v_b[0] if not walking else 0.0)
         dr = -0.45 * g_b[1] + 0.10 * w_b[0]
 
@@ -287,40 +301,48 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         s_r = -s_l
         c_l = math.cos(phi)
         c_r = -c_l
-        swing_l = max(0.0, (s_l - 0.12) / 0.88) ** 1.1
-        swing_r = max(0.0, (s_r - 0.12) / 0.88) ** 1.1
+        swing_l = max(0.0, (s_l - 0.10) / 0.90) ** 1.25
+        swing_r = max(0.0, (s_r - 0.10) / 0.90) ** 1.25
+        stance_l = max(0.0, (-s_l - 0.05) / 0.95) ** 1.2
+        stance_r = max(0.0, (-s_r - 0.05) / 0.95) ** 1.2
 
-        shift = 0.105 * ramp * s_l
-        # Athletic high-clearance non-shuffle stride: 27.5 deg knee lift + 12.6 deg hip swing + crisp toe dorsiflexion!
-        step_amp = +0.22 * ramp * vx_scale
-        lift_amp = 0.48 * ramp * min(1.15, max(0.75, abs(vx_scale)))
-        # Raibert capture-point velocity modulation so swing leg steps forward smoothly with speed
-        cap_l = -0.22 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_l
-        cap_r = -0.22 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_r
+        # Natural athletic humanoid cadence: smooth weight shift, compliant stance knee cushion,
+        # crisp swing knee lift + gentle heel-first landing & natural pelvic/arm counter-swing!
+        shift = 0.095 * ramp * s_l
+        step_amp = +0.20 * ramp * vx_scale
+        lift_amp = 0.44 * ramp * min(1.10, max(0.70, abs(vx_scale)))
+        cap_l = -0.18 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_l
+        cap_r = -0.18 * float(np.clip(v_b[0], -0.3, 0.9)) * swing_r
+        # Active yaw steering via smooth hip_yaw pivoting during swing/stance!
+        yaw_cmd = float(np.clip(self.cur_cmd_yaw, -0.75, 0.75)) * ramp
+        yaw_turn_l = +0.16 * yaw_cmd * swing_l - 0.12 * yaw_cmd * stance_l
+        yaw_turn_r = +0.16 * yaw_cmd * swing_r - 0.12 * yaw_cmd * stance_r
 
-        # Left leg (0..5: yaw, roll, pitch, knee, ank_p, ank_r) — slight +0.06 rad swing dorsiflexion prevents toe scuff!
-        dhp_l = step_amp * c_l - 0.52 * lift_amp * swing_l + cap_l
-        dkn_l = lift_amp * swing_l
+        # Left leg (0..5: yaw, roll, pitch, knee, ank_p, ank_r)
+        dhp_l = step_amp * c_l - 0.50 * lift_amp * swing_l + cap_l
+        dkn_l = lift_amp * swing_l + 0.06 * stance_l * ramp  # gentle natural stance knee shock cushion
+        ref[0] += yaw_turn_l
         ref[1] += shift
         ref[2] += dhp_l
         ref[3] += dkn_l
-        ref[4] += -dhp_l - dkn_l - 0.08 * swing_l
+        ref[4] += -dhp_l - dkn_l - 0.07 * swing_l
         ref[5] += -shift
 
         # Right leg (6..11)
-        dhp_r = step_amp * c_r - 0.52 * lift_amp * swing_r + cap_r
-        dkn_r = lift_amp * swing_r
+        dhp_r = step_amp * c_r - 0.50 * lift_amp * swing_r + cap_r
+        dkn_r = lift_amp * swing_r + 0.06 * stance_r * ramp
+        ref[6] += yaw_turn_r
         ref[7] += shift
         ref[8] += dhp_r
         ref[9] += dkn_r
-        ref[10] += -dhp_r - dkn_r - 0.08 * swing_r
+        ref[10] += -dhp_r - dkn_r - 0.07 * swing_r
         ref[11] += -shift
 
-        # Natural athletic counter-swinging arms (12..15: left_sh_p, left_elb, right_sh_p, right_elb)
-        ref[12] += -1.15 * dhp_l
-        ref[13] += -0.26 * swing_r
-        ref[14] += -1.15 * dhp_r
-        ref[15] += -0.26 * swing_l
+        # Natural relaxed athletic counter-swinging arms with gentle rhythmic elbow bend
+        ref[12] += -1.25 * dhp_l
+        ref[13] += -0.22 - 0.28 * swing_r * ramp
+        ref[14] += -1.25 * dhp_r
+        ref[15] += -0.22 - 0.28 * swing_l * ramp
         return ref
 
     def step(self, action: np.ndarray):
@@ -372,48 +394,52 @@ class HitmonleeWalkEnv(gym.Env[np.ndarray, np.ndarray]):
         lc, rc, bad_contact = self._foot_contacts()
         lf_z, rf_z = self._foot_clearance_m()
 
-        # Rich bipedal walking / balance reward with dense forward progress gradient
+        # Natural humanoid velocity + active yaw-rate tracking reward
         vx_err = float(v_b[0]) - self.cur_cmd_vx
         vy_err = float(v_b[1])
+        yaw_rate_err = float(w_b[2]) - self.cur_cmd_yaw
         step_dx_vel = (root_x - self.prev_root_x) / max(1e-6, self.dt)
         self.prev_root_x = root_x
+        turning = abs(self.cur_cmd_yaw) >= 0.05
         if abs(self.cur_cmd_vx) >= 0.05:
-            r_vel = (
-                3.0 * math.exp(-(vx_err / 0.22) ** 2 - (vy_err / 0.16) ** 2)
-                + 2.6 * float(np.clip(step_dx_vel, -0.25, self.cur_cmd_vx * 1.25)) / max(0.25, self.cur_cmd_vx)
-            )
+            r_vel = 3.2 * math.exp(-(vx_err / 0.20) ** 2 - (vy_err / 0.16) ** 2)
+            if not turning:
+                r_vel += 2.2 * float(np.clip(step_dx_vel, -0.25, self.cur_cmd_vx * 1.20)) / max(0.25, self.cur_cmd_vx)
         else:
             r_vel = 3.6 * math.exp(-(vx_err / 0.18) ** 2 - (vy_err / 0.16) ** 2)
-        r_up = 1.4 * math.exp(-5.0 * (g_b[0] ** 2 + g_b[1] ** 2))
-        r_h = 0.8 * math.exp(-((root_z - 0.635) / 0.07) ** 2)
-        r_yaw = 0.8 * math.exp(-(yaw / 0.22) ** 2) + 0.40 * math.exp(-(root_y / 0.30) ** 2)
+        r_up = 1.6 * math.exp(-6.0 * (g_b[0] ** 2 + g_b[1] ** 2))
+        r_h = 0.85 * math.exp(-((root_z - 0.635) / 0.065) ** 2)
+        if turning:
+            r_yaw = 1.6 * math.exp(-(yaw_rate_err / 0.26) ** 2)
+        else:
+            r_yaw = 0.9 * math.exp(-(yaw / 0.22) ** 2) + 0.45 * math.exp(-(root_y / 0.30) ** 2) + 0.5 * math.exp(-(yaw_rate_err / 0.25) ** 2)
 
-        # Anti-shuffle alternating foot-lift contact & honest >= 6.5 cm toe/heel clearance shaping
+        # Anti-shuffle alternating foot-lift contact & honest >= 6.0 cm toe/heel clearance shaping
         r_gait = 0.0
-        if abs(self.cur_cmd_vx) >= 0.05:
+        if abs(self.cur_cmd_vx) >= 0.05 or turning:
             phi = 2.0 * math.pi * self.gait_freq_hz * self.data.time + self.phase_offset
             s_val = math.sin(phi)
             if s_val > 0.16:
-                # Left MUST swing cleanly (>= 6.5 cm toe & heel), Right MUST be grounded stance!
-                r_gait = 0.85 * float(rc and not lc) + 1.10 * min(1.0, max(0.0, lf_z) / 0.065) - 0.35 * float(lc and rc)
+                r_gait = 0.85 * float(rc and not lc) + 1.05 * min(1.0, max(0.0, lf_z) / 0.060) - 0.30 * float(lc and rc)
             elif s_val < -0.16:
-                # Right MUST swing cleanly (>= 6.5 cm toe & heel), Left MUST be grounded stance!
-                r_gait = 0.85 * float(lc and not rc) + 1.10 * min(1.0, max(0.0, rf_z) / 0.065) - 0.35 * float(lc and rc)
+                r_gait = 0.85 * float(lc and not rc) + 1.05 * min(1.0, max(0.0, rf_z) / 0.060) - 0.30 * float(lc and rc)
             else:
                 r_gait = 0.40 * float(lc or rc)
         else:
             r_gait = 0.55 * float(lc and rc)
 
-        # Smoothness, posture & energy penalties
+        # Natural smoothness (penalizes jerky joint accelerations & torso wobble!)
         act_diff = float(np.mean((act - self.prev_action) ** 2))
         act_mag = float(np.mean(act ** 2))
-        yaw_hip_pen = float(
+        yaw_hip_pen = 0.0 if turning else float(
             self.data.qpos[self.all_qpos_ids[self.ctrl_idx[0]]] ** 2
             + self.data.qpos[self.all_qpos_ids[self.ctrl_idx[6]]] ** 2
         )
-        r_pen = 0.05 * act_diff + 0.02 * act_mag + 0.035 * float(np.sum(w_b ** 2)) + 0.30 * yaw_hip_pen
+        w_pitch_roll = float(w_b[0] ** 2 + w_b[1] ** 2)
+        r_pen = 0.08 * act_diff + 0.025 * act_mag + 0.055 * w_pitch_roll + 0.25 * yaw_hip_pen
 
-        terminated = bool(root_z < 0.44 or upright < 0.65 or bad_contact or abs(yaw) > 1.2)
+        yaw_fail = (not turning) and (abs(yaw) > 1.2)
+        terminated = bool(root_z < 0.44 or upright < 0.65 or bad_contact or yaw_fail)
         truncated = bool(self.steps >= self.max_steps and not terminated)
         reward = float(r_vel + r_up + r_h + r_yaw + r_gait - r_pen - (8.0 if terminated else 0.0))
 

@@ -21,6 +21,7 @@ from .hitmonlee_builder import build_hitmonlee_v2
 from .import_verify import verify_supplier_imports
 from .mass_audit import generate_mass_and_load_audit
 from .pipeline_guide import generate_pipeline_html
+from .serviceability_audit import run_serviceability_and_maintenance_audit
 from .twin_config import generate_twin_config
 from .visual_diff_gate import run_visual_diff_gate, verify_zone_locks
 from .visual_qa import generate_concept_overlay, run_exploded_animation
@@ -128,6 +129,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  Assembly & Joinery audit: passed={asm['passed']} | zones={asm['zone_count']} (sculpt={asm['sculpt_zone_count']}, cad={asm['precision_cad_zone_count']})")
         dfm_out = generate_fastener_schedule_and_manual(emb_dir)
         print(f"  Pre-CNC DFM & Assembly Manual: passed={dfm_out['dfm']['passed']} | fasteners={dfm_out['schedule']['total_fastener_count']} | failures={dfm_out['dfm']['failures']}")
+        srv_out = run_serviceability_and_maintenance_audit(emb_dir)
+        print(f"  Serviceability & 63-Part Audit: passed={srv_out['passed']} | batt_swap={srv_out['battery_quick_swap']['passed']} | harness_fill={srv_out['cable_harness_routing']['max_fill_ratio_pct']}% | failures={srv_out['failures']}")
         acct = generate_accounting_pack(emb_dir)
         print(f"  Accounting pack: {acct['bom_summary']['line_items']} BOM lines | ${acct['bom_summary']['base_cost_usd']:,.0f} base | {acct['manufactured_cad_summary']['step_cnc_ready_count']} STEP parts")
         bp = generate_blueprints(emb_dir)

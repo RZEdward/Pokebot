@@ -1,12 +1,5 @@
-{"step": 100002, "wall_s": 108.23, "reward": 520.9934, "vx_m_s": -0.0188, "dist_m": 0.1254, "p90_clearance_cm": 1.2229, "survived_s": 2.96}
-{"step": 200004, "wall_s": 190.77, "reward": 3624.8567, "vx_m_s": 0.5332, "dist_m": 5.0406, "p90_clearance_cm": 2.089, "survived_s": 12.0}
-{"step": 300000, "wall_s": 268.96, "reward": 4307.119, "vx_m_s": 0.5895, "dist_m": 6.6336, "p90_clearance_cm": 2.2872, "survived_s": 12.0}
-{"step": 400002, "wall_s": 347.04, "reward": 4616.2742, "vx_m_s": 0.6487, "dist_m": 7.4696, "p90_clearance_cm": 2.7582, "survived_s": 12.0}
-{"step": 500004, "wall_s": 424.74, "reward": 4687.4528, "vx_m_s": 0.6031, "dist_m": 6.8646, "p90_clearance_cm": 3.4181, "survived_s": 12.0}
-{"step": 600000, "wall_s": 513.41, "reward": 5043.2795, "vx_m_s": 0.5757, "dist_m": 6.6083, "p90_clearance_cm": 4.3383, "survived_s": 12.0}
-{"step": 700002, "wall_s": 602.59, "reward": 5128.6021, "vx_m_s": 0.5991, "dist_m": 6.959, "p90_clearance_cm": 4.6978, "survived_s": 12.0}
-{"step": 800004, "wall_s": 682.3, "reward": 4702.932, "vx_m_s": 0.5636, "dist_m": 5.6607, "p90_clearance_cm": 4.2205, "survived_s": 12.0}
-{"step": 900000, "wall_s": 759.52, "reward": 4999.1201, "vx_m_s": 0.5376, "dist_m": 5.972, "p90_clearance_cm": 4.3921, "survived_s": 12.0}
-{"step": 1000002, "wall_s": 836.73, "reward": 5604.0318, "vx_m_s": 0.5108, "dist_m": 5.9775, "p90_clearance_cm": 4.9308, "survived_s": 12.0}
-{"step": 1100004, "wall_s": 914.34, "reward": 5210.546, "vx_m_s": 0.4783, "dist_m": 5.3744, "p90_clearance_cm": 5.4583, "survived_s": 12.0}
-{"step": 1200000, "wall_s": 991.46, "reward": 5324.5783, "vx_m_s": 0.4952, "dist_m": 5.6609, "p90_clearance_cm": 5.3533, "survived_s": 12.0}
+{"step": 100002, "wall_s": 95.05, "reward": 864.7149, "vx_m_s": 0.0293, "dist_m": 0.4748, "p90_clearance_cm": 14.215, "survived_s": 4.14}
+{"step": 200004, "wall_s": 160.41, "reward": 3719.3684, "vx_m_s": 0.366, "dist_m": 3.5091, "p90_clearance_cm": 2.6222, "survived_s": 12.0}
+{"step": 300000, "wall_s": 221.42, "reward": 4487.1861, "vx_m_s": 0.4424, "dist_m": 5.0315, "p90_clearance_cm": 3.1044, "survived_s": 12.0}
+{"step": 400002, "wall_s": 282.76, "reward": 4386.3763, "vx_m_s": 0.5079, "dist_m": 5.6406, "p90_clearance_cm": 3.3084, "survived_s": 12.0}
+{"step": 500004, "wall_s": 360.49, "reward": 4944.053, "vx_m_s": 0.5016, "dist_m": 5.6876, "p90_clearance_cm": 3.7874, "survived_s": 12.0}

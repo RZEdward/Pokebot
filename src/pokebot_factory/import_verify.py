@@ -58,12 +58,33 @@ def verify_supplier_imports(embodiment_dir: str | Path, export_3mf: bool = True,
             size_mm = [round(float(bb.size.X), 2), round(float(bb.size.Y), 2), round(float(bb.size.Z), 2)]
             vol_cm3 = round(float(shape.volume) / 1000.0, 3)
             n_faces = len(shape.faces())
-            ok = (vol_cm3 > 0.0) and (n_faces >= 3) and all(x > 0.0 for x in size_mm) and (max(size_mm) >= 5.0)
+            n_solids = len(shape.solids())
+            stl_match = mesh_dir / f"{sp.stem}.stl"
+            stl_vol_cm3 = None
+            vol_diff_pct = None
+            vol_parity_ok = True
+            if stl_match.exists():
+                m_ref = trimesh.load(stl_match, force="mesh")
+                if m_ref.is_watertight and float(m_ref.volume) > 0.0:
+                    stl_vol_cm3 = round(float(m_ref.volume) * 1e6, 3)
+                    vol_diff_pct = round(abs(vol_cm3 - stl_vol_cm3) / max(stl_vol_cm3, 1e-6) * 100.0, 2)
+                    vol_parity_ok = vol_diff_pct <= 5.0
+            ok = (
+                (vol_cm3 > 0.0)
+                and (n_faces >= 3)
+                and (n_solids == 1)
+                and all(x > 0.0 for x in size_mm)
+                and (max(size_mm) >= 5.0)
+                and vol_parity_ok
+            )
             rec = {
                 "file": sp.name,
                 "size_kb": round(sp.stat().st_size / 1024.0, 1),
                 "bbox_mm": size_mm,
                 "volume_cm3": vol_cm3,
+                "stl_volume_cm3": stl_vol_cm3,
+                "vol_diff_pct": vol_diff_pct,
+                "solids": n_solids,
                 "faces": n_faces,
                 "valid_brep": ok,
             }

@@ -16,18 +16,32 @@
       "locations": "Gantry lifting O-ring directly into 7075-T6 torso spine crown lug (1\u00d7)"
     },
     {
-      "spec": "M5 \u00d7 16 mm ISO 4762 SHCS (12.9 Alloy Steel)",
+      "spec": "M5 \u00d7 20 mm ISO 4762 SHCS (12.9 Alloy Steel)",
       "qty": 20,
       "tool": "4 mm hex key",
       "torque_nm": 5.5,
-      "locations": "Rigid 7075-T6 torso-to-pelvis waist flange (4\u00d7), Foot boots to 7075-T6 sole clevis (8\u00d7), Ankle/Knee yoke tie bolts (8\u00d7)"
+      "locations": "Rigid 7075-T6 torso-to-pelvis waist flange (4\u00d7), Foot boots through 14 mm sole plinth into ankle_clevis M5 taps (8\u00d7), Ankle/Knee yoke tie bolts (8\u00d7)"
     },
     {
-      "spec": "M4 \u00d7 12 mm ISO 4762 SHCS (A2-70 Stainless)",
-      "qty": 50,
+      "spec": "M4 \u00d7 25 mm ISO 4762 SHCS (A2-70 Stainless)",
+      "qty": 6,
       "tool": "3 mm hex key",
       "torque_nm": 2.6,
-      "locations": "Torso clamshell perimeter (6\u00d7), Rear battery hatch captive bolts (4\u00d7), Pelvis clamshells (4\u00d7), Hip caps (8\u00d7), Knee guards (4\u00d7), Foot talons (6\u00d7), RobStride RS-04/RS-03 flanges (18\u00d7)"
+      "locations": "Rear-accessible Torso clamshell perimeter through rear counterbores into front M4 inserts (6\u00d7, >=8 mm thread engagement)"
+    },
+    {
+      "spec": "M4 \u00d7 20 mm ISO 4762 SHCS (A2-70 Stainless)",
+      "qty": 10,
+      "tool": "3 mm hex key",
+      "torque_nm": 2.6,
+      "locations": "Rear-accessible Pelvis clamshell bolts (4\u00d7), Foot talon vertical cross-lock bolts through sole ports into drilled shanks (6\u00d7)"
+    },
+    {
+      "spec": "M4 \u00d7 14 mm ISO 4762 SHCS (A2-70 Stainless)",
+      "qty": 34,
+      "tool": "3 mm hex key",
+      "torque_nm": 2.6,
+      "locations": "Rear battery hatch captive exterior bolts into rear clamshell receivers (4\u00d7), Hip caps (8\u00d7), Knee guards (4\u00d7), RobStride RS-04/RS-03 flanges (18\u00d7)"
     },
     {
       "spec": "M3 \u00d7 10 mm ISO 4762 SHCS (A2-70 Stainless)",
@@ -84,7 +98,7 @@
       "zone_id": "torso_rear_hatch",
       "label": "2. Rear Torso, Lifting O-Ring, Battery Hatch & Cooling Louvers",
       "parent_structure": "torso_spine_7075",
-      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x M4 SHCS into 7075-T6 bulkhead flanges; battery hatch secured by 4x M4 captive quarter-turn fasteners; 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
+      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing bolted to inner hatch face); 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
       "clamshell_or_access": "Rear battery door lifts off in <20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum."
     },
     {

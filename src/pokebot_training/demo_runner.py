@@ -143,7 +143,7 @@ def run_out_of_sample_eval(
                 res = voice.route_text("Hitmonlee, follow", lighting_controller=lights, now_s=t)
                 active_cmd_text = f"VOICE: '{res.skill.value}' -> UWB+360 LiDAR ACTIVE"
 
-            # Native MuJoCo 360-deg LiDAR + UWB companion target update
+            # Native MuJoCo 360-deg LiDAR + UWB companion target update with active yaw obstacle avoidance!
             angles, ranges = scan_mujoco_lidar_360(env.model, env.data, n_rays=36, max_range_m=6.0)
             min_r = float(np.min(ranges))
             min_lidar_m = min(min_lidar_m, min_r)
@@ -152,15 +152,32 @@ def run_out_of_sample_eval(
                 ty = 0.55 * math.sin(0.5 * t)
                 env.data.mocap_pos[mocap_idx] = [tx, ty, 0.95]
                 rx, ry = float(env.data.qpos[0]), float(env.data.qpos[1])
+                R9 = np.empty(9)
+                mujoco.mju_quat2Mat(R9, env.data.qpos[3:7])
+                R_cur = R9.reshape(3, 3)
+                rob_yaw = float(math.atan2(R_cur[1, 0], R_cur[0, 0]))
                 dx_t, dy_t = tx - rx, ty - ry
-                follower.update_uwb(math.hypot(dx_t, dy_t), math.atan2(dy_t, dx_t), timestamp_s=t)
+                rel_bearing = math.atan2(dy_t, dx_t) - rob_yaw
+                rel_bearing = (rel_bearing + math.pi) % (2.0 * math.pi) - math.pi
+                follower.update_uwb(math.hypot(dx_t, dy_t), rel_bearing, timestamp_s=t)
                 f_cmd = follower.step(
                     dt=env.dt,
                     now_s=t,
                     scan=LidarScan(angles_rad=angles, ranges_m=ranges),
                     health=StreetHealthTelemetry(battery_pct=92.0, motor_max_temp_c=float(np.max(env.thermal.winding_temperatures_c()))),
                 )
-                env.cur_cmd_vx = float(np.clip(f_cmd.vx_mps, 0.0, 0.55))
+                # Active LiDAR obstacle avoidance steering: slow slightly & steer cleanly into open corridor!
+                fwd_mask = np.abs(angles) <= math.radians(38.0)
+                min_fwd = float(np.min(ranges[fwd_mask])) if np.any(fwd_mask) else 6.0
+                if min_fwd < 1.35:
+                    left_clear = float(np.mean(ranges[(angles > math.radians(15.0)) & (angles < math.radians(75.0))]))
+                    right_clear = float(np.mean(ranges[(angles < -math.radians(15.0)) & (angles > -math.radians(75.0))]))
+                    steer_dir = +1.0 if left_clear >= right_clear else -1.0
+                    env.cur_cmd_yaw = float(steer_dir * 0.55)
+                    env.cur_cmd_vx = float(0.24 if min_fwd > 0.72 else 0.08)
+                else:
+                    env.cur_cmd_yaw = float(np.clip(f_cmd.yaw_rate_rps, -0.50, 0.50))
+                    env.cur_cmd_vx = float(np.clip(f_cmd.vx_mps, 0.0, 0.48))
 
             # Unseen lateral + forward pushes in push_arena
             if arena_type == "push_arena":
