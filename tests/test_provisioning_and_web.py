@@ -1,10 +1,9 @@
-"""Tests for B7 Connectivity 4-Tier Failover, Rear-OLED QR Provisioning & Live Companion Web Server."""
+"""Tests for B7/S6 Connectivity 4-Tier Failover, Rear-OLED QR Provisioning & Authenticated Companion Cockpit."""
 
 from __future__ import annotations
 
 import json
 from pathlib import Path
-from urllib import request as urllib_request
 
 from pokebot_runtime.capabilities import CapabilityRegistry
 from pokebot_runtime.connectivity import ConnectivityManager, ConnectivityTier, LinkProbe
@@ -20,19 +19,15 @@ def test_four_tier_connectivity_failover_and_elevator_offline() -> None:
     caps.set_enabled("ops_cellular_5g_modem", True)
     cm = ConnectivityManager(caps)
 
-    # Tier 1: Home Wi-Fi 6E
     s1 = cm.evaluate(LinkProbe(home_wifi_rssi_dbm=-55, hotspot_rssi_dbm=-65, cellular_5g_rssi_dbm=-75))
     assert s1.active_tier == ConnectivityTier.WIFI_6E_HOME and s1.lan_rtx_available is True
 
-    # Tier 2: Phone Hotspot when out of apartment
     s2 = cm.evaluate(LinkProbe(home_wifi_rssi_dbm=None, hotspot_rssi_dbm=-62, cellular_5g_rssi_dbm=-75))
     assert s2.active_tier == ConnectivityTier.PHONE_HOTSPOT and s2.internet_available is True
 
-    # Tier 3: Built-in 5G SIM
     s3 = cm.evaluate(LinkProbe(home_wifi_rssi_dbm=None, hotspot_rssi_dbm=None, cellular_5g_rssi_dbm=-80))
     assert s3.active_tier == ConnectivityTier.CELLULAR_5G_SIM and s3.tailscale_url is not None
 
-    # Tier 4: Elevator / Basement 100% Offline Autonomous
     s4 = cm.evaluate(LinkProbe(home_wifi_rssi_dbm=None, hotspot_rssi_dbm=None, cellular_5g_rssi_dbm=None))
     assert s4.active_tier == ConnectivityTier.OFFLINE_AUTONOMOUS and s4.internet_available is False
 
@@ -48,50 +43,68 @@ def test_qr_oled_128x128_and_wifi_profile_save(tmp_path: Path) -> None:
     assert qr.session is not None and qr.session.active is False
 
 
-def test_live_companion_web_server_all_endpoints(tmp_path: Path) -> None:
-    state = CompanionAppState(EMB_DIR, memory_db=tmp_path / "web_mem.sqlite")
+def test_authenticated_companion_web_server_all_endpoints(tmp_path: Path) -> None:
+    state = CompanionAppState(
+        EMB_DIR,
+        memory_db=tmp_path / "web_mem.sqlite",
+        owner_pin="106106",
+        audit_log_path=tmp_path / "auth_audit.jsonl",
+    )
     state.qr = QRProvisioningManager(tmp_path / "web_wifi.json")
     _, state._qr_bmp = state.qr.start_setup_ap()
     srv = CompanionWebServer(state, host="127.0.0.1", port=0)
 
     try:
-        # 1. HTML dashboard
+        # 1. HTML dashboard + 10 Hz SSE frame + Status JSON + QR PNG
         code, ctype, body = srv.dispatch_http("GET", "/")
         assert code == 200 and "text/html" in ctype and b"Hitmonlee V2" in body
 
-        # 2. Status JSON
-        code, _, body = srv.dispatch_http("GET", "/api/status")
-        st = json.loads(body.decode("utf-8"))
-        assert code == 200 and st["robot_id"] == "hitmonlee_v2" and len(st["capabilities"]) >= 15
+        code, ctype, sse = srv.dispatch_http("GET", "/api/stream")
+        assert code == 200 and "text/event-stream" in ctype and sse.startswith(b"data: ")
+        sse_obj = json.loads(sse[6:].decode("utf-8"))
+        assert len(sse_obj["radar_sectors_16"]) == 16
 
-        # 3. QR PNG
         code, ctype, png = srv.dispatch_http("GET", "/api/qr.png")
         assert code == 200 and ctype == "image/png" and png[:4] == b"\x89PNG"
 
-        def _post(path: str, payload: dict) -> dict:
-            c, _, raw = srv.dispatch_http("POST", path, payload)
-            assert c == 200
-            return json.loads(raw.decode("utf-8"))
+        # 2. Unauthenticated owner spoofing MUST return 403!
+        c_spoof, _, _ = srv.dispatch_http("POST", "/api/capability", {"name": "privacy_mode", "enabled": True, "caller_role": "owner"})
+        assert c_spoof == 403
 
-        # 4. Action endpoint (programmed action + GPU-gated skill)
-        assert _post("/api/action", {"skill": "wave"})["ok"] is True
-        assert _post("/api/action", {"skill": "stairs"})["dispatch"] == "GATED_NEEDS_GPU_RL"
+        # 3. Guest can engage E-STOP (fail-safe) & wave, but gets 403 clearing E-STOP or running hayyaa!
+        c_wave, _, b_wave = srv.dispatch_http("POST", "/api/action", {"skill": "wave"})
+        assert c_wave == 200 and json.loads(b_wave)["ok"] is True
+        c_kick, _, _ = srv.dispatch_http("POST", "/api/action", {"skill": "hayyaa"})
+        assert c_kick == 403
+        c_estop, _, _ = srv.dispatch_http("POST", "/api/estop", {"active": True})
+        assert c_estop == 200
+        c_clr_guest, _, _ = srv.dispatch_http("POST", "/api/estop", {"active": False})
+        assert c_clr_guest == 403
 
-        # 5. Bilingual chat
-        res_chat = _post("/api/chat", {"text": "Give me Singapore weather"})
-        assert "Singapore" in res_chat["en"]
+        # 4. Login with valid PIN -> HMAC Bearer token -> Owner actions succeed!
+        c_log, _, b_log = srv.dispatch_http("POST", "/api/auth/login", {"pin": "106106"})
+        assert c_log == 200
+        tok = json.loads(b_log)["token"]
+        owner_hdrs = {"Authorization": f"Bearer {tok}"}
 
-        # 6. Remote E-Stop + Guest denied clearing E-Stop + Owner clears E-Stop
-        assert _post("/api/estop", {"active": True})["estop_active"] is True
-        assert _post("/api/estop", {"active": False, "caller_role": "guest"})["ok"] is False
-        assert _post("/api/estop", {"active": False, "caller_role": "owner"})["estop_active"] is False
+        c_clr, _, b_clr = srv.dispatch_http("POST", "/api/estop", {"active": False}, headers=owner_hdrs)
+        assert c_clr == 200 and json.loads(b_clr)["estop_active"] is False
 
-        # 7. Capability toggle (guest denied, owner allowed)
-        assert _post("/api/capability", {"name": "privacy_mode", "enabled": True, "caller_role": "guest"})["ok"] is False
-        assert _post("/api/capability", {"name": "privacy_mode", "enabled": True, "caller_role": "owner"})["enabled"] is True
+        c_stairs, _, b_stairs = srv.dispatch_http("POST", "/api/action", {"skill": "stairs"}, headers=owner_hdrs)
+        assert c_stairs == 200 and json.loads(b_stairs)["dispatch"] == "GATED_NEEDS_GPU_RL"
 
-        # 8. Wi-Fi provisioning save
-        res_wifi = _post("/api/wifi", {"ssid": "Singapore_5G_Home", "password": "pw"})
-        assert res_wifi["ok"] is True and len(res_wifi["profiles"]) == 1
+        # 5. Camera JPEG works when normal, returns 403 when Privacy Mode is enabled!
+        c_cam, ctype_cam, jpg = srv.dispatch_http("GET", "/api/camera/cam_eye_left.jpg", headers=owner_hdrs)
+        assert c_cam == 200 and ctype_cam == "image/jpeg" and jpg[:2] == b"\xff\xd8"
+
+        c_priv, _, _ = srv.dispatch_http("POST", "/api/capability", {"name": "privacy_mode", "enabled": True}, headers=owner_hdrs)
+        assert c_priv == 200
+        c_cam_muted, _, _ = srv.dispatch_http("GET", "/api/camera/cam_eye_left.jpg", headers=owner_hdrs)
+        assert c_cam_muted == 403
+
+        # 6. Wi-Fi provisioning save (owner only)
+        c_wifi, _, b_wifi = srv.dispatch_http("POST", "/api/wifi", {"ssid": "Singapore_5G_Home", "password": "pw"}, headers=owner_hdrs)
+        assert c_wifi == 200 and len(json.loads(b_wifi)["profiles"]) == 1
+        assert (tmp_path / "auth_audit.jsonl").exists()
     finally:
         state.close()

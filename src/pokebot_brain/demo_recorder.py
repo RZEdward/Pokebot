@@ -78,16 +78,63 @@ class DemoDatasetRecorder:
 
         np.savez_compressed(ep_dir / "trajectory.npz", **arrays)
         meta = {
-            "format": "pokebot_lerobot_v1",
+            "format": "lerobot_v2_pokebot",
             "robot_id": self.robot_id,
             "episode_id": self._active_episode_id,
             "task_instruction": self._task_instruction,
             "num_frames": len(self._frames),
+            "fps": 20,
             "saved_at_unix": time.time(),
             "arrays": {k: list(v.shape) for k, v in arrays.items()},
             "extra": extra_meta or {},
         }
         (ep_dir / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
+
+        # Also emit exact Hugging Face LeRobot v2 + NVIDIA GR00T `modality.json` dataset metadata!
+        meta_dir = self.dataset_root / "meta"
+        data_dir = self.dataset_root / "data" / "chunk-000"
+        meta_dir.mkdir(parents=True, exist_ok=True)
+        data_dir.mkdir(parents=True, exist_ok=True)
+        ep_idx = len(list((meta_dir / "episodes.jsonl").read_text(encoding="utf-8").splitlines())) if (meta_dir / "episodes.jsonl").exists() else 0
+        with (meta_dir / "episodes.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"episode_index": ep_idx, "episode_id": self._active_episode_id, "tasks": [self._task_instruction], "length": len(self._frames)}, ensure_ascii=False) + "\n")
+        with (meta_dir / "tasks.jsonl").open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps({"task_index": ep_idx, "task": self._task_instruction}, ensure_ascii=False) + "\n")
+        (meta_dir / "info.json").write_text(
+            json.dumps(
+                {
+                    "codebase_version": "v2.1",
+                    "robot_type": self.robot_id,
+                    "fps": 20,
+                    "total_episodes": ep_idx + 1,
+                    "features": {k: {"dtype": str(v.dtype), "shape": list(v.shape[1:])} for k, v in arrays.items()},
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+        (meta_dir / "modality.json").write_text(
+            json.dumps(
+                {
+                    "state": {
+                        "left_leg": {"start": 0, "end": 6},
+                        "left_arm": {"start": 6, "end": 11},
+                        "left_hand": {"start": 11, "end": 17},
+                        "right_leg": {"start": 17, "end": 23},
+                        "right_arm": {"start": 23, "end": 28},
+                        "right_hand": {"start": 28, "end": 34},
+                    },
+                    "action": {"locomotion_upper_16dof": {"start": 0, "end": 16}},
+                    "tactile": {"fingertips_6x": {"start": 0, "end": 6}},
+                    "video": {
+                        "eye_front": {"original_key": "observation.images.eye_front"},
+                        "wrist_right": {"original_key": "observation.images.wrist_right"},
+                    },
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
         self._active_episode_id = None
         self._frames = []
         return ep_dir

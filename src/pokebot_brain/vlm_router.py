@@ -13,10 +13,17 @@ Extends `pokebot_runtime.dialogue` (`PersonaProfile`, `LanguageMode`, `OpenAICom
 from __future__ import annotations
 
 from dataclasses import dataclass
+import base64
+import io
 from typing import Any
+
+import numpy as np
+from PIL import Image
 
 from pokebot_brain.memory_store import PersistentMemoryStore
 from pokebot_brain.web_tools import WebToolRegistry
+from pokebot_runtime.action_chainer import ChainStep
+from pokebot_runtime.audio_pipeline import normalize_bilingual_singlish
 from pokebot_runtime.capabilities import CapabilityRegistry
 from pokebot_runtime.dialogue import (
     BilingualLine,
@@ -144,6 +151,44 @@ class VLMBrainRouter:
             persona=self.persona, history=self.history, user_text=user_text, language=language, context=ctx
         )
         return self._finalize(user_text, rep, tier="rule_offline", recalled=tuple(recalled))
+
+    def encode_camera_frame_for_vlm(self, frame_rgb: np.ndarray) -> str | None:
+        """Encode live MuJoCo/camera RGB frame to base64 JPEG for VLM — returns None in Privacy Mode!"""
+        if self.capabilities.privacy_mode:
+            return None
+        buf = io.BytesIO()
+        Image.fromarray(np.asarray(frame_rgb, dtype=np.uint8)).save(buf, format="JPEG", quality=82)
+        return base64.b64encode(buf.getvalue()).decode("ascii")
+
+    def plan_mission_steps(self, instruction: str) -> list[ChainStep]:
+        """Parse natural EN / Mandarin / Singlish compound instructions into typed `ChainStep`s."""
+        norm = normalize_bilingual_singlish(instruction).lower()
+        steps: list[ChainStep] = []
+        room: str | None = None
+        if "study_desk" in norm or "desk" in norm:
+            room = "study_desk"
+        elif "kitchen" in norm:
+            room = "kitchen"
+        elif "bathroom" in norm:
+            room = "bathroom"
+        elif "bedroom" in norm:
+            room = "master_bedroom"
+        elif "dock" in norm:
+            room = "charging_dock"
+
+        if room is not None and any(w in norm for w in ("go", "walk", "head", "nav", "去")):
+            steps.append(ChainStep(f"nav_{room}", "walk_omni", target_room=room, vx_mps=0.45))
+        if "torch" in norm or "手电" in norm:
+            steps.append(ChainStep("torch_on", "torch_on", target_room=room))
+        if "inspect" in norm or "bottle" in norm:
+            steps.append(ChainStep("wrist_inspect", "wrist_inspect", target_room=room))
+        if "wave" in norm or "挥手" in norm:
+            steps.append(ChainStep("wave", "wave", target_room=room))
+        if "guard" in norm or "防御" in norm:
+            steps.append(ChainStep("guard", "guard", target_room=room))
+        if "battery" in norm or "电量" in norm or "report" in norm:
+            steps.append(ChainStep("report_battery", "report_battery", target_room=room))
+        return steps
 
     def _finalize(
         self,

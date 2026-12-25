@@ -68,6 +68,8 @@ class PersistentMemoryStore:
         self.db_path = Path(db_path).resolve()
         self.db_path.parent.mkdir(parents=True, exist_ok=True)
         self._conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        self._conn.execute("PRAGMA journal_mode=WAL")
+        self._conn.execute("PRAGMA synchronous=NORMAL")
         self._init_schema()
 
     def _init_schema(self) -> None:
@@ -184,6 +186,12 @@ class PersistentMemoryStore:
         if not row:
             return None
         return ProceduralSkillRecord(row[0], row[1], row[2], row[3], row[4])
+
+    def forget_episodic(self, keyword: str) -> int:
+        """Owner-invoked privacy purge removing matching episodic memories from onboard SQLite."""
+        cur = self._conn.execute("DELETE FROM episodic_memories WHERE LOWER(content) LIKE ?", (f"%{keyword.lower().strip()}%",))
+        self._conn.commit()
+        return int(cur.rowcount)
 
     def summary_counts(self) -> dict[str, int]:
         return {

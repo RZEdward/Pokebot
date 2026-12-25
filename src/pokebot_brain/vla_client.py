@@ -39,7 +39,7 @@ class VLAObservationPacket:
 
 @dataclass(frozen=True)
 class VLAActionChunk:
-    """Bounded manipulation trajectory chunk returned by a VLA policy."""
+    """Bounded manipulation trajectory chunk returned by a VLA policy (OpenPI / GR00T style)."""
 
     arm_joint_deltas_rad: dict[str, float]
     gripper_target_closed: float  # 0.0 (open) .. 1.0 (closed)
@@ -48,6 +48,35 @@ class VLAActionChunk:
     latency_ms: float
     clamped: bool = False
     notes: str = ""
+    horizon_steps: int = 8
+
+
+class ActionChunkQueue:
+    """Receding-horizon multi-step VLA action-chunk buffer (matches OpenPI / GR00T edge client).
+
+    Decouples network latency (5-20 Hz remote GPU) from 50 Hz L1 execution with temporal smoothing
+    and strict staleness expiry so Wi-Fi jitter never starves or jerks the arm.
+    """
+
+    def __init__(self, *, max_chunk_age_s: float = 0.40) -> None:
+        self.max_chunk_age_s = float(max_chunk_age_s)
+        self._steps: list[tuple[dict[str, float], float]] = []
+        self._chunk_ts_s: float = -1e9
+
+    def push_chunk(self, chunk: VLAActionChunk, *, now_s: float) -> None:
+        n = max(1, int(chunk.horizon_steps))
+        per_step = {k: round(v / n, 5) for k, v in chunk.arm_joint_deltas_rad.items()}
+        self._steps = [(per_step, chunk.gripper_target_closed) for _ in range(n)]
+        self._chunk_ts_s = float(now_s)
+
+    def pop_step(self, *, now_s: float) -> tuple[dict[str, float], float] | None:
+        if not self._steps or (now_s - self._chunk_ts_s) > self.max_chunk_age_s:
+            self._steps.clear()
+            return None
+        return self._steps.pop(0)
+
+    def remaining(self) -> int:
+        return len(self._steps)
 
 
 class MockVLAPolicy:

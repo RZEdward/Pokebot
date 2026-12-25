@@ -8,7 +8,7 @@ from .memory_store import (
     ProceduralSkillRecord,
     SpatialObjectRecord,
 )
-from .vla_client import MockVLAPolicy, VLAActionChunk, VLAClient, VLAObservationPacket
+from .vla_client import ActionChunkQueue, MockVLAPolicy, VLAActionChunk, VLAClient, VLAObservationPacket
 from .vlm_router import BrainResponse, VLMBrainRouter
 from .web_tools import ToolResult, WebToolRegistry
 from .wrist_inspector import InspectionResult, WristCamInspector
