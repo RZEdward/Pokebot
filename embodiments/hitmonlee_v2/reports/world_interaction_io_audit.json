@@ -1,0 +1,77 @@
+{
+  "schema_version": "pokebot-world-io-audit-1.0",
+  "robot_id": "hitmonlee_v2",
+  "all_pass": true,
+  "checks": {
+    "rgb_360_coverage_pass": true,
+    "lidar_360_coverage_pass": true,
+    "mmwave_360_coverage_pass": true,
+    "audio_360_coverage_pass": true,
+    "uwb_360_coverage_pass": true,
+    "near_foot_blind_spot_pass": true,
+    "torch_camera_baffle_pass": true,
+    "power_rail_headroom_pass": true,
+    "mass_parity_pass": true,
+    "mujoco_io_parity_pass": true
+  },
+  "coverage_360_pct": {
+    "visible_rgb_and_nir": 100.0,
+    "lidar_905nm": 100.0,
+    "mmwave_60ghz": 100.0,
+    "audio_4mic_doa": 100.0,
+    "uwb_follower": 100.0
+  },
+  "near_foot_floor_strike_m": 0.334,
+  "near_foot_blind_gap_ahead_of_claws_m": 0.102,
+  "bom_mass_kg": 38.583,
+  "mjcf_mass_kg": 38.583,
+  "mass_parity_error_pct": 0.0,
+  "bom_base_usd": 16860.0,
+  "bom_all_in_usd": 19389.0,
+  "mujoco_counts": {
+    "cameras": 11,
+    "sensors": 24,
+    "sensor_dims": 35,
+    "sites": 40
+  },
+  "missing_mujoco_items": [],
+  "power_rails": [
+    {
+      "id": "RAIL_19V_COMPUTE",
+      "voltage_v": 19.0,
+      "rated_w": 95.0,
+      "nominal_w": 32.0,
+      "peak_w": 55.0,
+      "peak_utilization_pct": 57.9,
+      "pass": true
+    },
+    {
+      "id": "RAIL_11V1_HANDS",
+      "voltage_v": 11.1,
+      "rated_w": 111.0,
+      "nominal_w": 18.0,
+      "peak_w": 72.0,
+      "peak_utilization_pct": 64.9,
+      "pass": true
+    },
+    {
+      "id": "RAIL_5V_CLEAN_SENSORS",
+      "voltage_v": 5.0,
+      "rated_w": 30.0,
+      "nominal_w": 14.2,
+      "peak_w": 21.8,
+      "peak_utilization_pct": 72.7,
+      "pass": true
+    },
+    {
+      "id": "RAIL_12V_LGT_AUDIO",
+      "voltage_v": 12.0,
+      "rated_w": 120.0,
+      "nominal_w": 16.0,
+      "peak_w": 52.0,
+      "peak_utilization_pct": 43.3,
+      "pass": true
+    }
+  ],
+  "device_count": 20
+}

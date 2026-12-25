@@ -389,8 +389,10 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     diff_img_href = _rel_href(out_p, emb / "renders" / "concept_vs_3d_diff_sheet.png")
     s4_href = _rel_href(out_p, emb / "renders" / "sheet4_lowlight_lighting.png")
 
+    s7_href = _rel_href(out_p, emb / "reports" / "sheet7_world_interaction_io.png")
     previews = (
-        _img_card("Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation", emb / "reports" / "videos" / "programmed_actions_strip.png", train_href)
+        _img_card("Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails & Pixel Screens", emb / "reports" / "sheet7_world_interaction_io.png", s7_href)
+        + _img_card("Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation", emb / "reports" / "videos" / "programmed_actions_strip.png", train_href)
         + _img_card("Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)", emb / "renders" / "sheet6_workbench_playtest.png", vis_href)
         + _img_card("Photorealistic City Deployment Targets (SG • HK • Tokyo)", root / "docs" / "training" / "city_arenas_photoreal_cycles.png", train_href)
         + _img_card("7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)", root / "docs" / "training" / "arenas_gallery.png", train_href)

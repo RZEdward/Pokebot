@@ -2,10 +2,10 @@
   "robot_id": "hitmonlee_v2",
   "height_m": 1.35,
   "bom_summary": {
-    "line_items": 18,
-    "total_mass_kg": 38.066,
-    "base_cost_usd": 15038.0,
-    "all_in_15pct_contingency_usd": 17293.7,
+    "line_items": 20,
+    "total_mass_kg": 38.583,
+    "base_cost_usd": 16860.0,
+    "all_in_15pct_contingency_usd": 19389.0,
     "vendor_breakdown": {
       "RobStride Direct": {
         "line_count": 4,
@@ -29,13 +29,13 @@
       },
       "Mouser": {
         "line_count": 3,
-        "total_cost_usd": 845.0,
-        "total_mass_kg": 2.03
+        "total_cost_usd": 1125.0,
+        "total_mass_kg": 2.32
       },
       "Mouser (Mean Well / Murata / Vicor)": {
         "line_count": 1,
-        "total_cost_usd": 165.0,
-        "total_mass_kg": 0.42
+        "total_cost_usd": 232.0,
+        "total_mass_kg": 0.58
       },
       "JLCCNC": {
         "line_count": 1,
@@ -54,18 +54,28 @@
       },
       "JLCPCB / PCBWay (SLS TPU)": {
         "line_count": 1,
-        "total_cost_usd": 520.0,
+        "total_cost_usd": 540.0,
         "total_mass_kg": 1.35
       },
       "Seeed Studio (reComputer)": {
         "line_count": 1,
-        "total_cost_usd": 850.0,
-        "total_mass_kg": 0.55
+        "total_cost_usd": 1055.0,
+        "total_mass_kg": 0.6
       },
       "Intel RealSense / Mouser": {
         "line_count": 1,
-        "total_cost_usd": 680.0,
-        "total_mass_kg": 0.65
+        "total_cost_usd": 755.0,
+        "total_mass_kg": 0.22
+      },
+      "Unitree Direct / RoboticsCenter": {
+        "line_count": 1,
+        "total_cost_usd": 835.0,
+        "total_mass_kg": 0.312
+      },
+      "Mouser (Melexis / Bosch / NXP)": {
+        "line_count": 1,
+        "total_cost_usd": 340.0,
+        "total_mass_kg": 0.135
       },
       "Misumi / Motedis (EU/UK 4040 Extrusion)": {
         "line_count": 1,

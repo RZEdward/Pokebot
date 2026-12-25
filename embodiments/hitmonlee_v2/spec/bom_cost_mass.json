@@ -1,6 +1,6 @@
 {
   "schema_version": "hitmonlee-v2-bom-cost-mass-1.0",
-  "recorded_utc": "2026-12-23",
+  "recorded_utc": "2026-12-25",
   "currency": "USD",
   "shipping_regions": ["UK", "EU", "US", "Global"],
   "contingency_pct": 15.0,
@@ -48,22 +48,22 @@
       "location": "Battery Cassette Assembly"
     },
     {
-      "id": "PWR-03", "subsystem": "Power", "part": "48V PDB, Precharge Contactor, 150A Fuse, 57V OVP Brake Chopper + 2x100W Dump Resistors, Physical & RF E-Stop",
-      "qty": 1, "unit_mass_kg": 0.75, "unit_cost_usd": 290.0, "confidence": "ESTIMATE_TO_QUOTE",
-      "suppliers": ["Mouser", "DigiKey", "RS Components (UK/EU)", "JLCPCB PCBA"], "lead_time_weeks": "2-3",
-      "location": "Torso Rear Core Power Bay"
+      "id": "PWR-03", "subsystem": "Power & Safety Service", "part": "48V PDB, Precharge Contactor, 150A Fuse, 57V OVP Brake Chopper + 2x100W Dump Resistors, Physical & RF E-Stop, SHT40 Moisture Sensor & Flush IP67 Rear Charge/USB-C/RJ45 Service Flap",
+      "qty": 1, "unit_mass_kg": 0.84, "unit_cost_usd": 375.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["Mouser", "DigiKey", "RS Components (UK/EU)", "JLCPCB PCBA", "Weipu"], "lead_time_weeks": "2-3",
+      "location": "Torso Rear Core Power Bay & Upper-Back Flush Service Flap"
     },
     {
-      "id": "PWR-04", "subsystem": "Power", "part": "Isolated DC-DC Converters (48V->19V 5A, 48V->11.1V 8A, 48V->5V 6A)",
-      "qty": 3, "unit_mass_kg": 0.14, "unit_cost_usd": 55.0, "confidence": "CATALOG_LIST",
+      "id": "PWR-04", "subsystem": "Power", "part": "4x Isolated DC-DC Rails (48V->19V 5A Compute, 48V->11.1V 10A 12x Hands, 48V->5V 6A Clean Sensors, 48V->12V 10A High-Current Lighting/Audio)",
+      "qty": 4, "unit_mass_kg": 0.145, "unit_cost_usd": 58.0, "confidence": "CATALOG_LIST",
       "suppliers": ["Mouser (Mean Well / Murata / Vicor)", "DigiKey", "RS Components"], "lead_time_weeks": "1-2",
-      "location": "Torso PDB Stack"
+      "location": "Torso PDB Stack (Clean Sensor vs. High-Current Lighting/Audio Split)"
     },
     {
-      "id": "STR-01", "subsystem": "Structure & CNC", "part": "CNC 6061-T6 / 7075-T6 Internal Spine, Pelvis Bridge, Hip/Knee/Ankle/Shoulder/Elbow/Hand Hubs (Type-III Gunmetal Anodize)",
+      "id": "STR-01", "subsystem": "Structure & CNC", "part": "CNC 6061-T6 / 7075-T6 Internal Spine, Pelvis Bridge, Hip/Knee/Ankle/Shoulder/Elbow/Hand Hubs (Type-III Gunmetal Anodize) + Optical Torch Baffle Tubes",
       "qty": 1, "unit_mass_kg": 6.80, "unit_cost_usd": 2600.0, "confidence": "ESTIMATE_TO_QUOTE",
       "suppliers": ["JLCCNC", "PCBWay CNC", "Xometry (UK/EU/US)", "Protolabs"], "lead_time_weeks": "2-4",
-      "location": "Primary Structural Frame & Exposed Anodized Joint Drums"
+      "location": "Primary Structural Frame, Exposed Anodized Joint Drums & Visor Optical Baffles"
     },
     {
       "id": "BRG-01", "subsystem": "Bearings & Linkage", "part": "Standardized Angular-Contact & Thin-Section Bearings, Ground Shafts, Aurora High-Misalignment Rod Ends, Pushrod Tubes, ISO A2-70 Fasteners & Brass Inserts",
@@ -72,38 +72,50 @@
       "location": "All Joints, Ankle Pushrods & Service Fasteners"
     },
     {
-      "id": "EXT-01", "subsystem": "Exterior Armor", "part": "Vapor-Smoothed MJF PA12 Armor Shells + 2K Satin-Bronze Metallic Coating (Torso, Pelvis, Pauldrons, Cuffs, Knee Caps, Palms, Fingers, Boots)",
+      "id": "EXT-01", "subsystem": "Exterior Armor", "part": "Vapor-Smoothed MJF PA12 Armor Shells + 2K Satin-Bronze Metallic Coating (Masked Internal RF & Capacitive Touch Windows)",
       "qty": 1, "unit_mass_kg": 3.55, "unit_cost_usd": 1350.0, "confidence": "ESTIMATE_TO_QUOTE",
       "suppliers": ["JLCPCB 3D (MJF PA12)", "PCBWay 3D", "Sculpteo (EU)", "Xometry", "Local Automotive 2K Paint Shop"], "lead_time_weeks": "2-4",
       "location": "Full Body Exterior Armor"
     },
     {
-      "id": "EXT-02", "subsystem": "Compliant Sleeves & Pads", "part": "SLS TPU 90A Charcoal Corrugated Limb/Waist Bellows + Smoked PC Eye Visor + Backlit Eye Optics + Shore 40A Grip Pads + Shore 65A Rubber Soles",
-      "qty": 1, "unit_mass_kg": 1.35, "unit_cost_usd": 520.0, "confidence": "ESTIMATE_TO_QUOTE",
-      "suppliers": ["JLCPCB / PCBWay (SLS TPU)", "Xometry", "Smooth-On Dragon Skin / Shore 40A", "RS Components"], "lead_time_weeks": "2-3",
-      "location": "Limb Bellows, Visor/Eyes, Hand Pads & Foot Soles"
+      "id": "EXT-02", "subsystem": "Compliant Sleeves & Pads", "part": "SLS TPU 90A Charcoal Corrugated Limb/Waist Bellows + Smoked PC Visor & Waist LiDAR Ring + IP54 Hydrophobic ePTFE Acoustic Membranes + Shore 40A Grip Pads + Shore 65A Rubber Soles",
+      "qty": 1, "unit_mass_kg": 1.35, "unit_cost_usd": 540.0, "confidence": "ESTIMATE_TO_QUOTE",
+      "suppliers": ["JLCPCB / PCBWay (SLS TPU)", "Xometry", "Smooth-On Dragon Skin / Shore 40A", "Gore / RS Components"], "lead_time_weeks": "2-3",
+      "location": "Limb Bellows, Visor/Waist Optics, IP54 Vents, Hand Pads & Foot Soles"
     },
     {
-      "id": "CMP-01", "subsystem": "Compute & Comms", "part": "NVIDIA Jetson Orin NX 16GB + Carrier Board + 512GB NVMe + 4-ch CAN-FD Adapter + STM32 Safety Watchdog",
-      "qty": 1, "unit_mass_kg": 0.55, "unit_cost_usd": 850.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["Seeed Studio (reComputer)", "Arrow", "Mouser", "The Pi Hut / Pimoroni (UK)"], "lead_time_weeks": "1-2",
-      "location": "Torso Rear Core Compute Bay"
+      "id": "CMP-01", "subsystem": "Compute & Comms", "part": "NVIDIA Jetson Orin NX 16GB + Carrier + 512GB NVMe + 4-ch CAN-FD + STM32 Watchdog + Intel AX210 Wi-Fi 6E/BT 5.3 + Quectel RM520N-GL M.2 5G/LTE + u-blox MAX-M10S GNSS",
+      "qty": 1, "unit_mass_kg": 0.60, "unit_cost_usd": 1055.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Seeed Studio (reComputer)", "Arrow", "Mouser", "The Pi Hut (UK)", "Quectel / SparkFun"], "lead_time_weeks": "1-2",
+      "location": "Torso Rear Core Compute Bay & Upper Crown RF Dome"
     },
     {
-      "id": "SEN-01", "subsystem": "Sensors & Audio", "part": "Intel RealSense D435i (Near-Foot Depth) + 2x RPi Camera Mod 3 + Coax/350mm FFC + Isolated IMU (Xsens MTi-3/BNO085)",
-      "qty": 1, "unit_mass_kg": 0.65, "unit_cost_usd": 680.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["Intel RealSense / Mouser", "The Pi Hut (UK)", "DigiKey", "Seeed Studio"], "lead_time_weeks": "1-2",
-      "location": "Visor, Lower Chest Depth Window & Torso Core"
+      "id": "SEN-01", "subsystem": "Vision & Inertial", "part": "360-deg Starlight Vision + Depth + Dual IMU: Intel RealSense D435i (40 deg Down) + 2x IMX708 Front Stereo + 2x Shoulder-Flank Micro-Cams + 1x IMX708 Rear Wide + 350mm Shielded Coax + Xsens MTi-3 & BMI088 Dual IMU",
+      "qty": 1, "unit_mass_kg": 0.22, "unit_cost_usd": 755.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Intel RealSense / Mouser", "The Pi Hut (UK)", "Arducam", "DigiKey", "Seeed Studio"], "lead_time_weeks": "1-2",
+      "location": "Baffled Visor, Lower Chest Depth Window, Shoulder-Port Shadow Collars, Rear Louver & Torso COM Core"
     },
     {
-      "id": "LGT-01", "subsystem": "Voice, Audio & Accent Lighting", "part": "Voice, Audio & Multi-Color RGBW Accent Lighting Pack: Far-Field MEMS Mic Array + 15W Class-D Amp/Speaker + Dual Full-Color Micro-OLED / 5W 6000K TIR Torch Eye Modules + Recessed Addressable RGBW (SK6812/COB) Silicone Diffuser Rings (Shoulder Ports, Hip Arches, Knee Pivot Grooves, Rear 4 Louvers)",
-      "qty": 1, "unit_mass_kg": 0.18, "unit_cost_usd": 135.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["Mouser", "DigiKey", "Cree LED / Carclo Optics", "RS Components (UK/EU)"], "lead_time_weeks": "1-2",
-      "location": "Upper Crown Audio Bay, Recessed Visor Eye Sockets & Stationary Joint/Louver Shadow Gaps"
+      "id": "SEN-02", "subsystem": "3D Spatial, Radar, Thermal & UWB", "part": "Unitree 4D LiDAR L2 (360x90 deg Flush Waist Collar) + FLIR Lepton 3.5 Radiometric LWIR Thermal (160x120 + Ge Window) + 2x 60 GHz mmWave Radars (Front/Rear Internal) + 2x VL53L8CX Glass ToF + 2x Qorvo DWM3000 UWB Anchors & Owner Fob",
+      "qty": 1, "unit_mass_kg": 0.312, "unit_cost_usd": 835.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Unitree Direct / RoboticsCenter", "DigiKey (FLIR / ST / Qorvo)", "Seeed Studio", "Mouser"], "lead_time_weeks": "2-4",
+      "location": "Flush Waist Smoked Collar, Upper Visor Ge Window, Internal Masked PA12 RF Windows & Pelvis Pinholes"
     },
     {
-      "id": "WIR-01", "subsystem": "Wiring & Cooling", "part": "High-Flex Silicone Power/CAN Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x 40x20mm PWM Blowers, Gantry M8 Lifting Eye",
-      "qty": 1, "unit_mass_kg": 1.10, "unit_cost_usd": 420.0, "confidence": "CATALOG_LIST",
+      "id": "SEN-03", "subsystem": "Tactile, Grip & Foot-Sole Force", "part": "6x 3-Axis Hall (MLX90393) + Barometric Elastomer Tactile Fingertip Pads + 2x Palm FSR Pads + MPR121 Capacitive Controller w/ 3x Internal Crown/Shoulder Copper-Foil Touch Pads + 8x Foot-Sole Force/CoP Pucks (4 per foot)",
+      "qty": 1, "unit_mass_kg": 0.135, "unit_cost_usd": 340.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Mouser (Melexis / Bosch / NXP)", "Tekscan / Interlink", "DigiKey", "JLCPCB Flex PCB"], "lead_time_weeks": "2-3",
+      "location": "6 Fingertips, 2 Palms, Internal Crown & Shoulder Armor Walls, Left & Right Foot Soles"
+    },
+    {
+      "id": "LGT-01", "subsystem": "Lighting, Pixel Screens & Audio", "part": "Expressive Micro-OLED Pixel Eyes + 2x Baffled 5W 6000K TIR Torches + 940nm IR Ring + Addressable RGBW (SK6812/COB) Joint/Louver Rings + Stealth Dead-Front 128x64 Rear Pixel Matrix + VEML7700 Lux + XMOS XVF3800 4-Mic Beamforming Array + Sealed 15W Speaker/Amp",
+      "qty": 1, "unit_mass_kg": 0.380, "unit_cost_usd": 310.0, "confidence": "CATALOG_LIST",
+      "suppliers": ["Mouser", "DigiKey", "Seeed Studio (XMOS)", "Cree LED / Carclo Optics", "RS Components (UK/EU)"], "lead_time_weeks": "1-2",
+      "location": "Visor Sockets, Stationary Joint/Louver Gaps, Rear Smoked Service Flap, IP54 Brow Mic Ports & Waist Acoustic Box"
+    },
+    {
+      "id": "WIR-01", "subsystem": "Wiring & Cooling", "part": "High-Flex Silicone Power/CAN Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x 40x20mm PWM Blowers, Conformal Coat, Gantry M8 Lifting Eye",
+      "qty": 1, "unit_mass_kg": 1.10, "unit_cost_usd": 440.0, "confidence": "CATALOG_LIST",
       "suppliers": ["Mouser", "DigiKey", "RS Components (UK/EU)", "Farnell"], "lead_time_weeks": "1-2",
       "location": "Whole-Body Cable Channels, Joint Heat Sinks & Torso Airflow Bay"
     },

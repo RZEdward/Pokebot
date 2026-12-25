@@ -15,6 +15,7 @@ conda activate pokebot
 ```text
 entrypoints/
 ├── voice_arena.py            # Live 60 FPS 3D MuJoCo Voice & Mandarin Arena (hands-free mic ON!)
+├── audit_world_io.py         # Audit 360° Sensors, Tactile Fingers, Power Rails, MuJoCo Parity & Sheet 7
 ├── run_actions_showcase.py   # 10-scenario Programmed Actions physics & MP4 showcase
 ├── render_activate_video.py  # Low-light "Hitmonlee, Activate" Blender Cycles MP4 + audio
 ├── run_playtest.py           # 3D Human Workbench Assembly & Field-Service Playtest

@@ -1,6 +1,6 @@
 {
-  "schema_version": "hitmonlee-v2-power-thermal-comms-1.0",
-  "recorded_utc": "2026-12-23",
+  "schema_version": "hitmonlee-v2-power-thermal-comms-1.1",
+  "recorded_utc": "2026-12-25",
   "power": {
     "pack_topology": "13S4P Molicel INR-21700-P45B",
     "nominal_voltage_v": 46.8,
@@ -23,17 +23,20 @@
         "max_dump_current_a": 114.0,
         "max_dump_power_w": 6498.0
       },
-      "estop": "Dual-layer: recessed physical red mushroom E-stop on rear upper torso + 433/915 MHz fail-safe wireless RF E-stop cutting main contactor coil"
+      "estop": "Dual-layer: recessed physical red mushroom E-stop on rear upper torso + 433/915 MHz fail-safe wireless RF E-stop cutting main contactor coil",
+      "weather_protection": "IP54 street readiness: hydrophobic ePTFE acoustic membranes on mic/speaker ports, conformal-coated PCBs, SHT40 internal moisture/humidity watchdog, flush captive magnetic rear charge & debug flap"
     },
     "dc_dc_rails": [
-      { "rail": "19V_COMPUTE", "input_v": "36-60V", "output_v": 19.0, "rated_a": 5.0, "load": "Jetson Orin NX 16GB (25W-40W) + NVMe" },
-      { "rail": "11.1V_HANDS", "input_v": "36-60V", "output_v": 11.1, "rated_a": 8.0, "load": "8x ROBOTIS XC330-T288-T + forearm/hand STM32 bridges" },
-      { "rail": "5V_SENSORS", "input_v": "36-60V", "output_v": 5.0, "rated_a": 6.0, "load": "Eye cameras, RealSense D435i, IMU, backlit eyes (<1.5W), audio, 4-ch CAN-FD" }
+      { "rail": "19V_COMPUTE", "input_v": "36-60V", "output_v": 19.0, "rated_a": 5.0, "load": "Jetson Orin NX 16GB (25-40W) + NVMe + Wi-Fi 6E/BT 5.3 + Quectel M.2 5G/LTE" },
+      { "rail": "11.1V_HANDS", "input_v": "36-60V", "output_v": 11.1, "rated_a": 10.0, "load": "12x ROBOTIS XC330-T288-T finger servos (6/hand) + 2x forearm STM32 Dynamixel/tactile bridges" },
+      { "rail": "5V_CLEAN_SENSORS", "input_v": "36-60V", "output_v": 5.0, "rated_a": 6.0, "load": "360-deg Starlight cams (5x), RealSense D435i, Unitree L2 LiDAR, FLIR Lepton 3.5, 2x 60GHz mmWave, 2x VL53L8CX, 2x UWB, XMOS 4-Mic, Dual IMU, 6x Tactile Fingertips, 8x Foot Force Pucks, MPR121, GNSS, Lux, SHT40, 128x64 Rear Pixel OLED & Micro-OLED Eyes" },
+      { "rail": "12V_LGT_AUDIO", "input_v": "36-60V", "output_v": 12.0, "rated_a": 10.0, "load": "2x Baffled 5W 6000K TIR Eye Torches, 940nm Stealth IR Ring, Addressable RGBW (SK6812/COB) Joint/Louver Rings, TAS5805M 15W Speaker Amp & 2x 40mm PWM Blowers" }
     ],
-    "battery_extraction": "Rear -X straight pull from Z=1000 mm bay behind bolted rear service hatch (preserving V1 400 mm clear corridor)"
+    "battery_extraction": "Rear -X straight pull from Z=1000 mm bay behind bolted rear service hatch (400 mm clear corridor), plus flush upper-back IP67 charge & USB-C/RJ45 service flap for daily charging without unbolting"
   },
   "comms_and_compute": {
-    "main_compute": "NVIDIA Jetson Orin NX 16GB (up to 100 TOPS, carrier board with M.2 NVMe & PCIe/USB CAN-FD)",
+    "main_compute": "NVIDIA Jetson Orin NX 16GB (up to 100 TOPS, carrier board with M.2 NVMe, M.2 5G/LTE & PCIe/USB CAN-FD)",
+    "wireless_stack": "Intel AX210 Wi-Fi 6E + Bluetooth 5.3 (gamepad override/OTA) + Quectel RM520N-GL M.2 5G/LTE (standalone street cloud LLM) + u-blox MAX-M10S GNSS + 2x Qorvo DWM3000 UWB Anchors",
     "safety_watchdog_mcu": "STM32G4 / Teensy 4.1 hardware watchdog cutting contactor if compute heartbeat stalls >50 ms",
     "can_bus_topology": {
       "bitrate_bps": 1000000,
@@ -45,19 +48,21 @@
         { "channel": "can2_left_arm", "nodes": 5, "joints": ["left_shoulder_pitch", "left_shoulder_roll", "left_shoulder_yaw", "left_elbow", "left_wrist"] },
         { "channel": "can3_right_arm", "nodes": 5, "joints": ["right_shoulder_pitch", "right_shoulder_roll", "right_shoulder_yaw", "right_elbow", "right_wrist"] }
       ],
-      "hand_buses": "2x local 1 Mbps Dynamixel TTL buses (left/right) bridged to Jetson via USB/UART"
+      "hand_buses": "2x local 1 Mbps Dynamixel TTL buses (left/right, 6 servos + 3 tactile fingertips + palm FSR per hand) bridged to Jetson via USB/UART"
     }
   },
   "thermal": {
     "limb_strategy": "Exposed dark-gunmetal Type-III anodized 6061-T6 joint drums thermally bonded via 3 W/mK silicone TIM pads directly to RobStride stator backs — ambient natural + walking-motion convection",
-    "torso_strategy": "Dedicated lower-rear cool intake grille + upper-rear warm exhaust grille driven by 2x 40x40x20 mm PWM high-static-pressure blowers (Sunon MagLev / Noctua) cooling Jetson Orin NX heatsink, PDB, DC-DCs, and brake dump resistors",
-    "telemetry": "Every RobStride motor reports live winding/MOSFET temp over CAN; BMS reports 4x pack NTCs; Jetson reports SoC temp; firmware enforces soft torque derate at 85 C and hard safe-stop at 100 C"
+    "torso_strategy": "Dedicated lower-rear cool intake grille + upper-rear warm exhaust grille driven by 2x 40x40x20 mm PWM high-static-pressure blowers (Sunon MagLev / Noctua) cooling Jetson Orin NX heatsink, PDB, 4x DC-DCs, 5G modem, and brake dump resistors",
+    "telemetry": "Every RobStride motor reports live winding/MOSFET temp over CAN; BMS reports 4x pack NTCs; SHT40 reports internal humidity/dew-point; Jetson reports SoC temp; firmware enforces soft torque derate at 85 C and hard safe-stop at 100 C"
   },
   "sensing_and_commissioning": {
-    "primary_imu": "Dual-redundant or industrial MEMS IMU (Xsens MTi-3 / BNO085 + LSM6DSV backup) on rubber vibration-isolation grommets rigid to aluminum torso core near COM",
-    "eye_cameras": "2x Raspberry Pi Camera Module 3 behind curved gloss-black PC visor (Snell ray-traced 8.5 mm optical windows; upgraded to 350 mm EMI-shielded FFC/CSI-to-coax to fix V1 272.4 mm vs 200 mm ribbon failure)",
-    "near_foot_vision": "1x Intel RealSense D435i (downward-angled 45 deg behind flush lower-chest smoked window) closing V1's 3.30 m floor blind spot",
-    "audio": "Upper-crown isolated 2-mic array (separated from rear blowers & speaker) + 5W speaker + AEC",
+    "primary_imu": "Dual-redundant Xsens MTi-3 + Bosch BMI088 IMU on tuned silicone vibration-isolation grommets rigid to aluminum torso core near COM",
+    "vision_360_and_thermal": "2x IMX708 front wide stereo (optically baffled via black O-ring tubes from 5W eye torches) + 2x flush shoulder-port shadow-collar micro-cams + 1x rear louver 150 deg wide cam + 1x FLIR Lepton 3.5 LWIR thermal behind 8 mm Ge visor window + 940nm stealth IR ring",
+    "near_foot_vision": "1x Intel RealSense D435i (downward-angled 40 deg behind flush lower-chest hard-coated smoked window) eliminating the floor/stairs/curbs blind spot (0.2-5.5 m)",
+    "spatial_and_all_weather": "Unitree 4D LiDAR L2 (360x90 deg flush smoked waist collar) + 2x internal 60 GHz mmWave radars (front/rear masked PA12 windows, zero cutouts) + 2x VL53L8CX glass-door ToF pinholes + 2x Qorvo DWM3000 UWB anchors",
+    "tactile_and_force": "6x 3-axis Hall (MLX90393) + barometric tactile fingertips + 2x palm FSRs + MPR121 internal capacitive body touch (crown pat + L/R shoulder tap) + 8x 500 Hz foot-sole force/CoP pucks",
+    "audio_and_pixel_screens": "XMOS XVF3800 4-mic 360-deg DoA + hardware AEC array behind IP54 brow ePTFE ports + sealed 150 cc 15W waist-firing speaker + expressive full-color Micro-OLED pixel eyes + stealth dead-front 128x64 rear service-flap pixel matrix + VEML7700 ambient lux",
     "gantry_lift_point": "Load-rated M8 forged steel/7075 lifting eye (D-ring) bolted directly into top aluminum shoulder spine, accessible via small removable rear crown plug for overhead safety gantry bring-up"
   }
 }

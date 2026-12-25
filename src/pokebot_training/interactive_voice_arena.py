@@ -37,10 +37,12 @@ from pokebot_runtime import (
     LanguageMode,
     LightingController,
     LightingState,
+    PixelDisplayController,
     ProgrammedActionDispatcher,
     SkillCommand,
     TriggerSource,
     WakeWordRouter,
+    WorldIOHub,
     load_persona_profile,
 )
 from pokebot_training.mesh_lod import ensure_interactive_lod_xml
@@ -383,6 +385,8 @@ def launch_interactive_voice_arena(
     lang_mode = LanguageMode(language)
 
     lighting = LightingController(initial_state=LightingState.ACTIVE)
+    pixel_display = PixelDisplayController()
+    world_io = WorldIOHub(lighting=lighting, pixel_display=pixel_display)
     router = WakeWordRouter(wake_word="hitmonlee", robot_id=emb.name)
     dispatcher = ProgrammedActionDispatcher.from_embodiment(
         emb,
@@ -455,6 +459,11 @@ def launch_interactive_voice_arena(
             with hud.lock:
                 hud.last_heard = f"[key C] lights {theme}"
             cmd_queue.put(f"Hitmonlee, lights {theme}")
+        elif ch == "h":
+            _, act_id = world_io.map_body_touch_to_stimulus("crown_pat")
+            with hud.lock:
+                hud.last_heard = "[key H] Crown Head-Pat -> UwU Hearts!"
+            cmd_queue.put("7" if act_id == "uwu" else "6")
         elif ch == "m":
             with hud.lock:
                 hud.mic_muted = not hud.mic_muted
@@ -552,7 +561,7 @@ def launch_interactive_voice_arena(
                                 lighting.set_torch(False)
                             else:
                                 lighting.toggle_torch()
-                            t_state = "ON" if lighting.torch_enabled else "OFF"
+                            t_state = "ON" if lighting.state == LightingState.TORCH else "OFF"
                             msg = f"Eye torch beam {t_state}."
                             print(f"[Lighting] {msg}")
                             with hud.lock:
@@ -698,22 +707,24 @@ def launch_interactive_voice_arena(
                         if st.action_id and st.phase != ActionPhase.IDLE
                         else "IDLE (Ready Stance)"
                     )
-                    torch_txt = " + TORCH ON" if lighting.torch_enabled else ""
+                    torch_txt = " + TORCH ON" if lighting.state == LightingState.TORCH else ""
                     lgt_txt = f"{lighting.accent_theme.upper()}{torch_txt}"
                     lvl_bars = "#" * min(10, int(hud.mic_level * 180))
-                    top_left_k = "MIC STATUS\nMIC LEVEL\nLAST HEARD\nACTION\nRGBW LIGHT\nSIM SPEED"
+                    pixel_st = pixel_display.sync_for_action(st.action_id if st.phase != ActionPhase.IDLE else None)
+                    top_left_k = "MIC STATUS\nMIC LEVEL\nLAST HEARD\nACTION\nRGBW LIGHT\nPIXEL SCREENS\nSIM SPEED"
                     top_left_v = (
                         f"{hud.mic_status}\n"
                         f"[{lvl_bars:<10}]\n"
                         f"{hud.last_heard[:56]}\n"
                         f"{act_txt}\n"
                         f"{lgt_txt}\n"
+                        f"Eyes:{pixel_st.eye_mode.value} | Back:{pixel_st.rear_label}\n"
                         f"{hud.fps_ema:.0f} Hz (1.0x realtime)"
                     )
                     bot_left_k = "3D WINDOW KEYS"
                     bot_left_v = (
                         "[1]Guard [2]Hayyaa [3]T-Pose [4]Crouch [5]Dab [6]Wave [7]UwU\n"
-                        "[A]Activate  [T]Torch  [C]Color  [S]Stop  [M]Mute Mic"
+                        "[A]Activate  [T]Torch  [C]Color  [H]Head-Pat  [S]Stop  [M]Mute Mic"
                     )
                     bot_right_k = "HITMONLEE"
                     bot_right_v = hud.last_reply[:64]
