@@ -299,26 +299,24 @@ def generate_training_dashboard_html(
   <h2>5. Custom Arena &amp; Scan-to-Arena Quick Commands</h2>
   <div class="card">
     <p class="muted">Build arenas from declarative blueprints, 2D floorplan schematics, 3D iPhone LiDAR/Polycam scans (<code>.ply/.glb/.obj</code>), or street photos — and demo any saved policy live on your laptop:</p>
-    <pre>$env:PYTHONPATH='src'
-# 0. Launch LIVE Interactive Laptop 3D MuJoCo Voice Arena (English + Mandarin 中文 / Pinyin + Hotkeys 1-7!)
-.venv\\Scripts\\python.exe -m pokebot_training.cli voice-arena embodiments/hitmonlee_v2 --arena default --lang bilingual
-#    (Add --mic after `pip install faster-whisper` for live offline laptop microphone EN+ZH speech!)
+    <pre>conda activate pokebot
+# 0. Launch LIVE Interactive Laptop 3D MuJoCo Voice Arena (English + Mandarin 中文 / Pinyin + Auto-VAD Mic + Hotkeys 1-7!)
+python entrypoints/voice_arena.py
 
 # 1. Run Checkpoint 1 Pillar 5 Programmed Actions Showcase (10/10 Full/Reduced/Rejected MP4 + Contact Sheet)
-.venv\\Scripts\\python.exe -m pokebot_training.cli programmed-actions embodiments/hitmonlee_v2
+python entrypoints/run_actions_showcase.py
 
-# 2. Run 4-arena out-of-sample evaluation &amp; 2x2 parallel MP4 grid (Flat, Wet-Tile/Curb, Sidewalk Obstacles, Push)
-.venv\\Scripts\\python.exe -m pokebot_training.cli eval-oos embodiments/hitmonlee_v2
+# 2. Run 14-Gate World-Interaction Hardware, CAD, 8-Cam Raycast &amp; Live-BOM Audit + Sheet 7
+python entrypoints/audit_world_io.py
 
-# 3. Launch interactive native MuJoCo viewer on an unseen obstacle sidewalk (Ctrl+Right-Drag to push Hitmonlee!)
-.venv\\Scripts\\python.exe -m pokebot_training.cli demo embodiments/hitmonlee_v2 --arena sidewalk_obstacles --seed 777
+# 3. Render Pitch-Dark -&gt; Staggered Boxing Guard "Hitmonlee, Activate" Cycles Video + Audio
+python entrypoints/render_activate_video.py
 
-# 4. Rebuild all 7 PBR-textured MuJoCo arenas + render Photorealistic Cycles City Showcase
-.venv\\Scripts\\python.exe -m pokebot_training.cli build-presets embodiments/hitmonlee_v2
-.venv\\Scripts\\python.exe -m pokebot_training.cli render-photoreal-cities embodiments/hitmonlee_v2
+# 4. Run 3D Human Workbench Assembly &amp; Field-Service Playtest (15/15 + 11/11 + 6/6 + 7/7)
+python entrypoints/run_playtest.py
 
-# 5. Launch TensorBoard live telemetry curves during PPO training (Checkpoint 2)
-.venv\\Scripts\\tensorboard.exe --logdir embodiments/hitmonlee_v2/reports/telemetry/tb</pre>
+# 5. Refresh All 4 HTML Portals &amp; Open Central Factory Hub
+python entrypoints/open_hub.py</pre>
   </div>
 </div>
 </body>
@@ -348,6 +346,8 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     vd_p = emb / "reports" / "visual_diff_gate.json"
     oos_p = emb / "reports" / "oos_demo_report.json"
     cg_p = emb / "reports" / "checkpoint_gate_status.json"
+    wio_p = emb / "reports" / "world_interaction_audit.json"
+    bom_spec_p = emb / "spec" / "bom_cost_mass.json"
 
     om = json.loads(om_p.read_text(encoding="utf-8")) if om_p.exists() else {}
     dfm = json.loads(dfm_p.read_text(encoding="utf-8")) if dfm_p.exists() else {}
@@ -357,13 +357,16 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     vd = json.loads(vd_p.read_text(encoding="utf-8")) if vd_p.exists() else {}
     oos = json.loads(oos_p.read_text(encoding="utf-8")) if oos_p.exists() else {}
     cg = json.loads(cg_p.read_text(encoding="utf-8")) if cg_p.exists() else {}
+    wio = json.loads(wio_p.read_text(encoding="utf-8")) if wio_p.exists() else {}
+    bom_spec = json.loads(bom_spec_p.read_text(encoding="utf-8")) if bom_spec_p.exists() else {}
 
     bom = om.get("bom_summary", {})
     step_sum = iv.get("step_summary", {})
-    cost_usd = bom.get("base_cost_usd", 14818)
-    mass_kg = ma.get("bom_total_mass_kg", bom.get("total_mass_kg", 37.97))
-    mass_delta = ma.get("total_mass_delta_pct", 0.06)
-    step_str = f"{step_sum.get('valid', 62)}/{step_sum.get('total', 62)}"
+    cost_usd = wio.get("bom_base_usd", bom_spec.get("total_base_cost_usd", bom.get("base_cost_usd", 19060)))
+    all_in_usd = wio.get("bom_all_in_usd", bom_spec.get("total_all_in_estimate_usd", cost_usd))
+    mass_kg = wio.get("bom_mass_kg", ma.get("bom_total_mass_kg", bom.get("total_mass_kg", 38.955)))
+    mass_delta = wio.get("mass_parity_error_pct", ma.get("total_mass_delta_pct", 0.0))
+    step_str = f"{step_sum.get('valid', 66)}/{step_sum.get('total', 66)}"
     whole_iou = vf.get("whole_body_iou", 0.863)
     upper_iou = vf.get("upper_body_iou", 0.909)
     dfm_ok = dfm.get("passed", False)
@@ -390,15 +393,18 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     s4_href = _rel_href(out_p, emb / "renders" / "sheet4_lowlight_lighting.png")
 
     s7_href = _rel_href(out_p, emb / "reports" / "sheet7_world_interaction_io.png")
+    proc_md_href = _rel_href(out_p, emb / "reports" / "procurement_master_sourcing_sg_sz.md")
+    bom_csv_href = _rel_href(out_p, emb / "reports" / "order_bom_detailed_sg.csv")
+    act_strip_href = _rel_href(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")
     previews = (
-        _img_card("Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails & Pixel Screens", emb / "reports" / "sheet7_world_interaction_io.png", s7_href)
+        _img_card("Pitch-Dark -> Staggered Boxing Guard \"Hitmonlee, Activate\" (Cycles + Living Eyes)", emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png", act_strip_href)
+        + _img_card("Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails & Pixel Screens", emb / "reports" / "sheet7_world_interaction_io.png", s7_href)
         + _img_card("Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation", emb / "reports" / "videos" / "programmed_actions_strip.png", train_href)
         + _img_card("Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)", emb / "renders" / "sheet6_workbench_playtest.png", vis_href)
         + _img_card("Photorealistic City Deployment Targets (SG • HK • Tokyo)", root / "docs" / "training" / "city_arenas_photoreal_cycles.png", train_href)
         + _img_card("7 PBR-Textured MuJoCo Physics Arenas (500 Hz CPU + priority=1 Friction)", root / "docs" / "training" / "arenas_gallery.png", train_href)
         + _img_card("1:1 Front Concept Overlay", emb / "renders" / "overlay_3d_vs_locked_front.png", vis_href)
         + _img_card("Hero 4-View Cycles Turnaround", emb / "renders" / "sheet1_hero_turnaround.png", vis_href)
-        + _img_card("Low-Light Activation & 5W TIR Torch", emb / "renders" / "sheet4_lowlight_lighting.png", s4_href)
     )
 
     activate_mp4 = emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4"
@@ -470,7 +476,7 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     <p class="muted">Single end-to-end portal from Locked 2D Concept → Stage 1.5 Anatomy Scanner → Deterministic B-Rep CAD &amp; DFM → Companion Brain → MuJoCo Training &amp; Custom Scan-to-Arena Demos. Active Flagship: <strong>Hitmonlee V2 Metallic (#106 · 1.35 m · 34-DOF)</strong>.</p>
     <div class="kpis">
       <div class="kpi"><div class="val">{step_str}</div><div class="lbl">Native-mm CNC STEP + FreeCAD</div></div>
-      <div class="kpi"><div class="val">${cost_usd:,.0f}</div><div class="lbl">Supplier-Backed BOM Base</div></div>
+      <div class="kpi"><div class="val">${cost_usd:,.0f} / ${all_in_usd:,.0f}</div><div class="lbl">Live-Verified BOM Base / SG All-In</div></div>
       <div class="kpi"><div class="val">{mass_kg:.2f} kg ({mass_delta:+.2f}%)</div><div class="lbl">BOM vs MuJoCo Mass Parity</div></div>
       <div class="kpi"><div class="val">{whole_iou:.3f} / {upper_iou:.3f}</div><div class="lbl">Front Overlay Whole / Upper IoU</div></div>
       <div class="kpi"><div class="val">{'PASS' if lm_ok else 'CHECK'} / {'PASS' if dfm_ok else 'CHECK'}</div><div class="lbl">3/3 Vertical Landmarks / DFM Gate</div></div>
@@ -504,6 +510,11 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
       <div class="card-head"><h3>Training, Arenas &amp; Out-of-Sample Demos</h3><span class="pill blue">TWO-TIER SIM</span></div>
       <p class="muted"><strong>Tier A:</strong> Fast 500 Hz CPU MuJoCo physics with <code>priority="1"</code> friction-matched street textures &amp; 360° LiDAR. <strong>Tier B:</strong> Genuine photorealistic city targets (SG/HK/Tokyo) + real Sketchfab/Polycam <code>.glb</code> 3D scan &amp; street-photo texture import.</p>
       <p><a href="{train_href}">Open Training &amp; Demo Dashboard →</a></p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>Bilingual Procurement Playbook (EN + 中文)</h3><span class="pill">SHENZHEN → SG</span></div>
+      <p class="muted">100% live-verified purchasable &amp; contract-manufacturable BOM across RobStride 灵足时代, JLCCNC/JLC3DP, DigiKey/Mouser SG, Seeed/Waveshare, Taobao/1688 &amp; UN38.3/IMDA SG compliance.</p>
+      <p><a href="{proc_md_href}">Master Sourcing Playbook (EN+中文) →</a> · <a href="{bom_csv_href}">PO CSV</a></p>
     </div>
   </div>
 

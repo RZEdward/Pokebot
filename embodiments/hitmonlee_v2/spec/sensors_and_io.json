@@ -21,9 +21,9 @@
     "dew_point_at_34c_90rh_c": 32.1,
     "steady_internal_heat_w": 102.0,
     "peak_internal_heat_w": 138.0,
-    "cooling_fans": "2x Delta BFB0512HH 50x50x20mm high-static-pressure centrifugal blowers (1.20 inH2O SP, 25 CFM free-air -> ~16.2 CFM net through IP54 hydrophobic mesh + rain louvers)",
-    "predicted_internal_air_steady_c": 46.1,
-    "predicted_internal_air_peak_c": 50.0,
+    "cooling_fans": "2x Delta BFB0712HH-A 75.7x75.7x25mm high-static-pressure centrifugal blowers (0.977 inH2O SP, 15.3 CFM each = 30.6 CFM free-air -> ~19.0 CFM net through IP54 hydrophobic mesh + rain louvers, 8.2W pair)",
+    "predicted_internal_air_steady_c": 44.5,
+    "predicted_internal_air_peak_c": 47.8,
     "max_safe_internal_air_c": 55.0,
     "dew_point_fan_inhibit_enabled": true,
     "desiccant_breather_installed": true,
@@ -92,7 +92,7 @@
         "940nm Stealth IR Illuminator Ring w/ CC driver (4W peak)",
         "8W Hysteresis-Controlled Polyimide Anti-Fog Heater (Visor + D435i windows, 8W peak)",
         "TAS5805M 15W Class-D Amp + Visaton K50WP IP65 Waterproof Speaker (18W peak)",
-        "2x Delta BFB0512HH 50x50x20mm High-SP Centrifugal Blowers (17W peak @ 100% PWM)"
+        "2x Delta BFB0712HH-A 75.7x75.7x25mm High-SP Centrifugal Blowers (8.2W peak @ 100% PWM)"
       ]
     }
   ],
@@ -121,7 +121,7 @@
     "mmwave_60ghz_rear":       { "center_mm": [-140.0,  0.0, 340.0], "size_mm": [14.0,  36.0, 42.0], "mpn": "TI-IWR6843AOPEVM", "sg_supplier": "DigiKey SG / Mouser SG (2-4d)" },
     "rear_pixel_oled":         { "center_mm": [-134.0,  0.0, 428.0], "size_mm": [14.0,  46.0, 38.0], "mpn": "Waveshare-1.5in-128x128-RGB-OLED", "sg_supplier": "Waveshare / Mouser SG (3-5d)" },
     "rear_estop_and_charge":   { "center_mm": [-124.0,  56.0, 432.0], "size_mm": [38.0,  36.0, 36.0], "mpn": "IDEC-XN1E-IP65-EStop + Weipu-SP21-30A", "sg_supplier": "RS SG / Mouser SG / DigiKey SG (2-4d)" },
-    "blowers_5020_pair":       { "center_mm": [-128.0, -68.0, 360.0], "size_mm": [22.0,  52.0, 52.0], "mpn": "2x Delta-BFB0512HH-50x50x20mm", "sg_supplier": "DigiKey SG / Mouser SG (1-3d)" },
+    "blowers_7525_pair":       { "center_mm": [-115.0, -76.0, 355.0], "size_mm": [26.0,  76.0, 76.0], "mpn": "2x Delta-BFB0712HH-A-75x75x25mm", "sg_supplier": "DigiKey SG / Mouser SG / 淘宝台达 (1-4d)" },
     "uwb_anchor_left":         { "center_mm": [ 10.0, 148.0, 225.0], "size_mm": [24.0,  14.0,  6.0], "mpn": "Qorvo-DWM3000", "sg_supplier": "Mouser SG / DigiKey SG (1-3d)" },
     "uwb_anchor_right":        { "center_mm": [ 10.0,-148.0, 225.0], "size_mm": [24.0,  14.0,  6.0], "mpn": "Qorvo-DWM3000", "sg_supplier": "Mouser SG / DigiKey SG (1-3d)" }
   },
@@ -295,7 +295,7 @@
       "direction": "IN",
       "modality": "mmwave_60ghz",
       "qty": 2,
-      "cost_usd": 190.0,
+      "cost_usd": 350.0,
       "mass_kg": 0.036,
       "power_w": 4.4,
       "rail": "RAIL_5V_CLEAN_SENSORS",
@@ -554,7 +554,7 @@
       "direction": "IN",
       "modality": "inertial_6dof",
       "qty": 2,
-      "cost_usd": 260.0,
+      "cost_usd": 450.0,
       "mass_kg": 0.025,
       "power_w": 0.4,
       "rail": "RAIL_5V_CLEAN_SENSORS",

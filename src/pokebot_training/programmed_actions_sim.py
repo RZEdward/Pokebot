@@ -157,22 +157,34 @@ def _make_pose_targets(
             _set(f"{side}_digit{d}_dist", amount * 0.92)
 
     if action_id == "guard":
-        _set("left_hip_pitch", -0.24 * s)
-        _set("left_knee", +0.46 * s)
-        _set("left_ankle_pitch", -0.22 * s)
-        _set("right_hip_pitch", -0.24 * s)
-        _set("right_knee", +0.46 * s)
-        _set("right_ankle_pitch", -0.22 * s)
-        _set("left_shoulder_pitch", -0.82 - 0.36 * s)
-        _set("left_shoulder_roll", +0.08 + 0.18 * s)
-        _set("left_shoulder_yaw", -0.42)
-        _set("left_elbow", -1.68)
-        _set("right_shoulder_pitch", -0.76 - 0.26 * s)
-        _set("right_shoulder_roll", -0.06 - 0.16 * s)
-        _set("right_shoulder_yaw", +0.46)
-        _set("right_elbow", -1.78)
-        _clench("left", 1.48)
-        _clench("right", 1.48)
+        # Authentic Orthodox Boxing / Kickboxing Guard Stance:
+        # Left lead foot stepped forward (~16-20 cm staggered fighting stride!), right rear foot
+        # anchored back & bladed out -18 deg, mini athletic crouch/flex, subtle 1.1 Hz fighter's bob,
+        # lead left jab fist forward & rear right fist tucked tight guarding the visor!
+        bob = 0.022 * math.sin(2.0 * math.pi * 1.10 * phase_t)
+        # Lead left leg (stepped forward, flat sole planted solidly on floor!)
+        _set("left_hip_yaw", -0.14 * s)
+        _set("left_hip_roll", +0.04 * s)
+        _set("left_hip_pitch", (-0.50 - bob) * s)
+        _set("left_knee", (+0.58 + 2.0 * bob) * s)
+        _set("left_ankle_pitch", (-0.08 - bob) * s)
+        # Rear right leg (anchored back & turned out, flat sole strictly inside -22 deg ankle limit!)
+        _set("right_hip_yaw", -0.32 * s)
+        _set("right_hip_roll", -0.04 * s)
+        _set("right_hip_pitch", (-0.04 - bob) * s)
+        _set("right_knee", (+0.40 + 2.0 * bob) * s)
+        _set("right_ankle_pitch", (-0.36 - bob) * s)
+        # Asymmetric orthodox boxing guard: lead left hand slightly forward, rear right fist tight on cheek!
+        _set("left_shoulder_pitch", -1.16 - 0.14 * s + 0.04 * bob)
+        _set("left_shoulder_roll", +0.10 + 0.12 * s)
+        _set("left_shoulder_yaw", -0.46)
+        _set("left_elbow", -1.52)
+        _set("right_shoulder_pitch", -0.96 - 0.12 * s - 0.04 * bob)
+        _set("right_shoulder_roll", -0.08 - 0.12 * s)
+        _set("right_shoulder_yaw", +0.52)
+        _set("right_elbow", -1.88)
+        _clench("left", 1.50)
+        _clench("right", 1.50)
 
     elif action_id == "hayyaa":
         _set("left_shoulder_pitch", -0.95)
@@ -515,6 +527,18 @@ def run_programmed_actions_showcase(
                     q_tgt = (1.0 - lift_a) * q_mid + lift_a * q_peak
                     single_leg_left = lift_a > 0.12
                     com_y_target = shift_a * float(env.data.xpos[env.lfoot_bid][1])
+                elif outcome.action_id == "guard":
+                    # Real boxing footwork: lift & swing left lead foot forward (+15..18 cm) -> plant into staggered crouch guard!
+                    q_peak, _ = _make_pose_targets(
+                        outcome.action_id, outcome.variant, 0.0, outcome.effective_hold_s, env.neutral_q, j2i, scale_factor=outcome.scale_factor
+                    )
+                    u_e = float(np.clip(st.phase_elapsed_s / max(st.enter_s, 1e-4), 0.0, 1.0))
+                    q_tgt = (1.0 - alpha) * env.neutral_q + alpha * q_peak
+                    step_lift = (math.sin(math.pi * u_e) ** 1.6) * outcome.scale_factor
+                    q_tgt[j2i["left_hip_pitch"]] -= 0.24 * step_lift
+                    q_tgt[j2i["left_knee"]] += 0.36 * step_lift
+                    q_tgt[j2i["left_ankle_pitch"]] -= 0.08 * step_lift
+                    com_y_target = 0.42 * step_lift * float(env.data.xpos[env.rfoot_bid][1])
                 else:
                     q_peak, single_leg_left = _make_pose_targets(
                         outcome.action_id, outcome.variant, 0.0, outcome.effective_hold_s, env.neutral_q, j2i, scale_factor=outcome.scale_factor
@@ -547,6 +571,12 @@ def run_programmed_actions_showcase(
                     com_y_target = (1.0 - rec_a) * float(env.data.xpos[env.lfoot_bid][1])
                 else:
                     q_tgt = (1.0 - alpha) * q_peak + alpha * env.neutral_q
+                    if outcome.action_id == "guard":
+                        u_r = float(np.clip(st.phase_elapsed_s / max(st.return_s, 1e-4), 0.0, 1.0))
+                        ret_lift = (math.sin(math.pi * u_r) ** 1.8) * outcome.scale_factor
+                        q_tgt[j2i["left_hip_pitch"]] -= 0.14 * ret_lift
+                        q_tgt[j2i["left_knee"]] += 0.22 * ret_lift
+                        com_y_target = 0.28 * ret_lift * float(env.data.xpos[env.rfoot_bid][1])
                     single_leg_left = False
 
             # Verified NEGATIVE-FEEDBACK whole-body COM + attitude balance controller

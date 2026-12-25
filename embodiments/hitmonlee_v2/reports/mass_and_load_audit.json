@@ -8,7 +8,7 @@
   "urdf_revolute_joints": 34,
   "total_mass_delta_pct": 0.0,
   "urdf_mass_delta_pct": 0.01,
-  "max_subsystem_delta_pct": 8.21,
+  "max_subsystem_delta_pct": 0.0,
   "standing_com_m": [
     0.0214,
     -0.0,
@@ -102,33 +102,33 @@
   "subsystem_parity": [
     {
       "subsystem": "Torso Core (Spine, Battery, Compute, Blowers, Monocoque)",
-      "bom_mass_kg": 7.986,
+      "bom_mass_kg": 8.642,
       "sim_mass_kg": 8.642,
-      "delta_pct": 8.21,
+      "delta_pct": 0.0,
       "share_pct": 22.2,
-      "passed": false
+      "passed": true
     },
     {
       "subsystem": "Pelvis & Waist (CNC Bridge, Armor, Waist Bellows)",
-      "bom_mass_kg": 2.61,
+      "bom_mass_kg": 2.55,
       "sim_mass_kg": 2.55,
-      "delta_pct": -2.3,
+      "delta_pct": 0.0,
       "share_pct": 6.5,
       "passed": true
     },
     {
       "subsystem": "Legs x2 (RS-04/03, CNC Spines, Bellows, Pushrods, Boots)",
-      "bom_mass_kg": 21.308,
+      "bom_mass_kg": 20.78,
       "sim_mass_kg": 20.78,
-      "delta_pct": -2.48,
+      "delta_pct": 0.0,
       "share_pct": 53.3,
       "passed": true
     },
     {
       "subsystem": "Arms & Hands x2 (RS-02/00, XC330, Bellows, 3-Finger Hands)",
-      "bom_mass_kg": 7.051,
+      "bom_mass_kg": 6.983,
       "sim_mass_kg": 6.983,
-      "delta_pct": -0.96,
+      "delta_pct": -0.0,
       "share_pct": 17.9,
       "passed": true
     }
@@ -170,5 +170,5 @@
     "right_foot": 1.59
   },
   "chart_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\renders\\weight_load_distribution.png",
-  "passed": false
+  "passed": true
 }

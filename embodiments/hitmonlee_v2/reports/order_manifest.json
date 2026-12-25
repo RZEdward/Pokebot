@@ -4,22 +4,32 @@
   "bom_summary": {
     "line_items": 20,
     "total_mass_kg": 38.955,
-    "base_cost_usd": 17909.0,
-    "all_in_15pct_contingency_usd": 20595.35,
+    "base_cost_usd": 17944.0,
+    "all_in_15pct_contingency_usd": 20635.6,
     "vendor_breakdown": {
-      "RobStride Direct (Ships to SG 5-10d)": {
-        "line_count": 2,
-        "total_cost_usd": 3300.0,
-        "total_mass_kg": 12.72
-      },
-      "RobStride Direct": {
-        "line_count": 2,
-        "total_cost_usd": 2100.0,
-        "total_mass_kg": 3.48
-      },
-      "ROBOTIS Direct": {
+      "RobStride Official (www.robstride.com / \u6dd8\u5b9d\u7075\u8db3\u65f6\u4ee3\u5b98\u65b9\u4f01\u4e1a\u5e97 \u00a51,199-\u00a51,599)": {
         "line_count": 1,
-        "total_cost_usd": 600.0,
+        "total_cost_usd": 1020.0,
+        "total_mass_kg": 5.68
+      },
+      "RobStride Official (www.robstride.com / \u6dd8\u5b9d\u7075\u8db3\u65f6\u4ee3\u5b98\u65b9\u4f01\u4e1a\u5e97 \u00a5999)": {
+        "line_count": 1,
+        "total_cost_usd": 1800.0,
+        "total_mass_kg": 7.04
+      },
+      "RobStride Official (www.robstride.com / \u6dd8\u5b9d\u7075\u8db3\u65f6\u4ee3\u5b98\u65b9\u4f01\u4e1a\u5e97 \u00a5699)": {
+        "line_count": 1,
+        "total_cost_usd": 580.0,
+        "total_mass_kg": 1.62
+      },
+      "RobStride Official (www.robstride.com / \u6dd8\u5b9d\u7075\u8db3\u65f6\u4ee3\u5b98\u65b9\u4f01\u4e1a\u5e97 \u00a5598)": {
+        "line_count": 1,
+        "total_cost_usd": 750.0,
+        "total_mass_kg": 1.86
+      },
+      "ROBOTIS Direct / Tribotix (SEA)": {
+        "line_count": 1,
+        "total_cost_usd": 1320.0,
         "total_mass_kg": 0.276
       },
       "SG/Regional UN38.3 Pack Assembler": {
@@ -62,25 +72,30 @@
         "total_cost_usd": 570.0,
         "total_mass_kg": 1.35
       },
-      "Seeed Studio": {
+      "Seeed Studio (Shenzhen -> SG 3-5d)": {
         "line_count": 1,
-        "total_cost_usd": 1145.0,
+        "total_cost_usd": 1350.0,
         "total_mass_kg": 0.62
       },
       "DigiKey SG": {
-        "line_count": 3,
-        "total_cost_usd": 1639.0,
-        "total_mass_kg": 1.499
+        "line_count": 2,
+        "total_cost_usd": 1364.0,
+        "total_mass_kg": 0.359
       },
-      "Unitree Official / Lazada SG": {
+      "Unitree Official / Lazada SG / \u6dd8\u5b9d\u5b87\u6811\u5b98\u65b9": {
         "line_count": 1,
-        "total_cost_usd": 1210.0,
+        "total_cost_usd": 1350.0,
         "total_mass_kg": 0.338
       },
-      "Waveshare / Cytron SG": {
+      "Waveshare \u5fae\u96ea (Shenzhen -> SG 3-5d)": {
         "line_count": 1,
         "total_cost_usd": 355.0,
         "total_mass_kg": 0.392
+      },
+      "DigiKey SG (BFB0712HH-A)": {
+        "line_count": 1,
+        "total_cost_usd": 495.0,
+        "total_mass_kg": 1.14
       },
       "Misumi Singapore (4040 Extrusion)": {
         "line_count": 1,

@@ -701,7 +701,7 @@ def _render_sheet7_world_io(
         ("Camera Self-Occlusion:", f"0% center-ray blockage on all {report['mujoco_counts']['onboard_robot_cameras']} onboard cams"),
         ("Tactile & Sole Force:", f"6 Fingertips + 2 Palms + 3 Body + 8 Soles ({report['live_standing_foot_grf_n']:.1f} N live!)"),
         ("Electrical Safety:", "200A BMS · 5 Isolated Rails · CC Torches · 12V WS2814"),
-        ("SG 35°C & IMDA:", f"2× Delta 5020 Blowers ({sg_t.get('predicted_internal_air_steady_c', 46.1)}°C) · 433/920MHz RF"),
+        ("SG 35°C & IMDA:", f"2× Delta 7525 Blowers ({sg_t.get('predicted_internal_air_steady_c', 44.5)}°C) · 433/920MHz RF"),
         ("Vision & Anti-Fog:", "8W Hysteresis Heater · Motion-Gated Blur/Smudge Guard"),
         ("GPT-Ada Wrist Cam:", "Right-wrist USB-UVC close-up inspection (0% thumb hit)"),
         ("Mass & Sim Parity:", f"{report['bom_mass_kg']:.3f} kg BOM = {report['mjcf_mass_kg']:.3f} kg MJCF ({report['mass_parity_error_pct']:.2f}%)"),

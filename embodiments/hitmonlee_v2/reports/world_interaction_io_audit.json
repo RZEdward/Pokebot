@@ -75,8 +75,8 @@
   "bom_mass_kg": 38.955,
   "mjcf_mass_kg": 38.955,
   "mass_parity_error_pct": 0.0,
-  "bom_base_usd": 17909.0,
-  "bom_all_in_usd": 20595.35,
+  "bom_base_usd": 17944.0,
+  "bom_all_in_usd": 20635.6,
   "sg_detailed_bom_csv": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\reports\\order_bom_detailed_sg.csv",
   "mujoco_counts": {
     "onboard_robot_cameras": 8,
@@ -183,9 +183,9 @@
       "pass": true,
       "hits": []
     },
-    "blowers_5020_pair": {
-      "obs_clearance_mm": 24.2,
-      "shell_margin_mm": 30.8,
+    "blowers_7525_pair": {
+      "obs_clearance_mm": 7.0,
+      "shell_margin_mm": 25.8,
       "pass": true,
       "hits": []
     },
@@ -208,9 +208,9 @@
     "dew_point_at_34c_90rh_c": 32.1,
     "steady_internal_heat_w": 102.0,
     "peak_internal_heat_w": 138.0,
-    "cooling_fans": "2x Delta BFB0512HH 50x50x20mm high-static-pressure centrifugal blowers (1.20 inH2O SP, 25 CFM free-air -> ~16.2 CFM net through IP54 hydrophobic mesh + rain louvers)",
-    "predicted_internal_air_steady_c": 46.1,
-    "predicted_internal_air_peak_c": 50.0,
+    "cooling_fans": "2x Delta BFB0712HH-A 75.7x75.7x25mm high-static-pressure centrifugal blowers (0.977 inH2O SP, 15.3 CFM each = 30.6 CFM free-air -> ~19.0 CFM net through IP54 hydrophobic mesh + rain louvers, 8.2W pair)",
+    "predicted_internal_air_steady_c": 44.5,
+    "predicted_internal_air_peak_c": 47.8,
     "max_safe_internal_air_c": 55.0,
     "dew_point_fan_inhibit_enabled": true,
     "desiccant_breather_installed": true,
@@ -263,6 +263,5 @@
       "pass": true
     }
   ],
-  "device_count": 21,
-  "sheet7_path": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\hitmonlee_v2\\reports\\sheet7_world_interaction_io.png"
+  "device_count": 21
 }

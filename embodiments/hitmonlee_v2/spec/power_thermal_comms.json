@@ -32,7 +32,7 @@
       { "rail": "11.1V_HANDS", "input_v": "36-60V", "output_v": 11.1, "rated_a": 10.0, "load": "12x ROBOTIS XC330-T288-T finger servos (6/hand, trimmed 11.1V brick) + 2x forearm STM32 Dynamixel/tactile bridges" },
       { "rail": "5V_CLEAN_SENSORS", "input_v": "36-60V", "output_v": 5.0, "rated_a": 8.0, "load": "2x Front CSI IMX708, 4x USB-UVC micro-cams (flanks/rear/wrist), D435i, FLIR Lepton 3.5+PureThermal Mini, 2x TI IWR6843 60GHz radars, 2x VL53L8CX, 2x UWB, ReSpeaker XMOS XVF3800, Dual IMU, 6x Tactile Fingertips, 8x Foot Force, MPR121, GNSS, Lux, SHT40, 2x AMOLED Eyes & 128x128 Rear OLED" },
       { "rail": "12V_CLEAN_LIDAR", "input_v": "36-60V", "output_v": 12.0, "rated_a": 3.0, "load": "Unitree 4D LiDAR L2 (native 12V, 10W typ / 13W peak, LC-filtered clean rail isolated from speaker & LED PWM)" },
-      { "rail": "12V_LGT_AUDIO_COOL", "input_v": "36-60V", "output_v": 12.0, "rated_a": 12.0, "load": "2x Mean Well LDD-1000H CC drivers + 2x 5W Cree torches, 12V WS2814 RGBW COB rings, 940nm IR CC ring, 8W anti-fog heater, TAS5805M 15W IP65 Visaton speaker & 2x Delta BFB0512HH 50x50x20mm high-SP centrifugal blowers" }
+      { "rail": "12V_LGT_AUDIO_COOL", "input_v": "36-60V", "output_v": 12.0, "rated_a": 12.0, "load": "2x Mean Well LDD-1000H CC drivers + 2x 5W Cree torches, 12V WS2814 RGBW COB rings, 940nm IR CC ring, 8W anti-fog heater, TAS5805M 15W IP65 Visaton speaker & 2x Delta BFB0712HH-A 75.7x75.7x25mm high-SP centrifugal blowers (8.2W pair)" }
     ],
     "battery_extraction": "Rear -X straight pull from Z=162..310 mm bay behind bolted rear service hatch (400 mm clear corridor). All rear service/charge/OLED/E-stop hardware sits strictly ABOVE Z=410 mm so trackside battery swap has ZERO tethered umbilical cables."
   },
@@ -55,7 +55,7 @@
   },
   "thermal": {
     "limb_strategy": "Exposed dark-gunmetal Type-III anodized 6061-T6 joint drums thermally bonded via 3 W/mK silicone TIM pads directly to RobStride stator backs",
-    "torso_strategy": "2x Delta BFB0512HH 50x50x20mm high-static-pressure centrifugal blowers (1.20 inH2O SP -> ~16.2 CFM net through IP54 hydrophobic mesh & downward rain-shedding louvers) holding internal air <=46.1C steady / <=50.0C peak at 35C Singapore outdoor ambient, with SHT40 dew-point fan-inhibit interlock on AC-to-outdoor transitions",
+    "torso_strategy": "2x Delta BFB0712HH-A 75.7x75.7x25mm high-static-pressure centrifugal blowers (0.977 inH2O SP, 30.6 CFM free-air -> ~19.0 CFM net through IP54 hydrophobic mesh & downward rain-shedding louvers) holding internal air <=44.5C steady / <=47.8C peak at 35C Singapore outdoor ambient, with SHT40 dew-point fan-inhibit interlock on AC-to-outdoor transitions",
     "telemetry": "Every RobStride motor reports live winding/MOSFET temp over CAN; 200A BMS reports 4x pack NTCs; SHT40 reports internal humidity/dew-point; Jetson reports SoC temp; firmware enforces soft torque derate at 85 C and hard safe-stop at 100 C"
   },
   "sensing_and_commissioning": {

@@ -320,31 +320,38 @@ def _run_blender_frames(emb_dir: Path, frames_dir: Path, *, fps: int = 16, durat
         knee_surge = math.exp(-((t - 1.84) / 0.24) ** 2) * 2.8
         b_knee.inputs["Emission Strength"].default_value = u_knee * (7.6 + knee_surge)
 
-        # Snap cleanly from relaxed pitch-dark standby -> iconic BOXING MARTIAL GUARD STANCE!
+        # Snap cleanly from relaxed pitch-dark standby -> REAL STAGGERED ORTHODOX BOXING GUARD STANCE!
+        # Left lead foot lifts & steps forward (+16 cm staggered stride), right rear foot anchors back &
+        # turns out (-18 deg), mini crouch/flex, lead left jab fist forward & rear right fist tight on cheek!
+        step_lift = math.sin(math.pi * u_pose) ** 1.6
         apply_pose(
             joints,
             pushrods,
             {
-                "left_shoulder_roll": 10.0 + 6.0 * u_pose,
-                "right_shoulder_roll": -(10.0 + 8.0 * u_pose),
-                "left_shoulder_pitch": -4.0 - 46.0 * u_pose,
-                "right_shoulder_pitch": -4.0 - 40.0 * u_pose,
-                "left_shoulder_yaw": -22.0 * u_pose,
-                "right_shoulder_yaw": +22.0 * u_pose,
-                "left_elbow": -6.0 - 86.0 * u_pose,
-                "right_elbow": -6.0 - 92.0 * u_pose,
-                "left_hip_pitch": -11.0 * u_pose,
-                "right_hip_pitch": -11.0 * u_pose,
-                "left_knee": 21.0 * u_pose,
-                "right_knee": 21.0 * u_pose,
-                "left_ankle_pitch": -10.0 * u_pose,
-                "right_ankle_pitch": -10.0 * u_pose,
-                "left_digit1_prox": 10.0 + 68.0 * u_pose,
-                "left_digit2_prox": 10.0 + 74.0 * u_pose,
-                "left_digit3_prox": 10.0 + 76.0 * u_pose,
-                "right_digit1_prox": 10.0 + 68.0 * u_pose,
-                "right_digit2_prox": 10.0 + 74.0 * u_pose,
-                "right_digit3_prox": 10.0 + 76.0 * u_pose,
+                "left_hip_yaw": -8.0 * u_pose,
+                "left_hip_roll": +2.5 * u_pose,
+                "left_hip_pitch": -28.0 * u_pose - 14.0 * step_lift,
+                "left_knee": +32.0 * u_pose + 22.0 * step_lift,
+                "left_ankle_pitch": -4.0 * u_pose - 6.0 * step_lift,
+                "right_hip_yaw": -19.0 * u_pose,
+                "right_hip_roll": -2.5 * u_pose,
+                "right_hip_pitch": -2.0 * u_pose,
+                "right_knee": +23.0 * u_pose,
+                "right_ankle_pitch": -20.5 * u_pose,
+                "left_shoulder_roll": 10.0 + 5.0 * u_pose,
+                "right_shoulder_roll": -(10.0 + 4.0 * u_pose),
+                "left_shoulder_pitch": -4.0 - 68.0 * u_pose,
+                "right_shoulder_pitch": -4.0 - 56.0 * u_pose,
+                "left_shoulder_yaw": -26.0 * u_pose,
+                "right_shoulder_yaw": +30.0 * u_pose,
+                "left_elbow": -6.0 - 82.0 * u_pose,
+                "right_elbow": -6.0 - 100.0 * u_pose,
+                "left_digit1_prox": 10.0 + 70.0 * u_pose,
+                "left_digit2_prox": 10.0 + 76.0 * u_pose,
+                "left_digit3_prox": 10.0 + 78.0 * u_pose,
+                "right_digit1_prox": 10.0 + 70.0 * u_pose,
+                "right_digit2_prox": 10.0 + 76.0 * u_pose,
+                "right_digit3_prox": 10.0 + 78.0 * u_pose,
             },
         )
 

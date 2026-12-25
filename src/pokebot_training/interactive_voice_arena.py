@@ -639,6 +639,13 @@ def launch_interactive_voice_arena(
                         q_tgt = (1.0 - lift_a) * q_mid + lift_a * q_peak
                         single_leg_left = lift_a > 0.12
                         com_y_target = shift_a * float(env.data.xpos[env.lfoot_bid][1])
+                    elif st.action_id == "guard":
+                        u_e = float(np.clip(st.phase_elapsed_s / max(st.enter_s, 1e-4), 0.0, 1.0))
+                        step_lift = (math.sin(math.pi * u_e) ** 1.4) * st.scale_factor
+                        q_tgt[j2i["left_hip_pitch"]] -= 0.34 * step_lift
+                        q_tgt[j2i["left_knee"]] += 0.52 * step_lift
+                        q_tgt[j2i["left_ankle_pitch"]] -= 0.12 * step_lift
+                        com_y_target = 0.65 * step_lift * float(env.data.xpos[env.rfoot_bid][1])
                 elif st.phase == ActionPhase.HOLD:
                     q_tgt, single_leg_left = _make_pose_targets(
                         st.action_id, st.variant, st.phase_elapsed_s, st.hold_s, env.neutral_q, j2i, scale_factor=st.scale_factor
@@ -651,6 +658,13 @@ def launch_interactive_voice_arena(
                         st.action_id, st.variant, st.hold_s, st.hold_s, env.neutral_q, j2i, scale_factor=st.scale_factor
                     )
                     q_tgt = (1.0 - alpha) * q_peak + alpha * env.neutral_q
+                    if st.action_id == "guard":
+                        u_r = float(np.clip(st.phase_elapsed_s / max(st.return_s, 1e-4), 0.0, 1.0))
+                        ret_lift = (math.sin(math.pi * u_r) ** 1.4) * st.scale_factor
+                        q_tgt[j2i["left_hip_pitch"]] -= 0.24 * ret_lift
+                        q_tgt[j2i["left_knee"]] += 0.38 * ret_lift
+                        q_tgt[j2i["left_ankle_pitch"]] -= 0.08 * ret_lift
+                        com_y_target = 0.55 * ret_lift * float(env.data.xpos[env.rfoot_bid][1])
                     single_leg_left = False
 
             rl, pf, _ = _attitude_from_quat(env.data.qpos[3:7])

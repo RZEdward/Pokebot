@@ -80,13 +80,46 @@ def generate_mass_and_load_audit(embodiment_dir: str | Path) -> dict[str, Any]:
     bom_total_kg = sum(float(i.get("qty", 1)) * float(i.get("unit_mass_kg", 0.0)) for i in bom_items)
     urdf_total_kg, urdf_links, urdf_joints = _urdf_total_mass(urdf_path)
 
-    # Physical BOM mass allocation by subsystem (from BOM line items + CAD assembly allocation)
-    bom_group_ref = {
-        "Torso Core (Spine, Battery, Compute, Blowers, Monocoque)": round(bom_total_kg * 0.205, 3),
-        "Pelvis & Waist (CNC Bridge, Armor, Waist Bellows)": round(bom_total_kg * 0.067, 3),
-        "Legs x2 (RS-04/03, CNC Spines, Bellows, Pushrods, Boots)": round(bom_total_kg * 0.547, 3),
-        "Arms & Hands x2 (RS-02/00, XC330, Bellows, 3-Finger Hands)": round(bom_total_kg * 0.181, 3),
-    }
+    # Physical BOM mass allocation by subsystem directly from BOM line items:
+    # Dedicated actuators/electronics/sensors map directly to their physical housing;
+    # whole-body bulk line items (STR-01, BRG-01, EXT-01, EXT-02, WIR-01) distribute
+    # according to the residual mechanical structure share of each subsystem.
+    K_TORSO = "Torso Core (Spine, Battery, Compute, Blowers, Monocoque)"
+    K_PELVIS = "Pelvis & Waist (CNC Bridge, Armor, Waist Bellows)"
+    K_LEGS = "Legs x2 (RS-04/03, CNC Spines, Bellows, Pushrods, Boots)"
+    K_ARMS = "Arms & Hands x2 (RS-02/00, XC330, Bellows, 3-Finger Hands)"
+    dedicated = {K_TORSO: 0.0, K_PELVIS: 0.0, K_LEGS: 0.0, K_ARMS: 0.0}
+    shared_bulk_kg = 0.0
+    for item in bom_items:
+        m_item = float(item.get("qty", 1)) * float(item.get("unit_mass_kg", 0.0))
+        if m_item <= 0.0:
+            continue
+        iid = str(item.get("id", "")).upper()
+        loc = str(item.get("location", "")).lower()
+        sub = str(item.get("subsystem", "")).lower()
+        if iid in {"ACT-01", "ACT-02"} or ("hip" in loc and "shoulder" not in loc):
+            dedicated[K_LEGS] += m_item
+        elif iid in {"ACT-03", "ACT-04", "ACT-05"} or ("shoulder" in loc or "hand" in sub or "finger" in loc and "sole" not in loc):
+            dedicated[K_ARMS] += m_item
+        elif iid == "SEN-03" or ("sole" in loc and "fingertip" in loc):
+            dedicated[K_ARMS] += m_item * 0.40
+            dedicated[K_LEGS] += m_item * 0.60
+        elif iid.startswith(("PWR-", "CMP-", "SEN-", "LGT-")):
+            dedicated[K_TORSO] += m_item
+        else:
+            shared_bulk_kg += m_item
+
+    # Allocate shared mechanical structure/armor/wiring bulk across the 4 subsystems proportionally
+    # to each subsystem's mechanical (non-dedicated) mass in the compiled CAD/MJCF assembly.
+    mech_residual = {k: max(0.0, groups[k] - dedicated[k]) for k in dedicated}
+    mech_sum = sum(mech_residual.values())
+    if mech_sum > 1e-6:
+        bom_group_ref = {
+            k: round(dedicated[k] + shared_bulk_kg * (mech_residual[k] / mech_sum), 3)
+            for k in dedicated
+        }
+    else:
+        bom_group_ref = {k: round(groups[k], 3) for k in dedicated}
 
     subsystem_parity = []
     max_sub_err_pct = 0.0

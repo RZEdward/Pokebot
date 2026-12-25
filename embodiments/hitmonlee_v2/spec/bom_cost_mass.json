@@ -6,33 +6,33 @@
   "contingency_pct": 15.0,
   "line_items": [
     {
-      "id": "ACT-01", "subsystem": "Actuators", "part": "RobStride RS-04 QDD (120 Nm peak, 9:1, 48V)",
-      "qty": 4, "unit_mass_kg": 1.42, "unit_cost_usd": 325.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["RobStride Direct (Ships to SG 5-10d)", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "id": "ACT-01", "subsystem": "Actuators", "part": "RobStride RS-04 QDD (120 Nm peak, 9:1, 48V, CAN-FD) — 灵足时代官方直营",
+      "qty": 4, "unit_mass_kg": 1.42, "unit_cost_usd": 255.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥1,199-¥1,599)", "Seeed Studio"], "lead_time_weeks": "1-2",
       "location": "Left/Right Hip Pitch & Knee"
     },
     {
-      "id": "ACT-02", "subsystem": "Actuators", "part": "RobStride RS-03 QDD (60 Nm peak, 9:1, 48V)",
-      "qty": 8, "unit_mass_kg": 0.88, "unit_cost_usd": 250.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["RobStride Direct (Ships to SG 5-10d)", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "id": "ACT-02", "subsystem": "Actuators", "part": "RobStride RS-03 QDD (60 Nm peak, 9:1, 48V, CAN-FD) — 灵足时代官方直营",
+      "qty": 8, "unit_mass_kg": 0.88, "unit_cost_usd": 225.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥999)", "Seeed Studio"], "lead_time_weeks": "1-2",
       "location": "Left/Right Hip Yaw, Hip Roll & Dual-Crank Ankles (4x)"
     },
     {
-      "id": "ACT-03", "subsystem": "Actuators", "part": "RobStride RS-02 QDD (17 Nm peak, 7.75:1, 48V)",
-      "qty": 4, "unit_mass_kg": 0.405, "unit_cost_usd": 228.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["RobStride Direct", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "id": "ACT-03", "subsystem": "Actuators", "part": "RobStride RS-02 QDD (17 Nm peak, dual magnetic encoder, 48V) — 灵足时代官方直营",
+      "qty": 4, "unit_mass_kg": 0.405, "unit_cost_usd": 145.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥699)", "Seeed Studio"], "lead_time_weeks": "1-2",
       "location": "Left/Right Shoulder Pitch & Shoulder Roll (3rd Axis)"
     },
     {
-      "id": "ACT-04", "subsystem": "Actuators", "part": "RobStride RS-00 QDD (14 Nm peak, 10:1, 48V)",
-      "qty": 6, "unit_mass_kg": 0.310, "unit_cost_usd": 198.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["RobStride Direct", "Seeed Studio", "RoboticsCenter AI"], "lead_time_weeks": "2-4",
+      "id": "ACT-04", "subsystem": "Actuators", "part": "RobStride RS-00 QDD (14 Nm peak, 10:1, 48V) — 灵足时代官方直营",
+      "qty": 6, "unit_mass_kg": 0.310, "unit_cost_usd": 125.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥598)", "Seeed Studio"], "lead_time_weeks": "1-2",
       "location": "Left/Right Shoulder Yaw, Elbow & Wrist Roll"
     },
     {
-      "id": "ACT-05", "subsystem": "Hands", "part": "ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears)",
-      "qty": 12, "unit_mass_kg": 0.023, "unit_cost_usd": 50.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["ROBOTIS Direct", "Cytron SG", "Trossen Robotics", "RobotShop"], "lead_time_weeks": "1-2",
+      "id": "ACT-05", "subsystem": "Hands", "part": "ROBOTIS XC330-T288-T Smart Servo (0.92 Nm, 11.1V, metal gears, absolute magnetic encoder)",
+      "qty": 12, "unit_mass_kg": 0.023, "unit_cost_usd": 110.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["ROBOTIS Direct / Tribotix (SEA)", "淘宝 ROBOTIS 官方授权店 (¥750-¥850)", "Generation Robots", "Mouser SG"], "lead_time_weeks": "1-2",
       "location": "12x Independent 3-Finger Proximal + Distal Digit Actuators (6 per hand -> 34 Active DOF)"
     },
     {
@@ -84,39 +84,39 @@
       "location": "Limb Bellows, Visor/Chest Optics, IP54/IP67 Seals, Hand Pads & Foot Soles"
     },
     {
-      "id": "CMP-01", "subsystem": "Compute & Comms", "part": "NVIDIA Jetson Orin NX 16GB + Carrier + 512GB NVMe + 4-ch CAN-FD + Industrial 4-Port USB3 Hub + STM32 Watchdog + Intel AX210 Wi-Fi 6E/BT 5.3 + Quectel RM520N-GL 5G M.2 w/ USB3 Key-B Carrier + u-blox MAX-M10S GNSS & Taoglas Antennas",
-      "qty": 1, "unit_mass_kg": 0.62, "unit_cost_usd": 1145.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["Seeed Studio", "DigiKey SG", "Mouser SG", "Element14 SG"], "lead_time_weeks": "1-2",
+      "id": "CMP-01", "subsystem": "Compute & Comms", "part": "Seeed reComputer J4012 (Jetson Orin NX 16GB) + 512GB NVMe + 4-ch USB CAN-FD + Industrial 4-Port USB3 Hub + STM32 Watchdog + Intel AX210 Wi-Fi 6E/BT 5.3 + Quectel RM520N-GL 5G M.2 w/ USB3 Key-B Carrier + u-blox MAX-M10S GNSS & Taoglas Antennas",
+      "qty": 1, "unit_mass_kg": 0.62, "unit_cost_usd": 1350.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["Seeed Studio (Shenzhen -> SG 3-5d)", "Cytron SG", "DigiKey SG", "Mouser SG", "淘宝官方店"], "lead_time_weeks": "1-2",
       "location": "Torso Rear Core Compute Bay & Upper Crown RF Antenna Dome"
     },
     {
-      "id": "SEN-01", "subsystem": "Vision & Inertial", "part": "Intel RealSense D435i (-52 deg) + 2x RPi Cam Mod 3 Wide CSI-2 (<180mm) + 2x Arducam 140 deg USB-UVC Flank Cams + 1x Arducam 150 deg USB-UVC Rear Cam + 1x Arducam Ultra-Mini USB-UVC Right-Wrist Inspection Cam + Xsens MTi-3 & Bosch BMI088 Dual IMU",
-      "qty": 1, "unit_mass_kg": 0.224, "unit_cost_usd": 804.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["DigiKey SG", "Mouser SG", "Element14 SG", "Arducam / Cytron SG"], "lead_time_weeks": "1-2",
+      "id": "SEN-01", "subsystem": "Vision & Inertial", "part": "Intel RealSense D435i (-52 deg) + 2x RPi Cam Mod 3 Wide CSI-2 (<180mm) + 2x Arducam 140 deg USB-UVC Flank Cams + 1x Arducam 150 deg USB-UVC Rear Cam + 1x Arducam Ultra-Mini USB-UVC Right-Wrist Inspection Cam + Xsens MTi-3 ($450) & Bosch BMI088 Dual IMU",
+      "qty": 1, "unit_mass_kg": 0.224, "unit_cost_usd": 1004.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["DigiKey SG", "Mouser SG", "Element14 SG", "Arducam / Cytron SG", "淘宝工业传感器店"], "lead_time_weeks": "1-2",
       "location": "Visor Bridge, Lower Chest Depth Window, Brow Flanks, Rear Louver, Right Wrist & Torso COM"
     },
     {
-      "id": "SEN-02", "subsystem": "3D Spatial, 60GHz Radar, FLIR Thermal & UWB", "part": "Unitree 4D LiDAR L2 (12V, 230g) + FLIR Lepton 3.5 (500-0771-01) + PureThermal Mini + AR-Coated 12mm Ge LWIR Window + 2x TI IWR6843AOPEVM 60 GHz Point-Cloud Radars + 2x ST VL53L8CX Glass ToF + 2x Qorvo DWM3000 UWB Anchors & Owner Fob",
-      "qty": 1, "unit_mass_kg": 0.338, "unit_cost_usd": 1210.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["Unitree Official / Lazada SG", "DigiKey SG (FLIR/TI/ST/Qorvo)", "Mouser SG", "Thorlabs / Edmund Optics SG (Ge Window)"], "lead_time_weeks": "2-4",
+      "id": "SEN-02", "subsystem": "3D Spatial, 60GHz Radar, FLIR Thermal & UWB", "part": "Unitree 4D LiDAR L2 (12V, 230g) + FLIR Lepton 3.5 (500-0771-01) + PureThermal Mini + AR/DLC 12mm Ge LWIR Window + 2x TI IWR6843AOPEVM 60 GHz Point-Cloud Radars ($175/ea) + 2x ST VL53L8CX Glass ToF + 2x Qorvo DWM3000 UWB Anchors & Owner Fob",
+      "qty": 1, "unit_mass_kg": 0.338, "unit_cost_usd": 1350.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["Unitree Official / Lazada SG / 淘宝宇树官方", "DigiKey SG (FLIR/TI/ST/Qorvo)", "Mouser SG", "淘宝红外锗镜片定制 / Edmund Optics SG"], "lead_time_weeks": "2-4",
       "location": "Chest LiDAR Window, Visor Ge Window, Internal Masked PA12 RF Windows & Pelvis Pinholes"
     },
     {
       "id": "SEN-03", "subsystem": "Tactile, Grip & Foot-Sole Force", "part": "6x Custom 8x12mm JLCPCB Flex PCBs (MLX90393 + BMP390) Tactile Fingertips + 2x Palm FSRs + MPR121 w/ 3x Internal Crown/Shoulder Copper Pads + 8x Hermetically Edge-Sealed Tekscan FlexiForce A201-100 (0.203mm, 51mm trimmed) Foot-Sole Force Pucks",
-      "qty": 1, "unit_mass_kg": 0.135, "unit_cost_usd": 360.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["DigiKey SG", "Mouser SG", "JLCPCB Flex PCBA (3-5d to SG)"], "lead_time_weeks": "1-2",
+      "qty": 1, "unit_mass_kg": 0.135, "unit_cost_usd": 360.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["DigiKey SG", "Mouser SG", "嘉立创 JLCPCB Flex PCBA (Shenzhen -> SG 3-5d)"], "lead_time_weeks": "1-2",
       "location": "6 Fingertips, 2 Palms, Internal Crown & Shoulder Armor Walls, Left & Right Foot Soles"
     },
     {
       "id": "LGT-01", "subsystem": "Lighting, Living AMOLED Eyes, Rear OLED & IP65 Audio", "part": "2x Waveshare ESP32-S3-AMOLED-1.64 (280x456 Living Eyes) + 2x Cree XHP50.3 HI + 2x Mean Well LDD-1000H CC Drivers + 940nm IR Ring + 8W Polyimide Anti-Fog Heater + 12V WS2814 RGBW COB Rings + Waveshare 1.5in 128x128 Rear OLED + VEML7700 Lux + ReSpeaker XMOS XVF3800 4-Mic Disk + Visaton K50WP IP65 Speaker & TAS5805M Amp",
-      "qty": 1, "unit_mass_kg": 0.392, "unit_cost_usd": 355.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["Waveshare / Cytron SG", "Seeed Studio", "DigiKey SG", "Mouser SG", "RS Singapore"], "lead_time_weeks": "1-2",
+      "qty": 1, "unit_mass_kg": 0.392, "unit_cost_usd": 355.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["Waveshare 微雪 (Shenzhen -> SG 3-5d)", "Seeed Studio", "DigiKey SG", "Mouser SG", "淘宝 WS2814 COB"], "lead_time_weeks": "1-2",
       "location": "Visor Cassette, Upper Crown Audio Bay, Front-Left Chest Acoustic Chamber, Joint Gaps & Rear Upper Bay"
     },
     {
-      "id": "WIR-01", "subsystem": "Wiring & High-SP Tropical Cooling", "part": "High-Flex Silicone Power/CAN/USB-Coax Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x Delta BFB0512HH 50x50x20mm High-SP Centrifugal Blowers (1.2 inH2O), MG Chemicals 422C Conformal Coat, Gantry M8 Lifting Eye",
-      "qty": 1, "unit_mass_kg": 1.14, "unit_cost_usd": 475.0, "confidence": "CATALOG_LIST",
-      "suppliers": ["DigiKey SG", "Mouser SG", "RS Singapore", "Element14 SG"], "lead_time_weeks": "1-2",
+      "id": "WIR-01", "subsystem": "Wiring & High-SP Tropical Cooling", "part": "High-Flex Silicone Power/CAN/USB-Coax Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x Delta BFB0712HH-A 75.7x75.7x25mm High-SP Centrifugal Blowers (15.3 CFM @ 0.977 inH2O each!), MG Chemicals 422C Conformal Coat, Gantry M8 Lifting Eye",
+      "qty": 1, "unit_mass_kg": 1.14, "unit_cost_usd": 495.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "suppliers": ["DigiKey SG (BFB0712HH-A)", "Mouser SG", "立创商城 LCSC / 淘宝台达风机", "RS Singapore"], "lead_time_weeks": "1-2",
       "location": "Whole-Body Cable Channels, Joint Heat Sinks & Torso 35C Tropical Cooling Bay"
     },
     {
