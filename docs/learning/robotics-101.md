@@ -98,3 +98,38 @@
   - *HuggingFace LeRobot Open-Source Robotics Stack*: https://github.com/huggingface/lerobot
 - **Read Hitmonlee's Code:** `src/pokebot/cognition/vlm_router.py`, `src/pokebot/cognition/memory_store.py`, `src/pokebot/cognition/free_will_loop.py`
 - **20-Min Lab:** Launch `pokebot sandbox --arena sg_apartment --qwen`, tell Hitmonlee `"Remember my sunglasses are on the kitchen"`, ask `"Where are my sunglasses?"`, then test `"Go to the bathroom"` to watch L4 memory + L2 safety arbitration work live together.
+
+---
+
+## Robotics Event, Twitter/X & `r/robotics` Jargon Decoder (28 Essential Terms)
+
+| Term | Category | What It Actually Means | Where on Hitmonlee |
+| :--- | :--- | :--- | :--- |
+| **VLA** | Frontier AI | Vision-Language-Action model ($\pi_0$, Helix, GR00T) mapping pixels + text directly to robot actions. | `L3 · vla_client.py` |
+| **VLM** | Frontier AI | Vision-Language Model reasoning about scenes/commands at ~0.5–2 Hz (no direct motor torques). | `L4 · vlm_router.py` |
+| **JEPA / V-JEPA** | World Models | Joint-Embedding Predictive Architecture (LeCun): predicts future states in latent space instead of raw pixels. | `M07 · Future Bay E1` |
+| **World Model** | World Models | Neural physics simulator (DreamerV3, Cosmos, JEPA) letting a robot imagine outcomes before moving. | `M07 · Sim + Learned` |
+| **System 1 / System 2** | Frontier AI | Slow 1–2 Hz semantic VLM (S2) steering a fast 20–50 Hz reactive visuomotor policy (S1). | `L4 → L3/L1 → L0` |
+| **Action Chunking (ACT)** | Imitation | Predicting $H$ future actions at once (e.g. 16 steps) to eliminate jitter & latency lag. | `L3 · vla_client.py` |
+| **Flow Matching** | Imitation | Optimal-transport ODE transforming Gaussian noise into smooth action chunks in 5–10 steps. | `M06 · π₀ / GR00T` |
+| **Diffusion Policy** | Imitation | Denoising SDE generating multimodal trajectories without averaging conflicting paths. | `M06 · Imitation` |
+| **Embodied / Physical AI** | Frontier AI | Intelligence grounded in a physical body under real inertia, friction, contact & energy limits. | `Entire Pokebot Stack` |
+| **Cross-Embodiment** | Frontier AI | One model trained across many robot bodies via unified state/action tokenization. | `151-Robot Factory` |
+| **Sim2Real** | RL & Sim | Transferring sim-trained policies onto physical hardware without crashing. | `L0 · sim_to_real.py` |
+| **Domain Randomization** | RL & Sim | Randomizing mass, friction, latency & sensor noise in sim so policies generalize to reality. | `CP2 · cp2_envs.py` |
+| **Asymmetric Actor-Critic** | RL & Sim | Privileged sim-truth Critic training a deployable noisy-sensor Actor. | `M04 · sim_to_real.py` |
+| **PPO + GAE** | RL & Sim | Clipped policy-gradient RL + bias-variance advantage estimator for locomotion. | `CP2 · checkpoint2_rl.py` |
+| **Reward Hacking** | RL & Sim | Policies exploiting sim/reward loopholes instead of learning real athletic motion. | `Honest CP2 Envs` |
+| **Teleop / Leader-Follower** | Imitation | Human steering a robot (VR / ALOHA leader arm) to record imitation datasets. | `L3 · demo_recorder.py` |
+| **LeRobot** | Imitation | HuggingFace's open Parquet+MP4 dataset standard & VLA training stack. | `L3 · demo_recorder.py` |
+| **MJX / Isaac Lab** | RL & Sim | GPU physics engines simulating 4,000+ parallel humanoids at once. | `tools/gpu_train_cp2.py` |
+| **WBC** | Control | Whole-Body Control coordinating legs, torso, arms & contacts simultaneously. | `L1 · skill_blender.py` |
+| **MPC** | Control | Model Predictive Control solving receding-horizon optimal control online. | `M03 · Classical Ctrl` |
+| **ZMP / Capture Point** | Control | Classic bipedal balance stability criteria governing foot placement. | `M03 · Mass/COM Audit` |
+| **Invariant EKF (IEKF)** | Control | Kalman filter on Lie groups ($\mathrm{SE}_2(3)$) with heading-invariant error dynamics. | `L1 · state_estimator.py` |
+| **Behavior Tree (BT)** | Control | Modular priority tree arbitrating safety overrides & user goals cleanly. | `L2 · behavior_tree.py` |
+| **QDD** | Hardware | Quasi-Direct-Drive: high-torque motor + low gear ratio (~6:1–12:1) for impact-safe backdrivability. | `22× RobStride RS` |
+| **FOC** | Hardware | 20 kHz Field-Oriented Control aligning stator current 90° to rotor flux for smooth torque. | `Inside RobStride Drives` |
+| **MIT Mode** | Hardware | Single CAN frame sending $(q^*, \dot{q}^*, K_p, K_d, \tau_{ff})$ to the motor's 20 kHz loop. | `L0 · wire_codecs.py` |
+| **CAN-FD** | Hardware | 1/5 Mbps deterministic industrial fieldbus linking Jetson to motor drives. | `4× Isolated Buses` |
+| **Closed-Chain Linkage** | Hardware | Parallel rod loop (twin rear ankle pushrods) moving motor mass up the leg. | `Ankle 7075-T6 Rods` |

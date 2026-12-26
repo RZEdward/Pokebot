@@ -243,6 +243,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
     modules = [
         (
             "M01",
+            "DYNAMICS & ACTUATORS",
             "Spatial Mechanics, Closed-Chain Ankles & QDD Actuators",
             "L0 HARDWARE & KINEMATICS",
             "Why Hitmonlee uses low-gear-ratio RobStride QDD motors and twin rear 7075-T6 ankle pushrods instead of high-geared servos.",
@@ -259,6 +260,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         ),
         (
             "M02",
+            "MECHATRONICS & RTOS",
             "48 V Power Electronics, Thermal I²t & 500 Hz Real-Time OS",
             "L0 REAL-TIME & POWER",
             "Why landing from a jump spikes bus voltage into a 57 V OVP brake chopper, why copper heats as I²t, and why a 2 s LLM pause must never stall L0.",
@@ -275,6 +277,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         ),
         (
             "M03",
+            "CONTROL & ESTIMATION",
             "Manifold State Estimation (SO(3)) & Whole-Body Control",
             "L1 ESTIMATION & BLENDING",
             "Real robots have no ground-truth qpos[0:3] oracle — fuse noisy dual IMUs + 8× sole FSRs on SO(3) and detect wet bathroom tile slip.",
@@ -291,6 +294,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         ),
         (
             "M04",
+            "REINFORCEMENT LEARNING",
             "Deep RL, Asymmetric Actor-Critic & Sim-to-Real Locomotion",
             "L1 ATHLETIC RL & EDGE ONNX",
             "How stochastic control / HJB becomes PPO + GAE, why privileged critics beat naive RL, and how policies run in 0.050 ms on CPU.",
@@ -307,6 +311,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         ),
         (
             "M05",
+            "PERCEPTION & AUTONOMY",
             "Multi-Wave Perception, Occupancy Mapping & Priority Autonomy",
             "L2 PERCEPTION & SAFETY",
             "Why optical cameras & LiDAR fail on clear Singapore balcony glass — and why deterministic Behavior Trees guard every user command.",
@@ -323,6 +328,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         ),
         (
             "M06",
+            "VLA & IMITATION",
             "Vision-Language-Action (VLA), Action Chunking & Flow Matching",
             "L3 GENERALIST MANIPULATION",
             "How π₀, Figure Helix & GR00T turn camera pixels + English/中文 text into smooth 20 Hz multi-step action chunks via optimal transport ODEs.",
@@ -341,6 +347,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         ),
         (
             "M07",
+            "WORLD MODELS & GPI",
             "VLMs, World Models & General Physical Intelligence",
             "L4 COGNITION & WORLD MODELS",
             "Separating slow semantic reasoning (Qwen 2.5 + SQLite memory) from latent physical prediction (V-JEPA / DreamerV3) and safe free will.",
@@ -359,7 +366,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
     ]
 
     mod_blocks: list[str] = []
-    for mid, title, layer_tag, why, eq_html, eq_num, bridge_html, ext_list, code_list, lab_cmd, lab_note in modules:
+    for mid, cat, title, layer_tag, why, eq_html, eq_num, bridge_html, ext_list, code_list, lab_cmd, lab_note in modules:
         ext_html = "".join(_ext_link(lbl, url, tag) for lbl, url, tag in ext_list)
         code_html = " ".join(_code_chip(rel) for rel in code_list)
         mod_blocks.append(
@@ -368,11 +375,14 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
             f'<label class="mod-check"><input type="checkbox" class="r101-check" data-key="pokebot_r101_{mid}"/>'
             f'<span class="mono">{mid}</span></label>'
             '<div class="mod-head-body">'
-            f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'
+            f'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">'
+            f'<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">'
+            f'<span class="mod-cat">{_esc(cat)}</span>'
             f'<h3 style="margin:0;font-size:14.5px;">{_esc(title)}</h3>'
-            f'<span class="kicker kicker-bronze">{_esc(layer_tag)}</span>'
             "</div>"
-            f'<p class="muted" style="margin:5px 0 10px;font-size:12.5px;"><strong style="color:var(--ink);">Hitmonlee Connection:</strong> {_esc(why)}</p>'
+            f'<span class="kicker dim">{_esc(layer_tag)}</span>'
+            "</div>"
+            f'<p class="muted" style="margin:6px 0 10px;font-size:12.5px;"><strong style="color:var(--ink);">Hitmonlee Connection:</strong> {_esc(why)}</p>'
             f'<div class="eq-box"><span class="eq-math">{eq_html}</span><span class="eq-num">{_esc(eq_num)}</span></div>'
             "</div></div>"
             '<details class="spec-fold" style="margin:0;border:none;border-top:1px solid var(--rule);">'
@@ -391,6 +401,46 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
             "</div>"
         )
 
+    # Frontier Robotics Event, Twitter/X & r/robotics Jargon Decoder (searchable + filterable)
+    glossary = [
+        ("VLA", "Frontier AI", "Vision-Language-Action model (π₀, Helix, GR00T) mapping camera pixels + text directly into continuous robot actions.", "L3 · vla_client.py"),
+        ("VLM", "Frontier AI", "Vision-Language Model (Qwen-VL, GPT-4o, Gemini) reasoning about scenes & instructions at ~0.5–2 Hz without outputting motor torques.", "L4 · vlm_router.py"),
+        ("JEPA / V-JEPA", "World Models", "Joint-Embedding Predictive Architecture (LeCun): predicts future states in abstract latent space rather than wasting capacity predicting every raw pixel.", "M07 · Future Bay E1"),
+        ("World Model", "World Models", "Learned neural simulator of physical dynamics (DreamerV3, Cosmos, JEPA) allowing a robot to imagine action outcomes before moving.", "M07 · Sim + Learned"),
+        ("System 1 / System 2", "Frontier AI", "Dual-frequency brain split (Figure Helix / GR00T): slow 1–2 Hz semantic VLM (S2) steering a fast 20–50 Hz reactive visuomotor policy (S1).", "L4 S2 → L3/L1 S1 → L0"),
+        ("Action Chunking (ACT)", "Imitation", "Predicting a block of H future actions (e.g. 16 steps) per inference pass instead of 1 step — kills jitter & handles teleop latency.", "L3 · vla_client.py"),
+        ("Flow Matching", "Imitation", "Continuous-time optimal-transport ODE transforming Gaussian noise into smooth robot action chunks in 5–10 steps (faster than Diffusion).", "M06 · π₀ / GR00T"),
+        ("Diffusion Policy", "Imitation", "Denoising SDE/score model generating multimodal robot action trajectories (avoids averaging 'go left' + 'go right' into a wall).", "M06 · Imitation"),
+        ("Embodied / Physical AI", "Frontier AI", "AI systems grounded in a physical body experiencing real inertia, friction, contact, and irreversible energy/safety constraints.", "Entire Pokebot Stack"),
+        ("Cross-Embodiment", "Frontier AI", "A single policy trained across many different robot morphologies (arms, bipeds, quadrupeds) via unified action/observation tokenization.", "151-Robot Factory"),
+        ("Sim2Real", "RL & Sim", "Transferring policies trained in MuJoCo / Isaac Sim onto physical hardware without crashing from friction, latency, or sensor mismatch.", "L0 · sim_to_real.py"),
+        ("Domain Randomization", "RL & Sim", "Randomizing mass, floor friction, actuator delay, and IMU noise every sim episode so the policy becomes robust to real-world uncertainty.", "CP2 · cp2_envs.py"),
+        ("Asymmetric Actor-Critic", "RL & Sim", "Giving the training Critic privileged sim ground truth (COM, friction, pushes) while restricting the deployed Actor to real noisy onboard sensors.", "M04 · sim_to_real.py"),
+        ("PPO + GAE", "RL & Sim", "Proximal Policy Optimization + Generalized Advantage Estimation — the workhorse clipped policy-gradient algorithm for humanoid locomotion.", "CP2 · checkpoint2_rl.py"),
+        ("Reward Hacking", "RL & Sim", "When an RL policy exploits simulator/reward loopholes (e.g. vibrating in place or skiing on heels) instead of learning the intended motion.", "Honest CP2 Envs"),
+        ("Teleop / Leader-Follower", "Imitation", "Human demonstrating tasks via VR, exoskeleton, or mirrored ALOHA leader arm to collect imitation data for VLAs.", "L3 · demo_recorder.py"),
+        ("LeRobot", "Imitation", "HuggingFace's open robotics data standard (Parquet + MP4 v2.1) & training stack for imitation learning and VLAs.", "L3 · demo_recorder.py"),
+        ("MJX / Isaac Lab", "RL & Sim", "GPU-accelerated physics engines (JAX-MuJoCo / NVIDIA PhysX) simulating 4,000+ parallel humanoids simultaneously for minute-scale RL.", "tools/gpu_train_cp2.py"),
+        ("WBC (Whole-Body Control)", "Control", "Coordinating legs, torso, arms, and contact forces simultaneously so reaching or kicking never tips the humanoid over.", "L1 · skill_blender.py"),
+        ("MPC", "Control", "Model Predictive Control — solving a receding-horizon optimal control problem online at 20–100 Hz using an analytical dynamics model.", "M03 · Classical Ctrl"),
+        ("ZMP / Capture Point", "Control", "Zero-Moment Point / Instantaneous Capture Point — classic bipedal stability metrics showing where the foot must step to arrest a fall.", "M03 · Mass/COM Audit"),
+        ("Invariant EKF (IEKF)", "Control", "Kalman filter formulated directly on Lie groups (SE₂(3)) so state-estimation error dynamics stay independent of robot heading.", "L1 · state_estimator.py"),
+        ("Behavior Tree (BT)", "Control", "Modular priority tree (Selector / Sequence / Guard nodes) arbitrating safety overrides & goals cleanly without FSM spaghetti.", "L2 · behavior_tree.py"),
+        ("QDD (Quasi-Direct-Drive)", "Hardware", "High-torque-density BLDC motor + low gear ratio (~6:1–12:1): transparent, impact-safe, backdrivable torque control via motor current.", "22× RobStride RS"),
+        ("FOC (Field-Oriented Control)", "Hardware", "20 kHz motor-drive vector transform (Clarke/Park) aligning stator current 90° to rotor flux for smooth, silent torque.", "Inside RobStride Drives"),
+        ("MIT Mode (Impedance PD)", "Hardware", "Single CAN frame sending (q*, q̇*, Kp, Kd, τ_ff) directly to each actuator so fast compliance runs at 20 kHz inside the motor.", "L0 · wire_codecs.py"),
+        ("CAN-FD", "Hardware", "Controller Area Network Flexible Data-Rate (1 Mbps arb / 5 Mbps payload) — deterministic industrial fieldbus linking Jetson to motors.", "4× Isolated Buses"),
+        ("Closed-Chain Linkage", "Hardware", "Parallel mechanical loop (Hitmonlee's twin rear ankle pushrods) moving heavy motor mass up the leg while keeping ankles agile.", "Ankle 7075-T6 Rods"),
+    ]
+    gloss_rows = "".join(
+        f'<tr data-gcat="{_esc(gcat)}">'
+        f'<td class="mono" style="color:var(--bronze-hi);font-weight:600;">{_esc(term)}</td>'
+        f'<td><code>{_esc(gcat)}</code></td>'
+        f'<td class="muted">{_esc(defn)}</td>'
+        f'<td class="mono dim">{_esc(where)}</td></tr>'
+        for term, gcat, defn, where in glossary
+    )
+
     syllabus_md = root / "docs" / "learning" / "robotics-101.md"
     syllabus_btn = _link_btn(out_p, syllabus_md, "Full Study Notes (MD)", small=True)
 
@@ -402,7 +452,7 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
         <p class="lead">
           Not a generic textbook. A math-first, learning-by-doing curriculum designed specifically for a
           <strong>Physics Master's / Quantitative Analyst</strong> starting from zero robotics — connecting every
-          equation, external lecture, and 20-minute lab directly back to <strong>Hitmonlee V2 (#106)</strong>.
+          equation, external lecture, event buzzword, and 20-minute lab directly back to <strong>Hitmonlee V2 (#106)</strong>.
         </p>
 
         <div class="hairline-grid cols-3" style="margin-bottom:16px;">
@@ -426,8 +476,33 @@ def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
           {syllabus_btn}
         </div>
 
-        <h2><span><span class="h2-idx">13.1</span>7-Module Applied Curriculum (M01 → M07)</span><span class="kicker">EXPAND ANY MODULE OR TOGGLE EXPANDED MODE</span></h2>
+        <h2><span><span class="h2-idx">13.1</span>7-Module Applied Curriculum (M01 → M07)</span><span class="kicker">CATEGORY-TAGGED · EXPAND ANY MODULE</span></h2>
         {''.join(mod_blocks)}
+
+        <details class="spec-fold">
+          <summary><span class="fold-title">13.2 // Robotics Event, Twitter/X &amp; r/robotics Jargon Decoder ({len(glossary)} Essential Terms)</span><span class="dim">VLA · JEPA · WBC · QDD · FLOW MATCHING · SEARCHABLE</span></summary>
+          <div class="fold-body">
+            <div class="filter-bar" style="margin-top:0;">
+              <input type="search" id="glossSearch" placeholder="Search term (e.g. JEPA, QDD, WBC, Flow Matching)..." style="min-width:280px;"/>
+              <select id="glossCat">
+                <option value="">All Categories ({len(glossary)})</option>
+                <option value="Frontier AI">Frontier AI</option>
+                <option value="World Models">World Models</option>
+                <option value="Imitation">Imitation</option>
+                <option value="RL &amp; Sim">RL &amp; Sim</option>
+                <option value="Control">Control</option>
+                <option value="Hardware">Hardware</option>
+              </select>
+              <span class="dim mono" id="glossCount" style="font-size:11px;">Showing {len(glossary)}/{len(glossary)} terms</span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table id="glossTable">
+                <thead><tr><th>Term</th><th>Category</th><th>What It Actually Means (No Hype)</th><th>Where on Hitmonlee</th></tr></thead>
+                <tbody>{gloss_rows}</tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>"""
 
 
@@ -977,6 +1052,12 @@ def generate_factory_hub_html(
       border: solid #070708; border-width: 0 2px 2px 0; transform: rotate(45deg);
     }
     .mod-head-body { padding: 14px 16px; min-width: 0; }
+    .mod-cat {
+      display: inline-block; padding: 2px 7px; font-family: var(--mono); font-size: 9.5px; font-weight: 600;
+      letter-spacing: 0.10em; text-transform: uppercase;
+      color: var(--bronze-hi); background: var(--bronze-dim); border: 1px solid var(--bronze);
+      border-radius: var(--radius); white-space: nowrap;
+    }
     .eq-box {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       background: var(--bg); border: 1px solid var(--rule); border-left: 2px solid var(--bronze);
@@ -2135,6 +2216,24 @@ pokebot hub</code></pre>
         }});
       }});
       syncR101Progress();
+
+      // Robotics 101 Jargon Decoder live search & category filter (Chapter 13)
+      const gSearch = document.getElementById("glossSearch");
+      const gCat = document.getElementById("glossCat");
+      const gCount = document.getElementById("glossCount");
+      const gRows = Array.from(document.querySelectorAll("#glossTable tbody tr"));
+      function filterGloss() {{
+        const q = (gSearch.value || "").toLowerCase().trim();
+        const cat = gCat.value || "";
+        let shown = 0;
+        gRows.forEach((tr) => {{
+          const vis = (!cat || tr.getAttribute("data-gcat") === cat) && (!q || tr.innerText.toLowerCase().includes(q));
+          tr.style.display = vis ? "" : "none";
+          if (vis) shown++;
+        }});
+        if (gCount) gCount.textContent = "Showing " + shown + "/" + gRows.length + " terms";
+      }}
+      if (gSearch && gCat) {{ gSearch.addEventListener("input", filterGloss); gCat.addEventListener("change", filterGloss); }}
 
       showChapter((location.hash || "#intro").slice(1), false);
     }})();
