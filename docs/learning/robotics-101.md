@@ -1,8 +1,12 @@
 # Robotics 101 — From Physics & Quant to Frontier Humanoids
 
-**Target Audience:** Quantitative & physics-trained builders (Master's in Physics / Quant Analyst background) entering robotics from zero. Assumes fluency in linear algebra, multivariable calculus, ODEs, Lagrangian mechanics, probability/SDEs, and Python — skips undergrad math review and goes straight to the spatial algebra, mechatronics, RL, VLA, and World Model machinery running inside **Hitmonlee V2 (#106)**.
+**Target Audience:** Quantitative & physics-trained builders (Master's in Physics / Quant Analyst background) entering robotics from zero while working full-time alongside AI tooling. Assumes fluency in linear algebra, multivariable calculus, ODEs, Lagrangian mechanics, probability/SDEs, and Python — skips undergrad math review and goes straight to the spatial algebra, mechatronics, toolchain, RL, VLA, and World Model machinery running inside **Hitmonlee V2 (#106)**.
 
-**Core Learning Rule:** Never study theory in isolation. Every equation maps directly to a real file in `src/pokebot/`, one best-in-class external lecture/paper, and a 20-minute hands-on experiment on your laptop.
+**Dual-Depth Study Paths (Interactive Toggle inside `docs/pokebot.html#robotics-101`):**
+- **Builder Brief (~4.5 hrs):** Executive intuition, system boundaries, failure modes, and AI-oversight checklists across all 10 modules (`M01–M03`, `T01–T03`, `M04–M07`).
+- **Full Depth (~22 hrs):** Complete worked equations with hoverable symbol definitions + Hitmonlee numerical injections, 5 Obsidian physics animations, 6 runnable coding labs (`labs/README.md`), and 30 3-style mastery exam questions.
+
+**Core Learning Rule:** Never study theory in isolation. Every equation maps directly to a real file in `src/pokebot/`, summarized best-in-class external lectures/papers, and a runnable hands-on lab on your laptop (`pytest tests/test_robotics_101_labs.py`).
 
 ---
 
@@ -98,6 +102,34 @@
   - *HuggingFace LeRobot Open-Source Robotics Stack*: https://github.com/huggingface/lerobot
 - **Read Hitmonlee's Code:** `src/pokebot/cognition/vlm_router.py`, `src/pokebot/cognition/memory_store.py`, `src/pokebot/cognition/free_will_loop.py`
 - **20-Min Lab:** Launch `pokebot sandbox --arena sg_apartment --qwen`, tell Hitmonlee `"Remember my sunglasses are on the kitchen"`, ask `"Where are my sunglasses?"`, then test `"Go to the bathroom"` to watch L4 memory + L2 safety arbitration work live together.
+
+---
+
+## Track B · Modern Robotics Toolchain (`T01 → T03` — Zero Dead-End Theory)
+
+### T01 · Concept, 3D Sculpt, Parametric B-Rep CAD & Photoreal Renders
+- **Pipeline Stack:** `Nano Banana` (orthographic silhouette & industrial-design concepting — NOT a CAD geometry source!) → `Hunyuan3D-2mv` (multi-view organic shell sculpt) → `build123d` (parametric 7075-T6 B-Rep CAD with real tolerances & fasteners) → `FreeCAD` (single-solid STEP/STL/3MF DFM verification) → `Blender Cycles` (physically-based studio audit & photoreal replay).
+- **Key Rule:** Never slice an AI mesh with flat planes to create joints or end-effectors. Keep organic aesthetic curvature in cleaned meshes and author every load-bearing interface as exact NURBS B-Rep CAD (`.step`).
+- **Hitmonlee Code:** `src/pokebot/factory/cad/hitmonlee_builder.py`, `src/pokebot/factory/audit/workbench_playtest.py`.
+
+### T02 · Simulators, Collision Geometry & GPU RL Compute
+- **Pipeline Stack:** `URDF / MJCF / USD` (robot descriptions) → `CoACD` (convex decomposition of non-convex armor for watertight collision) → `MuJoCo / MJX` (500 Hz contact dynamics & JAX GPU rollouts) → `NVIDIA Isaac Sim / Isaac Lab` (4,096+ parallel GPU RL humanoids & RTX vision) → `ONNX Runtime` (graph-folded `<0.05 ms` edge inference).
+- **Hitmonlee Code:** `src/pokebot/factory/export/isaac_usd.py`, `src/pokebot/sim/training/cp2_envs.py`, `tools/gpu_train_cp2.py`.
+
+### T03 · Edge Compute, Middleware, Telemetry & Imitation Data
+- **Pipeline Stack:** `Jetson Orin NX` (`PREEMPT_RT` 500 Hz spine, upgradeable to `Jetson Thor` in Bay `E1`) · `ROS 2 DDS vs. Zenoh` (lightweight pub/sub without discovery storms) · `Foxglove MCAP` (500 Hz black-box logging & replay) · `Ollama + Qwen 2.5` (async local bilingual dialogue) · `HuggingFace LeRobot v2.1` (Parquet + MP4 VLA dataset standard).
+- **Hitmonlee Code:** `src/pokebot/os/scheduler.py`, `src/pokebot/cognition/demo_recorder.py`, `src/pokebot/cognition/vlm_router.py`.
+
+---
+
+## Runnable Hands-On Coding Labs (`labs/`)
+Run any lab standalone (`conda activate pokebot && python labs/lab0X_*.py`) or verify all 6 via `pytest tests/test_robotics_101_labs.py -v`:
+1. `labs/lab01_ankle_pushrod_jacobian.py` — Parallel closed-chain ankle Jacobian & 4g 7075-T6 safety factor (`SF = 34.2x`).
+2. `labs/lab02_can_delay_and_thermal.py` — 500 Hz CAN-FD latency phase-margin sweep, 57 V OVP regen energy & `ThermalI2tTracker`.
+3. `labs/lab03_so3_mahony_filter.py` — Zero-`qpos` SO(3) Mahony attitude filter convergence under gyro bias + accelerometer noise.
+4. `labs/lab04_ppo_clip_and_onnx.py` — GAE($\lambda$) bias-variance sweep, PPO clipping trust region & folded ONNX parity.
+5. `labs/lab05_glass_radar_astar.py` — Multi-room SG apartment 2D A* planning & 60 GHz radar clear-glass balcony halt.
+6. `labs/lab06_flow_matching_2d.py` — Train a PyTorch Conditional Flow Matching ODE in <3 s on CPU vs. naive MSE obstacle crash.
 
 ---
 

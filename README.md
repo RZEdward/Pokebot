@@ -7,6 +7,8 @@ Production engineering platform for physically manufacturable, companion-grade P
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
 - **Hardware Architecture, Materials & Blueprint Audit:** [`docs/hardware/README.md`](docs/hardware/README.md)
 - **Physical Build Pipeline Spec (151-Robot Template):** [`docs/factory/physical-build-pipeline.md`](docs/factory/physical-build-pipeline.md)
+- **Curated Robot Showcase ("So Show Me Your Robot!"):** [`embodiments/hitmonlee_v2/showcase/`](embodiments/hitmonlee_v2/showcase/README.md) (`01_hero_builds`, `02_programmed_actions`, `03_training_and_sim`, `04_sandbox_and_hud`, `05_irl_demos`)
+- **Robotics 101 Applied Curriculum (Physics/Quant → Frontier Humanoid):** [`docs/learning/robotics-101.md`](docs/learning/robotics-101.md) & runnable [`labs/`](labs/README.md)
 - **Cloud GPU RL Training Guide:** [`docs/training/cloud-gpu-rl-guide.md`](docs/training/cloud-gpu-rl-guide.md)
 - **Bilingual Procurement Playbook (EN + 中文 / Shenzhen → Singapore):** [`embodiments/hitmonlee_v2/reports/procurement_master_sourcing_sg_sz.md`](embodiments/hitmonlee_v2/reports/procurement_master_sourcing_sg_sz.md)
 
@@ -29,7 +31,7 @@ Production engineering platform for physically manufacturable, companion-grade P
 conda env create -f environment.yml   # First time only
 conda activate pokebot
 
-# 1. Open the 11-chapter Pokebot Factory Hub (Roadmap, Architecture, BOM, LEGO Assembly, IRL Demos)
+# 1. Open the 13-chapter Pokebot Factory Hub (Roadmap, Architecture, BOM, Assembly, Setup, Robotics 101)
 pokebot hub
 
 # 2. Live 60 FPS Full-Stack 3D Sandbox Arena (SG Apartment + Async Local Qwen 2.5 + A* + ONNX + F1-F12)
@@ -71,9 +73,10 @@ Pokebot/
 │       ├── interfaces/     #   Companion Web Cockpit, central docs/pokebot.html builder & design system
 │       └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & `pokebot` CLI
 ├── embodiments/
-│   └── hitmonlee_v2/       # Self-contained #106 spec, concepts, 66 STEPs, 54 3MFs, MJCF/URDF, ONNX, renders, reports, irl_demos/
-├── docs/                   # Central Human Guide (`pokebot.html`) + Exhaustive Technical Markdown Specs (`architecture/`, `hardware/`, `factory/`, `training/`)
-└── tests/                  # Automated unit, physics, RT isolation, Sandbox & strict Layer-DAG test suite (`pytest`)
+│   └── hitmonlee_v2/       # Self-contained #106 spec, concepts, 66 STEPs, 54 3MFs, MJCF/URDF, ONNX, renders, reports, showcase/
+├── docs/                   # Central Human Guide (`pokebot.html`) + Exhaustive Technical Specs (`architecture/`, `hardware/`, `factory/`, `training/`, `learning/`)
+├── labs/                   # 6 Runnable Robotics 101 Python/MuJoCo Coding Labs (Ankle Jacobian, CAN Delay, SO(3), PPO, 60 GHz A*, Flow Matching)
+└── tests/                  # Automated unit, physics, RT isolation, Sandbox, Labs & strict Layer-DAG test suite (`pytest`)
 ```
 
 > Superseded early V1 prototypes and research drafts are archived under `_archive/`.

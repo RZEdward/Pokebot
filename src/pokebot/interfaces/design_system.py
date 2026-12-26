@@ -214,39 +214,43 @@ def get_favicon_data_uri(repo_root: str | Path, embodiment_id: str = "hitmonlee_
 OBSIDIAN_CORE_CSS = """
 :root {
   --bg: #070708;
-  --surface: #0D0D0F;
-  --surface-2: #131316;
-  --surface-3: #19191E;
-  --rule: #1E1E22;
-  --rule-strong: #2F2F37;
-  --ink: #F2F2F4;
-  --ink-2: #9A9AA6;
-  --ink-3: #5E5E6B;
+  --rail-bg: #0C0C10;
+  --topbar-bg: rgba(11, 11, 15, 0.94);
+  --surface: #111116;
+  --surface-2: #17171E;
+  --surface-3: #1E1E27;
+  --rule: #1E1E26;
+  --rule-strong: #30303C;
+  --ink: #F2F2F5;
+  --ink-2: #A6A6B4;
+  --ink-3: #7D7D8E;
   --bronze: #C89362;
-  --bronze-hi: #DFB082;
-  --bronze-dim: rgba(200, 147, 98, 0.11);
+  --bronze-hi: #E3B88C;
+  --bronze-dim: rgba(200, 147, 98, 0.13);
   --sig-ok: #2FD180;
   --sig-arm: #D4A14A;
   --sig-err: #F04F4F;
   --sig-info: #6EA8FE;
-  --radius: 2px;
-  --nav-h: 48px;
-  --side-w: 228px;
+  --sig-param: #C4A5FF;
+  --radius: 3px;
+  --nav-h: 50px;
+  --side-w: 238px;
+  --toc-w: 196px;
   --sans: "Inter", "Segoe UI Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
 }
 
-* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2F2F37 #070708; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #30303C #070708; }
 html { color-scheme: dark; }
 html, body {
   margin: 0; padding: 0;
   background: var(--bg); color: var(--ink);
-  font-family: var(--sans); font-size: 13.5px; line-height: 1.56;
+  font-family: var(--sans); font-size: 14.5px; line-height: 1.64;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
 ::-webkit-scrollbar { width: 7px; height: 7px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 1px; border: 1px solid var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 2px; border: 1px solid var(--bg); }
 ::-webkit-scrollbar-thumb:hover { background: var(--bronze); }
 ::-webkit-scrollbar-corner { background: var(--bg); }
 a { color: var(--bronze-hi); text-decoration: none; }
@@ -254,20 +258,20 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 strong { font-weight: 600; color: var(--ink); }
 
 code {
-  font-family: var(--mono); font-size: 12px;
+  font-family: var(--mono); font-size: 12.2px;
   background: var(--surface-2); border: 1px solid var(--rule);
-  padding: 1px 5px; border-radius: var(--radius); color: var(--bronze-hi);
+  padding: 1.5px 5.5px; border-radius: var(--radius); color: var(--bronze-hi);
 }
 pre {
-  position: relative; margin: 10px 0;
+  position: relative; margin: 14px 0;
   background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
-  padding: 12px 72px 12px 14px; overflow-x: auto;
-  font-family: var(--mono); font-size: 12px; line-height: 1.55; color: #DFDFE5;
+  padding: 14px 76px 14px 16px; overflow-x: auto;
+  font-family: var(--mono); font-size: 12.2px; line-height: 1.58; color: #E2E2EA;
 }
 pre code { background: none; border: none; padding: 0; color: inherit; font-size: inherit; }
 
 .copy-btn {
-  position: absolute; top: 7px; right: 7px;
+  position: absolute; top: 8px; right: 8px;
   background: var(--surface-2); border: 1px solid var(--rule-strong);
   color: var(--ink-2); font-family: var(--mono); font-size: 10px;
   letter-spacing: 0.08em; text-transform: uppercase;
@@ -275,33 +279,40 @@ pre code { background: none; border: none; padding: 0; color: inherit; font-size
 }
 .copy-btn:hover { color: var(--ink); border-color: var(--bronze); }
 
-/* Typography */
+/* Human-First Editorial Typography */
 .kicker {
-  font-family: var(--mono); font-size: 10px; font-weight: 600;
-  letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-3);
+  font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3);
 }
 .kicker-bronze { color: var(--bronze); }
 h1 {
-  font-size: 30px; font-weight: 600; line-height: 1.14;
-  letter-spacing: -0.032em; margin: 6px 0 10px; color: var(--ink);
+  font-size: 32px; font-weight: 650; line-height: 1.15;
+  letter-spacing: -0.03em; margin: 8px 0 12px; color: var(--ink);
 }
 h2 {
-  font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-  font-family: var(--mono); color: var(--ink);
-  margin: 40px 0 14px; padding-top: 16px; border-top: 1px solid var(--rule);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  font-size: 20px; font-weight: 600; letter-spacing: -0.02em;
+  font-family: var(--sans); color: var(--ink); line-height: 1.25;
+  margin: 48px 0 16px; padding-top: 22px; border-top: 1px solid var(--rule);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  scroll-margin-top: 66px;
 }
-h2 .h2-idx { color: var(--bronze); margin-right: 8px; }
-h3 { font-size: 13.5px; font-weight: 600; margin: 18px 0 8px; color: var(--ink); letter-spacing: -0.01em; }
-.lead { font-size: 14px; color: var(--ink-2); max-width: 66ch; margin: 0 0 22px; line-height: 1.58; }
+h2 .h2-idx {
+  font-family: var(--mono); font-size: 11px; font-weight: 600;
+  color: var(--bronze); letter-spacing: 0.08em; margin-right: 10px;
+  padding: 2px 6px; background: var(--bronze-dim); border: 1px solid rgba(200,147,98,0.28);
+  border-radius: var(--radius); vertical-align: 2px;
+}
+h3 { font-size: 15.5px; font-weight: 600; margin: 22px 0 8px; color: var(--ink); letter-spacing: -0.015em; }
+.lead { font-size: 15px; color: var(--ink-2); max-width: 68ch; margin: 0 0 26px; line-height: 1.65; }
+.prose { max-width: 68ch; color: var(--ink-2); margin: 0 0 16px; line-height: 1.66; }
 .muted { color: var(--ink-2); }
 .dim { color: var(--ink-3); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 
-/* Persistent 48px Command Topbar */
+/* Persistent 50px Command Topbar (Stepped Elevated Obsidian) */
 .topbar {
   position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); z-index: 60;
-  background: rgba(7, 7, 8, 0.94); backdrop-filter: blur(8px);
+  background: var(--topbar-bg); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 18px; gap: 14px;
@@ -457,6 +468,53 @@ details.spec-fold[open] summary .fold-title::before { transform: rotate(90deg); 
 details.spec-fold[open] summary { border-bottom: 1px solid var(--rule); background: var(--surface-2); }
 details.spec-fold[open] summary .fold-title { color: var(--bronze-hi); }
 details.spec-fold .fold-body { padding: 14px 16px; background: var(--bg); }
+
+/* De-Boxed Editorial Primitives (Stripe / Linear / Distill Reading Rhythm) */
+.editorial-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 36px; margin: 18px 0 28px;
+}
+@media (max-width: 760px) { .editorial-grid { grid-template-columns: 1fr; gap: 20px; } }
+.editorial-item { padding-left: 14px; border-left: 2px solid var(--rule-strong); }
+.editorial-item h3 { margin: 4px 0 6px; font-size: 15px; }
+.editorial-item p { margin: 0; color: var(--ink-2); font-size: 13.8px; line-height: 1.62; }
+
+.callout {
+  background: var(--rail-bg); border: 1px solid var(--rule); border-left: 3px solid var(--bronze);
+  border-radius: var(--radius); padding: 14px 18px; margin: 16px 0;
+  color: var(--ink-2); font-size: 13.8px; line-height: 1.62;
+}
+.callout strong { color: var(--ink); }
+
+.timeline { margin: 16px 0 28px; border-top: 1px solid var(--rule); }
+.timeline-row {
+  display: grid; grid-template-columns: 88px 220px 1fr auto; gap: 14px; align-items: baseline;
+  padding: 12px 6px; border-bottom: 1px solid var(--rule);
+}
+.timeline-row:hover { background: rgba(255,255,255,0.015); }
+@media (max-width: 900px) { .timeline-row { grid-template-columns: 74px 1fr; gap: 6px 12px; } }
+
+/* Clean Horizontal Top Sub-Nav Strip (shared by Ch 03, Ch 05 & Ch 13 Robotics 101) */
+.subtab-bar {
+  position: sticky; top: var(--nav-h); z-index: 30;
+  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: rgba(7, 7, 8, 0.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule); padding: 10px 0; margin: 0 0 26px;
+}
+.subtab-sep { width: 1px; height: 18px; background: var(--rule-strong); margin: 0 4px; }
+.subtab-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid transparent; border-radius: var(--radius);
+  padding: 4.5px 8.5px; font-family: var(--mono); font-size: 10.8px; font-weight: 500;
+  color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.subtab-btn:hover { background: var(--surface); color: var(--ink); }
+.subtab-btn.active { background: var(--bronze-dim); border-color: var(--bronze); color: var(--bronze-hi); font-weight: 600; }
+.subtab-btn .tab-dot { width: 6px; height: 6px; border-radius: 1px; background: var(--ink-3); }
+.subtab-btn.track-a .tab-dot { background: var(--bronze); }
+.subtab-btn.track-b .tab-dot { background: var(--sig-info); }
+.subtab-btn.track-c .tab-dot { background: var(--sig-ok); }
+.subtab-btn.mastered .tab-dot { background: var(--sig-ok); box-shadow: 0 0 5px rgba(47,209,128,0.6); }
 
 /* Click-to-Zoom Fullscreen Lightbox */
 .lightbox-backdrop {

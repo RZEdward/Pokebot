@@ -248,10 +248,12 @@ class ContactSwitchedStateEstimator:
             slip_res = float(np.linalg.norm(v_kin[:2] - v_pred[:2]))
             if settled_stance and slip_res > self.slip_thresh_mps:
                 self._slip_streak += 1
+                eff_fk_gain = 0.08  # Reject corrupt sliding-foot FK; lean on IMU dead-reckoning!
             else:
                 self._slip_streak = max(0, self._slip_streak - 1)
+                eff_fk_gain = self.vel_fk_gain
 
-            self.v_world = (1.0 - self.vel_fk_gain) * v_pred + self.vel_fk_gain * v_kin
+            self.v_world = (1.0 - eff_fk_gain) * v_pred + eff_fk_gain * v_kin
         else:
             self.v_world = v_pred
             self._slip_streak = 0

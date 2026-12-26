@@ -127,7 +127,8 @@ class OccupancyGrid2D:
         pq: list[tuple[float, int, int]] = [(0.0, sx, sy)]
         g_cost: dict[tuple[int, int], float] = {(sx, sy): 0.0}
         parent: dict[tuple[int, int], tuple[int, int]] = {}
-        neighbors = [(-1, 0, 1.0), (1, 0, 1.0), (0, -1, 1.0), (0, 1, 1.0), (-1, -1, 1.414), (-1, 1, 1.414), (1, -1, 1.414), (1, 1, 1.414)]
+        s2 = math.sqrt(2.0)
+        neighbors = [(-1, 0, 1.0), (1, 0, 1.0), (0, -1, 1.0), (0, 1, 1.0), (-1, -1, s2), (-1, 1, s2), (1, -1, s2), (1, 1, s2)]
 
         found = False
         while pq:
