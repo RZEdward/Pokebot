@@ -50,6 +50,7 @@ from pokebot.hri.qr_provisioning import QRProvisioningManager
 from pokebot.autonomy.sensor_fusion import SensorFusionEngine
 from pokebot.control.skill_router import SkillRouter
 from pokebot.autonomy.world_io import MultiWaveClearance
+from pokebot.interfaces.design_system import OBSIDIAN_CORE_CSS, ensure_brand_assets
 
 _MAX_BODY_BYTES = 65536
 _MAX_SSE_CLIENTS = 12
@@ -493,148 +494,381 @@ class CompanionAppState:
         self.hal.close()
 
 
-_DASHBOARD_HTML = """<!DOCTYPE html>
+def _build_dashboard_html() -> str:
+    """Build the Anduril Lattice / SpaceX Dragon inspired Obsidian Spec Companion Cockpit HTML."""
+    repo_root = Path(__file__).resolve().parents[3]
+    assets = ensure_brand_assets(repo_root, "hitmonlee_v2")
+    fav_uri = str(assets.get("favicon_uri", ""))
+    mark_uri = str(assets.get("mark_uri", ""))
+    fav_tag = f'<link rel="icon" type="image/png" href="{fav_uri}"/>' if fav_uri else ""
+    mark_img = f'<img class="brand-mark" src="{mark_uri}" alt="Hitmonlee #106"/>' if mark_uri else ""
+
+    return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Hitmonlee #106 — Authenticated Companion OS Cockpit</title>
+<title>Hitmonlee V2 (#106) — Companion OS Cockpit</title>
+{fav_tag}
 <style>
-  :root{--bg:#0b0f17;--card:#141b28;--border:#253147;--text:#e6edf7;--muted:#93a3bc;--accent:#e8a86b;--ok:#30c47a;--warn:#e8b34b;--red:#e84c4c;}
-  *{box-sizing:border-box;} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);}
-  .wrap{max-width:1280px;margin:0 auto;padding:20px;}
-  header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
-  h1{margin:0;font-size:21px;} h2{margin:0 0 10px;font-size:15px;color:var(--accent);}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:14px;}
-  .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px;}
-  .kpi{background:#0e131e;border:1px solid var(--border);border-radius:10px;padding:10px;}
-  .kpi b{display:block;font-size:17px;} .kpi span{font-size:11px;color:var(--muted);}
-  button{background:#1d273a;color:#fff;border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600;margin:3px;}
-  button:hover{border-color:var(--accent);} button.danger{background:rgba(232,76,76,0.2);border-color:var(--red);color:#ff9494;}
-  input,select{background:#0e131e;color:#fff;border:1px solid var(--border);border-radius:8px;padding:8px;margin-bottom:8px;}
-  .cap-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid #1d2638;font-size:12px;}
-  .pill{font-size:10px;padding:2px 7px;border-radius:999px;font-weight:700;}
-  .on{background:rgba(48,196,122,0.18);color:var(--ok);} .off{background:rgba(232,179,75,0.16);color:var(--warn);}
-  #chatlog{height:150px;overflow-y:auto;background:#0e131e;border:1px solid var(--border);border-radius:8px;padding:10px;font-size:13px;margin-bottom:8px;}
+{OBSIDIAN_CORE_CSS}
+body {{ padding-top: var(--nav-h); }}
+.cockpit-wrap {{ max-width: 1420px; margin: 0 auto; padding: 14px 18px 32px; }}
+
+/* Sub-header Telemetry Ribbon */
+.status-ribbon {{
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 8px 12px; background: var(--surface); border: 1px solid var(--rule); margin-bottom: 12px;
+  font-family: var(--mono); font-size: 11px; color: var(--ink-2);
+}}
+.auth-bar {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }}
+.auth-bar input {{ width: 130px; padding: 5px 8px; font-size: 11px; }}
+
+/* 6-Column Flush Telemetry Strip */
+.kpis {{
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-bottom: 14px;
+}}
+@media (max-width: 1020px) {{ .kpis {{ grid-template-columns: repeat(3, minmax(0, 1fr)); }} }}
+@media (max-width: 600px) {{ .kpis {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+.kpi {{ background: var(--surface); padding: 11px 14px; }}
+.kpi span {{
+  display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.11em;
+  text-transform: uppercase; color: var(--ink-3);
+}}
+.kpi b {{
+  display: block; margin-top: 4px; font-family: var(--mono); font-size: 16px; font-weight: 600;
+  color: var(--ink); font-variant-numeric: tabular-nums;
+}}
+.kpi b.ok {{ color: var(--sig-ok); }}
+.kpi b.err {{ color: var(--sig-err); }}
+.kpi b.bronze {{ color: var(--bronze-hi); }}
+
+/* Architectural Swiss Hairline Panel Matrix */
+.matrix {{
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+}}
+.pane {{ background: var(--surface); padding: 16px; display: flex; flex-direction: column; }}
+.span-4 {{ grid-column: span 4; }}
+.span-6 {{ grid-column: span 6; }}
+.span-12 {{ grid-column: span 12; }}
+@media (max-width: 1120px) {{ .span-4 {{ grid-column: span 6; }} }}
+@media (max-width: 780px) {{ .span-4, .span-6 {{ grid-column: span 12; }} }}
+
+.pane-head {{
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--rule);
+}}
+.pane-title {{
+  font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.10em;
+  text-transform: uppercase; color: var(--ink); margin: 0; padding-top: 0; border-top: none;
+  display: inline-flex; align-items: center;
+}}
+.pane-idx {{ color: var(--bronze); margin-right: 6px; }}
+.pane-meta {{ font-family: var(--mono); font-size: 10px; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.06em; }}
+
+/* Radar Stage */
+.radar-stage {{
+  display: flex; align-items: center; justify-content: center; flex: 1;
+  background: var(--bg); border: 1px solid var(--rule); padding: 12px;
+}}
+#radar {{ display: block; width: 236px; height: 236px; }}
+
+/* Camera Viewport */
+.cam-stage {{
+  position: relative; background: #040405; border: 1px solid var(--rule);
+  min-height: 204px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}}
+#camImg {{ width: 100%; max-height: 215px; object-fit: contain; display: none; }}
+.cam-placeholder {{
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px;
+  text-align: center; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink-3);
+}}
+.cam-placeholder strong {{ color: var(--ink-2); font-weight: 600; }}
+.cam-status {{
+  margin-top: 8px; font-family: var(--mono); font-size: 10.5px; color: var(--ink-2);
+  padding: 5px 8px; background: var(--bg); border: 1px solid var(--rule);
+}}
+
+/* Action Keycap Grid (Teenage Engineering style) */
+#actButtons {{
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+}}
+#actButtons button {{
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--rule-strong);
+  border-radius: var(--radius); padding: 9px 10px; cursor: pointer; text-align: left;
+  font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: 0.04em;
+  transition: border-color 0.12s, background 0.12s;
+}}
+#actButtons button:hover {{ border-color: var(--bronze); background: var(--surface-3); color: var(--bronze-hi); }}
+#actout {{
+  margin-top: auto; padding: 8px 10px; background: var(--bg); border: 1px solid var(--rule);
+  font-family: var(--mono); font-size: 11px; color: var(--ink-2); min-height: 36px;
+}}
+
+/* Chat Console */
+#chatlog {{
+  height: 170px; overflow-y: auto; background: var(--bg); border: 1px solid var(--rule);
+  padding: 10px 12px; font-size: 12.5px; margin-bottom: 10px; line-height: 1.5;
+}}
+.row-inline {{ display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }}
+.row-inline input {{ flex: 1; min-width: 0; }}
+
+/* QR & Wi-Fi */
+.qr-split {{ display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }}
+.qr-frame {{
+  background: var(--bg); padding: 6px; border: 1px solid var(--rule-strong); flex-shrink: 0;
+}}
+.qr-frame img {{ display: block; width: 124px; height: 124px; image-rendering: pixelated; }}
+
+/* Capability Switchboard (3-column flush grid!) */
+#caps {{
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px; background: var(--rule); border: 1px solid var(--rule);
+}}
+@media (max-width: 1080px) {{ #caps {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+@media (max-width: 680px) {{ #caps {{ grid-template-columns: 1fr; }} }}
+.cap-row {{
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 8px 10px; background: var(--bg); font-family: var(--mono); font-size: 11px;
+}}
+.cap-name {{ color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }}
+.cap-ctl {{ display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }}
+.cap-btn {{
+  padding: 2px 7px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.06em;
+  text-transform: uppercase; background: var(--surface-2); border: 1px solid var(--rule-strong);
+  color: var(--ink-2); border-radius: var(--radius); cursor: pointer;
+}}
+.cap-btn:hover {{ border-color: var(--bronze); color: var(--ink); }}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div><h1>Hitmonlee V2 (#106) · Live Companion OS Cockpit (10 Hz SSE)</h1><div style="color:var(--muted);font-size:12px" id="subtitle">Connecting SSE...</div></div>
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-      <input id="pin" type="password" placeholder="Enter Owner PIN" style="width:145px;margin:0;"/>
-      <button id="btnLogin">Owner Login</button>
-      <button id="btnLogout">Logout</button>
-      <button class="danger" id="btnEstopOn">E-STOP CUT</button>
-      <button id="btnEstopOff">Clear E-Stop</button>
-      <button id="btnPrivacy">Privacy Mute</button>
-    </div>
-  </header>
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+    <a class="brand" href="/">
+      {mark_img}
+      <span class="brand-title">HITMONLEE #106</span>
+      <span class="brand-sep"></span>
+      <span class="brand-ref">COMPANION OS COCKPIT · 10 HZ SSE</span>
+    </a>
+  </div>
+  <div class="auth-bar">
+    <input id="pin" type="password" placeholder="OWNER PIN"/>
+    <button class="btn btn-primary btn-sm" id="btnLogin">Login</button>
+    <button class="btn btn-sm" id="btnLogout">Logout</button>
+    <span class="brand-sep"></span>
+    <button class="btn btn-sm" id="btnPrivacy">Privacy Mute</button>
+    <span class="brand-sep"></span>
+    <button class="btn btn-danger btn-sm" id="btnEstopOn">E-STOP CUT</button>
+    <button class="btn btn-sm" id="btnEstopOff">Clear E-Stop</button>
+  </div>
+</header>
+
+<div class="cockpit-wrap">
+  <div class="status-ribbon">
+    <span class="sig sig-ok" id="subtitle">CONNECTING 10 HZ SSE TELEMETRY STREAM...</span>
+    <span class="mono dim">AUTH: PBKDF2-SHA256 + HMAC · LOCALHOST / LAN QR</span>
+  </div>
+
   <div class="kpis" id="kpis"></div>
-  <div class="grid">
-    <div class="card">
-      <h2>1. Live 360° 16-Sector LiDAR + 60 GHz Radar</h2>
-      <svg id="radar" viewBox="0 0 220 220" width="220" height="220" style="display:block;margin:0 auto;background:#0e131e;border-radius:50%;border:1px solid var(--border);"></svg>
-    </div>
-    <div class="card">
-      <h2>2. Owner Live Onboard Cameras (Privacy-Gated)</h2>
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px;">
-        <select id="camSel" style="margin:0;">
-          <option value="cam_eye_left">Left Eye RGB</option>
-          <option value="cam_wrist_inspect_right">Right Wrist Inspector</option>
-          <option value="cam_rear_wide">Rear Wide</option>
-        </select>
-        <button id="btnCamSnap">Capture Frame</button>
+
+  <div class="matrix">
+    <section class="pane span-4">
+      <div class="pane-head">
+        <h2 class="pane-title"><span class="pane-idx">01</span>360° LiDAR + 60 GHz Radar</h2>
+        <span class="pane-meta">16 SECTORS · 4.5 M MAX</span>
       </div>
-      <img id="camImg" style="width:100%;max-height:185px;object-fit:contain;background:#0e131e;border-radius:8px;border:1px solid var(--border);" alt="Owner login required for live camera"/>
-      <div id="camStatus" style="font-size:11.5px;color:var(--muted);margin-top:4px;">Login as Owner to inspect onboard cameras.</div>
-    </div>
-    <div class="card">
-      <h2>3. Actions &amp; Utility Pad (L2 + Owner Auth Gated)</h2>
+      <div class="radar-stage">
+        <svg id="radar" viewBox="0 0 240 240" width="236" height="236"></svg>
+      </div>
+    </section>
+
+    <section class="pane span-4">
+      <div class="pane-head">
+        <h2 class="pane-title"><span class="pane-idx">02</span>Onboard Cameras</h2>
+        <span class="pane-meta">OWNER · PRIVACY-GATED</span>
+      </div>
+      <div class="row-inline">
+        <select id="camSel" style="flex:1;">
+          <option value="cam_eye_left">cam_eye_left · Left Eye RGB</option>
+          <option value="cam_wrist_inspect_right">cam_wrist_inspect_right · Wrist</option>
+          <option value="cam_rear_wide">cam_rear_wide · Rear Wide</option>
+        </select>
+        <button class="btn btn-sm btn-primary" id="btnCamSnap">Capture</button>
+      </div>
+      <div class="cam-stage">
+        <div id="camPlaceholder" class="cam-placeholder">
+          <span class="sig sig-arm">FEED LOCKED</span>
+          <strong>OWNER AUTHENTICATION REQUIRED</strong>
+          <span>Select sensor &amp; click Capture after PIN login</span>
+        </div>
+        <img id="camImg" alt="Live camera feed"/>
+      </div>
+      <div id="camStatus" class="cam-status">LOCKED · Authenticate with Owner PIN to inspect camera feeds.</div>
+    </section>
+
+    <section class="pane span-4">
+      <div class="pane-head">
+        <h2 class="pane-title"><span class="pane-idx">03</span>L2 Action &amp; Utility Pad</h2>
+        <span class="pane-meta">500 HZ BLENDER · SAFETY-GATED</span>
+      </div>
       <div id="actButtons"></div>
-      <div id="actout" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
-    </div>
-    <div class="card">
-      <h2>4. Bilingual EN / 中文 Companion Brain (L4)</h2>
+      <div id="actout">READY · Select an L2 skill or trigger via bilingual voice.</div>
+    </section>
+
+    <section class="pane span-6">
+      <div class="pane-head">
+        <h2 class="pane-title"><span class="pane-idx">04</span>Bilingual Companion Brain (L4)</h2>
+        <span class="pane-meta">EN / 中文 / SINGLISH · SQLITE MEMORY</span>
+      </div>
       <div id="chatlog"></div>
-      <input id="chatin" style="width:100%" placeholder="Ask in English, Mandarin, or Singlish..."/>
-      <button id="btnChat">Send</button>
-      <input id="forgetKw" style="width:62%;margin-top:6px" placeholder="Forget memory keyword..."/>
-      <button id="btnForget">Forget</button>
-    </div>
-    <div class="card">
-      <h2>5. Rear 128×128 OLED QR &amp; Headless Wi-Fi</h2>
-      <div style="display:flex;gap:12px;align-items:center;">
-        <img src="/api/qr.png" width="128" height="128" style="border-radius:8px;border:1px solid var(--border);image-rendering:pixelated;"/>
-        <div style="flex:1">
-          <input id="ssid" style="width:100%" placeholder="Wi-Fi SSID"/>
-          <input id="pw" style="width:100%" type="password" placeholder="Wi-Fi Password"/>
-          <button id="btnWifi">Save Wi-Fi</button>
-          <div id="wifiout" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
+      <div class="row-inline">
+        <input id="chatin" type="text" placeholder="Command or converse in English, Mandarin, or Singlish..."/>
+        <button class="btn btn-primary btn-sm" id="btnChat">Send</button>
+      </div>
+      <div class="row-inline" style="margin-bottom:0;">
+        <input id="forgetKw" type="text" placeholder="Purge memory keyword (Owner auth)..."/>
+        <button class="btn btn-sm" id="btnForget">Forget</button>
+      </div>
+    </section>
+
+    <section class="pane span-6">
+      <div class="pane-head">
+        <h2 class="pane-title"><span class="pane-idx">05</span>Rear 128×128 OLED QR &amp; Headless Wi-Fi</h2>
+        <span class="pane-meta">SSD1306 · ZERO-SCREEN PROVISIONING</span>
+      </div>
+      <div class="qr-split">
+        <div class="qr-frame">
+          <img src="/api/qr.png" width="124" height="124" alt="Onboarding QR"/>
+        </div>
+        <div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:8px;">
+          <input id="ssid" type="text" placeholder="Wi-Fi SSID (Home / Mobile Hotspot)"/>
+          <input id="pw" type="password" placeholder="WPA2 / WPA3 Password"/>
+          <div>
+            <button class="btn btn-primary btn-sm" id="btnWifi">Save Wi-Fi Profile</button>
+          </div>
+          <div id="wifiout" class="mono dim" style="font-size:11px;">Scan rear chest QR from phone when robot is unconfigured.</div>
         </div>
       </div>
-    </div>
-    <div class="card" style="grid-column:span 2;">
-      <h2>6. Capability Switchboard (spec/capabilities.json)</h2>
-      <div id="caps" style="max-height:220px;overflow-y:auto;"></div>
-    </div>
+    </section>
+
+    <section class="pane span-12">
+      <div class="pane-head">
+        <h2 class="pane-title"><span class="pane-idx">06</span>Capability Switchboard (spec/capabilities.json)</h2>
+        <span class="pane-meta">FAIL-CLOSED HARDWARE / GPU GATES · ATOMIC PERSIST</span>
+      </div>
+      <div id="caps"></div>
+    </section>
   </div>
 </div>
+
 <script>
-(() => {
+(() => {{
   let sessionTok = "";
   let privMode = false;
-  function authHeaders(){ return sessionTok ? {'Content-Type':'application/json','Authorization':'Bearer '+sessionTok} : {'Content-Type':'application/json'}; }
-  function mkEl(tag, text, cls){ const e=document.createElement(tag); if(text!==undefined) e.textContent=text; if(cls) e.className=cls; return e; }
+  function authHeaders(){{ return sessionTok ? {{'Content-Type':'application/json','Authorization':'Bearer '+sessionTok}} : {{'Content-Type':'application/json'}}; }}
+  function mkEl(tag, text, cls){{ const e=document.createElement(tag); if(text!==undefined) e.textContent=text; if(cls) e.className=cls; return e; }}
 
-  const actions=[['guard','Guard 防御'],['hayyaa','Hayyaa 飞腿'],['wave','Wave 挥手'],['uwu','UwU 卖萌'],['dab','Dab'],['walk_omni','Walk (ONNX)'],['stairs','Stairs (GPU)'],['battery_swap_park','Battery Swap Park']];
+  const actions=[
+    ['guard','GUARD · 防御'],['hayyaa','HAYYAA · 飞腿'],
+    ['wave','WAVE · 挥手'],['uwu','UWU · 卖萌'],
+    ['dab','DAB · 嘻哈'],['walk_omni','WALK · ONNX'],
+    ['stairs','STAIRS · GPU'],['battery_swap_park','SWAP PARK · 换电']
+  ];
   const abox=document.getElementById('actButtons');
-  actions.forEach(([id,lbl])=>{ const b=mkEl('button',lbl); b.addEventListener('click',()=>act(id)); abox.appendChild(b); });
+  actions.forEach(([id,lbl])=>{{ const b=mkEl('button',lbl); b.addEventListener('click',()=>act(id)); abox.appendChild(b); }});
 
-  function drawRadar(sectors){
+  function drawRadar(sectors){{
     const svg=document.getElementById('radar');
     const ns='http://www.w3.org/2000/svg';
     while(svg.firstChild) svg.removeChild(svg.firstChild);
-    [33,66,98].forEach(r=>{ const c=document.createElementNS(ns,'circle'); c.setAttribute('cx','110'); c.setAttribute('cy','110'); c.setAttribute('r',String(r)); c.setAttribute('fill','none'); c.setAttribute('stroke','#22304a'); svg.appendChild(c); });
-    const pts=(sectors||[]).map((d,i)=>{ const a=(i*22.5-90)*Math.PI/180; const r=Math.min(98,(Number(d)/4.5)*98); return (110+r*Math.cos(a)).toFixed(1)+','+(110+r*Math.sin(a)).toFixed(1); });
-    const poly=document.createElementNS(ns,'polygon'); poly.setAttribute('points',pts.join(' ')); poly.setAttribute('fill','rgba(48,196,122,0.22)'); poly.setAttribute('stroke','#30c47a'); poly.setAttribute('stroke-width','2'); svg.appendChild(poly);
-    const dot=document.createElementNS(ns,'circle'); dot.setAttribute('cx','110'); dot.setAttribute('cy','110'); dot.setAttribute('r','5'); dot.setAttribute('fill','#e8a86b'); svg.appendChild(dot);
-  }
+    const cx=120, cy=120, maxR=96;
+    // Concentric range rings + crosshairs
+    [32,64,96].forEach(r=>{{
+      const c=document.createElementNS(ns,'circle');
+      c.setAttribute('cx',String(cx)); c.setAttribute('cy',String(cy)); c.setAttribute('r',String(r));
+      c.setAttribute('fill','none'); c.setAttribute('stroke','#1E1E22'); c.setAttribute('stroke-width','1');
+      svg.appendChild(c);
+    }});
+    [[cx-maxR,cy,cx+maxR,cy],[cx,cy-maxR,cx,cy+maxR]].forEach(([x1,y1,x2,y2])=>{{
+      const l=document.createElementNS(ns,'line');
+      l.setAttribute('x1',String(x1)); l.setAttribute('y1',String(y1)); l.setAttribute('x2',String(x2)); l.setAttribute('y2',String(y2));
+      l.setAttribute('stroke','#19191E'); l.setAttribute('stroke-dasharray','2,3');
+      svg.appendChild(l);
+    }});
+    // Cardinal azimuth labels
+    [['0°',cx,15,'middle'],['90°',232,cy+3,'end'],['180°',cx,234,'middle'],['270°',8,cy+3,'start']].forEach(([txt,x,y,anc])=>{{
+      const t=document.createElementNS(ns,'text');
+      t.setAttribute('x',String(x)); t.setAttribute('y',String(y)); t.setAttribute('text-anchor',anc);
+      t.setAttribute('fill','#5E5E6B'); t.setAttribute('font-size','9'); t.setAttribute('font-family','monospace');
+      t.textContent=txt; svg.appendChild(t);
+    }});
+    // 16-sector clearance polygon
+    const pts=(sectors||[]).map((d,i)=>{{
+      const a=(i*22.5-90)*Math.PI/180;
+      const r=Math.min(maxR,(Number(d)/4.5)*maxR);
+      return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1);
+    }});
+    if(pts.length){{
+      const poly=document.createElementNS(ns,'polygon');
+      poly.setAttribute('points',pts.join(' '));
+      poly.setAttribute('fill','rgba(47,209,128,0.16)');
+      poly.setAttribute('stroke','#2FD180');
+      poly.setAttribute('stroke-width','1.6');
+      svg.appendChild(poly);
+    }}
+    // Robot origin marker (satin bronze)
+    const dot=document.createElementNS(ns,'circle');
+    dot.setAttribute('cx',String(cx)); dot.setAttribute('cy',String(cy)); dot.setAttribute('r','4.5');
+    dot.setAttribute('fill','#C89362'); svg.appendChild(dot);
+  }}
 
-  function renderStatus(d){
+  function renderStatus(d){{
     privMode = Boolean(d.privacy_mode);
-    document.getElementById('subtitle').textContent = `Role: ${sessionTok?'OWNER':'GUEST'} · HAL: ${d.hal_backend} · Link: ${d.connectivity_tier} · Privacy: ${privMode?'MUTED':'OFF'} · ${d.last_message}`;
+    const sub=document.getElementById('subtitle');
+    sub.className = 'sig ' + (d.estop_active ? 'sig-err' : (privMode ? 'sig-arm' : 'sig-ok'));
+    sub.textContent = `ROLE:${{sessionTok?'OWNER':'GUEST'}} · HAL:${{d.hal_backend}} · LINK:${{d.connectivity_tier}} · PRIVACY:${{privMode?'MUTED':'OPEN'}} · ${{d.last_message}}`;
+
     const kbox=document.getElementById('kpis'); kbox.textContent='';
     [
-      ['Battery', d.battery_soc_pct + '% (' + d.pack_voltage_v + 'V)'], ['Motor Peak', d.peak_motor_temp_c + ' °C'],
-      ['L2 Mode', d.last_bt_mode], ['Connectivity', d.connectivity_tier],
-      ['Memory', `${d.memory_counts.spatial_objects}obj / ${d.memory_counts.episodic_memories}ep`], ['E-Stop', d.estop_active?'ACTIVE':'CLEAR'],
-    ].forEach(([k,v])=>{ const div=mkEl('div','','kpi'); div.appendChild(mkEl('b',String(v))); div.appendChild(mkEl('span',String(k))); kbox.appendChild(div); });
+      ['Battery Pack', d.battery_soc_pct + '% · ' + d.pack_voltage_v + 'V', 'ok'],
+      ['Motor Peak', d.peak_motor_temp_c + ' °C', Number(d.peak_motor_temp_c) > 65 ? 'err' : ''],
+      ['L2 Mode', String(d.last_bt_mode || 'IDLE'), 'bronze'],
+      ['Connectivity', String(d.connectivity_tier || 'OFFLINE'), ''],
+      ['Memory Store', `${{d.memory_counts.spatial_objects}} OBJ · ${{d.memory_counts.episodic_memories}} EP`, ''],
+      ['E-Stop Bus', d.estop_active ? 'CUT / ACTIVE' : 'CLEAR', d.estop_active ? 'err' : 'ok'],
+    ].forEach(([k,v,cls])=>{{
+      const div=mkEl('div','','kpi');
+      div.appendChild(mkEl('span',String(k)));
+      div.appendChild(mkEl('b',String(v),cls));
+      kbox.appendChild(div);
+    }});
+
     drawRadar(d.radar_sectors_16);
+
     const cbox=document.getElementById('caps'); cbox.textContent='';
-    (d.capabilities||[]).forEach(c=>{
+    (d.capabilities||[]).forEach(c=>{{
       const row=mkEl('div','','cap-row');
-      row.appendChild(mkEl('span',c.name));
-      const right=mkEl('span');
-      right.appendChild(mkEl('span',c.enabled?'ACTIVE':'ARMED','pill '+(c.enabled?'on':'off')));
-      const btn=mkEl('button',c.enabled?'Disable':'Enable');
-      btn.style.cssText='padding:2px 6px;font-size:11px';
+      row.appendChild(mkEl('span',c.name,'cap-name'));
+      const right=mkEl('span','','cap-ctl');
+      right.appendChild(mkEl('span',c.enabled?'ACTIVE':'ARMED','sig '+(c.enabled?'sig-ok':'sig-arm')));
+      const btn=mkEl('button',c.enabled?'Off':'On','cap-btn');
       btn.addEventListener('click',()=>toggleCap(c.name, !c.enabled));
       right.appendChild(btn); row.appendChild(right); cbox.appendChild(row);
-    });
-  }
+    }});
+  }}
 
-  async function login(){ const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('pin').value})}); const d=await r.json(); if(d.ok){ sessionTok=d.token; document.getElementById('pin').value=''; document.getElementById('actout').textContent='Owner authenticated.'; } else { document.getElementById('actout').textContent=d.error; } }
-  async function logout(){ await fetch('/api/auth/logout',{method:'POST',headers:authHeaders()}); sessionTok=''; document.getElementById('actout').textContent='Logged out (Guest mode).'; }
-  async function act(skill){ const r=await fetch('/api/action',{method:'POST',headers:authHeaders(),body:JSON.stringify({skill})}); const d=await r.json(); document.getElementById('actout').textContent=`[${r.status} ${d.bt_mode}] ${d.detail}`; }
-  async function sendChat(){ const el=document.getElementById('chatin'); const txt=el.value.trim(); if(!txt)return; el.value=''; const r=await fetch('/api/chat',{method:'POST',headers:authHeaders(),body:JSON.stringify({text:txt})}); const d=await r.json(); const log=document.getElementById('chatlog'); const u=mkEl('div'); u.appendChild(mkEl('b','You: ')); u.appendChild(document.createTextNode(txt)); const b=mkEl('div'); b.style.color='#f0c69a'; b.style.marginBottom='6px'; b.appendChild(mkEl('b','Hitmonlee: ')); b.appendChild(document.createTextNode(String(d.reply||''))); log.appendChild(u); log.appendChild(b); log.scrollTop=log.scrollHeight; }
-  async function forgetMem(){ const kw=document.getElementById('forgetKw').value.trim(); if(!kw)return; const r=await fetch('/api/memory',{method:'DELETE',headers:authHeaders(),body:JSON.stringify({keyword:kw})}); const d=await r.json(); document.getElementById('actout').textContent=d.ok?`Purged ${d.deleted} matching memories.`:d.error; }
-  async function toggleCap(name,enabled){ const r=await fetch('/api/capability',{method:'POST',headers:authHeaders(),body:JSON.stringify({name,enabled})}); const d=await r.json(); if(!d.ok) document.getElementById('actout').textContent=d.error; }
-  async function setEstop(active){ const r=await fetch('/api/estop',{method:'POST',headers:authHeaders(),body:JSON.stringify({active})}); const d=await r.json(); if(!d.ok) document.getElementById('actout').textContent=d.error; }
-  async function saveWifi(){ const r=await fetch('/api/wifi',{method:'POST',headers:authHeaders(),body:JSON.stringify({ssid:document.getElementById('ssid').value,password:document.getElementById('pw').value})}); const d=await r.json(); document.getElementById('wifiout').textContent=d.ok?`Saved (${d.profiles.length})`:d.error; }
-  async function snapCam(){ const cam=document.getElementById('camSel').value; const r=await fetch('/api/camera/'+cam+'.jpg',{headers:authHeaders()}); if(r.ok){ const blob=await r.blob(); document.getElementById('camImg').src=URL.createObjectURL(blob); document.getElementById('camStatus').textContent='Live frame captured: '+cam; } else { document.getElementById('camStatus').textContent='Blocked ('+r.status+'): Owner login required / Privacy active.'; } }
+  async function login(){{ const r=await fetch('/api/auth/login',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify({{pin:document.getElementById('pin').value}})}}); const d=await r.json(); if(d.ok){{ sessionTok=d.token; document.getElementById('pin').value=''; document.getElementById('actout').textContent='OWNER AUTHENTICATED · Session active.'; }} else {{ document.getElementById('actout').textContent=d.error; }} }}
+  async function logout(){{ await fetch('/api/auth/logout',{{method:'POST',headers:authHeaders()}}); sessionTok=''; const img=document.getElementById('camImg'); const ph=document.getElementById('camPlaceholder'); if(img){{img.style.display='none'; img.removeAttribute('src');}} if(ph) ph.style.display='flex'; document.getElementById('actout').textContent='LOGGED OUT · Reverted to Guest mode.'; }}
+  async function act(skill){{ const r=await fetch('/api/action',{{method:'POST',headers:authHeaders(),body:JSON.stringify({{skill}})}}); const d=await r.json(); document.getElementById('actout').textContent=`[${{r.status}} ${{d.bt_mode}}] ${{d.detail}}`; }}
+  async function sendChat(){{ const el=document.getElementById('chatin'); const txt=el.value.trim(); if(!txt)return; el.value=''; const r=await fetch('/api/chat',{{method:'POST',headers:authHeaders(),body:JSON.stringify({{text:txt}})}}); const d=await r.json(); const log=document.getElementById('chatlog'); const u=mkEl('div'); u.appendChild(mkEl('b','YOU › ')); u.appendChild(document.createTextNode(txt)); const b=mkEl('div'); b.style.color='#DFB082'; b.style.marginBottom='8px'; b.appendChild(mkEl('b','HITMONLEE › ')); b.appendChild(document.createTextNode(String(d.reply||''))); log.appendChild(u); log.appendChild(b); log.scrollTop=log.scrollHeight; }}
+  async function forgetMem(){{ const kw=document.getElementById('forgetKw').value.trim(); if(!kw)return; const r=await fetch('/api/memory',{{method:'DELETE',headers:authHeaders(),body:JSON.stringify({{keyword:kw}})}}); const d=await r.json(); document.getElementById('actout').textContent=d.ok?`PURGED ${{d.deleted}} matching memories.`:d.error; }}
+  async function toggleCap(name,enabled){{ const r=await fetch('/api/capability',{{method:'POST',headers:authHeaders(),body:JSON.stringify({{name,enabled}})}}); const d=await r.json(); if(!d.ok) document.getElementById('actout').textContent=d.error; }}
+  async function setEstop(active){{ const r=await fetch('/api/estop',{{method:'POST',headers:authHeaders(),body:JSON.stringify({{active}})}}); const d=await r.json(); if(!d.ok) document.getElementById('actout').textContent=d.error; }}
+  async function saveWifi(){{ const r=await fetch('/api/wifi',{{method:'POST',headers:authHeaders(),body:JSON.stringify({{ssid:document.getElementById('ssid').value,password:document.getElementById('pw').value}})}}); const d=await r.json(); document.getElementById('wifiout').textContent=d.ok?`SAVED (${{d.profiles.length}} profiles)`:d.error; }}
+  async function snapCam(){{ const cam=document.getElementById('camSel').value; const img=document.getElementById('camImg'); const ph=document.getElementById('camPlaceholder'); const r=await fetch('/api/camera/'+cam+'.jpg',{{headers:authHeaders()}}); if(r.ok){{ const blob=await r.blob(); img.onload=()=>{{ img.style.display='block'; if(ph) ph.style.display='none'; }}; img.onerror=()=>{{ img.style.display='none'; if(ph) ph.style.display='flex'; }}; img.src=URL.createObjectURL(blob); document.getElementById('camStatus').textContent='LIVE FRAME CAPTURED · '+cam; }} else {{ img.style.display='none'; if(ph) ph.style.display='flex'; document.getElementById('camStatus').textContent='BLOCKED ('+r.status+') · Owner login required or privacy active.'; }} }}
 
   document.getElementById('btnLogin').addEventListener('click',login);
   document.getElementById('btnLogout').addEventListener('click',logout);
@@ -642,15 +876,22 @@ _DASHBOARD_HTML = """<!DOCTYPE html>
   document.getElementById('btnEstopOff').addEventListener('click',()=>setEstop(false));
   document.getElementById('btnPrivacy').addEventListener('click',()=>toggleCap('privacy_mode', !privMode));
   document.getElementById('btnChat').addEventListener('click',sendChat);
-  document.getElementById('chatin').addEventListener('keydown',e=>{ if(e.key==='Enter') sendChat(); });
+  document.getElementById('chatin').addEventListener('keydown',e=>{{ if(e.key==='Enter') sendChat(); }});
   document.getElementById('btnForget').addEventListener('click',forgetMem);
   document.getElementById('btnWifi').addEventListener('click',saveWifi);
   document.getElementById('btnCamSnap').addEventListener('click',snapCam);
-  const es = new EventSource('/api/stream'); es.onmessage = e => renderStatus(JSON.parse(e.data));
-})();
+  if (typeof EventSource !== 'undefined' && location.protocol !== 'file:') {{
+    const es = new EventSource('/api/stream');
+    es.onmessage = e => renderStatus(JSON.parse(e.data));
+  }}
+  window.__pokebotRenderStatus = renderStatus;
+}})();
 </script>
 </body>
 </html>"""
+
+
+_DASHBOARD_HTML = _build_dashboard_html()
 
 
 class CompanionWebServer:
