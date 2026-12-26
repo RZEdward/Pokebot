@@ -8,7 +8,7 @@ Production engineering platform for physically manufacturable, companion-grade P
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
 - **Hardware Architecture, Materials & Blueprint Audit:** [`docs/hardware/README.md`](docs/hardware/README.md)
 - **Physical Build Pipeline Spec (151-Robot Template):** [`docs/factory/physical-build-pipeline.md`](docs/factory/physical-build-pipeline.md)
-- **Curated Robot Showcase:** [`embodiments/106_hitmonlee/showcase/`](embodiments/106_hitmonlee/showcase/README.md) (`01_hero_renders` → `05_irl_demos`, `<robot>__<env>__<renderer>__<subject>`)
+- **Curated Robot Showcase:** [`showcase/106_hitmonlee/`](showcase/106_hitmonlee/README.md) (`01_hero_renders` → `05_irl_demos`, `<robot>__<env>__<renderer>__<subject>`)
 - **Robotics 101 Applied Curriculum (Physics/Quant → Frontier Humanoid):** [`docs/learning/robotics-101.md`](docs/learning/robotics-101.md) & runnable [`labs/`](labs/README.md)
 - **Cloud GPU RL Training Guide:** [`docs/training/cloud-gpu-rl-guide.md`](docs/training/cloud-gpu-rl-guide.md)
 - **Bilingual Procurement Playbook (EN + 中文 / Shenzhen → Singapore):** [`embodiments/106_hitmonlee/reports/procurement_master_sourcing_sg_sz.md`](embodiments/106_hitmonlee/reports/procurement_master_sourcing_sg_sz.md)
@@ -59,9 +59,10 @@ Pokebot/
 ├── data/                   # Multi-robot runtime store partitioned by domain & Pokedex ID (`memory/`, `datasets/`, `telemetry/`, `maps/`, `scans/`)
 ├── docs/                   # Central Hub (`pokebot.html`) + `README.md` + typed specs (`architecture/`, `decisions/`, `factory/`, `hardware/`, `learning/`, `training/`)
 ├── embodiments/
-│   └── 106_hitmonlee/      # Pokedex-prefixed self-contained robot (`spec/`, `concept/`, `build/`, `policies/`, `renders/`, `reports/`, `showcase/`)
+│   └── 106_hitmonlee/      # Pokedex-prefixed engineering robot definition (`spec/`, `concept/`, `build/`, `policies/`, `renders/`, `reports/`)
 ├── entrypoints/            # Categorized one-line launchers (`runtime/`, `training/`, `factory/`, `qa/`) — strict `<verb>_<target>.py`
 ├── labs/                   # 6 Runnable Robotics 101 Python/MuJoCo Coding Labs (`lab01..lab06`)
+├── showcase/               # Curated per-robot media & IRL demos (`106_hitmonlee/01_hero_renders` .. `05_irl_demos`)
 ├── src/
 │   └── pokebot/            # Unified 5-Layer Humanoid OS & 151-Robot Factory (strict zero-cycle DAG):
 │       ├── common/         #   Paths (`DEFAULT_ROBOT_ID = "106_hitmonlee"`), os_config, capabilities.json & EventBus

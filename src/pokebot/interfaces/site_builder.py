@@ -423,8 +423,9 @@ def generate_factory_hub_html(
     )
     dfm_items = "\n".join(f"<li>{_md_inline(d)}</li>" for d in assembly_data["dfm_lines"])
 
-    # Chapter 12: Showcase & IRL Demos (single source: showcase/05_irl_demos/)
-    irl_dir = emb / "showcase" / "05_irl_demos"
+    # Chapter 12: Showcase & IRL Demos (single source: root showcase/<robot_id>/)
+    showcase_root = root / "showcase" / rid
+    irl_dir = showcase_root / "05_irl_demos"
     irl_dir.mkdir(parents=True, exist_ok=True)
     irl_videos = sorted(p for p in irl_dir.iterdir() if p.is_file() and p.suffix.lower() in (".mp4", ".webm"))
     by_stem = {p.stem.lower(): p for p in irl_videos}
@@ -452,7 +453,7 @@ def generate_factory_hub_html(
                 '<div class="kicker">AWAITING PHYSICAL BUILD</div>'
                 f'<h3 style="margin:6px 0 4px;">{_esc(title)}</h3>'
                 f'<p class="muted" style="margin:0 0 10px;font-size:12.5px;">{_esc(desc)}</p>'
-                f'<code style="word-break:break-all;font-size:11px;">embodiments/{_esc(rid)}/showcase/05_irl_demos/{_esc(stem)}.mp4</code>'
+                f'<code style="word-break:break-all;font-size:11px;">showcase/{_esc(rid)}/05_irl_demos/{_esc(stem)}.mp4</code>'
                 "</div>"
             )
     for vid in irl_videos:
@@ -562,7 +563,7 @@ def generate_factory_hub_html(
     bom_csv_p = emb / "reports" / "order_bom_detailed_sg.csv"
     sourcing_md_p = emb / "reports" / "procurement_master_sourcing_sg_sz.md"
     gpu_guide_p = root / "docs" / "training" / "cloud-gpu-rl-guide.md"
-    showcase_md_p = emb / "showcase" / "README.md"
+    showcase_md_p = showcase_root / "README.md"
 
     mark_src = favicon_uri or mark_href
     mark_img_tag = f'<img class="brand-mark" src="{_esc(mark_src)}" alt="{_esc(short_ref)}"/>' if mark_src else ""
@@ -982,7 +983,7 @@ def generate_factory_hub_html(
           <details class="spec-fold">
             <summary><span class="fold-title">Appendix // 151-Robot Shared-Core vs. Per-Embodiment Contract</span><span class="dim">REUSABLE ACROSS #001..#151</span></summary>
             <div class="fold-body">
-              <p class="prose" style="margin-bottom:0;">All software, CAD engines, RL trainers, and OS daemons live once inside <code>src/pokebot/</code>. Every individual robot lives self-contained inside <code>embodiments/&lt;robot_id&gt;/</code> (its own <code>spec/</code>, <code>concept/</code>, <code>cad/</code>, <code>mujoco/</code>, <code>policies/</code>, <code>renders/</code>, <code>reports/</code>, and <code>showcase/</code>), so adding #002..#151 requires zero changes to core OS code.</p>
+              <p class="prose" style="margin-bottom:0;">All software, CAD engines, RL trainers, and OS daemons live once inside <code>src/pokebot/</code>. Each robot's engineering files live in <code>embodiments/&lt;robot_id&gt;/</code> (<code>spec/</code>, <code>concept/</code>, <code>cad/</code>, <code>build/</code>, <code>policies/</code>, <code>renders/</code>, <code>reports/</code>), while curated visual demos live at root <code>showcase/&lt;robot_id&gt;/</code>.</p>
             </div>
           </details>
         </section>
@@ -1316,8 +1317,8 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
 
           <h2><span><span class="h2-idx">08.3</span> Real 3D Cycles Renders — Front AMOLED Eyes &amp; Rear 128×128 OLED Live on Body</span></h2>
           <div class="stage-grid">
-            {_stage_img(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png", "FIG 08.A // REAL 3D CYCLES ON-BODY OLED SHOWCASE", "Front visor living AMOLED eyes (UwU & Hayyaa) + rear upper-back 128×128 Status HUD & Wi-Fi QR", contain=True)}
-            {_stage_video(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_demo.mp4", "VID 08.B // ANIMATED CYCLES FRONT EYES + REAR OLED", "Simultaneous live wake/blink/UwU/Hayyaa/EQ front AMOLEDs + Stealth→HUD→QR→Mandarin→EQ rear OLED", poster=emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png")}
+            {_stage_img(out_p, showcase_root / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png", "FIG 08.A // REAL 3D CYCLES ON-BODY OLED SHOWCASE", "Front visor living AMOLED eyes (UwU & Hayyaa) + fixed rear 128×128 Status HUD & Wi-Fi QR", contain=True)}
+            {_stage_video(out_p, showcase_root / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_demo.mp4", "VID 08.B // ANIMATED CYCLES FRONT EYES + REAR OLED", "Simultaneous live wake/blink/UwU/Hayyaa/EQ front AMOLEDs + Stealth→HUD→QR→Emote→EQ rear OLED", poster=showcase_root / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png")}
             {_stage_img(out_p, emb / "reports" / "interfaces_software_sheet.png", "FIG 08.C // OFF-BODY SOFTWARE INTERFACES", "Sandbox HUD, Companion Cockpit 360° scope, Qwen chat & 500 Hz Flight Replay", contain=True)}
             {_stage_img(out_p, emb / "renders" / "sheet4_lowlight_lighting.png", "FIG 08.D // LOW-LIGHT OPTICS & HALOS", "Full-body low-light optics: living AMOLED eyes, 5 W TIR torch beams & RGBW joint halos", contain=True)}
           </div>
@@ -1496,7 +1497,7 @@ pokebot bench --robot {_esc(rid)}</code></pre>
           <div class="kicker kicker-bronze">12 // CURATED MEDIA GALLERY &amp; IRL DEMOS</div>
           <h1>Showcase &amp; Real-World Demos</h1>
           <p class="lead">
-            Curated showcase mirroring <code>embodiments/{_esc(rid)}/showcase/</code> — Cycles studio builds, pitch-dark activation &amp; guard replays, photoreal MuJoCo→Blender city replays, live apartment Sandbox proofs, and future hardware clips.
+            Curated showcase mirroring <code>showcase/{_esc(rid)}/</code> — Cycles studio builds, pitch-dark activation &amp; guard replays, photoreal MuJoCo→Blender city replays, live apartment Sandbox proofs, and future hardware clips.
           </p>
 
           <div class="hairline-grid cols-4">
@@ -1525,10 +1526,10 @@ pokebot bench --robot {_esc(rid)}</code></pre>
 
           <div class="tab-panel" id="panel-show-actions">
             <div class="stage-grid">
-              {_stage_video(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_demo.mp4", "SHOWCASE 02.A // LIVE ON-BODY AMOLED EYES & REAR 128×128 OLED", "Front visor wake/blink/UwU/Hayyaa/EQ + rear upper-back dead-front Status/QR/Mandarin/EQ", poster=emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png")}
+              {_stage_video(out_p, showcase_root / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_demo.mp4", "SHOWCASE 02.A // LIVE ON-BODY AMOLED EYES & REAR 128×128 OLED", "Front visor wake/blink/UwU/Hayyaa/EQ + fixed rear dead-front Status/QR/Emote/EQ", poster=showcase_root / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png")}
               {_stage_video(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4", "SHOWCASE 02.B // 'HITMONLEE, ACTIVATE' IN PITCH DARK", "AMOLED eye wake animation, RGBW glow & staggered guard footwork", poster=emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")}
-              {_stage_video(out_p, emb / "showcase" / "02_programmed_actions" / "106_hitmonlee__studio__cycles_replay__guard_stance.mp4", "SHOWCASE 02.C // CYCLES PHOTOREAL GUARD REPLAY", "500 Hz MuJoCo martial guard rollout reverse-rendered on the Cycles metallic rig", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
-              {_stage_img(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png", "SHOWCASE 02.D // ON-BODY OLED CLOSE-UP SHEET", "4-panel studio close-up: Front UwU & Hayyaa AMOLEDs + Rear 128×128 HUD & Wi-Fi QR", contain=True)}
+              {_stage_video(out_p, showcase_root / "02_programmed_actions" / "106_hitmonlee__studio__cycles_replay__guard_stance.mp4", "SHOWCASE 02.C // CYCLES PHOTOREAL GUARD REPLAY", "500 Hz MuJoCo martial guard rollout reverse-rendered on the Cycles metallic rig", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
+              {_stage_img(out_p, showcase_root / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png", "SHOWCASE 02.D // ON-BODY OLED CLOSE-UP SHEET", "4-panel studio close-up: Front UwU & Hayyaa AMOLEDs + Rear 128×128 HUD & Wi-Fi QR", contain=True)}
             </div>
           </div>
 
@@ -1553,9 +1554,9 @@ pokebot bench --robot {_esc(rid)}</code></pre>
           </div>
 
           <div class="tab-panel" id="panel-show-irl">
-            <p class="prose">Drop any recorded physical robot <code>.mp4</code> or <code>.webm</code> (with optional matching <code>.png</code> poster) into <code>embodiments/{_esc(rid)}/showcase/05_irl_demos/</code> and run <code>pokebot hub</code> — it auto-publishes here alongside your paired 500 Hz <code>.npz</code> Flight Replay!</p>
+            <p class="prose">Drop any recorded physical robot <code>.mp4</code> or <code>.webm</code> (with optional matching <code>.png</code> poster) into <code>showcase/{_esc(rid)}/05_irl_demos/</code> and run <code>pokebot hub</code> — it auto-publishes here alongside your paired 500 Hz <code>.npz</code> Flight Replay!</p>
             <div class="hairline-grid cols-3">{irl_grid_html}</div>
-            <pre><code># Auto-publish new IRL clips from embodiments/{_esc(rid)}/showcase/05_irl_demos/
+            <pre><code># Auto-publish new IRL clips from showcase/{_esc(rid)}/05_irl_demos/
 conda activate pokebot
 pokebot hub</code></pre>
           </div>

@@ -9,8 +9,8 @@ Shows BOTH physical OLED/AMOLED screens seated flush on Hitmonlee's actual 3D sa
      Stealth Off -> Status HUD (88% / 38C / 5G+UWB) -> Wi-Fi Setup QR -> Bilingual Card -> Voice EQ.
 
 Outputs:
-  - embodiments/106_hitmonlee/showcase/01_hero_renders/106_hitmonlee__lowlight__cycles__onbody_oled_screens.png
-  - embodiments/106_hitmonlee/showcase/01_hero_renders/106_hitmonlee__lowlight__cycles__onbody_oled_demo.mp4
+  - showcase/106_hitmonlee/01_hero_renders/106_hitmonlee__lowlight__cycles__onbody_oled_screens.png
+  - showcase/106_hitmonlee/01_hero_renders/106_hitmonlee__lowlight__cycles__onbody_oled_demo.mp4
 """
 
 from __future__ import annotations
@@ -525,7 +525,7 @@ def render_oled_showcase(embodiment_dir: str | Path) -> tuple[Path, Path]:
     if res.returncode != 0:
         raise RuntimeError(f"Blender Cycles OLED render failed with exit code {res.returncode}")
 
-    sc_dir = emb / "showcase" / "01_hero_renders"
+    sc_dir = emb.parents[1] / "showcase" / emb.name / "01_hero_renders"
     out_sheet = sc_dir / f"{emb.name}__lowlight__cycles__onbody_oled_screens.png"
     out_mp4 = sc_dir / f"{emb.name}__lowlight__cycles__onbody_oled_demo.mp4"
 

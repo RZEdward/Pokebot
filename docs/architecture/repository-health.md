@@ -26,20 +26,20 @@ Pokebot/
 │   ├── hardware/              #   Kinematics, materials, CAD toolchain & blueprint audit specs
 │   ├── learning/              #   Robotics 101 study notes & dark-Obsidian physics animations
 │   └── training/              #   Cloud GPU RL guide & photoreal arena galleries
-├── embodiments/               # Self-contained per-robot specs, CAD, sim, policies & showcase
+├── embodiments/               # Per-robot engineering specs, CAD, sim & trained policies
 │   └── <NNN_name>/            #   Strictly Pokedex-prefixed (`001_bulbasaur` .. `106_hitmonlee` .. `151_mew`)
 │       ├── spec/              #     Single-source JSON specs (actuators, motor_map, capabilities, actions)
 │       ├── concept/           #     Locked 4-view orthographic industrial-design masters
 │       ├── cad/ & build/      #     CNC `.step`, MJF `.3mf`, STL, MJCF `.xml`, URDF & Isaac `.usd`
 │       ├── policies/          #     Trained PPO checkpoints & graph-folded edge `.onnx`
-│       ├── renders/ & reports/#     Cycles visual audits, BOM CSV, blueprints, playtest JSONs
-│       └── showcase/          #     Curated media gallery (`01_hero_renders`..`05_irl_demos`, `<robot>__<env>__<renderer>__<subject>`)
+│       └── renders/ & reports/#     Cycles visual audits, BOM CSV, blueprints, playtest JSONs
 ├── entrypoints/               # Thin user-facing workflow launchers (strict `<domain>/<verb>_<target>.py`)
-│   ├── runtime/               #   Live apps: sandbox arena, web cockpit, hub, bench bring-up
+│   ├── runtime/               #   Live apps: sandbox arenas, web cockpit, hub, bench bring-up
 │   ├── training/              #   GPU training pack export, RL verify, stimulus & A* demos
 │   ├── factory/               #   CAD checkpoint verify, World-I/O audit & Cycles demo renders
 │   └── qa/                    #   32-scenario owner playtest & 3D hex-key workbench playtest
 ├── labs/                      # Standalone Robotics 101 hands-on Python/MuJoCo labs (`lab01..lab06`)
+├── showcase/                  # Curated human-browsable media gallery & IRL demos (`<NNN_name>/01_hero_renders..05_irl_demos`)
 ├── src/pokebot/               # Unified 10-package Python codebase (strict zero-cycle Layer DAG)
 ├── tests/                     # Layer-aligned automated pytest suite (0 loose files at root)
 │   ├── repo_health/           #   Repo structure, naming, DAG, cold imports & zero-broken-links

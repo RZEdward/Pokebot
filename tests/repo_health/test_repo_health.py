@@ -122,7 +122,7 @@ def test_required_top_level_directories_and_clean_embodiment() -> None:
         "tests/learning",
         "docs/architecture",
         "embodiments/106_hitmonlee/spec",
-        "embodiments/106_hitmonlee/showcase",
+        "showcase/106_hitmonlee",
         ".agents/rules",
         ".agents/workflows",
     ]
@@ -138,7 +138,8 @@ def test_required_top_level_directories_and_clean_embodiment() -> None:
     for ed in emb_dirs:
         assert re.fullmatch(r"\d{3}_[a-z0-9_]+", ed.name), f"Embodiment dir must follow NNN_<name>: {ed.name}"
         assert "_v2" not in ed.name, f"Version suffix forbidden on active embodiment ID: {ed.name}"
-        assert not (ed / "irl_demos").exists(), f"Redundant irl_demos/ forbidden inside {ed} (use showcase/05_irl_demos/)"
+        assert not (ed / "irl_demos").exists(), f"Redundant irl_demos/ forbidden inside {ed} (use root showcase/{ed.name}/05_irl_demos/)"
+        assert not (ed / "showcase").exists(), f"showcase/ must live at repo root showcase/{ed.name}/, not inside {ed}"
         assert not (ed / "_archive").exists(), f"_archive/ forbidden inside active embodiment {ed} (move to root _archive/)"
 
     # Enforce clean directory roots & approved subfolder allowlists
@@ -177,18 +178,18 @@ def test_required_top_level_directories_and_clean_embodiment() -> None:
         actual_dirs = {p.name for p in (REPO_ROOT / structured_root).iterdir() if p.is_dir() and p.name != "__pycache__"}
         assert actual_dirs <= allowed_dirs, f"Unapproved subfolders in {structured_root}/: {actual_dirs - allowed_dirs}"
 
-    # Enforce strict <robot_id>__<env>__<renderer>__<subject>.<ext> naming across every embodiment showcase/
+    # Enforce strict <robot_id>__<env>__<renderer>__<subject>.<ext> naming across root showcase/<robot_id>/
     allowed_sc_dirs = {"01_hero_renders", "02_programmed_actions", "03_rl_and_replays", "04_sandbox_and_interfaces", "05_irl_demos"}
-    for ed in emb_dirs:
-        sc_root = ed / "showcase"
-        if not sc_root.exists():
-            continue
+    sc_base = REPO_ROOT / "showcase"
+    assert sc_base.is_dir(), "Missing root showcase/ directory"
+    for sc_root in [p for p in sc_base.iterdir() if p.is_dir()]:
+        assert re.fullmatch(r"\d{3}_[a-z0-9_]+", sc_root.name), f"showcase/ subfolder must match NNN_<name>: {sc_root.name}"
         sc_dirs = {p.name for p in sc_root.iterdir() if p.is_dir()}
         assert sc_dirs <= allowed_sc_dirs, f"Unapproved showcase subfolders in {sc_root}: {sc_dirs - allowed_sc_dirs}"
         for media in sc_root.rglob("*"):
             if media.is_file() and media.suffix.lower() in (".png", ".jpg", ".mp4", ".webm"):
                 parts = media.stem.split("__")
-                assert len(parts) == 4 and parts[0] == ed.name, (
+                assert len(parts) == 4 and parts[0] == sc_root.name, (
                     f"Showcase media must match <robot_id>__<env>__<renderer>__<subject>.<ext>: {media.name}"
                 )
 

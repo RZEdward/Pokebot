@@ -1,6 +1,6 @@
 # 106_hitmonlee — Curated Media Showcase
 
-Curated studio renders, photoreal Cycles motion replays, Sandbox proofs, and real-world physical demos (mirrored in [`docs/pokebot.html#showcase`](../../../docs/pokebot.html#showcase)).
+Curated studio renders, photoreal Cycles motion replays, Sandbox proofs, and real-world physical demos (mirrored in [`docs/pokebot.html#showcase`](../../docs/pokebot.html#showcase)).
 
 ## Multi-Robot & Multi-Environment Filename Convention
 Every showcase asset follows one strict, self-describing format reusable across `#001..#151` and any arena/renderer:
@@ -15,7 +15,7 @@ Every showcase asset follows one strict, self-describing format reusable across 
 
 ## Folder Structure
 ```text
-embodiments/106_hitmonlee/showcase/
+showcase/106_hitmonlee/
 ├── README.md
 ├── 01_hero_renders/
 │   ├── 106_hitmonlee__studio__cycles__4view_turnaround.png
@@ -40,7 +40,7 @@ embodiments/106_hitmonlee/showcase/
 ```
 
 ## Headline Specs (`106_hitmonlee`)
-- **Geometry & Mass:** `1.35 m` · `34-DOF` (`22` RobStride QDD + `12` XC330 hands) · `38.95 kg` (±0.0% CAD ↔ MuJoCo)
+- **Geometry & Mass:** `1.35 m` · `34-DOF` (`22` RobStride QDD + `12` XC330 hands) · `38.97 kg` (±0.01% CAD ↔ MuJoCo)
 - **Power & Thermal:** `842 Wh` 13S4P Molicel P45B · `57 V` 3.25 kW regen OVP clamp · `≤44.5 °C` @ 35 °C Singapore outdoor
-- **Sensing & Compute:** `8` zero-occlusion cams · 4D LiDAR L2 · `2×` 60 GHz clear-glass radars · FLIR LWIR · `8×` sole FSRs · Jetson Orin NX 16 GB + STM32 watchdog
-- **BOM & Verification:** `$17,954` base / `$20,647` SG all-in (+15%) · `66` CNC STEPs · `15/15` hex-key insertions · `32/32` OS Playtest PASS
+- **Sensing & Compute:** `8` zero-occlusion cams · 4D LiDAR L2 · `2×` 60 GHz clear-glass radars · FLIR LWIR · `8×` sole FSRs · `2× 2.41"` AMOLED eyes + fixed `Z=338 mm` rear `128×128` OLED · Jetson Orin NX 16 GB + STM32 watchdog
+- **BOM & Verification:** `$17,964` base / `$20,659` SG all-in (+15%) · `68` CNC STEPs · `55` 3MFs · `15/15` hex-key insertions · `32/32` OS Playtest PASS

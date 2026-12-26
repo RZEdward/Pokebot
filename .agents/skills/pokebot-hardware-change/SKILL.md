@@ -34,7 +34,7 @@ Check every applicable file before running exports:
 3. **Hardware BOM & Accounting:** `src/pokebot/factory/accounting.py` and generated `embodiments/<robot_id>/reports/order_bom*.csv`
 4. **HRI / Display / Lighting Software:** `src/pokebot/hri/pixel_display.py`, `src/pokebot/hri/lighting_controller.py`
 5. **Visual & Hub Interfaces:** `src/pokebot/interfaces/render_oled_showcase.py`, `src/pokebot/interfaces/hub_sections.py`, `src/pokebot/interfaces/site_builder.py`
-6. **Showcase Index:** `embodiments/<robot_id>/showcase/README.md`
+6. **Showcase Index:** `showcase/<robot_id>/README.md`
 
 ## 3. Tiered Execution Checklists
 
