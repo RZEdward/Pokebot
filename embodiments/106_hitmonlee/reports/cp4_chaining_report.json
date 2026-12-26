@@ -1,0 +1,31 @@
+{
+  "robot_id": "106_hitmonlee",
+  "checkpoint": "checkpoint_4_chaining_and_apartment_arena",
+  "all_passed": true,
+  "arena_xml_rel": "build/arenas/cp4_sg_apartment_arena.xml",
+  "preview_rel": "reports/videos/cp4_sg_apartment_preview.png",
+  "rooms": [
+    "living_room",
+    "hallway",
+    "study_desk",
+    "kitchen",
+    "charging_dock",
+    "balcony_glass_door",
+    "bathroom",
+    "master_bedroom"
+  ],
+  "chains": {
+    "mission_desk_briefing": {
+      "completed_all": true,
+      "steps": "4/4"
+    },
+    "mission_geofence_abort": {
+      "completed_all": false,
+      "aborted_reason": "Step 's2_bathroom' blocked by L2 (REJECTED): Private room 'bathroom' is geofenced \u2014 refusing entry."
+    },
+    "mission_balcony_glass_halt": {
+      "completed_all": false,
+      "aborted_reason": "Step 's1_balcony' blocked by L2 (GLASS_HALT): Clear glass hazard detected by 60 GHz radar + ToF \u2014 halting safely."
+    }
+  }
+}

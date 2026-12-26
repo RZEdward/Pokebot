@@ -2,7 +2,7 @@
 
 Enables zero-code-change swapping between `hal_backend="mujoco"` and
 `hal_backend="robstride_can"` from `spec/capabilities.json` across L1–L4,
-`pokebot app`, `pokebot bench`, and `entrypoints/bench_bringup.py`.
+`pokebot app`, `pokebot bench`, and `entrypoints/runtime/run_bench_bringup.py`.
 """
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from pokebot.common.paths import resolve_mjcf_path
 from pokebot.hal.interface import RobotHAL
 from pokebot.hal.mujoco_hal import MuJoCoRobotHAL
 from pokebot.hal.robstride_can import CANChannelConfig, RobStrideCANHAL
@@ -28,7 +29,7 @@ def create_hal(
     emb = Path(embodiment_dir).resolve()
     backend = str(hal_backend).strip().lower()
     if backend == "mujoco":
-        xml = Path(mjcf_path).resolve() if mjcf_path else (emb / "build" / f"{emb.name}_metallic_interactive.xml")
+        xml = Path(mjcf_path).resolve() if mjcf_path else resolve_mjcf_path(emb, interactive=True)
         return MuJoCoRobotHAL(xml, external_watchdog=external_watchdog)
     if backend == "robstride_can":
         mm_path = emb / "spec" / "motor_map.json"

@@ -652,7 +652,7 @@ def _emit_hitmonlee_urdf() -> str:
     return "\n".join(lines)
 
 
-def build_hitmonlee_v2(embodiment_dir: str | Path) -> dict[str, Any]:
+def build_106_hitmonlee(embodiment_dir: str | Path) -> dict[str, Any]:
     spec = load_embodiment(embodiment_dir)
     print(f"[Factory] Building {spec.robot_id} ({spec.height_m:.2f} m) — Connected Cycles Production Standard...")
     cad_report = build_all_cad_and_sculpt(spec)

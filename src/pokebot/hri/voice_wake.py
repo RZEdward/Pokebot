@@ -24,7 +24,7 @@ _REPO_ROOT = repo_root()
 DEFAULT_HITMONLEE_CRY_WAV = (
     _REPO_ROOT
     / "embodiments"
-    / "hitmonlee_v2"
+    / "106_hitmonlee"
     / "assets"
     / "audio"
     / "hitmonlee_activate_cry.wav"
@@ -506,7 +506,7 @@ class WakeWordRouter:
     def __init__(
         self,
         wake_word: str = "hitmonlee",
-        robot_id: str = "hitmonlee_v2",
+        robot_id: str = "106_hitmonlee",
         wake_aliases: tuple[str, ...] | None = None,
         activate_audio_path: Path | None = None,
         wake_detector: WakeWordDetector | None = None,
@@ -526,7 +526,7 @@ class WakeWordRouter:
         self._phrases = list(custom_phrases or []) + list(_COMMAND_PHRASES)
         if activate_audio_path is not None:
             self.activate_audio_path: Path | None = activate_audio_path
-        elif robot_id == "hitmonlee_v2" or self.wake_word == "hitmonlee":
+        elif robot_id == "106_hitmonlee" or self.wake_word == "hitmonlee":
             self.activate_audio_path = DEFAULT_HITMONLEE_CRY_WAV
         else:
             self.activate_audio_path = (

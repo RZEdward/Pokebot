@@ -469,22 +469,23 @@ def _start_mic_listener(
 
 def resolve_sandbox_arena_xml(emb: Path, arena: str, *, use_lod: bool = True) -> Path:
     """Resolve or compile the requested arena MJCF XML (`sg_apartment`, `default`, or preset/alias)."""
+    from pokebot.common.paths import resolve_mjcf_path
+
     raw_key = arena.lower().strip()
     key = ARENA_PRESET_ALIASES.get(raw_key, raw_key)
+    raw_base_xml = resolve_mjcf_path(emb, interactive=False)
 
     if key in ("sg_apartment", "apartment", "home"):
         if not use_lod:
             from pokebot.sim.arenas.apartment import _sg_apartment_world_xml
             from pokebot.sim.training.cp2_envs import build_pbr_arena_xml
 
-            full_base = emb / "build" / f"{emb.name}_metallic.xml"
             out_full = emb / "build" / "arenas" / "cp4_sg_apartment_arena_full.xml"
-            return build_pbr_arena_xml(full_base, out_full, extra_world_xml=_sg_apartment_world_xml())
+            return build_pbr_arena_xml(raw_base_xml, out_full, extra_world_xml=_sg_apartment_world_xml())
         return build_sg_apartment_arena_xml(emb)
 
     if key == "default":
-        raw = emb / "build" / f"{emb.name}_metallic.xml"
-        return ensure_interactive_lod_xml(raw) if use_lod else raw
+        return ensure_interactive_lod_xml(raw_base_xml) if use_lod else raw_base_xml
 
     candidates = [
         emb / "build" / "arenas" / "presets" / f"{key}.xml",
@@ -503,14 +504,9 @@ def resolve_sandbox_arena_xml(emb: Path, arena: str, *, use_lod: bool = True) ->
     try:
         bp = get_preset_blueprint(key)
     except KeyError:
-        raw = emb / "build" / f"{emb.name}_metallic.xml"
-        return ensure_interactive_lod_xml(raw) if use_lod else raw
+        return ensure_interactive_lod_xml(raw_base_xml) if use_lod else raw_base_xml
 
-    base_xml = (
-        ensure_interactive_lod_xml(emb / "build" / f"{emb.name}_metallic.xml")
-        if use_lod
-        else (emb / "build" / f"{emb.name}_metallic.xml")
-    )
+    base_xml = ensure_interactive_lod_xml(raw_base_xml) if use_lod else raw_base_xml
     out_xml = emb / "build" / "arenas" / "presets" / f"{key}.xml"
     out_xml.parent.mkdir(parents=True, exist_ok=True)
     return compile_blueprint_to_mjcf(bp, base_xml, out_xml)

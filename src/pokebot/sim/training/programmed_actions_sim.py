@@ -719,8 +719,10 @@ def record_action_qpos_trajectory(
     hold_s: float = 1.4,
 ) -> tuple[np.ndarray, int]:
     """Run a single Programmed Action in full 500 Hz MuJoCo physics and return `(qpos_seq, fps)` for Cycles replay."""
+    from pokebot.common.paths import resolve_mjcf_path
+
     emb = Path(embodiment_dir).resolve()
-    sim_xml = emb / "build" / f"{emb.name}_metallic.xml"
+    sim_xml = resolve_mjcf_path(emb, interactive=False)
     env = HitmonleeWalkEnv(sim_xml, episode_seconds=8.0, randomize=False)
     j2i = {n: i for i, n in enumerate(env.all_joints)}
     dispatcher = ProgrammedActionDispatcher.from_embodiment(emb)

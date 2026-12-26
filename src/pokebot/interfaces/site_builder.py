@@ -30,9 +30,12 @@ from pokebot.interfaces.design_system import (
     ensure_brand_assets,
 )
 from pokebot.interfaces.hub_sections import (
+    ONBODY_OLED_CSS,
+    ONBODY_OLED_JS,
     build_architecture_tabs_html,
     build_arenas_catalog_html,
     build_capabilities_chapter_html,
+    build_onbody_oled_emulator_html,
     build_pipeline_gates_html,
     build_setup_can_map_html,
     rollup_bom_categories,
@@ -151,12 +154,13 @@ def _stage_video(hub_path: Path, target: Path, fig_id: str, caption: str, poster
     )
 
 
-def _link_btn(hub_path: Path, target: Path, label: str, *, primary: bool = False, small: bool = False) -> str:
+def _link_btn(hub_path: Path, target: Path, label: str, *, primary: bool = False, small: bool = False, download: bool = False) -> str:
     if not target.exists():
         return ""
     href = _rel_href(hub_path, target)
     cls = "btn" + (" btn-primary" if primary else "") + (" btn-sm" if small else "")
-    return f'<a class="{cls}" href="{_esc(href)}" target="_blank" rel="noopener">{_esc(label)}</a>'
+    dl = " download" if download else ""
+    return f'<a class="{cls}" href="{_esc(href)}" target="_blank" rel="noopener"{dl}>{_esc(label)}</a>'
 
 
 def _architecture_svg() -> str:
@@ -233,7 +237,7 @@ def _architecture_svg() -> str:
 
 def generate_factory_hub_html(
     repo_root: str | Path,
-    embodiment_id: str = "hitmonlee_v2",
+    embodiment_id: str = "106_hitmonlee",
     output_html: str | Path | None = None,
     *,
     robot_id: str | None = None,
@@ -253,8 +257,8 @@ def generate_factory_hub_html(
     mark_href = _rel_href(out_p, mark_path) if mark_path.exists() else ""
     hero_href = _rel_href(out_p, hero_path) if hero_path.exists() else ""
 
-    display_ref = "Hitmonlee V2 Metallic (#106)" if rid == "hitmonlee_v2" else rid.replace("_", " ").title()
-    short_ref = "Hitmonlee #106" if rid == "hitmonlee_v2" else rid.replace("_", " ").title()
+    display_ref = "Hitmonlee #106 (34-DOF Metallic Humanoid)" if rid == "106_hitmonlee" else rid.replace("_", " ").title()
+    short_ref = "Hitmonlee #106" if rid == "106_hitmonlee" else rid.replace("_", " ").title()
 
     # Load live JSON / CSV / Markdown telemetry (100% single-source-of-truth, fail-closed)
     caps_json = _safe_json(emb / "spec" / "capabilities.json")
@@ -419,25 +423,18 @@ def generate_factory_hub_html(
     )
     dfm_items = "\n".join(f"<li>{_md_inline(d)}</li>" for d in assembly_data["dfm_lines"])
 
-    # Chapter 12: Showcase & IRL Demos (reads BOTH showcase/05_irl_demos/ AND irl_demos/)
-    irl_dirs = [emb / "showcase" / "05_irl_demos", emb / "irl_demos"]
-    for d in irl_dirs:
-        d.mkdir(parents=True, exist_ok=True)
-    irl_videos: list[Path] = []
-    seen_stems: set[str] = set()
-    for d in irl_dirs:
-        for p in sorted(d.iterdir()):
-            if p.is_file() and p.suffix.lower() in (".mp4", ".webm") and p.stem.lower() not in seen_stems:
-                seen_stems.add(p.stem.lower())
-                irl_videos.append(p)
+    # Chapter 12: Showcase & IRL Demos (single source: showcase/05_irl_demos/)
+    irl_dir = emb / "showcase" / "05_irl_demos"
+    irl_dir.mkdir(parents=True, exist_ok=True)
+    irl_videos = sorted(p for p in irl_dir.iterdir() if p.is_file() and p.suffix.lower() in (".mp4", ".webm"))
     by_stem = {p.stem.lower(): p for p in irl_videos}
     irl_milestones = [
-        ("M01 · Day-1 Gantry Stand", "01_day1_gantry_stand", "54.6 V precharge, Boot POST PASS & gantry-tethered stand torque."),
-        ("M02 · First Untethered Steps", "02_first_steps_indoor", "First indoor walking steps on folded ONNX locomotion policy."),
-        ("M03 · Apartment Co-Existence", "03_apartment_coexistence", "Multi-room A* nav around furniture + 60 GHz clear-glass halt."),
-        ("M04 · Live Qwen Bilingual Voice", "04_qwen_bilingual_voice", "Hands-free EN / 中文 / Singlish voice, memory & living AMOLED eyes."),
-        ("M05 · Low-Light Activate & Torch", "05_night_activate_torch", "Pitch-dark 'Hitmonlee, Activate', 5 W TIR beam & RGBW halos."),
-        ("M06 · Singapore Street Walk", "06_singapore_street_walk", "Outdoor Marina Bay UWB + 360° LiDAR pedestrian follow."),
+        ("M01 · Day-1 Gantry Stand", f"{rid}__irl_gantry__real__01_day1_stand", "54.6 V precharge, Boot POST PASS & gantry-tethered stand torque."),
+        ("M02 · First Untethered Steps", f"{rid}__irl_indoor__real__02_first_steps", "First indoor walking steps on folded ONNX locomotion policy."),
+        ("M03 · Apartment Co-Existence", f"{rid}__irl_apartment__real__03_coexistence", "Multi-room A* nav around furniture + 60 GHz clear-glass halt."),
+        ("M04 · Live Qwen Bilingual Voice", f"{rid}__irl_apartment__real__04_bilingual_voice", "Hands-free EN / 中文 / Singlish voice, memory & living AMOLED eyes."),
+        ("M05 · Low-Light Activate & Torch", f"{rid}__irl_dark__real__05_activate_torch", "Pitch-dark activation sequence, 5 W TIR beam & RGBW halos."),
+        ("M06 · Singapore Street Walk", f"{rid}__irl_outdoor__real__06_street_walk", "Outdoor Marina Bay UWB + 360° LiDAR pedestrian follow."),
     ]
     matched_stems: set[str] = set()
     irl_parts: list[str] = []
@@ -567,7 +564,8 @@ def generate_factory_hub_html(
     gpu_guide_p = root / "docs" / "training" / "cloud-gpu-rl-guide.md"
     showcase_md_p = emb / "showcase" / "README.md"
 
-    mark_img_tag = f'<img class="brand-mark" src="{_esc(mark_href)}" alt="{_esc(short_ref)}"/>' if mark_href else ""
+    mark_src = favicon_uri or mark_href
+    mark_img_tag = f'<img class="brand-mark" src="{_esc(mark_src)}" alt="{_esc(short_ref)}"/>' if mark_src else ""
     hero_stage_html = (
         f'<div class="hero-visual">'
         f'<img src="{_esc(hero_href)}" alt="{_esc(display_ref)}" class="zoomable"/>'
@@ -588,6 +586,7 @@ def generate_factory_hub_html(
     )
     arenas_catalog_html = build_arenas_catalog_html(rid)
     setup_can_map_html = build_setup_can_map_html(emb)
+    onbody_oled_html = build_onbody_oled_emulator_html()
     robotics_101_html = build_robotics_101_section(out_p, root, rid)
 
     page_css = """
@@ -607,19 +606,19 @@ def generate_factory_hub_html(
     .search-trigger:hover { border-color: var(--bronze); color: var(--ink); }
     .search-trigger kbd { min-width: 0; height: 18px; padding: 0 5px; font-size: 9.5px; border-bottom-width: 1px; }
 
-    /* Global Calm / Expanded Mode Switch (Applies strictly to secondary appendices) */
+    /* Global Calm / Expanded Mode Switch (Prominent High-Contrast Control) */
     .mode-switch {
-      display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--radius);
-      overflow: hidden; background: var(--surface);
+      display: inline-flex; border: 1px solid #3A3A4C; border-radius: 4px;
+      overflow: hidden; background: #14141C;
     }
     .mode-btn {
-      background: transparent; border: none; border-right: 1px solid var(--rule);
-      padding: 5px 10px; font-family: var(--mono); font-size: 10px; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); cursor: pointer;
+      background: transparent; border: none; border-right: 1px solid #2A2A38;
+      padding: 6px 12px; font-family: var(--mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.07em; text-transform: uppercase; color: #A8A8BC; cursor: pointer;
     }
     .mode-btn:last-child { border-right: none; }
-    .mode-btn:hover { color: var(--ink); }
-    .mode-btn.active { background: var(--bronze-dim); color: var(--bronze-hi); }
+    .mode-btn:hover { background: #1E1E2A; color: #FFFFFF; }
+    .mode-btn.active { background: rgba(200, 147, 98, 0.28); color: #FFFFFF; }
 
     .shell { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
 
@@ -654,30 +653,13 @@ def generate_factory_hub_html(
       font-family: var(--mono); font-size: 10px; color: var(--ink-3); line-height: 1.65;
     }
 
-    /* 3-Zone Editorial Layout: Main Canvas + Sticky Right "On This Page" TOC */
+    /* Clean 2-Zone Editorial Layout: Sidebar + Centered Reading Canvas */
     .main-wrap {
-      margin-left: var(--side-w); flex: 1; display: flex; justify-content: center; gap: 36px;
-      padding: 36px 44px 88px; transition: margin-left 0.16s ease; min-width: 0;
+      margin-left: var(--side-w); flex: 1; display: flex; justify-content: center;
+      padding: 36px 48px 88px; transition: margin-left 0.16s ease; min-width: 0;
     }
     body.rail-collapsed .main-wrap { margin-left: 0; }
-    .main { flex: 1; max-width: 960px; min-width: 0; }
-
-    .toc-rail {
-      width: var(--toc-w); flex-shrink: 0; position: sticky; top: calc(var(--nav-h) + 28px);
-      align-self: flex-start; max-height: calc(100vh - var(--nav-h) - 56px); overflow-y: auto;
-      padding-left: 16px; border-left: 1px solid var(--rule);
-    }
-    .toc-title {
-      font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
-      text-transform: uppercase; color: var(--ink-3); margin-bottom: 10px;
-    }
-    .toc-link {
-      display: block; padding: 4px 0; font-size: 12px; color: var(--ink-3);
-      line-height: 1.4; text-decoration: none; transition: color 0.1s;
-    }
-    .toc-link:hover { color: var(--ink); text-decoration: none; }
-    .toc-link.active { color: var(--bronze-hi); font-weight: 600; }
-    @media (max-width: 1320px) { .toc-rail { display: none; } }
+    .main { flex: 1; max-width: 980px; min-width: 0; }
 
     .chapter { display: none; }
     .chapter.active { display: block; animation: chIn 0.12s ease; }
@@ -846,7 +828,7 @@ def generate_factory_hub_html(
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <title>Pokebot Factory — 151-Robot Production Hub ({_esc(short_ref)})</title>
   <link rel="icon" type="image/png" href="{_esc(favicon_uri)}"/>
-  <style>{OBSIDIAN_CORE_CSS}{page_css}{ROBOTICS_101_CSS}</style>
+  <style>{OBSIDIAN_CORE_CSS}{page_css}{ONBODY_OLED_CSS}{ROBOTICS_101_CSS}</style>
 </head>
 <body>
   <header class="topbar">
@@ -863,9 +845,6 @@ def generate_factory_hub_html(
       <button type="button" class="search-trigger hide-xs" id="cmdOpenBtn" title="Quick jump across chapters (Ctrl+K or /)">
         <span>Jump to chapter…</span><kbd>/</kbd>
       </button>
-      <div class="topbar-telemetry">
-        <a href="#capabilities" data-nav="capabilities" class="sig sig-ok" style="text-decoration:none;">CAPS {caps_live}/{caps_total}</a>
-      </div>
       <div class="mode-switch" role="group" aria-label="Secondary details mode" title="Calm folds secondary appendices; Expanded opens everything">
         <button type="button" class="mode-btn active" id="modeCalm">Calm</button>
         <button type="button" class="mode-btn" id="modeExpanded">Expanded</button>
@@ -941,7 +920,7 @@ def generate_factory_hub_html(
             <div class="hairline-cell"><div class="stat-k">ONNX Edge</div><div class="stat-v">{walk_ms:.3f} ms</div><div class="stat-s">500 Hz RT Spine</div></div>
           </div>
 
-          <h2><span><span class="h2-idx">01.1</span>Choose Your Path Right Now</span></h2>
+          <h2><span><span class="h2-idx">01.1</span> Choose Your Path Right Now</span></h2>
           <div class="lane-grid">
             <a class="lane-card" href="#sandbox" data-nav="sandbox">
               <div><div class="kicker kicker-bronze">LANE 01 · FREE TODAY</div><h3>Simulate &amp; Talk Live</h3><p>Launch the 60 FPS SG Apartment Sandbox with async local Qwen 2.5, A* routing &amp; 7 actions.</p></div>
@@ -957,7 +936,7 @@ def generate_factory_hub_html(
             </a>
           </div>
 
-          <h2><span><span class="h2-idx">01.2</span>Platform Principles &amp; Future-Proofing</span></h2>
+          <h2><span><span class="h2-idx">01.2</span> Platform Principles &amp; Future-Proofing</span></h2>
           <div class="editorial-grid">
             <div class="editorial-item">
               <div class="kicker kicker-bronze">OBJECTIVE</div>
@@ -981,7 +960,7 @@ def generate_factory_hub_html(
             </div>
           </div>
 
-          <h2><span><span class="h2-idx">01.3</span>5-Layer Humanoid OS Overview</span></h2>
+          <h2><span><span class="h2-idx">01.3</span> 5-Layer Humanoid OS Overview</span></h2>
           <div class="table-wrap" style="max-height:none;">
             <table>
               <thead><tr><th>Layer</th><th>Rate</th><th>Responsibility</th><th>Package</th><th>Status</th></tr></thead>
@@ -1016,7 +995,7 @@ def generate_factory_hub_html(
             Every laptop-doable engineering phase from blank slate to today is complete and verified. Pick any unblocked next track below at your own pace.
           </p>
 
-          <h2><span><span class="h2-idx">02.1</span>Completed Until Now (Zero → Today)</span><span class="sig sig-ok">8 / 8 FOUNDATIONAL PHASES DONE</span></h2>
+          <h2><span><span class="h2-idx">02.1</span> Completed Until Now (Zero → Today)</span><span class="sig sig-ok">8 / 8 FOUNDATIONAL PHASES DONE</span></h2>
           <div class="timeline">
             <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">PHASE 01</span><strong>Blank Slate → Concept Lock</strong><span class="muted">2D sprite → satin cocoa-bronze metallic industrial design locked 1:1 across 4 views (<code>IoU 0.920</code>).</span><span class="sig sig-ok">DONE</span></div>
             <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">PHASE 02</span><strong>Sculpt → 34-DOF B-Rep CAD</strong><span class="muted"><code>build123d</code> hollow 7075-T6 spines, twin ankle pushrods, 3-finger hands, TPU bellows &amp; <code>4g</code> FEA.</span><span class="sig sig-ok">DONE</span></div>
@@ -1028,7 +1007,7 @@ def generate_factory_hub_html(
             <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">PHASE 08</span><strong>500 Hz RT OS, Hub &amp; Course</strong><span class="muted">&lt;5 ms jitter, PIN Web Cockpit, Ed25519 OTA, {_esc(playtest_score)} Playtest, unified <code>src/pokebot/</code> &amp; Robotics 101.</span><span class="sig sig-ok">DONE</span></div>
           </div>
 
-          <h2><span><span class="h2-idx">02.2</span>Next Action Queue (Self-Serve Execution)</span></h2>
+          <h2><span><span class="h2-idx">02.2</span> Next Action Queue (Self-Serve Execution)</span></h2>
           <div class="queue-item">
             <div class="queue-num">01</div>
             <div>
@@ -1052,9 +1031,9 @@ pokebot app --port 8765</code></pre>
             <div>
               <div class="queue-head"><h3>Train Athletic RL Skills on Cloud GPU (RunPod / Lambda RTX 4090 or A100)</h3><span class="sig sig-arm">PARALLEL WITH #04 · ~$15–$40 · 2–6 HRS</span></div>
               <div class="queue-sub"><strong>Goal:</strong> Train the 6 GPU-armed skills (90° stairs, flat/box jumps, fall get-up, dojo bag, Siuuu), export folded <code>.onnx</code>, and flip <code>l1_gpu_athletic_rl_policies: true</code>.</div>
-              <pre><code>python entrypoints/export_gpu_training_pack.py --robot {_esc(rid)}
+              <pre><code>python entrypoints/training/export_gpu_training_pack.py --robot {_esc(rid)}
 # On Cloud GPU:
-python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device cuda</code></pre>
+python tools/training/train_cp2_gpu.py --skill all --n-envs 32 --steps 3000000 --device cuda</code></pre>
             </div>
           </div>
           <div class="queue-item">
@@ -1075,7 +1054,7 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
             </div>
           </div>
 
-          <h2><span><span class="h2-idx">02.3</span>Parallel Software vs. Hardware Tracks</span></h2>
+          <h2><span><span class="h2-idx">02.3</span> Parallel Software vs. Hardware Tracks</span></h2>
           <div class="hairline-grid cols-2">
             <div class="hairline-cell" style="padding:0;">
               <table>
@@ -1114,10 +1093,10 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
             Full end-to-end engineering blueprint — from 34 actuators, 4-channel CAN-FD buses, and 5 isolated DC-DC rails up to 24 onboard sensors, 5-Layer OS packages, and every CLI command.
           </p>
 
-          <h2><span><span class="h2-idx">03.1</span>5-Layer Humanoid OS Schematic</span></h2>
+          <h2><span><span class="h2-idx">03.1</span> 5-Layer Humanoid OS Schematic</span></h2>
           {_architecture_svg()}
 
-          <h2><span><span class="h2-idx">03.2</span>Subsystem Deep Reference (Switch Tabs Below — Always Visible)</span></h2>
+          <h2><span><span class="h2-idx">03.2</span> Subsystem Deep Reference (Switch Tabs Below — Always Visible)</span></h2>
           {arch_tabs_html}
         </section>
 
@@ -1131,7 +1110,7 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
 
           {pipeline_gates_html}
 
-          <h2><span><span class="h2-idx">04.2</span>Visual Lock, Articulation &amp; Interactive Exploded Assembly</span></h2>
+          <h2><span><span class="h2-idx">04.2</span> Visual Lock, Articulation &amp; Interactive Exploded Assembly</span></h2>
           <div class="stage-grid">
             {_stage_img(out_p, emb / "renders" / "concept_vs_3d_diff_sheet.png", "FIG 04.A // CONCEPT VS 3D DIFF", "1:1 front, side & rear silhouette lock", contain=True)}
             {_stage_img(out_p, emb / "renders" / "zone_audit_sheet.png", "FIG 04.B // 9-ZONE CYCLES AUDIT", "Zoomed inspection of eyes, shoulders, elbows, hands, knees & claws", contain=True)}
@@ -1155,8 +1134,7 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
           </details>
 
           <div class="btn-row">
-            {_link_btn(out_p, glb_viewer_html, "Interactive 3D GLB Inspector", primary=True)}
-            <a class="btn" href="#bom" data-nav="bom">09 · BOM &amp; Procurement →</a>
+            <a class="btn btn-primary" href="#bom" data-nav="bom">09 · BOM &amp; Procurement →</a>
             <a class="btn" href="#assembly" data-nav="assembly">10 · Assembly Guide →</a>
           </div>
         </section>
@@ -1186,7 +1164,7 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
             <div class="hairline-cell"><div class="stat-k">Scan-to-Arena</div><div class="stat-v">LiDAR / Photo</div><div class="stat-s">Polycam .glb → 16-bit hfield</div></div>
           </div>
 
-          <h2><span><span class="h2-idx">06.1</span>Tier A (Fast Physics) → Tier B (Photoreal Blender Cycles Reverse-Render)</span></h2>
+          <h2><span><span class="h2-idx">06.1</span> Tier A (Fast Physics) → Tier B (Photoreal Blender Cycles Reverse-Render)</span></h2>
           <div class="editorial-grid">
             <div class="editorial-item">
               <div class="kicker kicker-bronze">TIER A · 500 HZ TRAINING PHYSICS</div>
@@ -1229,7 +1207,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             <div class="hairline-cell"><div class="stat-k">SG Apartment Rooms</div><div class="muted" style="font-size:12px;margin-top:4px;"><code>living_room</code> · <code>study_desk</code> · <code>kitchen</code> · <code>charging_dock</code> · <code>balcony_glass</code> · <span style="color:var(--sig-err);">geofenced: bathroom, master_bedroom</span></div></div>
           </div>
 
-          <h2><span><span class="h2-idx">07.1</span>Non-Colliding 3D Window Keycaps</span></h2>
+          <h2><span><span class="h2-idx">07.1</span> Non-Colliding 3D Window Keycaps</span></h2>
           <div class="keycap-grid">
             <div class="keycap-item"><kbd>F1</kbd><span>Guard (Boxing Stance)</span></div>
             <div class="keycap-item"><kbd>F2</kbd><span>Hayyaa (High Kick)</span></div>
@@ -1249,7 +1227,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             <div class="keycap-item"><kbd>V</kbd><span>Mute / Unmute Mic</span></div>
           </div>
 
-          <h2><span><span class="h2-idx">07.2</span>Voice &amp; Chat Prompts (EN / 中文 / Singlish)</span></h2>
+          <h2><span><span class="h2-idx">07.2</span> Voice &amp; Chat Prompts (EN / 中文 / Singlish)</span></h2>
           <div class="editorial-grid">
             <div class="editorial-item">
               <div class="kicker kicker-bronze">NAVIGATION &amp; SAFETY</div>
@@ -1269,7 +1247,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             </div>
           </div>
 
-          <h2><span><span class="h2-idx">07.3</span>Live Sandbox Visual Previews</span></h2>
+          <h2><span><span class="h2-idx">07.3</span> Live Sandbox Visual Previews</span></h2>
           <div class="stage-grid">
             {_stage_img(out_p, emb / "reports" / "videos" / "cp4_sg_apartment_preview.png", "FIG 07.A // SG APARTMENT SANDBOX", "Default multi-room apartment twin + clear glass balcony door", contain=True)}
             {_stage_img(out_p, emb / "reports" / "videos" / "mujoco_pbr_showcase_preview.png", "FIG 07.B // CRISP 35° AUTO-SMOOTH CAD MESHES", "100% untouched B-Rep visuals over identical 500 Hz physics", contain=True)}
@@ -1279,12 +1257,12 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
         <!-- ==================== 08 INTERFACES ==================== -->
         <section class="chapter" id="chapter-interfaces">
           <div class="kicker kicker-bronze">08 // HUMAN-MACHINE SURFACES</div>
-          <h1>All 8 Interfaces, Cockpits &amp; On-Body Displays</h1>
+          <h1>All 7 Interfaces, Cockpits &amp; On-Body Displays</h1>
           <p class="lead">
             Every off-body operator cockpit, diagnostics tool, and on-body physical screen unified under Pokebot Obsidian Spec.
           </p>
 
-          <h2><span><span class="h2-idx">08.1</span>Off-Body Operator Cockpits &amp; Diagnostic Tools (IF-01, 02, 05–08)</span></h2>
+          <h2><span><span class="h2-idx">08.1</span> Off-Body Operator Cockpits &amp; Diagnostic Tools (IF-01, 02, 05–07)</span></h2>
           <div class="table-wrap" style="max-height:none;">
             <table>
               <thead><tr><th>ID</th><th>Interface</th><th>Auth / Security</th><th>Purpose &amp; Telemetry</th><th>Launch / Open</th></tr></thead>
@@ -1293,27 +1271,15 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
                 <tr><td class="mono dim">IF-02</td><td><strong>Companion Web Cockpit</strong></td><td><span class="sig sig-ok">PBKDF2 PIN + HMAC</span></td><td>10 Hz SSE, 16-sector 360° polar radar, Owner vs Guest RBAC, 5-fail <code>429</code> lockout, Privacy Mute <code>403</code> cam cut, Qwen chat &amp; capability toggles</td><td><code>pokebot app --port 8765</code></td></tr>
                 <tr><td class="mono dim">IF-05</td><td><strong>Central Factory Hub</strong></td><td><span class="sig">LOCAL</span></td><td>This 13-chapter human documentation hub &amp; Robotics 101 interactive course</td><td><code>pokebot hub</code></td></tr>
                 <tr><td class="mono dim">IF-06</td><td><strong>500 Hz Flight Replay</strong></td><td><span class="sig">LOCAL</span></td><td>Offline black-box oscilloscope: motor torques, winding temps, 8× FSR GRF, pack V &amp; events</td><td>{_link_btn(out_p, flight_replay_html, "Open Replay", small=True)}</td></tr>
-                <tr><td class="mono dim">IF-07</td><td><strong>Interactive 3D GLB Viewer</strong></td><td><span class="sig">LOCAL</span></td><td>Browser WebGL inspector for orbiting the compiled metallic CAD silhouette</td><td>{_link_btn(out_p, glb_viewer_html, "Open 3D GLB", small=True)}</td></tr>
-                <tr><td class="mono dim">IF-08</td><td><strong>Unified CLI Shell</strong></td><td><span class="sig">OS USER</span></td><td><code>pokebot</code>, <code>pokebot-factory</code>, <code>pokebot-training</code> inside <code>conda activate pokebot</code></td><td><code>pokebot --help</code></td></tr>
+                <tr><td class="mono dim">IF-07</td><td><strong>Unified CLI Shell</strong></td><td><span class="sig">OS USER</span></td><td><code>pokebot</code>, <code>pokebot-factory</code>, <code>pokebot-training</code> inside <code>conda activate pokebot</code></td><td><code>pokebot --help</code></td></tr>
               </tbody>
             </table>
           </div>
 
-          <h2><span><span class="h2-idx">08.2</span>On-Body Physical Displays &amp; Optics (IF-03, IF-04)</span></h2>
-          <div class="editorial-grid">
-            <div class="editorial-item">
-              <div class="kicker kicker-bronze">IF-03 // REAR 128×128 DEAD-FRONT STEALTH OLED</div>
-              <h3>Waveshare 1.5" RGB OLED (Rear Bay Z=428 mm)</h3>
-              <p>Invisible when off; displays pack SOC%, peak motor temp, active mode, <code>CAM OFF</code> privacy badge, and scannable Wi-Fi onboarding QR code (<code>AP=Hitmonlee-Setup-106</code>) whenever headless networking is needed.</p>
-            </div>
-            <div class="editorial-item">
-              <div class="kicker kicker-bronze">IF-04 // LIVING DUAL-AMOLED EYES + RGBW + 5W TORCH</div>
-              <h3>2× Waveshare 1.64" AMOLED Visor Displays</h3>
-              <p>Animated living pupils across 7 expressive states (<code>Idle Blink</code>, <code>Wake Ramp</code>, <code>Guard Focus</code>, <code>UwU Hearts</code>, <code>Qwen Voice EQ</code>, <code>Low-Batt</code>, <code>E-Stop Red</code>) paired with multi-color RGBW halos and twin baffled 5 W TIR beams.</p>
-            </div>
-          </div>
+          <h2><span><span class="h2-idx">08.2</span> Interactive On-Body Screens — Dual Living AMOLED Eyes &amp; Rear 128×128 Stealth OLED (IF-03, IF-04)</span></h2>
+          {onbody_oled_html}
 
-          <h2><span><span class="h2-idx">08.3</span>Visual Interface &amp; Night Optics Proofs</span></h2>
+          <h2><span><span class="h2-idx">08.3</span> Visual Interface &amp; Night Optics Proofs</span></h2>
           <div class="stage-grid">
             {_stage_img(out_p, emb / "reports" / "interfaces_software_sheet.png", "FIG 08.A // SOFTWARE INTERFACES (#01, #02, #05–#08)", "Sandbox HUD, Companion Cockpit 360° scope, Qwen chat & 500 Hz Flight Replay", contain=True)}
             {_stage_img(out_p, emb / "reports" / "interfaces_preview_sheet.png", "FIG 08.B // ON-BODY OLEDS (#03, #04)", "Live pixel output from pokebot.hri.pixel_display & qr_provisioning", contain=True)}
@@ -1338,12 +1304,10 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           </div>
 
           <div class="btn-row">
-            {_link_btn(out_p, bom_csv_p, "Download SG BOM CSV", primary=True)}
-            {_link_btn(out_p, sourcing_md_p, "EN + 中文 Sourcing Playbook (MD)")}
-            {_link_btn(out_p, emb / "reports" / "order_pack_summary.md", "CAD Order Pack Summary")}
+            {_link_btn(out_p, bom_csv_p, "Download SG BOM CSV (Excel)", primary=True, download=True)}
           </div>
 
-          <h2><span><span class="h2-idx">09.1</span>100% Accounted Cost Breakdown &amp; Staged Order Plan</span></h2>
+          <h2><span><span class="h2-idx">09.1</span> 100% Accounted Cost Breakdown &amp; Staged Order Plan</span></h2>
           <div class="hairline-grid cols-2">
             <div class="hairline-cell">{''.join(subsys_bars_html)}</div>
             <div class="hairline-cell" style="display:flex;flex-direction:column;gap:14px;">
@@ -1353,7 +1317,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             </div>
           </div>
 
-          <h2><span><span class="h2-idx">09.2</span>Complete Itemized BOM Ledger ({len(bom_rows)} Lines — Live Search &amp; Totals)</span></h2>
+          <h2><span><span class="h2-idx">09.2</span> Complete Itemized BOM Ledger ({len(bom_rows)} Lines — Live Search &amp; Totals)</span></h2>
           <div class="filter-bar">
             <input type="search" id="bomSearch" placeholder="Search part, MPN, or supplier..." style="min-width:280px;"/>
             <select id="bomSubFilter">
@@ -1383,7 +1347,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             <div class="bar-track"><div class="bar-fill" id="asmProgressBar" style="width:0%"></div></div>
           </div>
 
-          <h2><span><span class="h2-idx">10.1</span>Workbench Tools &amp; Field-Service Swap Times</span></h2>
+          <h2><span><span class="h2-idx">10.1</span> Workbench Tools &amp; Field-Service Swap Times</span></h2>
           <div class="editorial-grid">
             <div class="editorial-item">
               <div class="kicker kicker-bronze">REQUIRED TOOLS</div>
@@ -1399,10 +1363,10 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             </div>
           </div>
 
-          <h2><span><span class="h2-idx">10.2</span>Step-by-Step Build Sequence</span></h2>
+          <h2><span><span class="h2-idx">10.2</span> Step-by-Step Build Sequence</span></h2>
           {''.join(lego_steps_html)}
 
-          <h2><span><span class="h2-idx">10.3</span>Fastener Torque Schedule (Always Visible on Workbench)</span></h2>
+          <h2><span><span class="h2-idx">10.3</span> Fastener Torque Schedule (Always Visible on Workbench)</span></h2>
           <div class="table-wrap" style="max-height:none;">
             <table>
               <thead><tr><th>Fastener / Hardware</th><th class="num">Qty</th><th>Tool</th><th class="num">Torque</th><th>Locations</th></tr></thead>
@@ -1443,7 +1407,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
             <div class="hairline-cell"><div class="stat-k">Day-1 Safety</div><div class="stat-v">4040 Gantry</div><div class="stat-s">Tether + RF E-Stop mandatory</div></div>
           </div>
 
-          <h2><span><span class="h2-idx">STEP 01</span>Flash Jetson Orin NX &amp; Install Pokebot OS + Local Qwen 2.5</span></h2>
+          <h2><span><span class="h2-idx">STEP 01</span> Flash Jetson Orin NX &amp; Install Pokebot OS + Local Qwen 2.5</span></h2>
           <p class="prose">Flash JetPack 6 (Ubuntu 22.04) onto the internal M.2 NVMe SSD with <code>PREEMPT_RT</code> enabled, install Pokebot + local Ollama <code>qwen2.5:3b</code>, and export your private Owner PIN.</p>
           <pre><code>git clone &lt;your-pokebot-repo&gt; ~/Pokebot &amp;&amp; cd ~/Pokebot
 pip install -e .
@@ -1451,7 +1415,7 @@ curl -fsSL https://ollama.com/install.sh | sh
 ollama pull qwen2.5:3b
 export POKEBOT_OWNER_PIN="your-private-pin"</code></pre>
 
-          <h2><span><span class="h2-idx">STEP 02</span>Bring Up 4× CAN-FD Buses &amp; Verify All 34 Node IDs</span></h2>
+          <h2><span><span class="h2-idx">STEP 02</span> Bring Up 4× CAN-FD Buses &amp; Verify All 34 Node IDs</span></h2>
           <pre><code>for ch in can0 can1 can2 can3; do
   sudo ip link set $ch type can bitrate 1000000 dbitrate 5000000 fd on
   sudo ip link set up $ch
@@ -1460,7 +1424,7 @@ done
 pokebot bench --robot {_esc(rid)}</code></pre>
           {setup_can_map_html}
 
-          <h2><span><span class="h2-idx">STEP 03</span>Headless Wi-Fi, Phone Hotspot &amp; 5G Onboarding (Rear OLED QR)</span></h2>
+          <h2><span><span class="h2-idx">STEP 03</span> Headless Wi-Fi, Phone Hotspot &amp; 5G Onboarding (Rear OLED QR)</span></h2>
           <div class="editorial-grid">
             <div class="editorial-item">
               <div class="kicker kicker-bronze">SCAN REAR CHEST QR FROM PHONE</div>
@@ -1474,11 +1438,11 @@ pokebot bench --robot {_esc(rid)}</code></pre>
             </div>
           </div>
 
-          <h2><span><span class="h2-idx">STEP 04</span>Day-1 Gantry Tether Bring-Up &amp; Progressive Activation</span></h2>
+          <h2><span><span class="h2-idx">STEP 04</span> Day-1 Gantry Tether Bring-Up &amp; Progressive Activation</span></h2>
           <p class="prose">Hang Hitmonlee from the 4040 gantry (feet 5 cm above mat), verify 54.6 V precharge + 57 V OVP chopper, trip the wireless E-Stop keyfob to confirm <code>&lt;10 ms</code> torque cut, then unlock capabilities progressively via the Companion Cockpit: <code>l0_robstride_can_hw</code> → <code>l1_gpu_athletic_rl_policies</code> → <code>l4_local_vlm_gguf</code>.</p>
           <pre><code>pokebot app --host 0.0.0.0 --port 8765</code></pre>
 
-          <h2><span><span class="h2-idx">STEP 05</span>Pre-Release Home Safety &amp; Privacy Checklist (Always Visible)</span></h2>
+          <h2><span><span class="h2-idx">STEP 05</span> Pre-Release Home Safety &amp; Privacy Checklist (Always Visible)</span></h2>
           <div class="table-wrap" style="max-height:none;">
             <table>
               <thead><tr><th>Safety / Privacy Gate</th><th>Mechanism</th><th>Verify Before Untethered Home Use</th></tr></thead>
@@ -1494,10 +1458,10 @@ pokebot bench --robot {_esc(rid)}</code></pre>
 
         <!-- ==================== 12 SHOWCASE & IRL DEMOS ==================== -->
         <section class="chapter" id="chapter-showcase">
-          <div class="kicker kicker-bronze">12 // "SO SHOW ME YOUR ROBOT" — CURATED MEDIA GALLERY &amp; IRL DEMOS</div>
+          <div class="kicker kicker-bronze">12 // CURATED MEDIA GALLERY &amp; IRL DEMOS</div>
           <h1>Showcase &amp; Real-World Demos</h1>
           <p class="lead">
-            One curated showcase mirroring the repo's <code>embodiments/{_esc(rid)}/showcase/</code> folder — hero Cycles builds, pitch-dark Activate, 7 bilingual actions, photoreal MuJoCo→Blender replays, and your physical IRL build clips.
+            Curated showcase mirroring <code>embodiments/{_esc(rid)}/showcase/</code> — Cycles studio builds, pitch-dark activation &amp; guard replays, photoreal MuJoCo→Blender city replays, live apartment Sandbox proofs, and future hardware clips.
           </p>
 
           <div class="hairline-grid cols-4">
@@ -1527,7 +1491,7 @@ pokebot bench --robot {_esc(rid)}</code></pre>
           <div class="tab-panel" id="panel-show-actions">
             <div class="stage-grid">
               {_stage_video(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4", "SHOWCASE 02.A // 'HITMONLEE, ACTIVATE' IN PITCH DARK", "AMOLED eye wake animation, RGBW glow & staggered guard footwork", poster=emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")}
-              {_stage_video(out_p, emb / "reports" / "videos" / "programmed_actions_showcase.mp4", "SHOWCASE 02.B // ALL 7 BILINGUAL PROGRAMMED ACTIONS", "Guard, Hayyaa, T-Pose, Crouch, Dab, Wave & Mojimoji UwU", poster=emb / "reports" / "videos" / "programmed_actions_strip.png")}
+              {_stage_video(out_p, emb / "showcase" / "02_programmed_actions" / "106_hitmonlee__studio__cycles_replay__guard_stance.mp4", "SHOWCASE 02.B // CYCLES PHOTOREAL GUARD REPLAY", "500 Hz MuJoCo martial guard rollout reverse-rendered on the Cycles metallic rig", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
             </div>
           </div>
 
@@ -1560,8 +1524,8 @@ pokebot hub</code></pre>
           </div>
 
           <div class="btn-row">
-            {_link_btn(out_p, showcase_md_p, "Open Showcase Folder Index (MD)", primary=True)}
-            {_link_btn(out_p, glb_viewer_html, "Interactive 3D GLB Inspector")}
+            <a class="btn btn-primary" href="#sandbox" data-nav="sandbox">07 · Launch Live 3D Sandbox →</a>
+            {_link_btn(out_p, flight_replay_html, "Open 500 Hz Flight Replay (HTML)")}
           </div>
         </section>
 
@@ -1572,12 +1536,6 @@ pokebot hub</code></pre>
           <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
         </div>
       </main>
-
-      <!-- Sticky Right "On This Page" TOC (Auto-Synced to Active Chapter & Subpage!) -->
-      <aside class="toc-rail" id="tocRail" aria-label="On this page">
-        <div class="toc-title">On This Page</div>
-        <div id="tocList"></div>
-      </aside>
     </div>
   </div>
 
@@ -1597,37 +1555,8 @@ pokebot hub</code></pre>
       const sidebar = document.getElementById("sidebar");
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
-      const tocList = document.getElementById("tocList");
       let current = "intro";
-
-      // Auto-build sticky Right "On This Page" TOC for currently visible headings
-      const tocRail = document.getElementById("tocRail");
-      function refreshToc() {{
-        if (!tocList) return;
-        const sec = document.getElementById("chapter-" + current);
-        if (!sec) return;
-        let hs = Array.from(sec.querySelectorAll("h2")).filter((h) => h.offsetParent !== null);
-        if (!hs.length) {{
-          hs = Array.from(sec.querySelectorAll(".tab-panel.active h3")).filter((h) => h.offsetParent !== null);
-        }}
-        if (tocRail) tocRail.style.visibility = hs.length ? "visible" : "hidden";
-        tocList.innerHTML = "";
-        hs.forEach((h, i) => {{
-          if (!h.id) h.id = "sec-" + current + "-" + i;
-          const a = document.createElement("a");
-          a.className = "toc-link" + (i === 0 ? " active" : "");
-          a.href = "#" + h.id;
-          const clone = h.cloneNode(true);
-          clone.querySelectorAll(".h2-idx, .sig, .kicker").forEach((el) => el.remove());
-          a.textContent = (clone.textContent || h.textContent || "").trim();
-          a.addEventListener("click", (e) => {{
-            e.preventDefault();
-            const top = h.getBoundingClientRect().top + window.scrollY - 68;
-            window.scrollTo({{ top: Math.max(0, top), behavior: "smooth" }});
-          }});
-          tocList.appendChild(a);
-        }});
-      }}
+      function refreshToc() {{}}
       window.__pokebotRefreshToc = refreshToc;
 
       function showChapter(id, pushHistory) {{
@@ -1917,7 +1846,8 @@ pokebot hub</code></pre>
 
       showChapter((location.hash || "#intro").slice(1), false);
     }})();
-    {ROBOTICS_101_JS}
+    {ONBODY_OLED_JS}
+{ROBOTICS_101_JS}
     (function () {{
       const h = (location.hash || "").slice(1);
       if (h.startsWith("robotics-101/") && typeof window.__pokebotOpenR101Sub === "function") {{

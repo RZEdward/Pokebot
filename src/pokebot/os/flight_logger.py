@@ -121,7 +121,7 @@ class HighRateFlightLogger:
             return np.arange(self._count, dtype=np.int64)
         return np.concatenate([np.arange(self._idx, self.capacity), np.arange(0, self._idx)])
 
-    def dump_incident(self, out_dir: str | Path, *, reason: str = "incident", robot_id: str = "hitmonlee_v2") -> dict[str, Path]:
+    def dump_incident(self, out_dir: str | Path, *, reason: str = "incident", robot_id: str = "106_hitmonlee") -> dict[str, Path]:
         """Synchronously snapshot the rolling ring buffer and flush `.npz` + `.jsonl` + `schema.json`."""
         d = Path(out_dir).resolve()
         d.mkdir(parents=True, exist_ok=True)

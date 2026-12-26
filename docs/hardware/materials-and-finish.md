@@ -1,6 +1,6 @@
 # Hitmonlee V2 — Manufacturable Materials, Finishes & Qualification Gates
 
-**Machine-Readable Authority:** [design/v2-metallic/materials-spec-v2.json](../../../design/v2-metallic/materials-spec-v2.json)
+**Machine-Readable Authority:** [`embodiments/106_hitmonlee/spec/materials.json`](../../embodiments/106_hitmonlee/spec/materials.json)
 
 > **Qualification Honesty:** PBR studio renders illustrate intended color, metallic contrast, and sheen only. No coating, bellows elastomer, grip pad, or optical visor is qualified for hardware release until physical supplier coupons pass adhesion, abrasion, flex-fatigue, friction, and camera-transmission bench tests.
 

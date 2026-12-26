@@ -13,7 +13,7 @@ Strict honesty policy (enforced by `tests/test_checkpoint2_framework.py`):
       * `"PASS"` — real policy genuinely passes strict criteria on the true un-cheated arena
       * `"BENCHMARK_READY_NEEDS_GPU_RL"` — 500 Hz physics, arena, reset, step, observation, reward,
         thermal/torque limits, and GPU training entrypoints are 100% verified (0 NaNs), awaiting
-        multi-million-step cloud GPU PPO / MJX / Isaac Lab training via `tools/gpu_train_cp2.py`.
+        multi-million-step cloud GPU PPO / MJX / Isaac Lab training via `tools/training/train_cp2_gpu.py`.
       * `"FAIL"` — broken environment, NaN/Inf, or failed physics/anti-cheat check.
 
 Fast mode (`verify_checkpoint2_framework`) runs in <25 seconds on any laptop CPU without wasting
@@ -107,11 +107,6 @@ def _find_saved_policy(emb: Path, skill_id: str) -> tuple[Path | None, Path | No
     pz, vn = pol_dir / "policy.zip", pol_dir / "vecnorm.pkl"
     if pz.exists() and vn.exists():
         return pz, vn
-    if skill_id == "walk_omni":
-        arch = emb / "_archive" / "pre_cp1_policies"
-        ap, av = arch / "hitmonlee_v2_walk_ppo_best.zip", arch / "hitmonlee_v2_walk_vecnorm_best.pkl"
-        if ap.exists() and av.exists():
-            return ap, av
     return None, None
 
 
@@ -167,9 +162,11 @@ def _eval_saved_walk_omni(emb: Path, record_video: bool = True) -> dict[str, Any
     dist_x = float(env.data.qpos[0])
     vid_rel = "reports/videos/cp2_walk_omni.mp4"
     if record_video and frames:
+        from pokebot.common.paths import resolve_mjcf_path
+
         _save_video(frames, emb / vid_rel, fps=25)
         export_mujoco_replay_bundle(
-            emb / "build" / f"{emb.name}_metallic.xml",
+            resolve_mjcf_path(emb, interactive=False),
             qpos_log,
             emb / "policies" / "walk_omni" / "replay_bundle.npz",
             fps=25,
@@ -442,7 +439,7 @@ def _smoke_verify_env(
         + (
             "Saved GPU PPO policy PASSED strict criteria."
             if passed
-            else f"Awaiting cloud GPU PPO ({spec.recommended_gpu_steps/1e6:.1f}M steps via tools/gpu_train_cp2.py). Criteria: {spec.pass_criteria_summary}"
+            else f"Awaiting cloud GPU PPO ({spec.recommended_gpu_steps/1e6:.1f}M steps via tools/training/train_cp2_gpu.py). Criteria: {spec.pass_criteria_summary}"
         )
     )
     return {
@@ -549,7 +546,7 @@ def verify_checkpoint2_framework(
         "skills_passed": f"{n_pass}/{len(results)}",
         "skills_awaiting_gpu_rl": n_gpu_queued,
         "elapsed_s": round(time.perf_counter() - t0, 1),
-        "gpu_train_command": "python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 2000000 --device cuda",
+        "gpu_train_command": "python tools/training/train_cp2_gpu.py --skill all --n-envs 32 --steps 2000000 --device cuda",
         "grid_rel": "reports/videos/checkpoint2_skills_grid.png" if tiles else None,
         "skills": results,
     }

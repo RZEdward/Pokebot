@@ -1,0 +1,140 @@
+{
+  "robot_id": "106_hitmonlee",
+  "schema_version": "2.0",
+  "description": "CIE-LCh material palette contract for 2D concept scanning & Blender Ground-Truth Material-ID passes. Generalizable across all #001..#151 Pokemon.",
+  "materials": [
+    {
+      "id": 1,
+      "name": "armor_primary",
+      "label": "Satin Cocoa-Bronze Armor",
+      "role": "structural_armor",
+      "ref_rgb": [138, 96, 69],
+      "lch_weights": [0.45, 1.0, 2.2],
+      "matid_rgb": [180, 110, 60],
+      "blender_slots": ["bronze", "torso_bronze", "armor_bronze"]
+    },
+    {
+      "id": 2,
+      "name": "joint_dark",
+      "label": "Dark Gunmetal & Corrugated TPU Bellows",
+      "role": "structural_joint",
+      "ref_rgb": [46, 42, 40],
+      "lch_weights": [1.3, 1.0, 0.25],
+      "matid_rgb": [45, 55, 70],
+      "blender_slots": ["gunmetal", "bellows", "dark_joint"]
+    },
+    {
+      "id": 3,
+      "name": "metal_bright",
+      "label": "Brushed Titanium / Silver Forearm & Talons",
+      "role": "structural_metal",
+      "ref_rgb": [168, 170, 174],
+      "lch_weights": [1.1, 1.4, 0.2],
+      "matid_rgb": [175, 185, 200],
+      "blender_slots": ["chrome", "silver_bellows", "brushed_ti"]
+    },
+    {
+      "id": 4,
+      "name": "visor_black",
+      "label": "Gloss Smoked Obsidian Eye Visor",
+      "role": "optics_housing",
+      "ref_rgb": [16, 17, 20],
+      "lch_weights": [1.4, 1.2, 0.1],
+      "matid_rgb": [15, 20, 35],
+      "blender_slots": ["visor_black", "visor"]
+    },
+    {
+      "id": 5,
+      "name": "emissive_white",
+      "label": "Cool-White OLED U-Eyes",
+      "role": "optics_emissive",
+      "ref_rgb": [244, 246, 250],
+      "lch_weights": [1.6, 1.5, 0.1],
+      "matid_rgb": [245, 248, 255],
+      "blender_slots": ["eye_white", "led_white"]
+    }
+  ],
+  "specular_repair": {
+    "highlight_l_min": 80.0,
+    "highlight_c_max": 18.0,
+    "crevice_l_max": 16.0,
+    "crevice_c_max": 10.0,
+    "preserve_emissive_in_band_z": [1.05, 1.28]
+  },
+  "zones": [
+    {
+      "zone_id": "head_brow_eyes",
+      "label": "Head Crown, Brow & Recessed Eyes",
+      "alignment_mode": "rigid_trunk",
+      "edge_mode": "full",
+      "perspective_floor_zone": false,
+      "z_band_m": [1.09, 1.35],
+      "y_band_m": [-0.21, 0.21],
+      "views": ["front", "side"]
+    },
+    {
+      "zone_id": "torso_upper",
+      "label": "Torso Flanks & Side Cheek / Shoulder Bevels",
+      "alignment_mode": "rigid_trunk",
+      "edge_mode": "full",
+      "perspective_floor_zone": false,
+      "z_band_m": [0.81, 1.16],
+      "y_band_m": [-0.23, 0.23],
+      "views": ["front", "side", "rear"]
+    },
+    {
+      "zone_id": "waist_pelvis",
+      "label": "Waist Bellows & V-Shaped Pelvis Armor",
+      "alignment_mode": "rigid_trunk",
+      "edge_mode": "full",
+      "perspective_floor_zone": false,
+      "z_band_m": [0.60, 0.87],
+      "y_band_m": [-0.20, 0.20],
+      "views": ["front", "side", "rear"]
+    },
+    {
+      "zone_id": "shoulders_arms",
+      "label": "Shoulders, Pauldrons & Upper-Arm Bellows",
+      "alignment_mode": "articulated",
+      "edge_mode": "envelope_only",
+      "perspective_floor_zone": false,
+      "z_band_m": [0.80, 1.17],
+      "y_band_m": [0.18, 0.37],
+      "symmetric_pair": true,
+      "views": ["front"]
+    },
+    {
+      "zone_id": "hands_wrists",
+      "label": "Flush Wrists, Sculpted Palms & C-Curled Fingers",
+      "alignment_mode": "articulated",
+      "edge_mode": "full",
+      "perspective_floor_zone": false,
+      "z_band_m": [0.47, 0.72],
+      "y_band_m": [0.22, 0.44],
+      "symmetric_pair": true,
+      "views": ["front"]
+    },
+    {
+      "zone_id": "knees_shanks",
+      "label": "Smooth Rounded Knee Domes & Shank Pushrods",
+      "alignment_mode": "articulated",
+      "edge_mode": "full",
+      "perspective_floor_zone": false,
+      "z_band_m": [0.28, 0.48],
+      "y_band_m": [0.06, 0.26],
+      "symmetric_pair": true,
+      "views": ["front", "side"]
+    },
+    {
+      "zone_id": "feet_claws",
+      "label": "Raised-Instep Boots & 3 Brushed-Titanium Talons",
+      "alignment_mode": "articulated",
+      "edge_mode": "full",
+      "perspective_floor_zone": true,
+      "z_band_m": [0.00, 0.16],
+      "y_band_m": [0.05, 0.29],
+      "symmetric_pair": true,
+      "views": ["front", "side"]
+    }
+  ]
+}

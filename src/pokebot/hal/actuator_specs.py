@@ -2,7 +2,7 @@
 
 Single source of truth shared cleanly downward from L0 `pokebot.hal` (zero upward
 imports into `pokebot.factory`, `pokebot.sim`, `pokebot.control`, or `pokebot.autonomy`).
-Matches `embodiments/hitmonlee_v2/spec/motor_map.json`, `spec/actuators.json`, and
+Matches `embodiments/106_hitmonlee/spec/motor_map.json`, `spec/actuators.json`, and
 `build/hitmonlee_v2_metallic.xml` 1:1 (including `shoulder_yaw` = RobStride RS-00
 14.0 Nm peak / 5.0 Nm continuous and legal `kd <= 5.0` on RS-02/RS-00!).
 """

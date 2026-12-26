@@ -57,7 +57,7 @@ def run_lab() -> dict[str, float]:
     obj_wild = ppo_clipped_objective(np.full_like(adv95, 3.50), adv95, eps=0.2)
     print(f"  PPO L^CLIP @ r=1.08: {obj_safe:+.4f}  |  @ wild r=3.50: {obj_wild:+.4f} (vs unclipped {obj_wild_unclipped:+.4f} — trust region capped!)")
 
-    onnx_p = ROOT / "embodiments" / "hitmonlee_v2" / "policies" / "walk_omni" / "policy_folded.onnx"
+    onnx_p = ROOT / "embodiments" / "106_hitmonlee" / "policies" / "walk_omni" / "policy_folded.onnx"
     p99_ms = 0.0
     if onnx_p.exists():
         from pokebot.control.onnx_policy import ONNXPolicyRunner

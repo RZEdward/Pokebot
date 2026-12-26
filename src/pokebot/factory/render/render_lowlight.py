@@ -17,10 +17,10 @@ daytime renders or compiled CAD/MJCF artifacts):
       refined warm champagne-amber telemetry glow, plus rear shoulder-port & knee halos.
 
 Run via Blender:
-  blender --background --python-exit-code 1 --python src/pokebot/factory/render/render_lowlight.py -- embodiments/hitmonlee_v2
+  blender --background --python-exit-code 1 --python src/pokebot/factory/render/render_lowlight.py -- embodiments/106_hitmonlee
 
 Stitch via Python:
-  python -c "from pathlib import Path; from pokebot.factory.render.render_lowlight import stitch_lowlight_sheet; stitch_lowlight_sheet(Path('embodiments/hitmonlee_v2/renders'))"
+  python -c "from pathlib import Path; from pokebot.factory.render.render_lowlight import stitch_lowlight_sheet; stitch_lowlight_sheet(Path('embodiments/106_hitmonlee/renders'))"
 """
 
 from __future__ import annotations

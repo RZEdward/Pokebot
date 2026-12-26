@@ -71,7 +71,7 @@ class PersonaProfile:
     @classmethod
     def default_hitmonlee(cls) -> "PersonaProfile":
         return cls(
-            robot_id="hitmonlee_v2",
+            robot_id="106_hitmonlee",
             name_en="Hitmonlee",
             name_zh="飞腿郎",
             name_pinyin="Fēi tuǐ láng",

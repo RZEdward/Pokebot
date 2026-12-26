@@ -253,14 +253,16 @@ def build_pbr_arena_xml(
 
 def ensure_cp2_arena_xml(skill_id: str, embodiment_dir: str | Path) -> Path:
     """Build or update the un-cheated Tier 1A PBR arena XML for `skill_id`."""
+    from pokebot.common.paths import resolve_mjcf_path
+
     if skill_id not in CP2_SKILL_SPECS:
         raise ValueError(f"Unknown CP2 skill '{skill_id}'. Valid: {ALL_CP2_SKILLS}")
     emb = Path(embodiment_dir).resolve()
-    pbr_xml = emb / "build" / f"{emb.name}_metallic_interactive.xml"
+    pbr_xml = resolve_mjcf_path(emb, interactive=True)
     if not pbr_xml.exists():
         from pokebot.sim.arenas.mesh_lod import ensure_interactive_lod_xml
 
-        pbr_xml = ensure_interactive_lod_xml(emb / "build" / f"{emb.name}_metallic.xml")
+        pbr_xml = ensure_interactive_lod_xml(resolve_mjcf_path(emb, interactive=False))
 
     out_xml = emb / "build" / "arenas" / CP2_SKILL_SPECS[skill_id].arena_filename
     if skill_id == "push_balance":

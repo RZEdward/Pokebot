@@ -1,0 +1,265 @@
+{
+  "schema_version": "2.0",
+  "robot_id": "106_hitmonlee",
+  "display_name": "Hitmonlee V2 Metallic (#106)",
+  "philosophy": "2D orthographic concept is the aesthetic north star; final 3D geometry is a genuinely fabricatable, hex-key-assemblable hardware machine. For hard-surface metallic robots like Hitmonlee V2, 100% of exterior bodywork, mechanical joint armor, end-effectors, linkages, and mating rims are authored in true OpenCASCADE B-Rep NURBS CAD (build123d) fitted directly to the locked multi-view silhouettes with real fastening interfaces (reserving triangle sculpts strictly for organic/cloth/fur robots).",
+  "zones": [
+    {
+      "zone_id": "head_brow_eyes",
+      "label": "1. Head Crown, Brow & Recessed Visor Eyes",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Hard-surface metallic monocoque torso/brow dome is authored as true multi-view silhouette-locked OpenCASCADE B-Rep NURBS CAD (`torso_brep.py`: 4.2 mm hollow MJF PA12 shell, glass-smooth dome, razor-sharp CNC-beveled eye visor recess, and conformal curved B-Rep polycarbonate optics + glowing white U-eyes) — eliminating raw AI triangle-mesh displacement artifacts.",
+      "parts": [
+        "torso_monocoque_bronze",
+        "visor_gloss_black",
+        "eyes_glowing_white"
+      ],
+      "parent_structure": "torso_spine_7075",
+      "fastening_method": "4x M3 brass heat-set inserts molded into internal visor perimeter bosses + cast PC lens seated with 1.0 mm EPDM dust gasket; rear LED diffuser PCB clipped behind U-eye apertures.",
+      "clamshell_or_access": "Internal access through rear torso battery/service hatch & front/rear vertical split seam (M4 hex key).",
+      "concept_deviation_notes": "Zero mouth preserved; temple region locally Taubin-faired to eliminate raw AI vertical crease.",
+      "visual_acceptance_criteria": [
+        "Mirror-smooth satin cocoa-bronze dome with zero vertical temple creases or dents",
+        "Deep gloss-black recessed visor sockets matching Stage 1 pixel-traced contour",
+        "Crisp bright white upright U-eyes cleanly recessed inside black sockets, zero mouth"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.22, 0.04, 0.78, 0.30],
+      "camera_target_m": [0.02, 0.0, 1.19],
+      "camera_dist_m": 0.72,
+      "cam_views": ["front", "three_quarter"]
+    },
+    {
+      "zone_id": "torso_rear_hatch",
+      "label": "2. Rear Torso, Lifting O-Ring, Battery Hatch & Cooling Louvers",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "True multi-view silhouette-locked OpenCASCADE B-Rep NURBS rear carapace (`torso_brep.py`) delivering razor-sharp CNC battery hatch panel-line seams, 4 crisp through-cut exhaust louvers over a recessed dark plenum, flush pill pocket for the 17-4PH stainless gantry lifting O-ring, and real buildable split clamshells + removable battery door (.step + .3mf).",
+      "parts": [
+        "torso_monocoque_bronze",
+        "torso_front_clamshell",
+        "torso_rear_clamshell",
+        "torso_battery_hatch",
+        "gantry_lifting_eye",
+        "rear_vent_backing",
+        "torso_spine_7075",
+        "battery_pack_13s4p",
+        "electronics_stack"
+      ],
+      "parent_structure": "torso_spine_7075",
+      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing bolted to inner hatch face); 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
+      "clamshell_or_access": "Rear battery door lifts off in <20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum.",
+      "concept_deviation_notes": "Lifting O-ring uses machined 17-4PH circular bail seated in recessed oval pocket; zero protruding AI nub/horn above pocket.",
+      "visual_acceptance_criteria": [
+        "Zero stray mesh spike or horn protruding above the lifting O-ring on side or rear profile",
+        "Crisp dark-gunmetal circular lifting O-ring centered cleanly in recessed pocket",
+        "4 sharp horizontal exhaust louvers backed by dark recessed plenum with zero internal blower poke-through"
+      ],
+      "concept_ref_view": "rear",
+      "concept_crop_uv": [0.20, 0.04, 0.80, 0.44],
+      "camera_target_m": [-0.03, 0.0, 1.07],
+      "camera_dist_m": 0.96,
+      "cam_views": ["rear", "side_left"]
+    },
+    {
+      "zone_id": "shoulders_collars",
+      "label": "3. Shoulders, Pauldrons & Upper-Arm Collar Interface",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Precision build123d revolved/filleted pauldron dome guarantees exact concentric clearance around the RS-02 shoulder pitch/roll gimbal, zero wrinkled AI armpit seams, and real M3 flange mounting onto the actuator housing.",
+      "parts": [
+        "shoulder_pauldron_left",
+        "shoulder_pauldron_right",
+        "shoulder_collar_left",
+        "shoulder_collar_right",
+        "rs02_drum_y",
+        "upper_arm_bellows"
+      ],
+      "parent_structure": "shoulder_collar_left",
+      "fastening_method": "Pauldron bolts via 4x M3 SHCS + heat-set inserts to RS-02 outer rotor flange; upper-arm TPU 90A bellows seats into machined 3 mm retention groove on dark-gunmetal shoulder collar.",
+      "clamshell_or_access": "2-piece clamshell or slip-over outer cap fastened from inner collar rim before sliding upper-arm bellows up.",
+      "concept_deviation_notes": "Dark-gunmetal inner shoulder collar slightly recessed (3 mm) to give clean 120 deg shoulder pitch & 95 deg abduction without armor collision.",
+      "visual_acceptance_criteria": [
+        "Smooth, wrinkle-free satin bronze shoulder dome with crisp concentric dark-gunmetal inner collar",
+        "Zero floating air gap between torso, shoulder collar, pauldron, and upper-arm corrugated bellows",
+        "Symmetric left/right shoulder width matching concept A-pose silhouette"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.58, 0.16, 0.94, 0.42],
+      "camera_target_m": [0.01, -0.25, 1.04],
+      "camera_dist_m": 0.56,
+      "cam_views": ["front", "three_quarter"]
+    },
+    {
+      "zone_id": "elbows_forearms",
+      "label": "4. Elbows, Hinge Shroud & Forearm Bellows Collar",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Chopping an AI sculpt across the bent arm creates an ugly jagged diagonal slash across the inner elbow. Precision build123d B-Rep CAD produces a symmetrical rounded elbow armor cuff with clean flexural clearance and real bolt bosses.",
+      "parts": [
+        "elbow_cuff_left",
+        "elbow_cuff_right",
+        "rs00_drum_y",
+        "forearm_spine_7075",
+        "forearm_bellows"
+      ],
+      "parent_structure": "forearm_spine_7075",
+      "fastening_method": "2-piece bolted bronze cuff (2x M3 lateral SHCS into 7075-T6 elbow clevis ears); top and bottom machined dark-gunmetal bellows clamping rings retain upper-arm & pewter forearm TPU sleeves.",
+      "clamshell_or_access": "Outer/rear armor half bolts onto forearm clevis after RS-00 elbow drum is pinned; full hex-key access from rear.",
+      "concept_deviation_notes": "Inner elbow crease intentionally opens cleanly to dark-gunmetal drum & hinge yoke to allow 115 deg full martial guard flexion with 0 collisions.",
+      "visual_acceptance_criteria": [
+        "ZERO jagged diagonal cut or raw planar slice across the inner elbow metal or armor",
+        "Clean, symmetric rounded bronze cuff wrapping forearm seamlessly into brushed pewter forearm bellows",
+        "Zero exposed floating spine rod or air gap between upper-arm bellows, elbow drum, cuff, and forearm bellows"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.64, 0.32, 0.96, 0.56],
+      "camera_target_m": [0.02, -0.33, 0.85],
+      "camera_dist_m": 0.48,
+      "cam_views": ["front", "three_quarter"]
+    },
+    {
+      "zone_id": "hands_fingers",
+      "label": "5. Gauntlet Wrists, Mechanical Palm & Active 3-Finger Hands",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "3-finger hands must actively curl 92 deg into a tight martial fist driven by XC330 tendon servos and survive 100 N push-up extension stops — requires true precision CAD phalanges, knuckle barrels, and cleanly spaced finger kinematics (never lumpy overlapping ellipsoids).",
+      "parts": [
+        "hand_palm_bronze",
+        "hand_palm_frame",
+        "finger_prox_bronze",
+        "finger_prox_joint",
+        "finger_dist_bronze",
+        "finger_dist_joint",
+        "thumb_prox_bronze",
+        "thumb_prox_joint",
+        "thumb_dist_bronze",
+        "thumb_dist_joint"
+      ],
+      "parent_structure": "hand_palm_frame",
+      "fastening_method": "Wrist gauntlet bolts to RS-00 wrist-roll flange (4x M2.5); bronze dorsal palm shield bolts to 6061-T6 inner palm chassis (3x M2.5); each phalanx rides on Ø4 mm stainless shoulder pins with Dyneema tendon routing inside hollow channels.",
+      "clamshell_or_access": "Removable dorsal bronze palm cover exposes XC330 tendon spools and knuckle pins for rapid field maintenance.",
+      "concept_deviation_notes": "Cleanly spaced 3-finger layout (opposable inner thumb + 2 spaced fingers) with visible dark-gunmetal knuckle hinge barrels so tight 92 deg fist clench works with zero self-collision.",
+      "visual_acceptance_criteria": [
+        "Sleek tapered bronze wrist gauntlet & dorsal palm shield — NOT a bulbous egg",
+        "3 distinct, slender, well-proportioned armored fingers with clean daylight spacing — NOT bunched sausages",
+        "Crisp dark-gunmetal knuckle hinge barrels with ZERO black triangles poking through bronze armor"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.68, 0.48, 0.98, 0.72],
+      "camera_target_m": [0.03, -0.39, 0.59],
+      "camera_dist_m": 0.46,
+      "cam_views": ["front", "three_quarter"]
+    },
+    {
+      "zone_id": "waist_pelvis",
+      "label": "6. Corrugated Waist Bellows & Tapered Pelvis Armor",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Planar-slicing the AI sculpt at the waist creates a sharp un-manufacturable overhanging bucket rim. Precision build123d B-Rep pelvis armor delivers a smooth rolled waist collar, clean ventral/dorsal V-taper, and real bolted clamshell mounting to the 7075-T6 pelvis bridge.",
+      "parts": [
+        "pelvis_armor_bronze",
+        "pelvis_front_clamshell",
+        "pelvis_rear_clamshell",
+        "pelvis_bridge_7075",
+        "waist_bellows",
+        "realsense_d435i"
+      ],
+      "parent_structure": "pelvis_bridge_7075",
+      "fastening_method": "Front + Rear 2-piece bronze pelvis clamshell bolted via 4x M4 SHCS into 7075-T6 pelvis bridge bosses; waist TPU bellows clamped top & bottom in machined flanged retention grooves.",
+      "clamshell_or_access": "Front and rear pelvis shells split cleanly along the lateral midline (Y-plane) for 4-bolt removal without disassembling legs.",
+      "concept_deviation_notes": "Rolled beveled top rim seats cleanly around corrugated waist bellows with 4 mm flex clearance.",
+      "visual_acceptance_criteria": [
+        "ZERO sharp overhanging bucket lip or raw planar slice edge at top of pelvis",
+        "Smooth tapered bronze pelvis body matching concept front & side V-contour",
+        "Clean recessed dark waist bellows meeting torso bottom and pelvis top seamlessly"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.28, 0.36, 0.72, 0.60],
+      "camera_target_m": [0.0, 0.0, 0.74],
+      "camera_dist_m": 0.68,
+      "cam_views": ["front", "side_left"]
+    },
+    {
+      "zone_id": "hips_thighs",
+      "label": "7. Outer Hip Caps, Hip Shrouds & Thigh Bellows",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Outer hip caps wrap the heavy RS-04 hip-pitch output flange and must clear full hip abduction/flexion without pinching thigh bellows. Precision B-Rep domes guarantee symmetry, concentric fit, and 4x M4 flange mounting.",
+      "parts": [
+        "hip_armor_cap_left",
+        "hip_armor_cap_right",
+        "hip_shroud_gunmetal",
+        "rs04_drum_y",
+        "rs03_drum_x",
+        "thigh_spine_7075",
+        "thigh_bellows"
+      ],
+      "parent_structure": "hip_shroud_left",
+      "fastening_method": "Outer bronze hip cap bolts directly onto RS-04 hip-pitch rotor flange (4x M4); machined dark-gunmetal hip shroud clamps top end of corrugated thigh TPU bellows.",
+      "clamshell_or_access": "Direct outward bolt-on removal of bronze hip dome exposes RS-04 CAN connector and encoder zeroing port.",
+      "concept_deviation_notes": "Dark inner hip shroud keeps full 120 deg hip flexion clearance.",
+      "visual_acceptance_criteria": [
+        "Smooth rounded satin bronze outer hip domes symmetric left/right with crisp dark inner joint shroud",
+        "Zero sharp cut seams or gap between pelvis cutout, hip shroud, hip dome, and thigh bellows"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.46, 0.46, 0.78, 0.72],
+      "camera_target_m": [0.0, -0.14, 0.61],
+      "camera_dist_m": 0.58,
+      "cam_views": ["front", "three_quarter"]
+    },
+    {
+      "zone_id": "knees_pushrods",
+      "label": "8. Sculpted Knee Guards & Closed-Chain Rear Ankle Pushrods",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Slicing the AI sculpt at the knee leaves pinched upper corners and lumpy sides. Precision build123d B-Rep knee shields bolt squarely to the dark-gunmetal knee yoke with clean beveled flanks and zero interference with 135 deg deep crouch or twin rear pushrods.",
+      "parts": [
+        "knee_guard_left",
+        "knee_guard_right",
+        "rs04_drum_y",
+        "shank_spine_7075",
+        "shank_bellows",
+        "ankle_collar_cranks",
+        "ankle_rod_short",
+        "ankle_rod_long"
+      ],
+      "parent_structure": "ankle_collar_cranks",
+      "fastening_method": "Beveled bronze knee shield bolts via 2x M4 SHCS + dowel pins to front faces of knee yoke; twin rear two-stage 7075-T6 pushrods pin via M5 spherical rod ends between rear knee yoke and heel clevis ears.",
+      "clamshell_or_access": "Front knee cap unbolts with 2 M4 screws for immediate RS-04 knee servicing; rear pushrods detach via 2 M5 clevis bolts.",
+      "concept_deviation_notes": "Rear telescoping ankle pushrods intentionally exposed at X=-78 mm (matching left_profile & rear locked views) for real closed-chain 2-DOF ankle pitch/roll actuation.",
+      "visual_acceptance_criteria": [
+        "Crisp smooth beveled bronze knee cap — ZERO pinched top corner or lumpy AI slice artifacts",
+        "Clean dark-gunmetal knee hinge yoke connecting thigh and shin bellows with zero gap",
+        "Heavy-duty two-stage rear pushrods running straight & clean from rear knee yoke to heel clevis without clipping shin bellows"
+      ],
+      "concept_ref_view": "side",
+      "concept_crop_uv": [0.22, 0.56, 0.78, 0.88],
+      "camera_target_m": [-0.01, -0.14, 0.34],
+      "camera_dist_m": 0.62,
+      "cam_views": ["front", "side_left"]
+    },
+    {
+      "zone_id": "feet_claws",
+      "label": "9. Sculpted Bronze Foot Boots, 3 Curved Talons & Rubber Sole",
+      "modeling_track": "precision_brep_cad",
+      "why_this_track": "Planar-cutting the AI foot creates a brutal vertical wall at the toes and a flat razor-cut ankle top. Precision multi-section lofted & filleted build123d B-Rep boot + 3 socketed downward-curved brushed-metal talons guarantees museum-grade industrial form, watertight CNC/MJF manufacturability, and real M5 structural bolting to the 7075-T6 ankle clevis & sole.",
+      "parts": [
+        "foot_left_bronze",
+        "foot_right_bronze",
+        "foot_left_claws",
+        "foot_right_claws",
+        "ankle_clevis"
+      ],
+      "parent_structure": "ankle_clevis",
+      "fastening_method": "Hollow sculpted bronze boot drops over 7075-T6 ankle clevis + sole core and bolts upward via 4x M5 counterbored SHCS from bottom sole plate; 3 discrete CNC 6061-T6 talons seat in recessed bronze toe sockets and bolt via 3x M4 SHCS from underneath; Shore 65A rubber tread bonds to bottom sole plate.",
+      "clamshell_or_access": "Bottom-up M5 sole plate bolting gives clean exterior bronze with zero exposed top fasteners; individual talons replaceable in 2 min.",
+      "concept_deviation_notes": "Flat vulcanized rubber sole pad sits 2 mm beneath boot bottom for flat-foot MuJoCo/real-world stability while keeping exact visual boot profile.",
+      "visual_acceptance_criteria": [
+        "ZERO flat vertical guillotine cliff on front of bronze boot — smooth curved arch sloping naturally into 3 recessed toe sockets",
+        "ZERO flat horizontal razor-cut top shelf around ankle — smooth sculpted ankle collar transition into dark-gunmetal ankle ring",
+        "3 bold, sculpted, downward-curving brushed-chrome talons cleanly seated inside recessed sockets — NOT pointy spikes stuck onto a brick",
+        "Clean recessed circular ankle-pivot side medallions matching concept profile"
+      ],
+      "concept_ref_view": "front",
+      "concept_crop_uv": [0.46, 0.80, 0.84, 0.99],
+      "camera_target_m": [0.05, -0.14, 0.075],
+      "camera_dist_m": 0.58,
+      "cam_views": ["front", "side_left", "three_quarter"]
+    }
+  ]
+}

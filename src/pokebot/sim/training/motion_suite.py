@@ -1023,7 +1023,7 @@ def run_full_motion_suite(embodiment_dir: str | Path, reuse_balance: bool = Fals
     )
 
     report = {
-        "robot_id": "hitmonlee_v2",
+        "robot_id": "106_hitmonlee",
         "authorized": True,
         "authorization_note": "Authorized by Ross 2026-12-24T23:18Z after final 4 visual tweaks, full workbench component-assembly pass, 62/62 STEP+3MF+FreeCAD verification, and 0.00% DFM solid clash.",
         "all_passed": bool(t1["passed"] and t2["passed"] and t3["passed"]),
@@ -1038,7 +1038,7 @@ def run_full_motion_suite(embodiment_dir: str | Path, reuse_balance: bool = Fals
 if __name__ == "__main__":
     import argparse
     p = argparse.ArgumentParser()
-    p.add_argument("--embodiment", default="embodiments/hitmonlee_v2")
+    p.add_argument("--embodiment", default="embodiments/106_hitmonlee")
     p.add_argument("--reuse-balance", action="store_true")
     p.add_argument("--reuse-walk", action="store_true")
     args = p.parse_args()

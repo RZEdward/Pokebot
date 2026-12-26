@@ -9,7 +9,7 @@ Pokebot/
 ├── src/
 │   ├── pokebot/              # Unified 151-robot factory (`factory/`) & 5-Layer OS (`common/`, `hal/`, `hri/`, `control/`, `autonomy/`, `cognition/`, `sim/`, `interfaces/`, `os/`)
 │   └── robot_twin/           # Embodiment-agnostic RL, sim-to-real & Isaac Sim OpenUSD runtime
-├── embodiments/<robot_id>/   # Self-contained per-robot workspace (e.g., hitmonlee_v2)
+├── embodiments/<robot_id>/   # Self-contained per-robot workspace (e.g., 106_hitmonlee)
 │   ├── spec/                 # 6 authoritative JSON specs
 │   ├── concept/              # Locked visual references only (`_drafts/` for superseded images)
 │   ├── sculpt/               # High-res 3D master meshes (.glb)
@@ -25,7 +25,7 @@ Pokebot/
 
 ## 2. Clean Naming Guidelines (Consistent, Adaptable Across 151 Morphologies)
 - **Python modules & functions:** `snake_case.py` (clear noun/verb names, e.g., `cad_library.py`, `sim_compiler.py`).
-- **Embodiment folders:** `snake_case` (e.g., `hitmonlee_v2`, `107_hitmonchan`, `059_arcanine`).
+- **Embodiment folders:** `snake_case` (e.g., `106_hitmonlee`, `107_hitmonchan`, `059_arcanine`).
 - **Locked concept files:** Keep clean canonical names at top of `concept/` (`front_apose_locked.png`, `turnaround_4view_locked.png`, plus individual view plates as needed) and move intermediate drafts into `concept/_drafts/`.
 - **CAD & mesh parts:** Descriptive `snake_case` names indicating subsystem, part, and material/side (e.g., `thigh_spine_7075.step`, `foot_right_bronze.stl`, `rs04_drum_y.step`).
 - **No scratch pollution:** Keep experimental/obsolete artifacts out of repo root and `tmp/`; archive cleanly into `_archive/`.

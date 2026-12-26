@@ -5,7 +5,7 @@ This playbook shows how to take any new robot (`#001 Bulbasaur` → `#151 Mew`) 
 ---
 
 ## 1. Create the New Embodiment Folder
-Create `embodiments/<pokedex_id>_<name>/` (for example `embodiments/107_hitmonchan/` or `embodiments/059_arcanine/`) with the standard 6 spec files copied from `embodiments/hitmonlee_v2/spec/`:
+Create `embodiments/<pokedex_id>_<name>/` (for example `embodiments/107_hitmonchan/` or `embodiments/059_arcanine/`) with the standard 6 spec files copied from `embodiments/106_hitmonlee/spec/`:
 - `spec/kinematics.json` — height, DOF count, link lengths, joint ROMs, and joint-role names
 - `spec/actuators.json` — selected `RobStride RS-00/02/03/04` + `ROBOTIS XC330` or micro-servos
 - `spec/power_thermal_comms.json` — battery pack (`13S` 48 V standard), `57 V` OVP brake chopper, CAN bus loading
@@ -17,7 +17,7 @@ Create `embodiments/<pokedex_id>_<name>/` (for example `embodiments/107_hitmonch
 
 ## 2. Morphology Archetypes Across the 151
 All 151 Pokémon map cleanly onto **4 reusable kinematic families** in `pokebot.factory`:
-1. **Bipedal Humanoids** *(Hitmonlee, Hitmonchan, Machamp, Mewtwo, Scyther, Electabuzz, Magmar, Blastoise, Charizard)* — Reuse `cad_library.py` legs, `RobStride` hip/knee/ankle pushrod stack, `XC330` articulated hands, and `robot_twin` bipedal locomotion envs.
+1. **Bipedal Humanoids** *(Hitmonlee, Hitmonchan, Machamp, Mewtwo, Scyther, Electabuzz, Magmar, Blastoise, Charizard)* — Reuse `cad_library.py` legs, `RobStride` hip/knee/ankle pushrod stack, `XC330` articulated hands, and `pokebot.sim.training` bipedal locomotion envs.
 2. **Quadrupeds** *(Bulbasaur, Arcanine, Ninetales, Rapidash, Rhyhorn, Eevee, Persian, Growlithe)* — Reuse `RobStride RS-03`/`RS-02` hip/knee legs in a 12-DOF quadruped chassis + symmetrical sculpted carapace/head shells.
 3. **Tracked / Wheeled / Low-CG Biped** *(Pikachu, Snorlax, Jigglypuff, Gengar, Magneton, Electrode)* — Compact `RS-02`/`RS-00` legs or hidden omni-drive base inside sculpted MJF PA12 shell.
 4. **Multi-Limb / Winged / Articulated Tail** *(Machamp 4-arm, Scyther blades, Charizard wings/tail, Gyarados spine)* — Compose additional `make_cnc_box_spine` + `make_bellows_sleeve` + `make_robstride_drum` branches directly onto the torso `7075-T6` spine.
@@ -29,11 +29,13 @@ All 151 Pokémon map cleanly onto **4 reusable kinematic families** in `pokebot.
 2. **Generate Sculpted 3D Master (`sculpt/*.glb`)**: Feed the locked views into Hunyuan3D-2 / TRELLIS 2 / Hyper3D Rodin.
 3. **Run Stage 0/1 Engineering & Accounting QA**:
    ```powershell
-   .venv\Scripts\python.exe -m robot_twin.qa embodiments/<robot_id>
+   conda activate pokebot
+   python entrypoints/factory/verify_embodiment_cad.py --robot <robot_id>
    ```
 4. **Compile Track A (CNC `.step`) + Track B (Sculpted `.stl`/`.3mf`) + Track C (`CoACD` → MuJoCo MJCF + Isaac Sim URDF) + Blender 5.3 Visual Gate**:
    ```powershell
-   .venv\Scripts\python.exe -m pokebot.factory build embodiments/<robot_id>
+   conda activate pokebot
+   python -m pokebot.factory build embodiments/<robot_id>
    ```
 5. **Generate Orderable Procurement Pack & 2D Blueprints**:
    - Emits `reports/order_manifest.json`, `reports/order_bom.csv`, and `reports/blueprints/*_blueprint.png` ready to upload straight to JLCPCB CNC / PCBWay / Xometry.

@@ -228,23 +228,23 @@ def build_architecture_tabs_html(out_p: Path, emb: Path, rid: str) -> str:
 
         <!-- ARCH TAB 5: COMPLETE CLI REFERENCE (ALWAYS VISIBLE!) -->
         <div class="tab-panel" id="panel-arch-cli">
-          <p class="prose">Every workflow runs cleanly inside <code>conda activate pokebot</code> via either the unified <code>pokebot</code> CLI or single-file scripts in <code>entrypoints/</code>.</p>
+          <p class="prose">Every workflow runs cleanly inside <code>conda activate pokebot</code> via either the unified <code>pokebot</code> CLI or single-file launchers in <code>entrypoints/&lt;domain&gt;/&lt;verb&gt;_&lt;target&gt;.py</code> (full repository standard documented in <code>docs/architecture/repository-health.md</code>).</p>
           <div class="table-wrap" style="max-height:none;">
             <table>
               <thead><tr><th>Workflow</th><th>Unified CLI Command</th><th>Direct Entrypoint</th></tr></thead>
               <tbody>
-                <tr><td>Live 3D Sandbox Arena (SG Apartment + Async Qwen)</td><td><code>pokebot sandbox --arena sg_apartment --qwen</code></td><td><code>python entrypoints/sandbox_arena.py --qwen</code></td></tr>
-                <tr><td>Sandbox Flags (Language, No-Mic, Full-Mesh)</td><td><code>pokebot sandbox --lang zh --no-mic --full-mesh</code></td><td><code>python entrypoints/sandbox_arena.py --help</code></td></tr>
-                <tr><td>Authenticated Companion Web Cockpit (10 Hz SSE)</td><td><code>pokebot app --port 8765</code></td><td><code>python entrypoints/launch_companion_app.py</code></td></tr>
-                <tr><td>Rebuild &amp; Open Central Hub (<code>docs/pokebot.html</code>)</td><td><code>pokebot hub</code></td><td><code>python entrypoints/open_hub.py</code></td></tr>
-                <tr><td>32-Scenario Physics-Backed Owner Playtest</td><td><code>pokebot playtest --robot {_esc(rid)}</code></td><td><code>python entrypoints/run_owner_playtest.py</code></td></tr>
-                <tr><td>Day-1 Gantry Boot POST &amp; Hardware Bring-Up</td><td><code>pokebot bench --robot {_esc(rid)}</code></td><td><code>python entrypoints/bench_bringup.py</code></td></tr>
-                <tr><td>Verify All 9 Un-Cheated CP2 RL Envs</td><td><code>pokebot verify-cp2 --robot {_esc(rid)}</code></td><td><code>python entrypoints/train_checkpoint2.py</code></td></tr>
-                <tr><td>Black-Box 500 Hz Flight Replay HTML Export</td><td><code>pokebot replay-flight --npz ... --out ...</code></td><td><code>python tools/replay_flight.py</code></td></tr>
-                <tr><td>Physical CAD Checkpoint &amp; Workbench Playtest</td><td><code>pokebot-factory verify-checkpoint embodiments/{_esc(rid)}</code></td><td><code>python entrypoints/verify_embodiment.py</code></td></tr>
+                <tr><td>Live 3D Sandbox Arena (SG Apartment + Async Qwen)</td><td><code>pokebot sandbox --arena sg_apartment --qwen</code></td><td><code>python entrypoints/runtime/launch_sandbox_arena.py --qwen</code></td></tr>
+                <tr><td>Sandbox Flags (Language, No-Mic, Full-Mesh)</td><td><code>pokebot sandbox --lang zh --no-mic --full-mesh</code></td><td><code>python entrypoints/runtime/launch_sandbox_arena.py --help</code></td></tr>
+                <tr><td>Authenticated Companion Web Cockpit (10 Hz SSE)</td><td><code>pokebot app --port 8765</code></td><td><code>python entrypoints/runtime/launch_companion_cockpit.py</code></td></tr>
+                <tr><td>Rebuild &amp; Open Central Hub (<code>docs/pokebot.html</code>)</td><td><code>pokebot hub</code></td><td><code>python entrypoints/runtime/open_documentation_hub.py</code></td></tr>
+                <tr><td>32-Scenario Physics-Backed Owner Playtest</td><td><code>pokebot playtest --robot {_esc(rid)}</code></td><td><code>python entrypoints/qa/run_owner_playtest.py</code></td></tr>
+                <tr><td>Day-1 Gantry Boot POST &amp; Hardware Bring-Up</td><td><code>pokebot bench --robot {_esc(rid)}</code></td><td><code>python entrypoints/runtime/run_bench_bringup.py</code></td></tr>
+                <tr><td>Verify All 9 Un-Cheated CP2 RL Envs</td><td><code>pokebot verify-cp2 --robot {_esc(rid)}</code></td><td><code>python entrypoints/training/run_rl_framework_verify.py</code></td></tr>
+                <tr><td>Black-Box 500 Hz Flight Replay HTML Export</td><td><code>pokebot replay-flight --npz ... --out ...</code></td><td><code>python tools/telemetry/export_flight_replay.py</code></td></tr>
+                <tr><td>Physical CAD Checkpoint &amp; Workbench Playtest</td><td><code>pokebot-factory verify-checkpoint embodiments/{_esc(rid)}</code></td><td><code>python entrypoints/factory/verify_embodiment_cad.py</code></td></tr>
                 <tr><td>Out-of-Sample Fresh-Arena RL Evaluation</td><td><code>python -m pokebot.sim.training.cli eval-oos embodiments/{_esc(rid)}</code></td><td class="dim">—</td></tr>
-                <tr><td>Cloud GPU RL Training Pack (RunPod / Lambda)</td><td class="dim">—</td><td><code>python entrypoints/export_gpu_training_pack.py</code></td></tr>
-                <tr><td>14-Gate World-I/O &amp; Sensor Parity Audit</td><td class="dim">—</td><td><code>python entrypoints/audit_world_io.py</code></td></tr>
+                <tr><td>Cloud GPU RL Training Pack (RunPod / Lambda)</td><td class="dim">—</td><td><code>python entrypoints/training/export_gpu_training_pack.py</code></td></tr>
+                <tr><td>14-Gate World-I/O &amp; Sensor Parity Audit</td><td class="dim">—</td><td><code>python entrypoints/factory/verify_world_io_parity.py</code></td></tr>
               </tbody>
             </table>
           </div>
@@ -286,7 +286,7 @@ def build_pipeline_gates_html(emb: Path, step_ready: int, total_cad_parts: int) 
     return f"""
         <div class="timeline">{step_html}</div>
 
-        <h2><span><span class="h2-idx">04.1</span>Automated Mechanical &amp; DFM Gate Scorecard</span><span class="sig sig-ok">100% HARDWARE PRE-ORDER PASS</span></h2>
+        <h2><span><span class="h2-idx">04.1</span> Automated Mechanical &amp; DFM Gate Scorecard</span><span class="sig sig-ok">100% HARDWARE PRE-ORDER PASS</span></h2>
         <div class="hairline-grid cols-4">
           <div class="hairline-cell"><div class="stat-k">Swept Insertions</div><div class="stat-v" style="color:var(--sig-ok);">{_esc(wb_sum.get('assembly_steps_passed','15/15'))}</div><div class="stat-s">Anti-ship-in-a-bottle 0.0% clash</div></div>
           <div class="hairline-cell"><div class="stat-k">Hex-Key Envelopes</div><div class="stat-v" style="color:var(--sig-ok);">{_esc(wb_sum.get('fastener_groups_passed','11/11'))}</div><div class="stat-s">3D wrench access &amp; coaxial taps</div></div>
@@ -491,7 +491,7 @@ def build_capabilities_chapter_html(
         <div class="tab-panel active" id="panel-caps-all">
           <div class="stage-grid">
             {_stage_video(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4", "VID 05.A // PITCH-DARK ACTIVATE → GUARD", "Living AMOLED eye ramp, RGBW halos & staggered boxing footwork", poster=emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")}
-            {_stage_video(out_p, emb / "reports" / "videos" / "programmed_actions_showcase.mp4", "VID 05.B // ALL 7 PROGRAMMED ACTIONS", "Guard, Hayyaa, T-Pose, Crouch, Dab, Wave & Mojimoji UwU", poster=emb / "reports" / "videos" / "programmed_actions_strip.png")}
+            {_stage_video(out_p, emb / "reports" / "videos" / "cycles_replay_guard.mp4", "VID 05.B // CYCLES PHOTOREAL GUARD STANCE", "MuJoCo 500 Hz physics rollout reverse-rendered in Blender Cycles", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
           </div>
 
           <h3>Complete Individual Capability Registry ({total_caps_count} Capabilities Across L0 → L4)</h3>
@@ -528,7 +528,6 @@ def build_capabilities_chapter_html(
           </div>
           <div class="btn-row">
             {_link_btn(out_p, flight_replay_html, "Open 500 Hz Flight Replay (HTML)", primary=True)}
-            {_link_btn(out_p, emb / "reports" / "bench_bringup_post.json", "Raw Boot POST JSON")}
           </div>
         </div>
 
@@ -536,7 +535,7 @@ def build_capabilities_chapter_html(
         <div class="tab-panel" id="panel-caps-l1a">
           <p class="prose">Every programmed action runs an environment pre-flight check (front/side/overhead clearance, crowd distance, balance, motor temperature) and degrades gracefully into a compact <strong>reduced form</strong> with bilingual verbal feedback if room space is tight.</p>
           <div class="stage-grid">
-            {_stage_video(out_p, emb / "reports" / "videos" / "programmed_actions_showcase.mp4", "VID 05.B // ALL 7 PROGRAMMED ACTIONS", "Guard, Hayyaa, T-Pose, Crouch, Dab, Wave & UwU in MuJoCo", poster=emb / "reports" / "videos" / "programmed_actions_strip.png")}
+            {_stage_video(out_p, emb / "reports" / "videos" / "cycles_replay_guard.mp4", "VID 05.B // CYCLES PHOTOREAL GUARD STANCE", "MuJoCo 500 Hz physics rollout reverse-rendered in Blender Cycles", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
             {_stage_video(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4", "VID 05.A // PITCH-DARK ACTIVATE → GUARD", "AMOLED eye wake ramp, RGBW body halos & staggered guard step", poster=emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")}
           </div>
           <h3>All 7 Programmed Actions (Individual Trigger &amp; Safety Envelope Spec)</h3>
@@ -565,8 +564,7 @@ def build_capabilities_chapter_html(
           <h3>Live RL Training Telemetry Oscilloscopes</h3>
           {rl_charts_html}
           <div class="btn-row">
-            {_link_btn(out_p, gpu_guide_p, "Cloud GPU RL Guide (MD)", primary=True)}
-            <a class="btn" href="#arenas" data-nav="arenas">06 · Training Arenas →</a>
+            <a class="btn btn-primary" href="#arenas" data-nav="arenas">06 · Training Arenas &amp; Cloud GPU Pack →</a>
           </div>
         </div>
 
@@ -665,7 +663,7 @@ def build_arenas_catalog_html(rid: str) -> str:
         for aid, tier, mu, desc, cmd in presets
     )
     return f"""
-        <h2><span><span class="h2-idx">06.2</span>All 7 MuJoCo PBR Presets (Zero-Liar Material ↔ Friction Parity)</span></h2>
+        <h2><span><span class="h2-idx">06.2</span> All 7 MuJoCo PBR Presets (Zero-Liar Material ↔ Friction Parity)</span></h2>
         <div class="table-wrap" style="max-height:none;">
           <table>
             <thead><tr><th>Arena ID</th><th>Tier</th><th>Surface Friction</th><th>Physical Hazards &amp; Purpose</th><th>Launch Command</th></tr></thead>
@@ -673,7 +671,7 @@ def build_arenas_catalog_html(rid: str) -> str:
           </table>
         </div>
 
-        <h2><span><span class="h2-idx">06.3</span>Real-World Scan-to-Arena Import (iPhone LiDAR / Street Photo)</span></h2>
+        <h2><span><span class="h2-idx">06.3</span> Real-World Scan-to-Arena Import (iPhone LiDAR / Street Photo)</span></h2>
         <p class="prose">Import a real Polycam/iPhone LiDAR scan of your apartment or favorite walking street directly into MuJoCo — automatically pairing a decimated visual mesh with a 16-bit <code>&lt;hfield&gt;</code> physics surface:</p>
         <pre><code># Convert an iPhone Polycam .glb/.ply scan into a runnable MuJoCo arena
 python -c "from pokebot.sim.arenas.scan_import import scan_3d_to_arena; scan_3d_to_arena('my_apartment.glb', 'embodiments/{_esc(rid)}/arenas/my_apt.xml')"
@@ -745,3 +743,315 @@ def build_setup_can_map_html(emb: Path) -> str:
         '<table><thead><tr><th>Bus Channel</th><th>Rate / Port</th><th>Assigned Node IDs (from spec/motor_map.json)</th></tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>'
     )
+
+
+# ------------------------------------------------------------------------------
+# Chapter 08: Live Interactive On-Body Screen Emulator (Dual AMOLED Eyes + Rear 128x128 OLED)
+# ------------------------------------------------------------------------------
+ONBODY_OLED_CSS = """
+    .oled-lab-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin: 16px 0 28px;
+    }
+    @media (max-width: 960px) { .oled-lab-grid { grid-template-columns: 1fr; } }
+    .oled-card {
+      background: var(--surface); border: 1px solid var(--rule-strong); border-radius: 5px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .oled-stage {
+      background: #040406; border: 1px solid #2A2A36; border-radius: 5px;
+      padding: 18px 14px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 224px; position: relative;
+    }
+    .visor-shell {
+      background: linear-gradient(160deg, #6E4E34 0%, #3E2A1B 52%, #241810 100%);
+      border: 1px solid #8A6444; border-radius: 36px 36px 26px 26px;
+      padding: 16px 20px; box-shadow: inset 0 2px 12px rgba(255,220,185,0.18), 0 12px 28px rgba(0,0,0,0.7);
+      width: 100%; max-width: 390px;
+    }
+    .visor-glass {
+      background: #050507; border: 2px solid #1C1C22; border-radius: 16px 16px 22px 22px;
+      padding: 14px 16px; display: flex; justify-content: center; align-items: center; gap: 18px;
+      box-shadow: inset 0 0 18px rgba(0,0,0,0.95);
+    }
+    .rear-bezel {
+      background: linear-gradient(155deg, #5F442E 0%, #332318 65%, #1E140E 100%);
+      border: 1px solid #7C5A3E; border-radius: 12px; padding: 14px;
+      box-shadow: inset 0 1px 8px rgba(255,215,180,0.16), 0 10px 26px rgba(0,0,0,0.7);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .rear-bezel canvas {
+      image-rendering: pixelated; border: 2px solid #15151B; border-radius: 4px;
+      background: #030305; display: block;
+    }
+    .oled-modes { display: flex; flex-wrap: wrap; gap: 7px; }
+    .oled-btn {
+      background: #14141D; border: 1px solid #2D2D3D; border-radius: 4px;
+      padding: 6.5px 11px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      color: #C2C2D2; cursor: pointer; transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .oled-btn:hover { background: #1E1E2B; border-color: #4D4D66; color: #FFFFFF; }
+    .oled-btn.active { background: rgba(200, 147, 98, 0.25); border-color: var(--bronze); color: #FFFFFF; }
+    .oled-spec-foot {
+      font-family: var(--mono); font-size: 11px; color: var(--ink-3);
+      border-top: 1px solid var(--rule); padding-top: 10px; line-height: 1.55;
+    }
+"""
+
+
+def build_onbody_oled_emulator_html() -> str:
+    """Interactive live preview of Hitmonlee #106's front dual AMOLED eyes + rear dead-front 128x128 OLED."""
+    return """
+        <div class="oled-lab-grid">
+          <!-- IF-04: FRONT VISOR DUAL 1.64" LIVING AMOLED EYES -->
+          <div class="oled-card">
+            <div>
+              <div class="kicker kicker-bronze">IF-04 // FRONT VISOR · 2× WAVESHARE 1.64" AMOLED (456×280)</div>
+              <h3 style="margin:5px 0 4px;">Dual Living AMOLED Eye Screens</h3>
+              <p class="muted" style="margin:0;font-size:13px;">Mounted behind the gloss-black polycarbonate visor cavity. Click any expression below to preview live animated eye states driven by <code>pokebot.hri.pixel_display</code>.</p>
+            </div>
+            <div class="oled-stage">
+              <div class="visor-shell">
+                <div class="visor-glass">
+                  <canvas id="eyeCanvasL" width="150" height="92" aria-label="Left AMOLED Eye"></canvas>
+                  <canvas id="eyeCanvasR" width="150" height="92" aria-label="Right AMOLED Eye"></canvas>
+                </div>
+              </div>
+              <div id="eyeStateCap" class="mono dim" style="font-size:11px;margin-top:11px;">MODE: CANON_U_EYES · NATURAL BLINK &amp; DOA GAZE</div>
+            </div>
+            <div class="oled-modes" id="eyeModeBtns">
+              <button type="button" class="oled-btn active" data-eye="canon">Canon U-Eyes</button>
+              <button type="button" class="oled-btn" data-eye="wake">Wake Ramp</button>
+              <button type="button" class="oled-btn" data-eye="hayyaa">Hayyaa Fierce</button>
+              <button type="button" class="oled-btn" data-eye="uwu">UwU Hearts</button>
+              <button type="button" class="oled-btn" data-eye="think">Qwen Thinking</button>
+              <button type="button" class="oled-btn" data-eye="sleep">Sleep Zzz</button>
+              <button type="button" class="oled-btn" data-eye="estop">E-Stop Red</button>
+            </div>
+            <div class="oled-spec-foot">
+              <strong>Hardware:</strong> 2× Waveshare ESP32-S3-AMOLED-1.64 (456×280) · <strong>Location:</strong> Front visor recess (Z = 1,148 mm) · <strong>Pairing:</strong> Multi-color RGBW shoulder/knee halos + twin baffled 5 W TIR beams.
+            </div>
+          </div>
+
+          <!-- IF-03: REAR UPPER TORSO DEAD-FRONT 128x128 STEALTH OLED -->
+          <div class="oled-card">
+            <div>
+              <div class="kicker kicker-bronze">IF-03 // REAR TORSO BAY · WAVESHARE 1.5" 128×128 RGB OLED</div>
+              <h3 style="margin:5px 0 4px;">Rear Dead-Front Stealth OLED &amp; Wi-Fi QR</h3>
+              <p class="muted" style="margin:0;font-size:13px;">Hidden behind smoked polycarbonate strictly above the rear battery slot (<code>Z = 428 mm</code>). Invisible when <code>STEALTH_OFF</code>; lights up on demand for QR Wi-Fi onboarding, telemetry, privacy mute, or E-Stop.</p>
+            </div>
+            <div class="oled-stage">
+              <div class="rear-bezel">
+                <canvas id="rearOledCanvas" width="160" height="160" aria-label="Rear 128x128 Stealth OLED"></canvas>
+                <div class="mono" style="font-size:9.5px;color:#CBB299;letter-spacing:0.08em;">REAR UPPER BAY · Z = 428 MM (ABOVE BATTERY SLOT)</div>
+              </div>
+              <div id="rearStateCap" class="mono dim" style="font-size:11px;margin-top:10px;">MODE: STATUS_HUD · 128×128 RGB OLED ACTIVE</div>
+            </div>
+            <div class="oled-modes" id="rearModeBtns">
+              <button type="button" class="oled-btn active" data-rear="status">Status HUD</button>
+              <button type="button" class="oled-btn" data-rear="qr">Wi-Fi Setup QR</button>
+              <button type="button" class="oled-btn" data-rear="mandarin">Mandarin Card</button>
+              <button type="button" class="oled-btn" data-rear="eq">Voice EQ</button>
+              <button type="button" class="oled-btn" data-rear="privacy">Privacy CAM OFF</button>
+              <button type="button" class="oled-btn" data-rear="estop">E-Stop Lockout</button>
+              <button type="button" class="oled-btn" data-rear="stealth">Stealth Off</button>
+            </div>
+            <div class="oled-spec-foot">
+              <strong>Hardware:</strong> Waveshare 1.5" 128×128 RGB OLED (SSD1351 SPI) · <strong>Location:</strong> Upper rear carapace above 20 s rear battery cartridge (Z = 162–310 mm) so swaps never pull display cables.
+            </div>
+          </div>
+        </div>"""
+
+
+ONBODY_OLED_JS = """
+      (function () {
+        const cL = document.getElementById("eyeCanvasL");
+        const cR = document.getElementById("eyeCanvasR");
+        const cRear = document.getElementById("rearOledCanvas");
+        if (!cL || !cR || !cRear) return;
+        const ctxL = cL.getContext("2d");
+        const ctxR = cR.getContext("2d");
+        const ctxRear = cRear.getContext("2d");
+        const eyeCap = document.getElementById("eyeStateCap");
+        const rearCap = document.getElementById("rearStateCap");
+
+        let eyeMode = "canon";
+        let rearMode = "status";
+        let wakeT0 = performance.now();
+
+        function drawOneEye(ctx, mode, side, tSec) {
+          const w = ctx.canvas.width, h = ctx.canvas.height;
+          ctx.fillStyle = "#040406";
+          ctx.fillRect(0, 0, w, h);
+
+          if (mode === "estop") {
+            const pulse = 0.72 + 0.28 * Math.sin(tSec * 8);
+            ctx.strokeStyle = "rgba(255,48,48," + pulse.toFixed(2) + ")";
+            ctx.lineWidth = 13; ctx.lineCap = "round";
+            ctx.beginPath(); ctx.moveTo(w * 0.22, h * 0.20); ctx.lineTo(w * 0.78, h * 0.80);
+            ctx.moveTo(w * 0.78, h * 0.20); ctx.lineTo(w * 0.22, h * 0.80); ctx.stroke();
+            return;
+          }
+          if (mode === "hayyaa") {
+            ctx.save(); ctx.translate(w / 2, h / 2);
+            ctx.rotate(side === "L" ? 0.19 : -0.19);
+            ctx.fillStyle = "#FF6A33";
+            ctx.fillRect(-w * 0.36, -11, w * 0.72, 22);
+            ctx.restore(); return;
+          }
+          if (mode === "uwu") {
+            ctx.fillStyle = "#FF6EC7";
+            ctx.beginPath();
+            const cx = w / 2, cy = h * 0.44, s = 26;
+            ctx.moveTo(cx, cy + s * 1.05);
+            ctx.bezierCurveTo(cx - s * 1.4, cy + s * 0.2, cx - s * 1.2, cy - s * 0.9, cx, cy - s * 0.25);
+            ctx.bezierCurveTo(cx + s * 1.2, cy - s * 0.9, cx + s * 1.4, cy + s * 0.2, cx, cy + s * 1.05);
+            ctx.fill(); return;
+          }
+          if (mode === "think") {
+            const cols = 5, bw = 14, gap = 7, startX = (w - (cols * bw + (cols - 1) * gap)) / 2;
+            ctx.fillStyle = "#6EA8FE";
+            for (let i = 0; i < cols; i++) {
+              const bh = 16 + Math.abs(Math.sin(tSec * 4.5 + i * 0.9 + (side === "R" ? 0.6 : 0))) * 46;
+              ctx.fillRect(startX + i * (bw + gap), (h - bh) / 2, bw, bh);
+            }
+            return;
+          }
+          if (mode === "sleep") {
+            ctx.fillStyle = "#8AA4C8"; ctx.font = "700 28px Consolas, monospace";
+            ctx.textAlign = "center"; ctx.textBaseline = "middle";
+            const dy = Math.sin(tSec * 2) * 3;
+            ctx.fillText("Zzz", w / 2, h / 2 + dy); return;
+          }
+          // Canon U-Eyes (with smooth natural blink OR Wake Ramp!)
+          let lid = 1.0;
+          if (mode === "wake") {
+            const dt = (performance.now() - wakeT0) / 1000.0;
+            lid = Math.min(1.0, Math.max(0.04, (dt % 3.2) / 1.4));
+          } else {
+            const cyc = tSec % 4.6;
+            if (cyc > 4.42) lid = 0.06;
+            else if (cyc > 4.35) lid = 0.35;
+          }
+          const gx = mode === "canon" ? Math.sin(tSec * 0.9) * 5 : 0;
+          if (lid <= 0.08) {
+            ctx.fillStyle = "#5B6D86";
+            ctx.fillRect(w * 0.20, h * 0.48, w * 0.60, 6);
+            return;
+          }
+          ctx.fillStyle = "#EEF6FF";
+          ctx.beginPath();
+          ctx.ellipse(w * 0.50 + gx, h * 0.54, w * 0.34, h * 0.33 * lid, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // Signature angled upper brow & dark inner pupil cutout
+          ctx.fillStyle = "#040406";
+          ctx.beginPath();
+          ctx.ellipse(w * 0.50 + gx * 1.25, h * (0.37 - 0.06 * lid), w * 0.13, h * 0.18 * lid, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          if (side === "L") {
+            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.32); ctx.lineTo(0, h * 0.14);
+          } else {
+            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.14); ctx.lineTo(0, h * 0.32);
+          }
+          ctx.closePath(); ctx.fill();
+        }
+
+        function drawRearOled(ctx, mode, tSec) {
+          const w = ctx.canvas.width, h = ctx.canvas.height;
+          ctx.fillStyle = "#040406";
+          ctx.fillRect(0, 0, w, h);
+          if (mode === "stealth") {
+            ctx.fillStyle = "rgba(255,255,255,0.06)"; ctx.font = "600 10px Consolas, monospace";
+            ctx.textAlign = "center"; ctx.fillText("DEAD-FRONT OFF", w / 2, h / 2);
+            return;
+          }
+          if (mode === "status") {
+            ctx.fillStyle = "#2E435A"; ctx.fillRect(10, 12, w - 20, 3); ctx.fillRect(10, h - 15, w - 20, 3);
+            ctx.strokeStyle = "#8EB2D6"; ctx.lineWidth = 2; ctx.strokeRect(16, 26, 64, 24);
+            ctx.fillStyle = "#2FD180"; ctx.fillRect(19, 29, 52, 18);
+            ctx.fillStyle = "#2FD180"; ctx.font = "700 20px Consolas, monospace"; ctx.textAlign = "left";
+            ctx.fillText("88%", 90, 45);
+            ctx.fillStyle = "#6EA8FE"; ctx.font = "700 16px Consolas, monospace";
+            ctx.fillText("TEMP 38°C", 16, 86);
+            ctx.fillStyle = "#E3B88C"; ctx.font = "700 14px Consolas, monospace";
+            ctx.fillText("5G + UWB OK", 16, 114);
+            ctx.fillStyle = "#9A9AB0"; ctx.font = "600 11px Consolas, monospace";
+            ctx.fillText("52.4V · STANDBY", 16, 136);
+            return;
+          }
+          if (mode === "qr") {
+            ctx.fillStyle = "#161B26"; ctx.fillRect(0, 0, w, 24);
+            ctx.fillStyle = "#E3B88C"; ctx.font = "700 11px Consolas, monospace"; ctx.textAlign = "center";
+            ctx.fillText("WI-FI SETUP QR", w / 2, 16);
+            ctx.fillStyle = "#FFFFFF"; ctx.fillRect(20, 30, 120, 120);
+            ctx.fillStyle = "#000000";
+            const finder = (x, y) => { ctx.fillRect(x, y, 28, 28); ctx.fillStyle = "#FFF"; ctx.fillRect(x + 4, y + 4, 20, 20); ctx.fillStyle = "#000"; ctx.fillRect(x + 8, y + 8, 12, 12); };
+            finder(28, 38); finder(104, 38); finder(28, 114);
+            const seed = [1,0,1,1,0,1,0,1,1,0,0,1,1,0,1,0,1,1,0,1,0,1,1,0,1];
+            for (let r = 0; r < 9; r++) for (let c = 0; c < 9; c++) {
+              if ((r < 4 && c < 4) || (r < 4 && c > 5) || (r > 5 && c < 4)) continue;
+              if (seed[(r * 7 + c * 3) % seed.length]) ctx.fillRect(30 + c * 11, 40 + r * 11, 8, 8);
+            }
+            return;
+          }
+          if (mode === "mandarin") {
+            ctx.fillStyle = "#C89362"; ctx.fillRect(10, 12, w - 20, 3); ctx.fillRect(10, h - 15, w - 20, 3);
+            ctx.fillStyle = "#EEF6FF"; ctx.font = "700 32px sans-serif"; ctx.textAlign = "center";
+            ctx.fillText("你好!", w / 2, 74);
+            ctx.fillStyle = "#E3B88C"; ctx.font = "700 13px Consolas, monospace";
+            ctx.fillText("HITMONLEE #106", w / 2, 108);
+            ctx.fillStyle = "#2FD180"; ctx.font = "600 11px Consolas, monospace";
+            ctx.fillText("QWEN 2.5 READY", w / 2, 130);
+            return;
+          }
+          if (mode === "eq") {
+            const bars = 11, bw = 8, gap = 4, sx = (w - (bars * bw + (bars - 1) * gap)) / 2;
+            ctx.fillStyle = "#6EA8FE";
+            for (let i = 0; i < bars; i++) {
+              const bh = 22 + Math.abs(Math.sin(tSec * 6.0 + i * 0.65)) * 108;
+              ctx.fillRect(sx + i * (bw + gap), (h - bh) / 2, bw, bh);
+            }
+            return;
+          }
+          if (mode === "privacy") {
+            ctx.fillStyle = "#E3B88C"; ctx.fillRect(12, 16, w - 24, 6); ctx.fillRect(12, h - 22, w - 24, 6);
+            ctx.font = "700 24px Consolas, monospace"; ctx.textAlign = "center";
+            ctx.fillText("CAM OFF", w / 2, 82);
+            ctx.fillStyle = "#6EA8FE"; ctx.fillRect(28, 100, w - 56, 7);
+            ctx.fillStyle = "#9A9AB0"; ctx.font = "600 10.5px Consolas, monospace";
+            ctx.fillText("PRIVACY MUTE · 403", w / 2, 126);
+            return;
+          }
+          if (mode === "estop") {
+            ctx.fillStyle = "#F04F4F"; ctx.fillRect(10, 14, w - 20, 8); ctx.fillRect(10, h - 22, w - 20, 8);
+            ctx.font = "700 28px Consolas, monospace"; ctx.textAlign = "center";
+            ctx.fillText("E-STOP", w / 2, 86);
+            ctx.fillStyle = "#FFA4A4"; ctx.font = "600 11px Consolas, monospace";
+            ctx.fillText("48V CONTACTOR OPEN", w / 2, 114);
+          }
+        }
+
+        const eyeBtns = document.querySelectorAll("#eyeModeBtns .oled-btn");
+        eyeBtns.forEach((b) => b.addEventListener("click", () => {
+          eyeMode = b.getAttribute("data-eye") || "canon";
+          if (eyeMode === "wake") wakeT0 = performance.now();
+          eyeBtns.forEach((x) => x.classList.toggle("active", x === b));
+          if (eyeCap) eyeCap.textContent = "MODE: " + eyeMode.toUpperCase() + " · LIVE AMOLED BITMAP PREVIEW";
+        }));
+        const rearBtns = document.querySelectorAll("#rearModeBtns .oled-btn");
+        rearBtns.forEach((b) => b.addEventListener("click", () => {
+          rearMode = b.getAttribute("data-rear") || "status";
+          rearBtns.forEach((x) => x.classList.toggle("active", x === b));
+          if (rearCap) rearCap.textContent = "MODE: " + rearMode.toUpperCase() + " · 128×128 REAR STEALTH OLED";
+        }));
+
+        function tick(now) {
+          const tSec = now / 1000.0;
+          drawOneEye(ctxL, eyeMode, "L", tSec);
+          drawOneEye(ctxR, eyeMode, "R", tSec);
+          drawRearOled(ctxRear, rearMode, tSec);
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      })();
+"""

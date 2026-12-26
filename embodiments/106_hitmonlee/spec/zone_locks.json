@@ -1,0 +1,141 @@
+{
+  "robot_id": "106_hitmonlee",
+  "locks": [
+    {
+      "lock_id": "head_brow_eyes_front",
+      "stl": "torso_monocoque_bronze.stl",
+      "bbox_min_m": [
+        0.02,
+        -0.155,
+        0.35
+      ],
+      "bbox_max_m": [
+        0.25,
+        0.155,
+        0.6
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 962,
+      "ref_npz": "spec/zone_locks_ref/head_brow_eyes_front.npz"
+    },
+    {
+      "lock_id": "torso_rear_hatch",
+      "stl": "torso_monocoque_bronze.stl",
+      "bbox_min_m": [
+        -0.25,
+        -0.22,
+        0.14
+      ],
+      "bbox_max_m": [
+        -0.06,
+        0.22,
+        0.54
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/torso_rear_hatch.npz"
+    },
+    {
+      "lock_id": "shoulder_pauldron_approved",
+      "stl": "shoulder_pauldron_left.stl",
+      "bbox_min_m": [
+        -0.07,
+        -0.06,
+        -0.05
+      ],
+      "bbox_max_m": [
+        0.07,
+        0.07,
+        0.07
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/shoulder_pauldron_approved.npz"
+    },
+    {
+      "lock_id": "hand_palm_approved",
+      "stl": "hand_palm_bronze.stl",
+      "bbox_min_m": [
+        -0.06,
+        -0.05,
+        -0.1
+      ],
+      "bbox_max_m": [
+        0.06,
+        0.05,
+        0.02
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/hand_palm_approved.npz"
+    },
+    {
+      "lock_id": "finger_prox_approved",
+      "stl": "finger_prox_bronze.stl",
+      "bbox_min_m": [
+        -0.04,
+        -0.04,
+        -0.06
+      ],
+      "bbox_max_m": [
+        0.04,
+        0.04,
+        0.01
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/finger_prox_approved.npz"
+    },
+    {
+      "lock_id": "knee_guard_approved",
+      "stl": "knee_guard_left.stl",
+      "bbox_min_m": [
+        0.0,
+        -0.07,
+        -0.06
+      ],
+      "bbox_max_m": [
+        0.09,
+        0.07,
+        0.07
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/knee_guard_approved.npz"
+    },
+    {
+      "lock_id": "foot_left_boot",
+      "stl": "foot_left_bronze.stl",
+      "bbox_min_m": [
+        -0.12,
+        -0.09,
+        -0.1
+      ],
+      "bbox_max_m": [
+        0.17,
+        0.09,
+        0.06
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/foot_left_boot.npz"
+    },
+    {
+      "lock_id": "foot_left_claws",
+      "stl": "foot_left_claws.stl",
+      "bbox_min_m": [
+        0.07,
+        -0.09,
+        -0.1
+      ],
+      "bbox_max_m": [
+        0.23,
+        0.09,
+        0.0
+      ],
+      "max_p99_mm": 0.4,
+      "point_count": 1200,
+      "ref_npz": "spec/zone_locks_ref/foot_left_claws.npz"
+    }
+  ]
+}

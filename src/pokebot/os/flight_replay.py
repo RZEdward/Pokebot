@@ -128,7 +128,7 @@ def build_flight_replay_html(
             )
 
     repo_root = Path(__file__).resolve().parents[3]
-    assets = ensure_brand_assets(repo_root, "hitmonlee_v2")
+    assets = ensure_brand_assets(repo_root, "106_hitmonlee")
     fav_uri = str(assets.get("favicon_uri", ""))
     mark_uri = str(assets.get("mark_uri", ""))
     fav_tag = f'<link rel="icon" type="image/png" href="{fav_uri}"/>' if fav_uri else ""

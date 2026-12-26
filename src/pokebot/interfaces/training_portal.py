@@ -105,7 +105,7 @@ def generate_training_dashboard_html(
     out_p.parent.mkdir(parents=True, exist_ok=True)
     rep_dir = emb / "reports"
     repo_root = Path(__file__).resolve().parents[3]
-    assets = ensure_brand_assets(repo_root, "hitmonlee_v2")
+    assets = ensure_brand_assets(repo_root, "106_hitmonlee")
     fav_uri = str(assets.get("favicon_uri", ""))
     mark_uri = str(assets.get("mark_uri", ""))
     fav_tag = f'<link rel="icon" type="image/png" href="{fav_uri}"/>' if fav_uri else ""
@@ -286,7 +286,7 @@ body {{ padding-top: var(--nav-h); }}
   </div>
 
   <h2><span><span class="h2-idx">04</span>Out-of-Sample Fresh-Arena Demo Suite</span><span class="sig {'sig-ok' if oos.get('all_passed') else 'sig-arm'}">{'4/4 PASS' if oos.get('all_passed') else 'EVAL READY'}</span></h2>
-  {oos_grid_html if oos_grid_html else '<div class="hairline-grid"><div class="hairline-cell muted">Run <code>python -m pokebot.sim.training.cli eval-oos embodiments/hitmonlee_v2</code> to generate the 4-arena parallel demo grid MP4.</div></div>'}
+  {oos_grid_html if oos_grid_html else '<div class="hairline-grid"><div class="hairline-cell muted">Run <code>python -m pokebot.sim.training.cli eval-oos embodiments/106_hitmonlee</code> to generate the 4-arena parallel demo grid MP4.</div></div>'}
   {f'<div class="table-wrap"><table><thead><tr><th>Arena</th><th class="num">Seed</th><th>Mass / μ</th><th class="num">Survived</th><th class="num">Dist X</th><th class="num">Max Clr</th><th class="num">Min LiDAR</th><th>Torque / Temp</th><th>Status</th></tr></thead><tbody>{oos_rows}</tbody></table></div>' if oos_rows else ''}
 
   <h2><span><span class="h2-idx">05</span>Saved Motion Policy Evaluation Suite</span><span class="kicker">{len(motion.get('tasks', []))} BENCHMARK TASKS</span></h2>
@@ -304,10 +304,10 @@ python -m pokebot sandbox --arena sg_apartment --qwen
 python -m pokebot app --port 8765
 
 # Verify All 9 Un-Cheated Checkpoint 2 RL Environments
-python entrypoints/train_checkpoint2.py --verify-framework
+python entrypoints/training/run_rl_framework_verify.py --verify-framework
 
 # Export Self-Contained Cloud GPU RL Pack (RunPod / Lambda / Vast.ai RTX 4090 / A100)
-python entrypoints/export_gpu_training_pack.py
+python entrypoints/training/export_gpu_training_pack.py
 
 # Refresh All HTML Portals &amp; Open Central Pokebot Hub
 python -m pokebot hub</code></pre>
@@ -322,7 +322,7 @@ python -m pokebot hub</code></pre>
     return out_p
 
 
-def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmonlee_v2") -> Path:
+def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "106_hitmonlee") -> Path:
     """Delegate directly to the unified Obsidian Spec v3 11-chapter `site_builder`."""
     from pokebot.interfaces.site_builder import generate_factory_hub_html as _build_hub
 

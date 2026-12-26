@@ -243,7 +243,8 @@ class CompanionAppState:
         self.conn.evaluate(LinkProbe())
 
         repo_root = self.emb_dir.parents[1]
-        mem_path = Path(memory_db) if memory_db else (repo_root / "data" / "hitmonlee_memory.sqlite")
+        mem_path = Path(memory_db) if memory_db else (repo_root / "data" / "memory" / self.emb_dir.name / "memory.sqlite")
+        mem_path.parent.mkdir(parents=True, exist_ok=True)
         self.memory = PersistentMemoryStore(mem_path)
         self.tools = WebToolRegistry(self.caps)
         self.brain = VLMBrainRouter(self.caps, memory=self.memory, tools=self.tools)
@@ -497,7 +498,7 @@ class CompanionAppState:
 def _build_dashboard_html() -> str:
     """Build the Anduril Lattice / SpaceX Dragon inspired Obsidian Spec Companion Cockpit HTML."""
     repo_root = Path(__file__).resolve().parents[3]
-    assets = ensure_brand_assets(repo_root, "hitmonlee_v2")
+    assets = ensure_brand_assets(repo_root, "106_hitmonlee")
     fav_uri = str(assets.get("favicon_uri", ""))
     mark_uri = str(assets.get("mark_uri", ""))
     fav_tag = f'<link rel="icon" type="image/png" href="{fav_uri}"/>' if fav_uri else ""

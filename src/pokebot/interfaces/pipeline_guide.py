@@ -44,7 +44,7 @@ def generate_pipeline_html(
 ) -> Path:
     spec = load_embodiment(embodiment_dir)
     root = spec.root.parents[1]  # Pokebot/
-    assets = ensure_brand_assets(root, "hitmonlee_v2")
+    assets = ensure_brand_assets(root, "106_hitmonlee")
     fav_uri = str(assets.get("favicon_uri", ""))
     mark_uri = str(assets.get("mark_uri", ""))
     fav_tag = f'<link rel="icon" type="image/png" href="{fav_uri}"/>' if fav_uri else ""

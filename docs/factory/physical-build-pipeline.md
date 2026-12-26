@@ -1,11 +1,11 @@
 # Pokebot 151-Robot Physical Build Pipeline (Stage 0 → Stage 10)
 
 Interactive visual version with real embedded renders, 9-zone zoomed audits, low-light lighting showcase, exploded assembly player, weight/load parity, and itemized BOM:  
-[physical-build-pipeline.html](file:///C:/Users/ross/Projects/Pokebot/docs/factory/physical-build-pipeline.html)
+[`docs/pokebot.html#build-pipeline`](../pokebot.html#build-pipeline)
 
 | Stage | Name | Primary Tools | Core Outputs | Exit Gate |
 |---|---|---|---|---|
-| **Stage 0** | Reference Gathering & Engineering Spec Lock | Official refs, `robot_twin.qa`, `structural_fea_v2` | `spec/*.json`, 4g FEA, ankle grid | 4g FEA `SF >= 2.0`, 117/117 ankle PASS |
+| **Stage 0** | Reference Gathering & Engineering Spec Lock | Official refs, `pokebot.factory.audit` | `spec/*.json`, 4g FEA, ankle grid | 4g FEA `SF >= 2.0`, 117/117 ankle PASS |
 | **Stage 1** | Locked 4-View Orthographic Concept Master | `image-generator` (4 separate portrait plates) | `concept/views/*.png`, `turnaround_4view_locked.png` | Front-vs-Mirrored-Rear `IoU >= 0.90` |
 | **Stage 2** | Concept-to-Hardware Zone Triage (`#001..#151`) | `zone_checklist_and_joinery.json`, `.agents/workflows/physical-design-and-zone-audit.md` | Per-zone Track A (`precision_brep_cad`) vs Track B (`sculpt_class_a_hollow`) + joinery map | 100% zones triaged with real fasteners |
 | **Stage 3** | Deterministic 2D → 3D B-Rep CAD (or Organic Sculpt) | Track A: `silhouette_lock.py` + `torso_brep.py` + `cad_library.py` (`build123d`); Track B: `Hunyuan3D-2mv` + `sculpt_ops.py` | C∞-faired B-Rep NURBS shells, pixel-traced 1:1 visor/U-eyes/hatch, split clamshells | 100% valid OpenCASCADE B-Rep `.step`, zero AI triangle noise on hard-surface metal |

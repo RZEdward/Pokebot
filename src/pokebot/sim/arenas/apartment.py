@@ -70,11 +70,13 @@ def _sg_apartment_world_xml() -> str:
 
 def build_sg_apartment_arena_xml(embodiment_dir: str | Path) -> Path:
     """Compile and return the Tier 1A PBR Multi-Room Singapore Apartment MJCF arena."""
+    from pokebot.common.paths import resolve_mjcf_path
+
     emb = Path(embodiment_dir).resolve()
-    base_xml = emb / "build" / f"{emb.name}_metallic_interactive.xml"
+    base_xml = resolve_mjcf_path(emb, interactive=True)
     if not base_xml.exists():
         from pokebot.sim.arenas.mesh_lod import ensure_interactive_lod_xml
 
-        base_xml = ensure_interactive_lod_xml(emb / "build" / f"{emb.name}_metallic.xml")
+        base_xml = ensure_interactive_lod_xml(resolve_mjcf_path(emb, interactive=False))
     out_xml = emb / "build" / "arenas" / "cp4_sg_apartment_arena.xml"
     return build_pbr_arena_xml(base_xml, out_xml, extra_world_xml=_sg_apartment_world_xml())

@@ -1,0 +1,143 @@
+{
+  "robot_id": "106_hitmonlee",
+  "evaluated_at_utc": "2026-12-24T21:52:53.190369+00:00",
+  "ready_for_human_review": false,
+  "verdict": "BLOCKED \u2014 FAILING GATES MUST BE FIXED",
+  "fingerprint": {
+    "sha256": "6cb84320d23c84833cb95903192b7746fbe73ebc24e86748b8af903dded368a9",
+    "file_count": 69
+  },
+  "blocking_failure_count": 5,
+  "blocking_failures": [
+    "visual_diff_gate [waist_pelvis]: material_iou=0.585 < 0.76; material_mismatch=22.0% > 18%",
+    "visual_diff_gate [shoulders_arms]: material_iou=0.500 < 0.76; material_mismatch=26.9% > 18%",
+    "visual_diff_gate [hands_wrists]: material_iou=0.201 < 0.76; material_mismatch=55.3% > 18%; false_3d_creases=4.31% > 2.2%; missing_concept_edges (recall=0.422 < 0.45)",
+    "visual_diff_gate [knees_shanks]: material_iou=0.590 < 0.76; material_mismatch=21.6% > 18%",
+    "visual_diff_gate [feet_claws]: material_iou=0.509 < 0.72; material_mismatch=27.6% > 18%; false_3d_creases=6.23% > 2.2%"
+  ],
+  "waivers_applied": [],
+  "checks": {
+    "visual_diff_gate": {
+      "passed": false,
+      "fresh": true,
+      "landmarks_passed": true,
+      "flank_and_waist_passed": true,
+      "unwaived_failing_zones": [
+        {
+          "zone_id": "waist_pelvis",
+          "reasons": [
+            "material_iou=0.585 < 0.76",
+            "material_mismatch=22.0% > 18%"
+          ]
+        },
+        {
+          "zone_id": "shoulders_arms",
+          "reasons": [
+            "material_iou=0.500 < 0.76",
+            "material_mismatch=26.9% > 18%"
+          ]
+        },
+        {
+          "zone_id": "hands_wrists",
+          "reasons": [
+            "material_iou=0.201 < 0.76",
+            "material_mismatch=55.3% > 18%",
+            "false_3d_creases=4.31% > 2.2%",
+            "missing_concept_edges (recall=0.422 < 0.45)"
+          ]
+        },
+        {
+          "zone_id": "knees_shanks",
+          "reasons": [
+            "material_iou=0.590 < 0.76",
+            "material_mismatch=21.6% > 18%"
+          ]
+        },
+        {
+          "zone_id": "feet_claws",
+          "reasons": [
+            "material_iou=0.509 < 0.72",
+            "material_mismatch=27.6% > 18%",
+            "false_3d_creases=6.23% > 2.2%"
+          ]
+        }
+      ],
+      "full_silhouette_iou": 0.8824,
+      "full_material_iou": 0.6104
+    },
+    "zone_locks": {
+      "passed": true,
+      "checked": 8,
+      "results": [
+        {
+          "lock_id": "head_brow_eyes_front",
+          "stl": "torso_monocoque_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "torso_rear_hatch",
+          "stl": "torso_monocoque_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "shoulder_pauldron_approved",
+          "stl": "shoulder_pauldron_left.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "hand_palm_approved",
+          "stl": "hand_palm_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "finger_prox_approved",
+          "stl": "finger_prox_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "knee_guard_approved",
+          "stl": "knee_guard_left.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "foot_left_boot",
+          "stl": "foot_left_bronze.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        },
+        {
+          "lock_id": "foot_left_claws",
+          "stl": "foot_left_claws.stl",
+          "p99_drift_mm": 0.0,
+          "max_p99_mm": 0.4,
+          "passed": true
+        }
+      ],
+      "failures": []
+    },
+    "dfm_clearance_audit": {
+      "passed": true,
+      "fresh": true,
+      "failures": []
+    },
+    "connectivity": {
+      "passed": true
+    },
+    "mass_and_load_audit": {
+      "passed": true
+    }
+  }
+}

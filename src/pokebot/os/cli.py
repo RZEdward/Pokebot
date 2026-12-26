@@ -4,9 +4,9 @@ Usage:
     pokebot hub [--no-open]
     pokebot sandbox [--arena sg_apartment] [--no-mic]
     pokebot app [--port 8765] [--no-open]
-    pokebot playtest [--robot hitmonlee_v2]
-    pokebot bench [--robot hitmonlee_v2]
-    pokebot verify-cp2 [--robot hitmonlee_v2]
+    pokebot playtest [--robot 106_hitmonlee]
+    pokebot bench [--robot 106_hitmonlee]
+    pokebot verify-cp2 [--robot 106_hitmonlee]
     pokebot replay-flight --npz <path> --out <html_path>
 """
 
@@ -31,11 +31,11 @@ def main(argv: list[str] | None = None) -> int:
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_hub = sub.add_parser("hub", help="Refresh and open the central docs/pokebot.html documentation hub")
-    p_hub.add_argument("--robot", default="hitmonlee_v2")
+    p_hub.add_argument("--robot", default="106_hitmonlee")
     p_hub.add_argument("--no-open", action="store_true")
 
     p_sb = sub.add_parser("sandbox", help="Launch live 60 FPS Full-Stack 3D MuJoCo Sandbox Arena")
-    p_sb.add_argument("--robot", default="hitmonlee_v2")
+    p_sb.add_argument("--robot", default="106_hitmonlee")
     p_sb.add_argument("--arena", default="sg_apartment")
     p_sb.add_argument("--lang", default="bilingual", choices=("en", "zh", "bilingual", "auto"))
     p_sb.add_argument("--no-mic", action="store_true")
@@ -45,19 +45,19 @@ def main(argv: list[str] | None = None) -> int:
     p_sb.add_argument("--qwen", action="store_true", help="Enable local Ollama Qwen 2.5 brain for this session")
 
     p_app = sub.add_parser("app", help="Launch live Hitmonlee Companion Web Cockpit")
-    p_app.add_argument("--robot", default="hitmonlee_v2")
+    p_app.add_argument("--robot", default="106_hitmonlee")
     p_app.add_argument("--host", default="127.0.0.1")
     p_app.add_argument("--port", type=int, default=8765)
     p_app.add_argument("--no-open", action="store_true")
 
     p_play = sub.add_parser("playtest", help="Run the 32-scenario physics-backed Owner Day-in-the-Life Playtest")
-    p_play.add_argument("--robot", default="hitmonlee_v2")
+    p_play.add_argument("--robot", default="106_hitmonlee")
 
     p_bench = sub.add_parser("bench", help="Run Day-1 Boot POST & single-joint gantry bring-up (honors hal_backend)")
-    p_bench.add_argument("--robot", default="hitmonlee_v2")
+    p_bench.add_argument("--robot", default="106_hitmonlee")
 
     p_cp2 = sub.add_parser("verify-cp2", help="Fast honest verification of all 9 un-cheated CP2 RL envs")
-    p_cp2.add_argument("--robot", default="hitmonlee_v2")
+    p_cp2.add_argument("--robot", default="106_hitmonlee")
 
     p_rep = sub.add_parser("replay-flight", help="Render standalone HTML black-box flight replay from .npz")
     p_rep.add_argument("--npz", required=True)

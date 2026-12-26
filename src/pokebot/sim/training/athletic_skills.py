@@ -724,4 +724,4 @@ def run_all_athletic_skills(embodiment_dir: str | Path) -> dict[str, Any]:
 
 
 if __name__ == "__main__":
-    run_all_athletic_skills(Path("embodiments/hitmonlee_v2"))
+    run_all_athletic_skills(Path("embodiments/106_hitmonlee"))

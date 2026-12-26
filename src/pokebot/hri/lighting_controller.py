@@ -110,7 +110,7 @@ class ThermalTelemetry:
 class LightingConfig:
     """Hardware-calibrated parameters for BOM LGT-01 monochrome lighting pack."""
 
-    robot_id: str = "hitmonlee_v2"
+    robot_id: str = "106_hitmonlee"
     activating_duration_s: float = 1.6
     ramp_rate_per_s: float = 4.5
     standby_breath_hz: float = 0.25

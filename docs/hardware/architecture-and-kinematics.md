@@ -1,6 +1,6 @@
 # Hitmonlee V2 — Mechanical Architecture, Motion, Flex & Servicing
 
-**Authority Spec:** [design/v2-metallic/v2-spec.json](../../../design/v2-metallic/v2-spec.json)  
+**Authority Spec:** [`embodiments/106_hitmonlee/spec/kinematics.json`](../../embodiments/106_hitmonlee/spec/kinematics.json)  
 **Materials Spec:** [materials-and-finish.md](materials-and-finish.md)
 
 ---
@@ -27,8 +27,8 @@ Every exterior part in V2 is generated as an exact analytical OpenCASCADE BRep s
 ---
 
 ## 3. Agent-Executed Verification & Self-Critique Workflow
-1. **Single-Source BRep Pipeline:** `design/v2-metallic/v2-spec.json` + `materials-spec-v2.json` → Python `OCP` builds analytical BRep solids → exports identical `.step` CAD + `.obj` simulation meshes + exact `BRepGProp` mass/COM/inertia.
-2. **Three-Sheet PBR Visual Gate (`tools/v2_metallic/verify_v2_pbr_gate.py`):**
+1. **Single-Source BRep Pipeline:** `embodiments/106_hitmonlee/spec/{kinematics,materials}.json` → Python `build123d` / `OCP` builds analytical BRep solids → exports identical `.step` CAD + `.stl`/`.3mf` simulation meshes + exact mass/COM/inertia.
+2. **Three-Sheet Cycles Visual Gate (`src/pokebot/factory/render/render_studio.py` + `entrypoints/factory/verify_embodiment_cad.py`):**
    - **Sheet 1:** Hero Standing (Front, 3/4, Side, Rear flush hatch)
    - **Sheet 2:** Full Articulation (Deep Bend, Walking Step, High Arm Raise `+85°/+25°`)
    - **Sheet 3:** Zoomed Joint Close-Ups (Shoulder, Elbow, Hip, Knee, Curled Hand `65°`) + **Translucent X-Ray Internal-Fit Overlay** + `G2` `0.000%` magenta internal-hardware leak check.

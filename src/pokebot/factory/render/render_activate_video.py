@@ -16,7 +16,7 @@ synthesized `assets/audio/hitmonlee_activate_cry.wav` audio track:
                   reflections.
 
 Run via Python:
-  python -m pokebot.factory.render.render_activate_video embodiments/hitmonlee_v2
+  python -m pokebot.factory.render.render_activate_video embodiments/106_hitmonlee
 """
 
 from __future__ import annotations
@@ -521,6 +521,6 @@ if __name__ == "__main__":
             samples=int(a[4]) if len(a) > 4 else 12,
         )
     else:
-        target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("embodiments/hitmonlee_v2")
+        target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("embodiments/106_hitmonlee")
         mp4, strip = render_activate_lowlight_video(target)
         print("ACTIVATION VIDEO READY:", mp4, strip)

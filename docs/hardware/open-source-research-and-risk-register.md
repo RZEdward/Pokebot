@@ -76,7 +76,7 @@ Every single item below MUST be explicitly engineered and checked off in our V2 
 ## 5. Repo Hygiene Decision (Clean, Zero-Risk Structure)
 
 Rather than risking a massive destructive move of 20,000+ legacy V1 files (`26.9 GB`), we keep the repo root clean and isolate V2 completely:
-- **`embodiments/hitmonlee_v2/`** — Pristine, self-contained V2 engineering workspace (`spec/`, `build/`, `reports/`, `bundles/`). Zero V2 script may read from or write authoritative data to `tmp/`.
+- **`embodiments/106_hitmonlee/`** — Pristine, self-contained V2 engineering workspace (`spec/`, `build/`, `reports/`, `bundles/`). Zero V2 script may read from or write authoritative data to `tmp/`.
 - **`docs/design/v2-metallic/`** — Clean, human-readable V2 specs, research, risk register, and visual review pages.
 - **`src/robot_twin/` & `tests/`** — Fixed, hardened simulation, QA CLI (`python -m robot_twin.qa`), and vectorized RL training stack.
 - **Legacy V1 (`tools/cad/`, `tools/experiments/`, `tmp/`):** Explicitly tagged frozen heritage; untouched by V2 and cleanly `.gitignore`d / excluded from V2 QA.

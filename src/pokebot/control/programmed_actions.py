@@ -721,7 +721,7 @@ class ProgrammedActionDispatcher:
         self,
         actions: dict[str, ProgrammedActionSpec] | None = None,
         *,
-        robot_id: str = "hitmonlee_v2",
+        robot_id: str = "106_hitmonlee",
         lighting_controller: LightingController | None = None,
         voice_skill_map: dict[SkillCommand, str] | None = None,
         button_map: dict[str, str] | None = None,

@@ -25,10 +25,10 @@ cd pokebot
 pip install mujoco gymnasium stable-baselines3 tensorboard trimesh imageio imageio-ffmpeg pillow
 
 # Quick 10-second sanity check (zero wasted compute)
-python tools/gpu_train_cp2.py --skill all --dry-run
+python tools/training/train_cp2_gpu.py --skill all --dry-run
 
 # Launch full 9-skill training on GPU + 32 parallel MuJoCo envs
-python tools/gpu_train_cp2.py --skill all --n-envs 32 --device cuda
+python tools/training/train_cp2_gpu.py --skill all --n-envs 32 --device cuda
 ```
 
 ## 3. Option B — Upload the Self-Contained GPU Pack (No Git Auth Needed)
@@ -37,15 +37,15 @@ Generate the minimal `.zip` locally on your Windows laptop:
 
 ```powershell
 conda activate pokebot
-python entrypoints/export_gpu_training_pack.py
+python entrypoints/training/export_gpu_training_pack.py
 ```
 
-Upload `embodiments/hitmonlee_v2/reports/hitmonlee_v2_gpu_pack.zip` to your GPU instance, then run:
+Upload `embodiments/106_hitmonlee/reports/106_hitmonlee_gpu_pack.zip` to your GPU instance, then run:
 
 ```bash
-unzip hitmonlee_v2_gpu_pack.zip -d pokebot && cd pokebot
+unzip 106_hitmonlee_gpu_pack.zip -d pokebot && cd pokebot
 pip install mujoco gymnasium stable-baselines3 tensorboard trimesh imageio imageio-ffmpeg pillow
-python tools/gpu_train_cp2.py --skill all --n-envs 32 --device cuda
+python tools/training/train_cp2_gpu.py --skill all --n-envs 32 --device cuda
 ```
 
 ---
@@ -71,16 +71,16 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --device cuda
 While training runs on the cloud box, watch live reward/entropy curves with TensorBoard:
 
 ```bash
-tensorboard --logdir embodiments/hitmonlee_v2/reports/tb_cp2 --port 6006 --bind_all
+tensorboard --logdir embodiments/106_hitmonlee/reports/tb_cp2 --port 6006 --bind_all
 ```
 
-When training finishes, download `embodiments/hitmonlee_v2/policies/` back to your laptop and run:
+When training finishes, download `embodiments/106_hitmonlee/policies/` back to your laptop and run:
 
 ```powershell
 conda activate pokebot
-python entrypoints/train_checkpoint2.py --record-videos
-python entrypoints/render_demo_cycles.py --bundle embodiments/hitmonlee_v2/policies/siuuu_spin/replay_bundle.npz --out embodiments/hitmonlee_v2/reports/videos/cp2_siuuu_cycles.mp4
-python entrypoints/open_hub.py
+python entrypoints/training/run_rl_framework_verify.py --record-videos
+python entrypoints/factory/render_cycles_replay.py --bundle embodiments/106_hitmonlee/policies/siuuu_spin/replay_bundle.npz --out embodiments/106_hitmonlee/reports/videos/cp2_siuuu_cycles.mp4
+python entrypoints/runtime/open_documentation_hub.py
 ```
 
 ---
@@ -89,5 +89,5 @@ python entrypoints/open_hub.py
 
 When you are ready to scale beyond 32 CPU-stepped workers to **4,096 GPU-accelerated parallel environments** (cutting 3M-step training down to ~4 minutes per skill):
 
-- **MuJoCo MJX (JAX):** Reuses the exact `embodiments/hitmonlee_v2/build/arenas/cp2_*.xml` files directly with zero geometry re-authoring.
-- **NVIDIA Isaac Lab (OpenUSD):** Exports directly from `embodiments/hitmonlee_v2/build/hitmonlee_v2_metallic.urdf` + `src/robot_twin/isaac_handoff.py` with identical joint ranges, inertias, and RobStride torque/thermal bounds.
+- **MuJoCo MJX (JAX):** Reuses the exact `embodiments/106_hitmonlee/build/arenas/cp2_*.xml` files directly with zero geometry re-authoring.
+- **NVIDIA Isaac Lab (OpenUSD):** Exports directly from `embodiments/106_hitmonlee/build/hitmonlee_v2_metallic.urdf` + `src/pokebot/factory/export/isaac_usd.py` with identical joint ranges, inertias, and RobStride torque/thermal bounds.

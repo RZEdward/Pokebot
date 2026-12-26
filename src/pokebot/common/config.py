@@ -13,7 +13,7 @@ from typing import Any
 
 _DEFAULTS: dict[str, Any] = {
     "schema_version": "1.0.0",
-    "default_robot_id": "hitmonlee_v2",
+    "default_robot_id": "106_hitmonlee",
     "scheduler": {
         "l0_hz": 500,
         "l1_hz": 50,

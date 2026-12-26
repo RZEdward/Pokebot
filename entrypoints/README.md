@@ -1,55 +1,26 @@
-# Pokebot Entrypoints (`conda activate pokebot`)
+# Pokebot Entrypoints (`entrypoints/`)
 
-Clean one-line launchers for all critical Pokebot workflows (also available via the unified `pokebot` CLI).
+Clean, standardized one-line launchers (`conda activate pokebot && python entrypoints/<domain>/<verb>_<target>.py`), grouped by engineering lifecycle:
 
-## One-Time Conda Setup
+## `runtime/` — Interactive Apps & Hardware Bring-Up
+- `python entrypoints/runtime/launch_sandbox_arena.py --qwen` — 60 FPS Singapore Apartment 3D Sandbox + local Qwen 2.5
+- `python entrypoints/runtime/launch_companion_cockpit.py` — PIN-authenticated Web Cockpit (`http://127.0.0.1:8765`, 10 Hz SSE)
+- `python entrypoints/runtime/open_documentation_hub.py` — Rebuild & open `docs/pokebot.html`
+- `python entrypoints/runtime/run_bench_bringup.py` — Day-1 gantry Boot POST & hardware bring-up
 
-```powershell
-conda activate pokebot
-```
+## `training/` — RL Verification, Autonomy & Cloud GPU Packs
+- `python entrypoints/training/export_gpu_training_pack.py` — Export self-contained RunPod / Lambda RTX 4090 training zip
+- `python entrypoints/training/run_rl_framework_verify.py` — Verify all 9 un-cheated CP2 RL environments
+- `python entrypoints/training/run_stimulus_suite.py` — Verify L2 Sense-Stimulus Matrix & Priority Behavior Tree
+- `python entrypoints/training/run_apartment_nav_demo.py` — Verify multi-room A* navigation & 60 GHz clear-glass halt
 
-*(To recreate on a fresh machine: `conda env create -f environment.yml`)*
+## `factory/` — Physical CAD, World-I/O & Photoreal Renders
+- `python entrypoints/factory/verify_embodiment_cad.py` — Run CAD checkpoint, ROM & containment verification
+- `python entrypoints/factory/verify_world_io_parity.py` — Run 14-gate 360° World-I/O & sensor parity audit
+- `python entrypoints/factory/render_activate_video.py` — Render pitch-dark `"Hitmonlee, Activate"` showcase video
+- `python entrypoints/factory/render_actions_showcase.py` — Render all 7 bilingual programmed actions showcase video
+- `python entrypoints/factory/render_cycles_replay.py` — Reverse-render a MuJoCo `.npz` rollout onto the Blender Cycles metallic rig
 
-## Commands
-
-```text
-entrypoints/
-├── sandbox_arena.py            # Live 60 FPS Full-Stack 3D MuJoCo Sandbox Arena (SG Apartment, Voice, A*, ONNX, Qwen Brain)
-├── launch_companion_app.py     # Launch Hitmonlee Authenticated Companion Web Cockpit (10 Hz SSE, Radar, Chat, Capabilities, QR Wi-Fi)
-├── open_hub.py                 # Refresh & open the 12-chapter docs/pokebot.html central documentation hub
-├── run_owner_playtest.py       # 32-Scenario Physics-Backed Real Owner Day-in-the-Life Playtest across Layers L0 -> L4
-├── bench_bringup.py            # Day-1 Workbench Boot POST & single-joint gantry bring-up verification
-├── run_cp3_stimulus_suite.py   # Checkpoint 3: Full Sense -> Stimulus -> Response Matrix & Priority Behavior Tree suite
-├── run_cp4_chaining_demo.py    # Checkpoint 4: Multi-Room SG Apartment Arena & Action Chaining interrupt demo
-├── train_checkpoint2.py        # Checkpoint 2: Verify all 9 un-cheated RL envs & evaluate saved policies
-├── export_gpu_training_pack.py # Package self-contained Cloud GPU RL training archive (RunPod/Lambda/Vast)
-├── render_demo_cycles.py       # Tier 1B: Render any MuJoCo physics rollout in Blender Cycles photoreal MP4
-├── audit_world_io.py           # Audit 360° Sensors, Tactile Fingers, Power Rails, MuJoCo Parity & Sheet 7
-├── run_actions_showcase.py     # 10-scenario Programmed Actions physics & MP4 showcase
-├── render_activate_video.py    # Low-light "Hitmonlee, Activate" Blender Cycles MP4 + audio
-├── run_playtest.py             # 3D Human Workbench Assembly & Field-Service Playtest
-└── verify_embodiment.py        # Full CAD / BOM / DFM / Checkpoint verification gates
-```
-
-### Quick Examples
-
-```powershell
-conda activate pokebot
-
-# 1. Test-drive Hitmonlee live in the Singapore Apartment Sandbox (EN / 中文 / Singlish + A* + Qwen 2.5)
-pokebot sandbox --arena sg_apartment --qwen
-
-# 2. Refresh and open the 12-chapter Pokebot central documentation hub (docs/pokebot.html)
-pokebot hub
-
-# 3. Launch the authenticated Companion Web Cockpit (10 Hz SSE + 360° Radar + Capability Toggles)
-pokebot app --port 8765
-
-# 4. Run the 32-scenario physics-backed Owner Playtest
-pokebot playtest
-```
-
-### Inside the 3D Sandbox Arena Window
-- **Hands-free mic is ON automatically** (no button click needed) — watch the top-left HUD (`MIC STATUS: LISTENING — JUST SPEAK!`).
-- **Voice examples:** `"Walk to study desk"`, `"Go to kitchen"`, `"Go to bathroom"` (geofence refusal!), `"Where is my water bottle?"`, `"Hitmonlee, Activate"`, `"Hitmonlee, Hayyaa"`, `"飞腿郎，卖萌"`, `"Hitmonlee, lights red"`, `"停"`.
-- **Non-Colliding 3D Window Keys:** `F1` Guard · `F2` Hayyaa · `F3` T-Pose · `F4` Crouch · `F5` Dab · `F6` Wave · `F7` UwU · `F8` ONNX Walk · `F9` A* Study Desk · `F10` A* Kitchen · `F11` Activate · `F12` 5 W Torch · `R` Cycle RGBW Color · `P` Head-Pat · `X` E-Stop · `V` Mute Mic.
+## `qa/` — End-to-End Playtests
+- `python entrypoints/qa/run_owner_playtest.py` — 32-scenario L0 → L4 physics-backed Owner Playtest
+- `python entrypoints/qa/run_workbench_playtest.py` — 3D hex-key assembly & field-service workbench playtest

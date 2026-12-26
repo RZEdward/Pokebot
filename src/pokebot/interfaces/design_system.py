@@ -132,7 +132,7 @@ def _alpha_matte_on_obsidian(
 
 def ensure_brand_assets(
     repo_root: str | Path,
-    embodiment_id: str = "hitmonlee_v2",
+    embodiment_id: str = "106_hitmonlee",
 ) -> dict[str, str | Path]:
     """Generate real Hitmonlee brand emblem, 64x64 base64 PNG favicon, and obsidian hero render.
 
@@ -206,7 +206,7 @@ def ensure_brand_assets(
     }
 
 
-def get_favicon_data_uri(repo_root: str | Path, embodiment_id: str = "hitmonlee_v2") -> str:
+def get_favicon_data_uri(repo_root: str | Path, embodiment_id: str = "106_hitmonlee") -> str:
     """Return base64 PNG favicon URI derived from the real locked Hitmonlee mark."""
     return str(ensure_brand_assets(repo_root, embodiment_id).get("favicon_uri", ""))
 
@@ -355,23 +355,23 @@ h3 { font-size: 15.5px; font-weight: 600; margin: 22px 0 8px; color: var(--ink);
 .sig-bronze { color: var(--bronze-hi); }
 .sig-bronze::before { background: var(--bronze); }
 
-/* Buttons (Sharp 2px Industrial Controls) */
-.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 20px; }
+/* Buttons (Prominent, High-Contrast Interactive Controls) */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 22px; }
 .btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: var(--radius);
-  font-family: var(--mono); font-size: 11px; font-weight: 500;
-  letter-spacing: 0.06em; text-transform: uppercase;
-  background: var(--surface); border: 1px solid var(--rule-strong);
-  color: var(--ink); cursor: pointer; text-decoration: none; white-space: nowrap;
-  transition: border-color 0.12s, background 0.12s;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 15px; border-radius: 4px;
+  font-family: var(--mono); font-size: 11.5px; font-weight: 600;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  background: #15151E; border: 1px solid #363646;
+  color: #EAEAF2; cursor: pointer; text-decoration: none; white-space: nowrap;
+  transition: border-color 0.12s, background 0.12s, color 0.12s;
 }
-.btn:hover { background: var(--surface-2); border-color: var(--bronze); color: var(--ink); text-decoration: none; }
-.btn-primary { background: var(--bronze-dim); border-color: var(--bronze); color: var(--bronze-hi); }
-.btn-primary:hover { background: rgba(200, 147, 98, 0.20); }
-.btn-danger { background: rgba(240, 79, 79, 0.12); border-color: var(--sig-err); color: #FF9494; }
-.btn-danger:hover { background: rgba(240, 79, 79, 0.24); }
-.btn-sm { padding: 4px 9px; font-size: 10px; }
+.btn:hover { background: #1F1F2C; border-color: var(--bronze); color: #FFFFFF; text-decoration: none; }
+.btn-primary { background: rgba(200, 147, 98, 0.24); border-color: var(--bronze); color: #FFFFFF; }
+.btn-primary:hover { background: rgba(200, 147, 98, 0.36); border-color: var(--bronze-hi); }
+.btn-danger { background: rgba(240, 79, 79, 0.16); border-color: var(--sig-err); color: #FFB0B0; }
+.btn-danger:hover { background: rgba(240, 79, 79, 0.28); color: #FFFFFF; }
+.btn-sm { padding: 5.5px 11px; font-size: 10.5px; }
 
 /* Flush Swiss Hairline Grids (EXPLICIT columns — zero auto-fit orphan voids!) */
 .hairline-grid {
@@ -397,8 +397,9 @@ h3 { font-size: 15.5px; font-weight: 600; margin: 22px 0 8px; color: var(--ink);
 .stat-v { font-family: var(--mono); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); margin-top: 4px; font-variant-numeric: tabular-nums; }
 .stat-s { font-size: 11.5px; color: var(--ink-2); margin-top: 2px; }
 
-/* Full-Bleed Visual Stage Frames with Click-to-Lightbox (2-col balanced grid) */
-.stage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0; }
+/* Full-Bleed Visual Stage Frames with Click-to-Lightbox (2-col balanced grid; single item spans cleanly) */
+.stage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 16px 0; }
+.stage-grid:has(> :only-child) { grid-template-columns: minmax(0, 780px); }
 @media (max-width: 820px) { .stage-grid { grid-template-columns: 1fr; } }
 .stage-frame {
   margin: 0; background: var(--surface); border: 1px solid var(--rule);
@@ -446,15 +447,15 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select {
 input::placeholder { color: var(--ink-3); }
 input:focus, select:focus { outline: none; border-color: var(--bronze); }
 
-/* Collapsible Technical Details (Calm-first rotating chevron) */
+/* Collapsible Technical Details (Prominent Interactive Trigger Bars) */
 details.spec-fold {
-  border: 1px solid var(--rule); background: var(--surface); margin: 20px 0 14px;
+  border: 1px solid #2A2A38; background: #12121A; margin: 20px 0 14px; border-radius: 4px;
   transition: border-color 0.14s;
 }
-details.spec-fold:hover { border-color: var(--rule-strong); }
+details.spec-fold:hover { border-color: var(--bronze); }
 details.spec-fold summary {
-  cursor: pointer; padding: 11px 15px; font-family: var(--mono); font-size: 11px;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+  cursor: pointer; padding: 13px 16px; font-family: var(--mono); font-size: 11.5px;
+  letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2);
   display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none;
   user-select: none;
 }
@@ -494,27 +495,31 @@ details.spec-fold .fold-body { padding: 14px 16px; background: var(--bg); }
 .timeline-row:hover { background: rgba(255,255,255,0.015); }
 @media (max-width: 900px) { .timeline-row { grid-template-columns: 74px 1fr; gap: 6px 12px; } }
 
-/* Clean Horizontal Top Sub-Nav Strip (shared by Ch 03, Ch 05 & Ch 13 Robotics 101) */
+/* Clean Horizontal Top Sub-Nav Tabs (shared by Ch 03, Ch 05, Ch 12 & Ch 13 Robotics 101) */
 .subtab-bar {
   position: sticky; top: var(--nav-h); z-index: 30;
-  display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-  background: rgba(7, 7, 8, 0.94); backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--rule); padding: 10px 0; margin: 0 0 26px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: rgba(7, 7, 8, 0.96); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule-strong); padding: 12px 0; margin: 0 0 28px;
 }
-.subtab-sep { width: 1px; height: 18px; background: var(--rule-strong); margin: 0 4px; }
+.subtab-sep { width: 1px; height: 22px; background: var(--rule-strong); margin: 0 4px; }
 .subtab-btn {
-  display: inline-flex; align-items: center; gap: 5px;
-  background: transparent; border: 1px solid transparent; border-radius: var(--radius);
-  padding: 4.5px 8.5px; font-family: var(--mono); font-size: 10.8px; font-weight: 500;
-  color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: background 0.12s, color 0.12s, border-color 0.12s;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: #14141C; border: 1px solid #2A2A38; border-radius: 4px;
+  padding: 8.5px 14px; font-family: var(--sans); font-size: 12.8px; font-weight: 600;
+  color: #C4C4D4; cursor: pointer; white-space: nowrap;
+  transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.08s;
 }
-.subtab-btn:hover { background: var(--surface); color: var(--ink); }
-.subtab-btn.active { background: var(--bronze-dim); border-color: var(--bronze); color: var(--bronze-hi); font-weight: 600; }
-.subtab-btn .tab-dot { width: 6px; height: 6px; border-radius: 1px; background: var(--ink-3); }
+.subtab-btn:hover { background: #1D1D29; border-color: #4A4A60; color: #FFFFFF; }
+.subtab-btn.active {
+  background: rgba(200, 147, 98, 0.24); border-color: var(--bronze); color: #FFFFFF;
+  box-shadow: inset 0 -2px 0 var(--bronze);
+}
+.subtab-btn .tab-dot { width: 7px; height: 7px; border-radius: 2px; background: var(--ink-3); flex-shrink: 0; }
 .subtab-btn.track-a .tab-dot { background: var(--bronze); }
 .subtab-btn.track-b .tab-dot { background: var(--sig-info); }
 .subtab-btn.track-c .tab-dot { background: var(--sig-ok); }
-.subtab-btn.mastered .tab-dot { background: var(--sig-ok); box-shadow: 0 0 5px rgba(47,209,128,0.6); }
+.subtab-btn.mastered .tab-dot { background: var(--sig-ok); box-shadow: 0 0 6px rgba(47,209,128,0.7); }
 
 /* Click-to-Zoom Fullscreen Lightbox */
 .lightbox-backdrop {

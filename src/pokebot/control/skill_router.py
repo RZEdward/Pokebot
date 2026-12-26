@@ -153,7 +153,7 @@ class SkillRouter:
                     sid,
                     "GPU_RL",
                     "GATED_NEEDS_GPU_RL",
-                    f"Skill '{sid}' is honestly gated (`l1_gpu_athletic_rl_policies: false`) until GPU training completes via tools/gpu_train_cp2.py.",
+                    f"Skill '{sid}' is honestly gated (`l1_gpu_athletic_rl_policies: false`) until GPU training completes via tools/training/train_cp2_gpu.py.",
                 )
             return SkillDispatchResult(sid, "GPU_RL", "EXECUTED_FULL", f"Dispatched GPU-trained RL policy '{sid}'.")
 

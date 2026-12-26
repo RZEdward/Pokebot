@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.1.0",
+  "robot_id": "106_hitmonlee",
+  "total_actuators": 34,
+  "buses": {
+    "can0_left_leg": {"protocol": "robstride_canfd_mit", "bitrate_bps": 1000000, "data_bitrate_bps": 5000000},
+    "can1_right_leg": {"protocol": "robstride_canfd_mit", "bitrate_bps": 1000000, "data_bitrate_bps": 5000000},
+    "can2_left_arm": {"protocol": "robstride_canfd_mit", "bitrate_bps": 1000000, "data_bitrate_bps": 5000000},
+    "can3_right_arm": {"protocol": "robstride_canfd_mit", "bitrate_bps": 1000000, "data_bitrate_bps": 5000000},
+    "dxl_left_hand": {"protocol": "dynamixel_v2_ttl", "baudrate": 1000000, "port": "/dev/ttyUSB0"},
+    "dxl_right_hand": {"protocol": "dynamixel_v2_ttl", "baudrate": 1000000, "port": "/dev/ttyUSB1"}
+  },
+  "differential_couplings": {
+    "left_ankle": {
+      "virtual_joints": ["left_ankle_pitch", "left_ankle_roll"],
+      "physical_motors": ["can0_node5_rs03_inner", "can0_node6_rs03_outer"],
+      "jacobian_torque_2x2": [[0.90, 0.90], [0.60, -0.60]],
+      "jacobian_2x2": [[0.90, 0.90], [0.60, -0.60]],
+      "virtual_work_convention": "tau_v = J @ tau_m ; q_m = J.T @ q_v",
+      "pitch_peak_nm": 108.0,
+      "roll_peak_nm": 72.0
+    },
+    "right_ankle": {
+      "virtual_joints": ["right_ankle_pitch", "right_ankle_roll"],
+      "physical_motors": ["can1_node5_rs03_inner", "can1_node6_rs03_outer"],
+      "jacobian_torque_2x2": [[0.90, 0.90], [-0.60, 0.60]],
+      "jacobian_2x2": [[0.90, 0.90], [-0.60, 0.60]],
+      "virtual_work_convention": "tau_v = J @ tau_m ; q_m = J.T @ q_v",
+      "pitch_peak_nm": 108.0,
+      "roll_peak_nm": 72.0
+    }
+  },
+  "joints": [
+    {"joint_name": "left_hip_yaw",        "bus": "can0_left_leg",  "node_id": 1, "model": "RS-03",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.436, "soft_max_rad": 0.436, "torque_limit_nm": 60.0,  "kp_nom": 320.0, "kd_nom": 24.0},
+    {"joint_name": "left_hip_roll",       "bus": "can0_left_leg",  "node_id": 2, "model": "RS-03",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.070, "soft_max_rad": 0.419, "torque_limit_nm": 60.0,  "kp_nom": 320.0, "kd_nom": 24.0},
+    {"joint_name": "left_hip_pitch",      "bus": "can0_left_leg",  "node_id": 3, "model": "RS-04",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -1.658, "soft_max_rad": 0.698, "torque_limit_nm": 120.0, "kp_nom": 420.0, "kd_nom": 32.0},
+    {"joint_name": "left_knee",           "bus": "can0_left_leg",  "node_id": 4, "model": "RS-04",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.920, "torque_limit_nm": 120.0, "kp_nom": 420.0, "kd_nom": 32.0},
+    {"joint_name": "left_ankle_pitch",    "bus": "can0_left_leg",  "node_id": 5, "model": "RS-03",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.384, "soft_max_rad": 0.384, "torque_limit_nm": 108.0, "kp_nom": 260.0, "kd_nom": 20.0},
+    {"joint_name": "left_ankle_roll",     "bus": "can0_left_leg",  "node_id": 6, "model": "RS-03",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.244, "soft_max_rad": 0.244, "torque_limit_nm": 72.0,  "kp_nom": 200.0, "kd_nom": 16.0},
+    {"joint_name": "left_shoulder_pitch", "bus": "can2_left_arm",  "node_id": 1, "model": "RS-02",        "sign": 1,  "gear_ratio": 7.75,   "zero_offset_rad": 0.0, "soft_min_rad": -1.920, "soft_max_rad": 2.356, "torque_limit_nm": 17.0,  "kp_nom": 55.0,  "kd_nom": 4.5},
+    {"joint_name": "left_shoulder_roll",  "bus": "can2_left_arm",  "node_id": 2, "model": "RS-02",        "sign": 1,  "gear_ratio": 7.75,   "zero_offset_rad": 0.0, "soft_min_rad": -0.175, "soft_max_rad": 1.658, "torque_limit_nm": 17.0,  "kp_nom": 55.0,  "kd_nom": 4.5},
+    {"joint_name": "left_shoulder_yaw",   "bus": "can2_left_arm",  "node_id": 3, "model": "RS-00",        "sign": 1,  "gear_ratio": 10.0,   "zero_offset_rad": 0.0, "soft_min_rad": -0.785, "soft_max_rad": 0.785, "torque_limit_nm": 14.0,  "kp_nom": 45.0,  "kd_nom": 4.5},
+    {"joint_name": "left_elbow",          "bus": "can2_left_arm",  "node_id": 4, "model": "RS-00",        "sign": 1,  "gear_ratio": 10.0,   "zero_offset_rad": 0.0, "soft_min_rad": -2.007, "soft_max_rad": 0.000, "torque_limit_nm": 14.0,  "kp_nom": 38.0,  "kd_nom": 4.0},
+    {"joint_name": "left_wrist_roll",     "bus": "can2_left_arm",  "node_id": 5, "model": "RS-00",        "sign": 1,  "gear_ratio": 10.0,   "zero_offset_rad": 0.0, "soft_min_rad": -1.571, "soft_max_rad": 1.571, "torque_limit_nm": 14.0,  "kp_nom": 38.0,  "kd_nom": 4.0},
+    {"joint_name": "left_digit1_prox",    "bus": "dxl_left_hand",  "node_id": 1, "model": "XC330-T288-T", "sign": 1,  "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.92,  "kp_nom": 3.2,   "kd_nom": 0.14},
+    {"joint_name": "left_digit1_dist",    "bus": "dxl_left_hand",  "node_id": 2, "model": "XC330-T288-T", "sign": 1,  "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.60,  "kp_nom": 2.4,   "kd_nom": 0.10},
+    {"joint_name": "left_digit2_prox",    "bus": "dxl_left_hand",  "node_id": 3, "model": "XC330-T288-T", "sign": 1,  "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.92,  "kp_nom": 3.2,   "kd_nom": 0.14},
+    {"joint_name": "left_digit2_dist",    "bus": "dxl_left_hand",  "node_id": 4, "model": "XC330-T288-T", "sign": 1,  "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.60,  "kp_nom": 2.4,   "kd_nom": 0.10},
+    {"joint_name": "left_digit3_prox",    "bus": "dxl_left_hand",  "node_id": 5, "model": "XC330-T288-T", "sign": 1,  "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.92,  "kp_nom": 3.2,   "kd_nom": 0.14},
+    {"joint_name": "left_digit3_dist",    "bus": "dxl_left_hand",  "node_id": 6, "model": "XC330-T288-T", "sign": 1,  "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.60,  "kp_nom": 2.4,   "kd_nom": 0.10},
+    {"joint_name": "right_hip_yaw",       "bus": "can1_right_leg", "node_id": 1, "model": "RS-03",        "sign": -1, "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.436, "soft_max_rad": 0.436, "torque_limit_nm": 60.0,  "kp_nom": 320.0, "kd_nom": 24.0},
+    {"joint_name": "right_hip_roll",      "bus": "can1_right_leg", "node_id": 2, "model": "RS-03",        "sign": -1, "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.419, "soft_max_rad": 0.070, "torque_limit_nm": 60.0,  "kp_nom": 320.0, "kd_nom": 24.0},
+    {"joint_name": "right_hip_pitch",     "bus": "can1_right_leg", "node_id": 3, "model": "RS-04",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -1.658, "soft_max_rad": 0.698, "torque_limit_nm": 120.0, "kp_nom": 420.0, "kd_nom": 32.0},
+    {"joint_name": "right_knee",          "bus": "can1_right_leg", "node_id": 4, "model": "RS-04",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.920, "torque_limit_nm": 120.0, "kp_nom": 420.0, "kd_nom": 32.0},
+    {"joint_name": "right_ankle_pitch",   "bus": "can1_right_leg", "node_id": 5, "model": "RS-03",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.384, "soft_max_rad": 0.384, "torque_limit_nm": 108.0, "kp_nom": 260.0, "kd_nom": 20.0},
+    {"joint_name": "right_ankle_roll",    "bus": "can1_right_leg", "node_id": 6, "model": "RS-03",        "sign": 1,  "gear_ratio": 9.0,    "zero_offset_rad": 0.0, "soft_min_rad": -0.244, "soft_max_rad": 0.244, "torque_limit_nm": 72.0,  "kp_nom": 200.0, "kd_nom": 16.0},
+    {"joint_name": "right_shoulder_pitch","bus": "can3_right_arm", "node_id": 1, "model": "RS-02",        "sign": 1,  "gear_ratio": 7.75,   "zero_offset_rad": 0.0, "soft_min_rad": -1.920, "soft_max_rad": 2.356, "torque_limit_nm": 17.0,  "kp_nom": 55.0,  "kd_nom": 4.5},
+    {"joint_name": "right_shoulder_roll", "bus": "can3_right_arm", "node_id": 2, "model": "RS-02",        "sign": -1, "gear_ratio": 7.75,   "zero_offset_rad": 0.0, "soft_min_rad": -1.658, "soft_max_rad": 0.175, "torque_limit_nm": 17.0,  "kp_nom": 55.0,  "kd_nom": 4.5},
+    {"joint_name": "right_shoulder_yaw",  "bus": "can3_right_arm", "node_id": 3, "model": "RS-00",        "sign": -1, "gear_ratio": 10.0,   "zero_offset_rad": 0.0, "soft_min_rad": -0.785, "soft_max_rad": 0.785, "torque_limit_nm": 14.0,  "kp_nom": 45.0,  "kd_nom": 4.5},
+    {"joint_name": "right_elbow",         "bus": "can3_right_arm", "node_id": 4, "model": "RS-00",        "sign": 1,  "gear_ratio": 10.0,   "zero_offset_rad": 0.0, "soft_min_rad": -2.007, "soft_max_rad": 0.000, "torque_limit_nm": 14.0,  "kp_nom": 38.0,  "kd_nom": 4.0},
+    {"joint_name": "right_wrist_roll",    "bus": "can3_right_arm", "node_id": 5, "model": "RS-00",        "sign": -1, "gear_ratio": 10.0,   "zero_offset_rad": 0.0, "soft_min_rad": -1.571, "soft_max_rad": 1.571, "torque_limit_nm": 14.0,  "kp_nom": 38.0,  "kd_nom": 4.0},
+    {"joint_name": "right_digit1_prox",   "bus": "dxl_right_hand", "node_id": 1, "model": "XC330-T288-T", "sign": -1, "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.92,  "kp_nom": 3.2,   "kd_nom": 0.14},
+    {"joint_name": "right_digit1_dist",   "bus": "dxl_right_hand", "node_id": 2, "model": "XC330-T288-T", "sign": -1, "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.60,  "kp_nom": 2.4,   "kd_nom": 0.10},
+    {"joint_name": "right_digit2_prox",   "bus": "dxl_right_hand", "node_id": 3, "model": "XC330-T288-T", "sign": -1, "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.92,  "kp_nom": 3.2,   "kd_nom": 0.14},
+    {"joint_name": "right_digit2_dist",   "bus": "dxl_right_hand", "node_id": 4, "model": "XC330-T288-T", "sign": -1, "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.60,  "kp_nom": 2.4,   "kd_nom": 0.10},
+    {"joint_name": "right_digit3_prox",   "bus": "dxl_right_hand", "node_id": 5, "model": "XC330-T288-T", "sign": -1, "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.92,  "kp_nom": 3.2,   "kd_nom": 0.14},
+    {"joint_name": "right_digit3_dist",   "bus": "dxl_right_hand", "node_id": 6, "model": "XC330-T288-T", "sign": -1, "gear_ratio": 288.35, "zero_offset_rad": 0.0, "soft_min_rad":  0.000, "soft_max_rad": 1.658, "torque_limit_nm": 0.60,  "kp_nom": 2.4,   "kd_nom": 0.10}
+  ]
+}

@@ -2,7 +2,7 @@
 
 > **Core Principle:** Build **one permanent, physical Hitmonlee V2 Metallic (`#106`, `34-DOF`, `38.955 kg`)** that works reliably on Day 1 for programmed & RL companion behaviors — while baking in **clean mechanical interfaces, reserved internal volume, power headroom, and decoupled software buses** so Hitmonlee can level up all the way to VLA manipulation and autonomous general physical intelligence without ever building a fresh robot.
 >
-> **Companion Headliner Doc:** [Vision, Objectives & 5-Layer Architecture](../VISION_AND_ARCHITECTURE.md)
+> **Companion Headliner Doc:** [Vision, Objectives & 5-Layer Architecture](../architecture/vision-and-architecture.md)
 
 ---
 

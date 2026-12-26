@@ -1,25 +1,22 @@
-# Hitmonlee V2 — Metallic Mechanical-Joint Edition (`#106`)
+# Hitmonlee (`#106`) — Metallic Mechanical-Joint Hardware Spec
 
-**Status:** **CHECKPOINT 1 SIGNED OFF & LOCKED** → **CHECKPOINT 2 (RL LEARNED ACTIONS) ACTIVE**  
-**Training Authorization:** `true` (explicitly unlocked by Ross on `2026-12-25` via [`spec/checkpoint1_approval.json`](../../../embodiments/hitmonlee_v2/spec/checkpoint1_approval.json), commit `1265e8a`)  
-**Physical Build Summary:** `1.35 m` · `34 Active DOF` · `38.955 kg` (`0.00%` BOM/MJCF/URDF mass parity) · `$17,944` live-verified Base BOM (`$20,636` SG all-in w/ 15% contingency, or `~$16,900` base via RobStride Taobao official store) · `66` FreeCAD-verified CNC `.step` + `54` `.3mf` + 8 onboard robot cams (`0%` self-occlusion) + 24 world-IO sensors + living AMOLED eyes + dead-front `128×128` rear OLED + dual `Delta BFB0712HH-A` `35 °C` Singapore tropical cooling.
+**Status:** **CHECKPOINT 1 SIGNED OFF & LOCKED** → **CHECKPOINT 2 (RL LEARNED ACTIONS) READY**  
+**Training Authorization:** `true` (via [`spec/checkpoint1_approval.json`](../../embodiments/106_hitmonlee/spec/checkpoint1_approval.json))  
+**Physical Build Summary:** `1.35 m` · `34 Active DOF` · `38.955 kg` (`0.00%` BOM/MJCF/URDF mass parity) · `$17,954` live-verified Base BOM (`$20,647` SG all-in w/ 15% contingency) · `66` FreeCAD-verified CNC `.step` + `54` `.3mf` + 8 onboard robot cams (`0%` self-occlusion) + 24 world-IO sensors + living AMOLED eyes + dead-front `128×128` rear OLED + dual `Delta BFB0712HH-A` `35 °C` Singapore tropical cooling.
 
 ---
 
-## V2 Specifications & Documentation Index
+## Specifications & Documentation Index
 
 | Document / Spec | Purpose | Status |
 |---|---|---|
-| [../../index.html](../../index.html) | **Central Pokebot 151-Robot Factory Hub** | **Active (Live)** |
-| [visual-review.html](visual-review.html) | **Visual, CAD, Low-Light & Workbench Playtest Review** | **Checkpoint 1 APPROVED** |
-| [../../factory/physical-build-pipeline.html](../../factory/physical-build-pipeline.html) | **End-to-End Physical Embodiment Pipeline Guide** | **Active** |
-| [../../training/training-dashboard.html](../../training/training-dashboard.html) | **Programmed Actions, Custom Arenas & Checkpoint 2 RL Dashboard** | **Active** |
-| [embodiments/hitmonlee_v2/reports/procurement_master_sourcing_sg_sz.md](../../../embodiments/hitmonlee_v2/reports/procurement_master_sourcing_sg_sz.md) | **Master Bilingual (EN + 中文) Singapore + Shenzhen Procurement Playbook** | **100% Live-Verified** |
-| [embodiments/hitmonlee_v2/reports/order_bom_detailed_sg.csv](../../../embodiments/hitmonlee_v2/reports/order_bom_detailed_sg.csv) | **PO-Ready Granular Singapore Supplier BOM CSV** | **Exported** |
-| [embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png](../../../embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png) | **Sheet 7: 360° Sensors, 5-Rail DC-DC, Living AMOLED Eyes & Physical Lock** | **14/14 Gates PASS** |
-| [architecture-and-kinematics.md](architecture-and-kinematics.md) | Joint-by-joint motion, flex envelopes, actuator packaging & ROM limits | **Active** |
-| [materials-and-finish.md](materials-and-finish.md) | Satin-bronze MJF PA12, 7075-T6 gunmetal CNC, SLS TPU 90A bellows & seals | **Active** |
-| [open-source-research-and-risk-register.md](open-source-research-and-risk-register.md) | Unitree G1 / K-Bot / RobStride RS benchmarks & 12-domain risk register | **Active** |
+| [`docs/pokebot.html`](../pokebot.html) | **Central 13-Chapter Pokebot Factory Hub** | **Active (Live)** |
+| [`procurement_master_sourcing_sg_sz.md`](../../embodiments/106_hitmonlee/reports/procurement_master_sourcing_sg_sz.md) | **Master Bilingual (EN + 中文) Singapore + Shenzhen Procurement Playbook** | **100% Live-Verified** |
+| [`order_bom_detailed_sg.csv`](../../embodiments/106_hitmonlee/reports/order_bom_detailed_sg.csv) | **PO-Ready Granular Singapore Supplier BOM CSV** | **Exported** |
+| [`sheet7_world_interaction_io.png`](../../embodiments/106_hitmonlee/reports/sheet7_world_interaction_io.png) | **Sheet 7: 360° Sensors, 5-Rail DC-DC, Living AMOLED Eyes & Physical Lock** | **14/14 Gates PASS** |
+| [`architecture-and-kinematics.md`](architecture-and-kinematics.md) | Joint-by-joint motion, flex envelopes, actuator packaging & ROM limits | **Active** |
+| [`materials-and-finish.md`](materials-and-finish.md) | Satin-bronze MJF PA12, 7075-T6 gunmetal CNC, SLS TPU 90A bellows & seals | **Active** |
+| [`open-source-research-and-risk-register.md`](open-source-research-and-risk-register.md) | Unitree G1 / K-Bot / RobStride RS benchmarks & 12-domain risk register | **Active** |
 
 ---
 

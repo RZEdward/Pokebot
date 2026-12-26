@@ -6,7 +6,7 @@
 - **Builder Brief (~4.5 hrs):** Executive intuition, system boundaries, failure modes, and AI-oversight checklists across all 10 modules (`M01–M03`, `T01–T03`, `M04–M07`).
 - **Full Depth (~22 hrs):** Complete worked equations with hoverable symbol definitions + Hitmonlee numerical injections, 5 Obsidian physics animations, 6 runnable coding labs (`labs/README.md`), and 30 3-style mastery exam questions.
 
-**Core Learning Rule:** Never study theory in isolation. Every equation maps directly to a real file in `src/pokebot/`, summarized best-in-class external lectures/papers, and a runnable hands-on lab on your laptop (`pytest tests/test_robotics_101_labs.py`).
+**Core Learning Rule:** Never study theory in isolation. Every equation maps directly to a real file in `src/pokebot/`, summarized best-in-class external lectures/papers, and a runnable hands-on lab on your laptop (`pytest tests/learning/test_robotics_101_labs.py`).
 
 ---
 
@@ -20,7 +20,7 @@
   - *Kevin Lynch — Modern Robotics* (Northwestern free book + short YouTube videos, Ch. 3–8): https://hades.mech.northwestern.edu/index.php/Modern_Robotics
   - *Ben Katz — A Low Cost Modular Actuator for Dynamic Robots* (MIT Cheetah thesis — exact ancestor of RobStride RS): https://dspace.mit.edu/handle/1721.1/118671
 - **Read Hitmonlee's Code:** `src/pokebot/hal/robstride_can.py`, `src/pokebot/hal/wire_codecs.py`, `src/pokebot/hal/actuator_specs.py`
-- **20-Min Lab:** Inspect MIT-mode 8-byte CAN-FD packing in `wire_codecs.py` and run `pytest tests/test_wire_codecs_and_ota.py -v` to see round-trip quantization error across `KP / KD / tau_ff`.
+- **20-Min Lab:** Inspect MIT-mode 8-byte CAN-FD packing in `wire_codecs.py` and run `pytest tests/hal_and_os/test_wire_codecs_and_ota.py -v` to see round-trip quantization error across `KP / KD / tau_ff`.
 
 ---
 
@@ -33,7 +33,7 @@
   - *Russ Tedrake — MIT 6.8210 Underactuated Robotics* (Control Limits & Stability): https://underactuated.mit.edu/
   - *TI Motor Drive & Regenerative Braking / FOC App Notes*: https://www.ti.com/motor-drivers/overview.html
 - **Read Hitmonlee's Code:** `src/pokebot/hal/bms_estop.py`, `src/pokebot/hal/sim_to_real.py`, `src/pokebot/os/scheduler.py`
-- **20-Min Lab:** Run `pytest tests/test_rt_isolation.py -v` and inspect `embodiments/hitmonlee_v2/reports/flight_replay_sample.html` to verify `<5 ms` L0 jitter while L4 sleeps for `2.0 s`.
+- **20-Min Lab:** Run `pytest tests/hal_and_os/test_rt_isolation.py -v` and inspect `embodiments/106_hitmonlee/reports/flight_replay_sample.html` to verify `<5 ms` L0 jitter while L4 sleeps for `2.0 s`.
 
 ---
 
@@ -46,7 +46,7 @@
   - *Hartley et al. — Contact-Aided Invariant Extended Kalman Filtering for Robot State Estimation* (IJRR): https://arxiv.org/abs/1904.09251
   - *ETH Zurich Robot Dynamics Lecture Notes* (Hutter / Siegwart): https://arxiv.org/abs/1705.05065
 - **Read Hitmonlee's Code:** `src/pokebot/control/state_estimator.py`, `src/pokebot/control/skill_blender.py`, `src/pokebot/control/programmed_actions.py`
-- **20-Min Lab:** Run `pytest tests/test_state_estimator_and_blender.py -v` and inspect how `ContactSwitchedStateEstimator` rejects wet bathroom tile slip without touching `qpos[0:3]`.
+- **20-Min Lab:** Run `pytest tests/control_and_autonomy/test_state_estimator_and_blender.py -v` and inspect how `ContactSwitchedStateEstimator` rejects wet bathroom tile slip without touching `qpos[0:3]`.
 
 ---
 
@@ -59,7 +59,7 @@
   - *OpenAI Spinning Up — PPO & Policy Gradients*: https://spinningup.openai.com/en/latest/algorithms/ppo.html
   - *Rudin et al. (ETH Zurich) — Learning to Walk in Minutes Using Massively Parallel Deep RL*: https://arxiv.org/abs/2109.11978
 - **Read Hitmonlee's Code:** `src/pokebot/sim/training/cp2_envs.py`, `src/pokebot/sim/training/checkpoint2_rl.py`, `src/pokebot/control/onnx_policy.py`
-- **20-Min Lab:** Run `python tools/bench_onnx_policy.py` and `pokebot verify-cp2` to inspect the 9 un-cheated reward functions and measure folded ONNX inference latency (`0.050 ms` p99).
+- **20-Min Lab:** Run `python tools/training/benchmark_onnx_policy.py` and `pokebot verify-cp2` to inspect the 9 un-cheated reward functions and measure folded ONNX inference latency (`0.050 ms` p99).
 
 ---
 
@@ -72,7 +72,7 @@
   - *Cyrill Stachniss — Photogrammetry, Mapping & SLAM Lectures* (University of Bonn, YouTube): https://www.youtube.com/@CyrillStachniss
   - *Colledanchise & Ögren — Behavior Trees in Robotics and AI* (free open book): https://arxiv.org/abs/1709.00084
 - **Read Hitmonlee's Code:** `src/pokebot/autonomy/world_io.py`, `src/pokebot/autonomy/apartment_nav.py`, `src/pokebot/autonomy/behavior_tree.py`
-- **20-Min Lab:** Run `pytest tests/test_apartment_nav_and_cams.py -v` and inspect `embodiments/hitmonlee_v2/reports/videos/cp4_apartment_nav_overlay.png` to see A* planning + clear-glass braking in action.
+- **20-Min Lab:** Run `pytest tests/control_and_autonomy/test_apartment_nav_and_cams.py -v` and inspect `embodiments/106_hitmonlee/reports/videos/cp4_apartment_nav_overlay.png` to see A* planning + clear-glass braking in action.
 
 ---
 
@@ -87,7 +87,7 @@
   - *NVIDIA Isaac GR00T N1 Open Foundation Model*: https://arxiv.org/abs/2503.14734
   - *Lipman et al. — Flow Matching for Generative Modeling*: https://arxiv.org/abs/2210.02747
 - **Read Hitmonlee's Code:** `src/pokebot/cognition/vla_client.py`, `src/pokebot/cognition/wrist_inspector.py`, `src/pokebot/cognition/demo_recorder.py`
-- **20-Min Lab:** Run `pytest tests/test_l3_vla_bridge.py -v` to watch action-chunk execution, real MuJoCo `cam_wrist_inspect_right` pixel verification, and LeRobot v2.1 episode export.
+- **20-Min Lab:** Run `pytest tests/cognition_and_sim/test_l3_vla_bridge.py -v` to watch action-chunk execution, real MuJoCo `cam_wrist_inspect_right` pixel verification, and LeRobot v2.1 episode export.
 
 ---
 
@@ -114,7 +114,7 @@
 
 ### T02 · Simulators, Collision Geometry & GPU RL Compute
 - **Pipeline Stack:** `URDF / MJCF / USD` (robot descriptions) → `CoACD` (convex decomposition of non-convex armor for watertight collision) → `MuJoCo / MJX` (500 Hz contact dynamics & JAX GPU rollouts) → `NVIDIA Isaac Sim / Isaac Lab` (4,096+ parallel GPU RL humanoids & RTX vision) → `ONNX Runtime` (graph-folded `<0.05 ms` edge inference).
-- **Hitmonlee Code:** `src/pokebot/factory/export/isaac_usd.py`, `src/pokebot/sim/training/cp2_envs.py`, `tools/gpu_train_cp2.py`.
+- **Hitmonlee Code:** `src/pokebot/factory/export/isaac_usd.py`, `src/pokebot/sim/training/cp2_envs.py`, `tools/training/train_cp2_gpu.py`.
 
 ### T03 · Edge Compute, Middleware, Telemetry & Imitation Data
 - **Pipeline Stack:** `Jetson Orin NX` (`PREEMPT_RT` 500 Hz spine, upgradeable to `Jetson Thor` in Bay `E1`) · `ROS 2 DDS vs. Zenoh` (lightweight pub/sub without discovery storms) · `Foxglove MCAP` (500 Hz black-box logging & replay) · `Ollama + Qwen 2.5` (async local bilingual dialogue) · `HuggingFace LeRobot v2.1` (Parquet + MP4 VLA dataset standard).
@@ -123,7 +123,7 @@
 ---
 
 ## Runnable Hands-On Coding Labs (`labs/`)
-Run any lab standalone (`conda activate pokebot && python labs/lab0X_*.py`) or verify all 6 via `pytest tests/test_robotics_101_labs.py -v`:
+Run any lab standalone (`conda activate pokebot && python labs/lab0X_*.py`) or verify all 6 via `pytest tests/learning/test_robotics_101_labs.py -v`:
 1. `labs/lab01_ankle_pushrod_jacobian.py` — Parallel closed-chain ankle Jacobian & 4g 7075-T6 safety factor (`SF = 34.2x`).
 2. `labs/lab02_can_delay_and_thermal.py` — 500 Hz CAN-FD latency phase-margin sweep, 57 V OVP regen energy & `ThermalI2tTracker`.
 3. `labs/lab03_so3_mahony_filter.py` — Zero-`qpos` SO(3) Mahony attitude filter convergence under gyro bias + accelerometer noise.
@@ -154,7 +154,7 @@ Run any lab standalone (`conda activate pokebot && python labs/lab0X_*.py`) or v
 | **Reward Hacking** | RL & Sim | Policies exploiting sim/reward loopholes instead of learning real athletic motion. | `Honest CP2 Envs` |
 | **Teleop / Leader-Follower** | Imitation | Human steering a robot (VR / ALOHA leader arm) to record imitation datasets. | `L3 · demo_recorder.py` |
 | **LeRobot** | Imitation | HuggingFace's open Parquet+MP4 dataset standard & VLA training stack. | `L3 · demo_recorder.py` |
-| **MJX / Isaac Lab** | RL & Sim | GPU physics engines simulating 4,000+ parallel humanoids at once. | `tools/gpu_train_cp2.py` |
+| **MJX / Isaac Lab** | RL & Sim | GPU physics engines simulating 4,000+ parallel humanoids at once. | `tools/training/train_cp2_gpu.py` |
 | **WBC** | Control | Whole-Body Control coordinating legs, torso, arms & contacts simultaneously. | `L1 · skill_blender.py` |
 | **MPC** | Control | Model Predictive Control solving receding-horizon optimal control online. | `M03 · Classical Ctrl` |
 | **ZMP / Capture Point** | Control | Classic bipedal balance stability criteria governing foot placement. | `M03 · Mass/COM Audit` |

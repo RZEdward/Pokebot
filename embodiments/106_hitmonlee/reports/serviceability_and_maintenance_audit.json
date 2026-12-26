@@ -1,0 +1,1122 @@
+{
+  "robot_id": "106_hitmonlee",
+  "passed": true,
+  "failures": [],
+  "battery_quick_swap": {
+    "checked": true,
+    "passed": true,
+    "battery_width_mm": 136.0,
+    "battery_height_mm": 148.0,
+    "min_bottleneck_hatch_width_mm": 167.95,
+    "min_bottleneck_z_mm": 162.0,
+    "hatch_aperture_height_mm": 263.4,
+    "width_clearance_margin_mm": 31.95,
+    "height_clearance_margin_mm": 115.4,
+    "max_rear_clamshell_clash_pct": 0.0,
+    "max_spine_clash_pct": 0.0,
+    "max_electronics_clash_pct": 0.0,
+    "exterior_open_hatch_bolt_holes": "4/4",
+    "rear_vent_backing_to_hatch_mm": 1.77,
+    "rear_vent_backing_mounted_to_hatch": true,
+    "worst_extraction_dx_mm": 0.0,
+    "swap_procedure": "Power down & bleed 54.6V bus, unbolt 4x exterior M4x14 captive hatch SHCS (3 mm hex key), lift hatch + integrated dust mesh off, unplug XT90-S + BMS JST, slide 13S4P pack straight out -X (~4 min)."
+  },
+  "manufacturability_and_manifold": {
+    "total_stl_parts_audited": 72,
+    "total_step_files": 66,
+    "watertight_count": 72,
+    "passed": true,
+    "failures": [],
+    "parts": [
+      {
+        "part_id": "ankle_clevis",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 268.06,
+        "extents_mm": [
+          180.0,
+          118.0,
+          94.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "ankle_collar_cranks",
+        "has_step": false,
+        "watertight": true,
+        "volume_cm3": 243.88,
+        "extents_mm": [
+          124.5,
+          89.99,
+          309.0
+        ],
+        "connected_solids": 2,
+        "passed": true
+      },
+      {
+        "part_id": "ankle_collar_lower",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 60.08,
+        "extents_mm": [
+          90.0,
+          89.99,
+          47.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "ankle_rod_long",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 44.4,
+        "extents_mm": [
+          20.0,
+          18.4,
+          290.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "ankle_rod_short",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 44.4,
+        "extents_mm": [
+          20.0,
+          18.4,
+          290.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "battery_pack_13s4p",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 2034.42,
+        "extents_mm": [
+          102.0,
+          136.0,
+          148.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "elbow_cuff_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 120.48,
+        "extents_mm": [
+          87.58,
+          85.84,
+          100.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "elbow_cuff_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 120.48,
+        "extents_mm": [
+          87.58,
+          85.84,
+          100.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "electronics_stack",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 983.57,
+        "extents_mm": [
+          185.0,
+          132.0,
+          172.5
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "eye_led_diffuser_plate",
+        "has_step": false,
+        "watertight": true,
+        "volume_cm3": 9.24,
+        "extents_mm": [
+          14.29,
+          145.73,
+          34.34
+        ],
+        "connected_solids": 2,
+        "passed": true
+      },
+      {
+        "part_id": "eye_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 2.21,
+        "extents_mm": [
+          27.65,
+          35.53,
+          45.66
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "eye_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 2.21,
+        "extents_mm": [
+          27.65,
+          35.53,
+          45.66
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "eyes_glowing_white",
+        "has_step": false,
+        "watertight": true,
+        "volume_cm3": 4.41,
+        "extents_mm": [
+          27.65,
+          174.84,
+          45.66
+        ],
+        "connected_solids": 2,
+        "passed": true
+      },
+      {
+        "part_id": "finger_dist_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 14.42,
+        "extents_mm": [
+          26.32,
+          21.25,
+          36.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "finger_dist_joint",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 8.61,
+        "extents_mm": [
+          21.84,
+          19.74,
+          44.31
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "finger_prox_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 20.68,
+        "extents_mm": [
+          30.71,
+          23.63,
+          34.06
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "finger_prox_joint",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 20.24,
+        "extents_mm": [
+          24.36,
+          21.42,
+          70.42
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "foot_claw_center",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 138.22,
+        "extents_mm": [
+          139.9,
+          38.44,
+          47.63
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "foot_claw_outer",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 134.34,
+        "extents_mm": [
+          135.91,
+          38.44,
+          47.65
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "foot_left_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 1128.6,
+        "extents_mm": [
+          266.0,
+          154.2,
+          140.42
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "foot_left_claws",
+        "has_step": false,
+        "watertight": true,
+        "volume_cm3": 406.89,
+        "extents_mm": [
+          139.9,
+          127.44,
+          47.65
+        ],
+        "connected_solids": 3,
+        "passed": true
+      },
+      {
+        "part_id": "foot_right_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 1128.6,
+        "extents_mm": [
+          266.0,
+          154.2,
+          140.42
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "foot_right_claws",
+        "has_step": false,
+        "watertight": true,
+        "volume_cm3": 406.89,
+        "extents_mm": [
+          139.9,
+          127.44,
+          47.65
+        ],
+        "connected_solids": 3,
+        "passed": true
+      },
+      {
+        "part_id": "foot_sole_plate",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 267.19,
+        "extents_mm": [
+          182.0,
+          120.0,
+          14.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "forearm_bellows",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 45.6,
+        "extents_mm": [
+          75.33,
+          75.32,
+          127.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "forearm_spine_7075",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 85.43,
+        "extents_mm": [
+          26.0,
+          50.9,
+          240.99
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "gantry_lifting_eye",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 16.79,
+        "extents_mm": [
+          33.37,
+          36.6,
+          48.93
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hand_palm_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 273.77,
+        "extents_mm": [
+          88.88,
+          71.81,
+          100.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hand_palm_bronze_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 273.77,
+        "extents_mm": [
+          88.88,
+          71.81,
+          100.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hand_palm_frame",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 30.0,
+        "extents_mm": [
+          63.3,
+          14.3,
+          66.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hand_palm_frame_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 30.0,
+        "extents_mm": [
+          63.3,
+          14.3,
+          66.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hip_armor_cap_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 382.45,
+        "extents_mm": [
+          136.99,
+          88.45,
+          113.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hip_armor_cap_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 382.45,
+        "extents_mm": [
+          136.99,
+          88.45,
+          113.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "hip_shroud_gunmetal",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 65.03,
+        "extents_mm": [
+          117.6,
+          86.99,
+          109.79
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "knee_crank_yoke",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 183.8,
+        "extents_mm": [
+          124.5,
+          88.0,
+          136.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "knee_guard_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 240.31,
+        "extents_mm": [
+          69.5,
+          112.72,
+          112.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "knee_guard_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 240.31,
+        "extents_mm": [
+          69.5,
+          112.72,
+          112.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "pelvis_armor_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 1048.94,
+        "extents_mm": [
+          232.08,
+          286.02,
+          162.5
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "pelvis_bridge_7075",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 513.29,
+        "extents_mm": [
+          108.0,
+          274.0,
+          126.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "pelvis_front_clamshell",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 522.74,
+        "extents_mm": [
+          112.98,
+          285.96,
+          162.5
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "pelvis_rear_clamshell",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 537.42,
+        "extents_mm": [
+          119.1,
+          286.05,
+          162.5
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "realsense_d435i",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 40.66,
+        "extents_mm": [
+          27.72,
+          84.0,
+          27.72
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rear_vent_backing",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 35.33,
+        "extents_mm": [
+          6.0,
+          92.0,
+          64.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rs00_drum_y",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 128.3,
+        "extents_mm": [
+          66.0,
+          44.0,
+          65.99
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rs00_drum_z",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 128.3,
+        "extents_mm": [
+          66.0,
+          65.99,
+          44.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rs02_drum_x",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 230.86,
+        "extents_mm": [
+          50.0,
+          81.99,
+          82.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rs02_drum_y",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 230.86,
+        "extents_mm": [
+          82.0,
+          50.0,
+          81.99
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rs03_drum_x",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 375.12,
+        "extents_mm": [
+          58.0,
+          95.99,
+          96.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "rs04_drum_y",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 585.55,
+        "extents_mm": [
+          108.0,
+          70.0,
+          107.98
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "shank_bellows",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 101.22,
+        "extents_mm": [
+          111.29,
+          111.26,
+          188.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "shank_spine_7075",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 188.13,
+        "extents_mm": [
+          40.0,
+          62.9,
+          317.99
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "shoulder_collar_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 96.06,
+        "extents_mm": [
+          105.0,
+          32.0,
+          104.98
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "shoulder_collar_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 96.06,
+        "extents_mm": [
+          105.0,
+          32.0,
+          104.98
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "shoulder_pauldron_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 280.87,
+        "extents_mm": [
+          106.04,
+          90.78,
+          94.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "shoulder_pauldron_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 280.87,
+        "extents_mm": [
+          106.04,
+          90.78,
+          94.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "thigh_bellows",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 116.24,
+        "extents_mm": [
+          123.14,
+          123.12,
+          195.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "thigh_spine_7075",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 198.3,
+        "extents_mm": [
+          42.0,
+          64.9,
+          317.99
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "thumb_dist_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 12.81,
+        "extents_mm": [
+          26.46,
+          21.3,
+          32.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "thumb_dist_joint",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 8.36,
+        "extents_mm": [
+          21.84,
+          19.74,
+          41.03
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "thumb_prox_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 18.6,
+        "extents_mm": [
+          31.79,
+          24.3,
+          29.36
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "thumb_prox_joint",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 20.84,
+        "extents_mm": [
+          24.78,
+          21.84,
+          65.84
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "torso_battery_hatch",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 204.47,
+        "extents_mm": [
+          59.66,
+          205.4,
+          263.4
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "torso_front_clamshell",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 1521.39,
+        "extents_mm": [
+          222.74,
+          416.0,
+          499.24
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "torso_monocoque_bronze",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 2592.57,
+        "extents_mm": [
+          403.72,
+          416.0,
+          499.24
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "torso_rear_clamshell",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 900.6,
+        "extents_mm": [
+          169.32,
+          416.0,
+          496.87
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "torso_spine_7075",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 612.99,
+        "extents_mm": [
+          224.7,
+          332.0,
+          456.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "upper_arm_bellows",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 56.1,
+        "extents_mm": [
+          81.57,
+          81.56,
+          141.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "upper_arm_spine_7075",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 95.72,
+        "extents_mm": [
+          28.0,
+          52.9,
+          242.99
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "visor_gloss_black",
+        "has_step": false,
+        "watertight": true,
+        "volume_cm3": 91.19,
+        "extents_mm": [
+          101.75,
+          276.73,
+          82.29
+        ],
+        "connected_solids": 2,
+        "passed": true
+      },
+      {
+        "part_id": "visor_left",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 45.64,
+        "extents_mm": [
+          101.75,
+          120.79,
+          82.15
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "visor_right",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 45.56,
+        "extents_mm": [
+          101.26,
+          120.87,
+          82.17
+        ],
+        "connected_solids": 1,
+        "passed": true
+      },
+      {
+        "part_id": "waist_bellows",
+        "has_step": true,
+        "watertight": true,
+        "volume_cm3": 130.36,
+        "extents_mm": [
+          248.6,
+          248.56,
+          98.0
+        ],
+        "connected_solids": 1,
+        "passed": true
+      }
+    ]
+  },
+  "cable_harness_routing": {
+    "routes_checked": 5,
+    "max_fill_ratio_pct": 29.4,
+    "passed": true,
+    "failures": [],
+    "routes": [
+      {
+        "route": "Torso -> Shoulder Port (`shoulder_collar_left.stl`)",
+        "conductors": "1x 16 AWG 48V + CAN-FD + XC330 TTL",
+        "axial_unplugged": true,
+        "measured_min_bore_diam_mm": 74.99,
+        "bundle_od_mm": 8.5,
+        "channel_area_mm2": 4416.7,
+        "bundle_area_mm2": 56.7,
+        "fill_ratio_pct": 1.3,
+        "min_bend_radius_mm": 45.0,
+        "available_loop_radius_mm": 52.0,
+        "bend_radius_ok": true,
+        "passed": true
+      },
+      {
+        "route": "Upper Arm 7075-T6 Spine (`upper_arm_spine_7075.stl`)",
+        "conductors": "1x 18 AWG 48V + CAN-FD + XC330 TTL",
+        "axial_unplugged": true,
+        "measured_min_bore_diam_mm": 12.0,
+        "bundle_od_mm": 6.5,
+        "channel_area_mm2": 113.1,
+        "bundle_area_mm2": 33.2,
+        "fill_ratio_pct": 29.4,
+        "min_bend_radius_mm": 39.0,
+        "available_loop_radius_mm": 44.0,
+        "bend_radius_ok": true,
+        "passed": true
+      },
+      {
+        "route": "Forearm 7075-T6 Spine (`forearm_spine_7075.stl`)",
+        "conductors": "1x 20 AWG 12V/5V + XC330 TTL",
+        "axial_unplugged": true,
+        "measured_min_bore_diam_mm": 12.0,
+        "bundle_od_mm": 5.2,
+        "channel_area_mm2": 113.1,
+        "bundle_area_mm2": 21.2,
+        "fill_ratio_pct": 18.7,
+        "min_bend_radius_mm": 31.2,
+        "available_loop_radius_mm": 38.0,
+        "bend_radius_ok": true,
+        "passed": true
+      },
+      {
+        "route": "Thigh 7075-T6 Spine (`thigh_spine_7075.stl`)",
+        "conductors": "1x 14 AWG 48V leg bus + CAN-FD",
+        "axial_unplugged": true,
+        "measured_min_bore_diam_mm": 19.2,
+        "bundle_od_mm": 9.2,
+        "channel_area_mm2": 289.5,
+        "bundle_area_mm2": 66.5,
+        "fill_ratio_pct": 23.0,
+        "min_bend_radius_mm": 55.2,
+        "available_loop_radius_mm": 64.0,
+        "bend_radius_ok": true,
+        "passed": true
+      },
+      {
+        "route": "Shank 7075-T6 Spine (`shank_spine_7075.stl`)",
+        "conductors": "1x 16 AWG 48V ankle bus + FSR",
+        "axial_unplugged": true,
+        "measured_min_bore_diam_mm": 18.0,
+        "bundle_od_mm": 6.8,
+        "channel_area_mm2": 254.5,
+        "bundle_area_mm2": 36.3,
+        "fill_ratio_pct": 14.3,
+        "min_bend_radius_mm": 40.8,
+        "available_loop_radius_mm": 48.0,
+        "bend_radius_ok": true,
+        "passed": true
+      }
+    ]
+  },
+  "thermal_airflow_path": {
+    "checked": true,
+    "passed": true,
+    "battery_to_vent_plenum_gap_mm": 35.7,
+    "battery_to_electronics_gap_mm": -90.0,
+    "vent_covers_all_4_louvers": true,
+    "vent_vs_hatch_clash_pct": 0.0,
+    "cooling_architecture": "Twin 40 mm blowers below battery pack draw cool air past Orin NX/OVP & 13S4P cells and exhaust through 4 CNC rear louvers via hatch-mounted dust mesh."
+  },
+  "fru_maintenance_schedule": [
+    {
+      "fru": "13S4P Li-Ion Battery Pack (2.8 kg)",
+      "access_path": "Rear Torso Quick-Swap Hatch (`torso_battery_hatch` w/ integrated `rear_vent_backing`)",
+      "fasteners": "4x exterior M4x14 captive SHCS into rear clamshell M4 inserts",
+      "tools": "3 mm hex key + 54.6V bus bleed check",
+      "limb_disassembly_required": false,
+      "mttr_min": 4.0
+    },
+    {
+      "fru": "Individual CNC 6061-T6 Foot Talon (1 of 3)",
+      "access_path": "Vertical sole M4 access port -> drilled \u00d822 mm shank in `ankle_clevis`",
+      "fasteners": "1x M4x20 SHCS per talon",
+      "tools": "3 mm hex key + Loctite 243",
+      "limb_disassembly_required": false,
+      "mttr_min": 5.0
+    },
+    {
+      "fru": "Exterior Armor Shell (Pauldron / Knee Guard / Hip Cap / Elbow Cuff)",
+      "access_path": "Direct exterior or clamshell service bosses",
+      "fasteners": "2x-4x M3/M4 SHCS into brass heat-set inserts",
+      "tools": "2.5 mm or 3 mm hex key",
+      "limb_disassembly_required": false,
+      "mttr_min": 8.0
+    },
+    {
+      "fru": "Jetson Orin NX / CAN-FD Hub / Twin 40 mm Blowers (Unified Carrier Tray)",
+      "access_path": "6x exterior rear-accessible M4x25 clamshell SHCS -> remove `torso_rear_clamshell`",
+      "fasteners": "6x M4x25 SHCS + 8x M3x10 tray bolts",
+      "tools": "3 mm + 2.5 mm hex keys, ESD wrist strap, thermal paste, CAN bring-up",
+      "limb_disassembly_required": true,
+      "mttr_min": 35.0
+    },
+    {
+      "fru": "Smoked Visor Lens / Intel RealSense D435i / Eye OLED PCB",
+      "access_path": "Split torso clamshells -> 4x internal M3 visor bezel bosses",
+      "fasteners": "6x M4x25 clamshell + 4x M3 visor bezel bolts",
+      "tools": "3 mm + 2.5 mm hex keys + D435i extrinsic calibration target",
+      "limb_disassembly_required": true,
+      "mttr_min": 40.0
+    },
+    {
+      "fru": "Single Limb Actuator (RS-04 / RS-03 / RS-02 / RS-00)",
+      "access_path": "Hang on gantry hoist -> remove local armor -> heat-release Loctite 243 -> unbolt flange + XT30/CAN-FD",
+      "fasteners": "6x-10x M3/M4 flange SHCS (Loctite 243)",
+      "tools": "Gantry hoist, 2.5/3/4 mm hex keys, heat gun, torque driver, USB-CAN encoder zeroing laptop",
+      "limb_disassembly_required": true,
+      "mttr_min": 60.0
+    },
+    {
+      "fru": "Full Active 3-Finger Hand Assembly Swap (Wrist Quick-Disconnect)",
+      "access_path": "4x M2.5 wrist gauntlet bolts + 3-pin Dynamixel TTL plug",
+      "fasteners": "4x M2.5x8 SHCS",
+      "tools": "2.0 mm hex key",
+      "limb_disassembly_required": false,
+      "mttr_min": 10.0
+    },
+    {
+      "fru": "Single Internal XC330 Hand Servo + Tendon Re-Stringing",
+      "access_path": "Remove hand assembly -> service palm frame -> re-string & zero XC330",
+      "fasteners": "4x M2.5 + servo mounting screws",
+      "tools": "2.0 mm hex key, Dynamixel U2D2 + laptop for TTL ID & horn zeroing",
+      "limb_disassembly_required": false,
+      "mttr_min": 35.0
+    }
+  ]
+}

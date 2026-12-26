@@ -35,7 +35,7 @@ class DemoFrame:
 class DemoDatasetRecorder:
     """Records structured demonstration episodes for downstream LeRobot v2 / GR00T / pi0 fine-tuning."""
 
-    def __init__(self, dataset_root: str | Path, *, robot_id: str = "hitmonlee_v2") -> None:
+    def __init__(self, dataset_root: str | Path, *, robot_id: str = "106_hitmonlee") -> None:
         self.dataset_root = Path(dataset_root).resolve()
         self.robot_id = robot_id
         self._active_episode_id: str | None = None

@@ -1,0 +1,712 @@
+{
+  "robot_id": "106_hitmonlee",
+  "zone_count": 9,
+  "sculpt_zone_count": 0,
+  "precision_cad_zone_count": 9,
+  "optics_containment": {
+    "checked": true,
+    "passed": true,
+    "x_protrusion_mm": -11.075,
+    "z_top_margin_mm": 24.791,
+    "z_bot_margin_mm": 11.838,
+    "y_outer_margin_mm": 50.96,
+    "failures": []
+  },
+  "passed": true,
+  "failures": [],
+  "zones": [
+    {
+      "zone_id": "head_brow_eyes",
+      "label": "1. Head Crown, Brow & Recessed Visor Eyes",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "torso_spine_7075",
+      "fastening_method": "4x M3 brass heat-set inserts molded into internal visor perimeter bosses + cast PC lens seated with 1.0 mm EPDM dust gasket; rear LED diffuser PCB clipped behind U-eye apertures.",
+      "clamshell_or_access": "Internal access through rear torso battery/service hatch & front/rear vertical split seam (M4 hex key).",
+      "concept_deviation_notes": "Zero mouth preserved; temple region locally Taubin-faired to eliminate raw AI vertical crease.",
+      "visual_acceptance_criteria": [
+        "Mirror-smooth satin cocoa-bronze dome with zero vertical temple creases or dents",
+        "Deep gloss-black recessed visor sockets matching Stage 1 pixel-traced contour",
+        "Crisp bright white upright U-eyes cleanly recessed inside black sockets, zero mouth"
+      ],
+      "parts": [
+        {
+          "part_id": "torso_monocoque_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 117602
+        },
+        {
+          "part_id": "visor_gloss_black",
+          "has_stl": true,
+          "has_step": false,
+          "step_valid_brep": null,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 8366
+        },
+        {
+          "part_id": "eyes_glowing_white",
+          "has_stl": true,
+          "has_step": false,
+          "step_valid_brep": null,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 7528
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "torso_rear_hatch",
+      "label": "2. Rear Torso, Lifting O-Ring, Battery Hatch & Cooling Louvers",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "torso_spine_7075",
+      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing bolted to inner hatch face); 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
+      "clamshell_or_access": "Rear battery door lifts off in <20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum.",
+      "concept_deviation_notes": "Lifting O-ring uses machined 17-4PH circular bail seated in recessed oval pocket; zero protruding AI nub/horn above pocket.",
+      "visual_acceptance_criteria": [
+        "Zero stray mesh spike or horn protruding above the lifting O-ring on side or rear profile",
+        "Crisp dark-gunmetal circular lifting O-ring centered cleanly in recessed pocket",
+        "4 sharp horizontal exhaust louvers backed by dark recessed plenum with zero internal blower poke-through"
+      ],
+      "parts": [
+        {
+          "part_id": "torso_monocoque_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 117602
+        },
+        {
+          "part_id": "torso_front_clamshell",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 74244
+        },
+        {
+          "part_id": "torso_rear_clamshell",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 56384
+        },
+        {
+          "part_id": "torso_battery_hatch",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 13742
+        },
+        {
+          "part_id": "gantry_lifting_eye",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 62702
+        },
+        {
+          "part_id": "rear_vent_backing",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 12
+        },
+        {
+          "part_id": "torso_spine_7075",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 18908
+        },
+        {
+          "part_id": "battery_pack_13s4p",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 44
+        },
+        {
+          "part_id": "electronics_stack",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 148
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "shoulders_collars",
+      "label": "3. Shoulders, Pauldrons & Upper-Arm Collar Interface",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "shoulder_collar_left",
+      "fastening_method": "Pauldron bolts via 4x M3 SHCS + heat-set inserts to RS-02 outer rotor flange; upper-arm TPU 90A bellows seats into machined 3 mm retention groove on dark-gunmetal shoulder collar.",
+      "clamshell_or_access": "2-piece clamshell or slip-over outer cap fastened from inner collar rim before sliding upper-arm bellows up.",
+      "concept_deviation_notes": "Dark-gunmetal inner shoulder collar slightly recessed (3 mm) to give clean 120 deg shoulder pitch & 95 deg abduction without armor collision.",
+      "visual_acceptance_criteria": [
+        "Smooth, wrinkle-free satin bronze shoulder dome with crisp concentric dark-gunmetal inner collar",
+        "Zero floating air gap between torso, shoulder collar, pauldron, and upper-arm corrugated bellows",
+        "Symmetric left/right shoulder width matching concept A-pose silhouette"
+      ],
+      "parts": [
+        {
+          "part_id": "shoulder_pauldron_left",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 44484
+        },
+        {
+          "part_id": "shoulder_pauldron_right",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 44484
+        },
+        {
+          "part_id": "shoulder_collar_left",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 5256
+        },
+        {
+          "part_id": "shoulder_collar_right",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 5256
+        },
+        {
+          "part_id": "rs02_drum_y",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 18904
+        },
+        {
+          "part_id": "upper_arm_bellows",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 66898
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "elbows_forearms",
+      "label": "4. Elbows, Hinge Shroud & Forearm Bellows Collar",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "forearm_spine_7075",
+      "fastening_method": "2-piece bolted bronze cuff (2x M3 lateral SHCS into 7075-T6 elbow clevis ears); top and bottom machined dark-gunmetal bellows clamping rings retain upper-arm & pewter forearm TPU sleeves.",
+      "clamshell_or_access": "Outer/rear armor half bolts onto forearm clevis after RS-00 elbow drum is pinned; full hex-key access from rear.",
+      "concept_deviation_notes": "Inner elbow crease intentionally opens cleanly to dark-gunmetal drum & hinge yoke to allow 115 deg full martial guard flexion with 0 collisions.",
+      "visual_acceptance_criteria": [
+        "ZERO jagged diagonal cut or raw planar slice across the inner elbow metal or armor",
+        "Clean, symmetric rounded bronze cuff wrapping forearm seamlessly into brushed pewter forearm bellows",
+        "Zero exposed floating spine rod or air gap between upper-arm bellows, elbow drum, cuff, and forearm bellows"
+      ],
+      "parts": [
+        {
+          "part_id": "elbow_cuff_left",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 25774
+        },
+        {
+          "part_id": "elbow_cuff_right",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 25774
+        },
+        {
+          "part_id": "rs00_drum_y",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 16876
+        },
+        {
+          "part_id": "forearm_spine_7075",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 6544
+        },
+        {
+          "part_id": "forearm_bellows",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 60614
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "hands_fingers",
+      "label": "5. Gauntlet Wrists, Mechanical Palm & Active 3-Finger Hands",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "hand_palm_frame",
+      "fastening_method": "Wrist gauntlet bolts to RS-00 wrist-roll flange (4x M2.5); bronze dorsal palm shield bolts to 6061-T6 inner palm chassis (3x M2.5); each phalanx rides on \u00d84 mm stainless shoulder pins with Dyneema tendon routing inside hollow channels.",
+      "clamshell_or_access": "Removable dorsal bronze palm cover exposes XC330 tendon spools and knuckle pins for rapid field maintenance.",
+      "concept_deviation_notes": "Cleanly spaced 3-finger layout (opposable inner thumb + 2 spaced fingers) with visible dark-gunmetal knuckle hinge barrels so tight 92 deg fist clench works with zero self-collision.",
+      "visual_acceptance_criteria": [
+        "Sleek tapered bronze wrist gauntlet & dorsal palm shield \u2014 NOT a bulbous egg",
+        "3 distinct, slender, well-proportioned armored fingers with clean daylight spacing \u2014 NOT bunched sausages",
+        "Crisp dark-gunmetal knuckle hinge barrels with ZERO black triangles poking through bronze armor"
+      ],
+      "parts": [
+        {
+          "part_id": "hand_palm_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 34622
+        },
+        {
+          "part_id": "hand_palm_frame",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 2270
+        },
+        {
+          "part_id": "finger_prox_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 33158
+        },
+        {
+          "part_id": "finger_prox_joint",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 1404
+        },
+        {
+          "part_id": "finger_dist_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 36724
+        },
+        {
+          "part_id": "finger_dist_joint",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 708
+        },
+        {
+          "part_id": "thumb_prox_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 33604
+        },
+        {
+          "part_id": "thumb_prox_joint",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 1404
+        },
+        {
+          "part_id": "thumb_dist_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 37406
+        },
+        {
+          "part_id": "thumb_dist_joint",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 708
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "waist_pelvis",
+      "label": "6. Corrugated Waist Bellows & Tapered Pelvis Armor",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "pelvis_bridge_7075",
+      "fastening_method": "Front + Rear 2-piece bronze pelvis clamshell bolted via 4x M4 SHCS into 7075-T6 pelvis bridge bosses; waist TPU bellows clamped top & bottom in machined flanged retention grooves.",
+      "clamshell_or_access": "Front and rear pelvis shells split cleanly along the lateral midline (Y-plane) for 4-bolt removal without disassembling legs.",
+      "concept_deviation_notes": "Rolled beveled top rim seats cleanly around corrugated waist bellows with 4 mm flex clearance.",
+      "visual_acceptance_criteria": [
+        "ZERO sharp overhanging bucket lip or raw planar slice edge at top of pelvis",
+        "Smooth tapered bronze pelvis body matching concept front & side V-contour",
+        "Clean recessed dark waist bellows meeting torso bottom and pelvis top seamlessly"
+      ],
+      "parts": [
+        {
+          "part_id": "pelvis_armor_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 56668
+        },
+        {
+          "part_id": "pelvis_front_clamshell",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 40036
+        },
+        {
+          "part_id": "pelvis_rear_clamshell",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 37062
+        },
+        {
+          "part_id": "pelvis_bridge_7075",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 10148
+        },
+        {
+          "part_id": "waist_bellows",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 31124
+        },
+        {
+          "part_id": "realsense_d435i",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 12
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "hips_thighs",
+      "label": "7. Outer Hip Caps, Hip Shrouds & Thigh Bellows",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "hip_shroud_left",
+      "fastening_method": "Outer bronze hip cap bolts directly onto RS-04 hip-pitch rotor flange (4x M4); machined dark-gunmetal hip shroud clamps top end of corrugated thigh TPU bellows.",
+      "clamshell_or_access": "Direct outward bolt-on removal of bronze hip dome exposes RS-04 CAN connector and encoder zeroing port.",
+      "concept_deviation_notes": "Dark inner hip shroud keeps full 120 deg hip flexion clearance.",
+      "visual_acceptance_criteria": [
+        "Smooth rounded satin bronze outer hip domes symmetric left/right with crisp dark inner joint shroud",
+        "Zero sharp cut seams or gap between pelvis cutout, hip shroud, hip dome, and thigh bellows"
+      ],
+      "parts": [
+        {
+          "part_id": "hip_armor_cap_left",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 59770
+        },
+        {
+          "part_id": "hip_armor_cap_right",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 59310
+        },
+        {
+          "part_id": "hip_shroud_gunmetal",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 3956
+        },
+        {
+          "part_id": "rs04_drum_y",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 21456
+        },
+        {
+          "part_id": "rs03_drum_x",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 18916
+        },
+        {
+          "part_id": "thigh_spine_7075",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 5336
+        },
+        {
+          "part_id": "thigh_bellows",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 66620
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "knees_pushrods",
+      "label": "8. Sculpted Knee Guards & Closed-Chain Rear Ankle Pushrods",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "ankle_collar_cranks",
+      "fastening_method": "Beveled bronze knee shield bolts via 2x M4 SHCS + dowel pins to front faces of knee yoke; twin rear two-stage 7075-T6 pushrods pin via M5 spherical rod ends between rear knee yoke and heel clevis ears.",
+      "clamshell_or_access": "Front knee cap unbolts with 2 M4 screws for immediate RS-04 knee servicing; rear pushrods detach via 2 M5 clevis bolts.",
+      "concept_deviation_notes": "Rear telescoping ankle pushrods intentionally exposed at X=-78 mm (matching left_profile & rear locked views) for real closed-chain 2-DOF ankle pitch/roll actuation.",
+      "visual_acceptance_criteria": [
+        "Crisp smooth beveled bronze knee cap \u2014 ZERO pinched top corner or lumpy AI slice artifacts",
+        "Clean dark-gunmetal knee hinge yoke connecting thigh and shin bellows with zero gap",
+        "Heavy-duty two-stage rear pushrods running straight & clean from rear knee yoke to heel clevis without clipping shin bellows"
+      ],
+      "parts": [
+        {
+          "part_id": "knee_guard_left",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 36982
+        },
+        {
+          "part_id": "knee_guard_right",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 36982
+        },
+        {
+          "part_id": "rs04_drum_y",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 21456
+        },
+        {
+          "part_id": "shank_spine_7075",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 5336
+        },
+        {
+          "part_id": "shank_bellows",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 72266
+        },
+        {
+          "part_id": "ankle_collar_cranks",
+          "has_stl": true,
+          "has_step": false,
+          "step_valid_brep": null,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 12090
+        },
+        {
+          "part_id": "ankle_rod_short",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 4500
+        },
+        {
+          "part_id": "ankle_rod_long",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 4500
+        }
+      ],
+      "passed": true,
+      "failures": []
+    },
+    {
+      "zone_id": "feet_claws",
+      "label": "9. Sculpted Bronze Foot Boots, 3 Curved Talons & Rubber Sole",
+      "modeling_track": "precision_brep_cad",
+      "parent_structure": "ankle_clevis",
+      "fastening_method": "Hollow sculpted bronze boot drops over 7075-T6 ankle clevis + sole core and bolts upward via 4x M5 counterbored SHCS from bottom sole plate; 3 discrete CNC 6061-T6 talons seat in recessed bronze toe sockets and bolt via 3x M4 SHCS from underneath; Shore 65A rubber tread bonds to bottom sole plate.",
+      "clamshell_or_access": "Bottom-up M5 sole plate bolting gives clean exterior bronze with zero exposed top fasteners; individual talons replaceable in 2 min.",
+      "concept_deviation_notes": "Flat vulcanized rubber sole pad sits 2 mm beneath boot bottom for flat-foot MuJoCo/real-world stability while keeping exact visual boot profile.",
+      "visual_acceptance_criteria": [
+        "ZERO flat vertical guillotine cliff on front of bronze boot \u2014 smooth curved arch sloping naturally into 3 recessed toe sockets",
+        "ZERO flat horizontal razor-cut top shelf around ankle \u2014 smooth sculpted ankle collar transition into dark-gunmetal ankle ring",
+        "3 bold, sculpted, downward-curving brushed-chrome talons cleanly seated inside recessed sockets \u2014 NOT pointy spikes stuck onto a brick",
+        "Clean recessed circular ankle-pivot side medallions matching concept profile"
+      ],
+      "parts": [
+        {
+          "part_id": "foot_left_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 96622
+        },
+        {
+          "part_id": "foot_right_bronze",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 96622
+        },
+        {
+          "part_id": "foot_left_claws",
+          "has_stl": true,
+          "has_step": false,
+          "step_valid_brep": null,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 25934
+        },
+        {
+          "part_id": "foot_right_claws",
+          "has_stl": true,
+          "has_step": false,
+          "step_valid_brep": null,
+          "has_3mf": true,
+          "watertight_stl": true,
+          "faces": 25934
+        },
+        {
+          "part_id": "ankle_clevis",
+          "has_stl": true,
+          "has_step": true,
+          "step_valid_brep": true,
+          "has_3mf": false,
+          "watertight_stl": true,
+          "faces": 11678
+        }
+      ],
+      "passed": true,
+      "failures": []
+    }
+  ]
+}

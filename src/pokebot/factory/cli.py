@@ -126,10 +126,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if pt["passed"] else 1
 
     if args.cmd == "build":
-        from pokebot.factory.cad.hitmonlee_builder import build_hitmonlee_v2
+        from pokebot.factory.cad.hitmonlee_builder import build_106_hitmonlee
         from pokebot.factory.export.import_verify import verify_supplier_imports
 
-        summary = build_hitmonlee_v2(emb_dir)
+        summary = build_106_hitmonlee(emb_dir)
         imp = verify_supplier_imports(emb_dir, export_3mf=True, build_fcstd=True)
         print(f"  Supplier import gate: passed={imp['passed']} | STEP={imp['step_summary']['valid']}/{imp['step_summary']['total']} | 3MF={imp['mesh_summary']['exported_3mf_mm_count']} | FreeCAD={imp['freecad_assembly'].get('passed')}")
         asm = run_assembly_and_joinery_audit(emb_dir)

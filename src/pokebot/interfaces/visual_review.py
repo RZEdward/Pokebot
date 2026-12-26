@@ -51,7 +51,7 @@ def generate_visual_review_html(embodiment_dir: str | Path, extra_out_html: Path
     play_rep = json.loads((rep / "workbench_playtest_report.json").read_text(encoding="utf-8")) if (rep / "workbench_playtest_report.json").exists() else {}
     prog_rep = json.loads((rep / "programmed_actions_report.json").read_text(encoding="utf-8")) if (rep / "programmed_actions_report.json").exists() else {}
 
-    assets = ensure_brand_assets(repo_root, spec.robot_id if (repo_root / "embodiments" / spec.robot_id).exists() else "hitmonlee_v2")
+    assets = ensure_brand_assets(repo_root, spec.robot_id if (repo_root / "embodiments" / spec.robot_id).exists() else "106_hitmonlee")
     fav_uri = str(assets.get("favicon_uri", ""))
     mark_uri = str(assets.get("mark_uri", ""))
     fav_tag = f'<link rel="icon" type="image/png" href="{fav_uri}"/>' if fav_uri else ""

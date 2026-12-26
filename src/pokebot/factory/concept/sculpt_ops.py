@@ -157,7 +157,7 @@ def _carve_rear_hatch_and_vents(
     return out, rear_x_lift
 
 
-def extract_hitmonlee_v2_hero_shells(
+def extract_106_hitmonlee_hero_shells(
     glb_path: Path,
     out_mesh_dir: Path,
     height_m: float = 1.35,

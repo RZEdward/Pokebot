@@ -525,13 +525,13 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         rt_stats = runner.stop()
         flog.log_event_nonblocking(RuntimeEvent("l0.rt_isolation", "scheduler", "INFO", {"ticks": rt_stats.ticks, "p99_jitter_ms": rt_stats.p99_jitter_ms}))
         time.sleep(0.08)
-        inc_files = flog.dump_incident(tmp / "inc", reason="hitmonlee_v2_gauntlet")
+        inc_files = flog.dump_incident(tmp / "inc", reason="106_hitmonlee_gauntlet")
         flog.close()
         replay_html = build_flight_replay_html(
             inc_files["npz"],
             emb / "reports" / "flight_replay_sample.html",
             jsonl_path=inc_files["jsonl"],
-            source_label="hitmonlee_v2_500hz_gauntlet_telemetry",
+            source_label="106_hitmonlee_500hz_gauntlet_telemetry",
         )
         # Verify real dynamic curves (NOT flat constants!)
         with np.load(inc_files["npz"]) as npz_d:
