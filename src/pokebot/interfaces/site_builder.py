@@ -1427,7 +1427,7 @@ pokebot bench --robot {_esc(rid)}</code></pre>
           <h2><span><span class="h2-idx">STEP 03</span> Headless Wi-Fi, Phone Hotspot &amp; 5G Onboarding (Rear OLED QR)</span></h2>
           <div class="editorial-grid">
             <div class="editorial-item">
-              <div class="kicker kicker-bronze">SCAN REAR CHEST QR FROM PHONE</div>
+              <div class="kicker kicker-bronze">SCAN REAR HATCH OLED QR FROM PHONE</div>
               <h3>Zero Screen or Keyboard Needed</h3>
               <p>Booting without a known Wi-Fi network automatically starts <code>Hitmonlee-Setup-106</code> and displays a scannable QR code on the rear 128×128 stealth OLED.</p>
             </div>

@@ -305,8 +305,10 @@ def make_precision_torso_monocoque_brep(
     inner_cav_deep = _make_torso_outer_loft(ref, waist_z, scale_radial=0.935, z_trim_bot=0.072, z_top_offset=-0.009)
     inner_cav = (inner_cav_raw - visor_backing_keepout - oring_backing_keepout) + inner_cav_deep
 
-    # Thin outer surface shell bands for exact uniform-depth curved feature cuts (visor bevel, hatch panel line!)
+    # Thin outer surface shell bands for exact uniform-depth curved feature cuts (visor bevel, hatch panel line, rear OLED!)
     outer_inset_11mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.942, z_trim_bot=0.056, z_top_offset=-0.008)
+    outer_inset_2p0mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.989, z_trim_bot=0.056, z_top_offset=-0.0016)
+    outer_inset_2p2mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.988, z_trim_bot=0.056, z_top_offset=-0.0018)
     outer_inset_2p5mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.986, z_trim_bot=0.056, z_top_offset=-0.002)
     outer_inset_3p5mm = _make_torso_outer_loft(ref, waist_z, scale_radial=0.980, z_trim_bot=0.056, z_top_offset=-0.003)
 
@@ -419,7 +421,30 @@ def make_precision_torso_monocoque_brep(
     vent_zs_world = ref.get("rear_vent_zs_world", [0.992, 0.976, 0.960, 0.944])
     rear_x_lift = float(np.interp(1.215, ref["z_torso"], ref["side"]["torso_x_rear"]))
 
-    # Subtract hollow cavity + waist bore + crisp visor sockets + O-ring pocket + 4 louvers!
+    # 5b. Physical Rear 1.5" 128x128 Dead-Front Stealth OLED Window (Z_local = 0.338 m!)
+    #     Centered cleanly ABOVE the Z=162..310 mm battery slide-out corridor (+2 mm vertical margin) and BELOW the
+    #     Z=376 mm upper hatch bolts / Z=440 mm lifting eye!
+    #     - Removable `torso_battery_hatch` is 100% PASSIVE (zero PCB, zero wires, zero pogo pins!): holds only the
+    #       flush 51.2 x 51.2 mm smoked polycarbonate window (`rear_oled_window_smoked`) in a 52.0 x 52.0 mm recess.
+    #     - Stationary `rear_oled_module_fixed` bolts rigidly to the internal torso chassis strictly above the battery
+    #       bay (Z=315..362 mm) with a solid wired SPI harness to Jetson — stays fixed during 20 s battery hot-swap!
+    z_rear_oled_loc = 0.338
+    with bd.BuildSketch(bd.Plane.YZ) as sk_roled_rec:
+        with bd.Locations((0.0, z_rear_oled_loc)):
+            bd.RectangleRounded(0.0520, 0.0520, 0.0040)
+    rear_oled_recess_cut = _extrude_yz_prism(sk_roled_rec.sketch.face(), -0.260, -0.040) & (outer_dome - outer_inset_2p2mm)
+
+    with bd.BuildSketch(bd.Plane.YZ) as sk_roled_thru:
+        with bd.Locations((0.0, z_rear_oled_loc)):
+            bd.RectangleRounded(0.0440, 0.0440, 0.0020)
+    rear_oled_thru_cut = _extrude_yz_prism(sk_roled_thru.sketch.face(), -0.260, -0.140)
+
+    with bd.BuildSketch(bd.Plane.YZ) as sk_roled_lens:
+        with bd.Locations((0.0, z_rear_oled_loc)):
+            bd.RectangleRounded(0.0512, 0.0512, 0.0036)
+    rear_oled_window_smoked = _extrude_yz_prism(sk_roled_lens.sketch.face(), -0.260, -0.040) & (outer_dome - outer_inset_2p0mm)
+
+    # Subtract hollow cavity + waist bore + crisp visor sockets + O-ring pocket + 4 louvers + rear OLED pocket!
     # Keep `torso_base_unsplit` free of the cosmetic hatch groove so splitting rear clamshell vs battery hatch
     # uses cleanly separated h_out_prism (+1.3 mm) and h_in_prism (-1.3 mm) with ZERO coplanar boolean failure!
     torso_base_unsplit = torso_solid - inner_cav - waist_bore
@@ -427,7 +452,7 @@ def make_precision_torso_monocoque_brep(
         torso_base_unsplit = torso_base_unsplit - vc
     for vbc in visor_bevel_cuts:
         torso_base_unsplit = torso_base_unsplit - vbc
-    torso_base_unsplit = torso_base_unsplit - oring_pocket_cut
+    torso_base_unsplit = torso_base_unsplit - oring_pocket_cut - rear_oled_recess_cut - rear_oled_thru_cut
     for zw in vent_zs_world:
         slot = bd.Pos(rear_x_lift, 0.0, float(zw) - waist_z) * bd.Box(0.080, 0.072, 0.0044, mode=bd.Mode.PRIVATE)
         torso_base_unsplit = torso_base_unsplit - slot
@@ -467,6 +492,23 @@ def make_precision_torso_monocoque_brep(
     torso_front_clamshell = torso_base_unsplit - front_cut
     for bf in clamshell_bosses_f:
         torso_front_clamshell = torso_front_clamshell + bf
+
+    # 6b. Front Visor Internal 2x Waveshare 2.41" AMOLED (450x600, ~36.7x49.0 mm active) Optical Windows
+    #     + Twin Outer 5W Cree XHP50.3 HI TIR Torch Baffle Ports (strictly inside visor backing behind visor floor!)
+    for sy in (-1.0, 1.0):
+        # 40x50 mm backing window behind curved smoked visor -> 1:1 coverage for 35.5x45.7 mm canonical U-eyes + gaze room
+        with bd.BuildSketch(bd.Plane.YZ) as sk_amoled:
+            with bd.Locations((sy * 0.066, 0.404)):
+                bd.RectangleRounded(0.040, 0.050, 0.004)
+        amoled_back_cut = _extrude_yz_prism(sk_amoled.sketch.face(), 0.075, 0.195) & outer_inset_11mm
+        # Outer-corner Ø18 mm through-visor 5W Cree TIR torch baffle tube port (cleanly separated from AMOLED panel)
+        torch_bore = (
+            bd.Pos(0.135, sy * 0.106, 0.404)
+            * bd.Cylinder(radius=0.0090, height=0.120, mode=bd.Mode.PRIVATE).rotate(bd.Axis.Y, 90)
+            & outer_inset_11mm
+        )
+        torso_front_clamshell = torso_front_clamshell - amoled_back_cut - torch_bore
+
     torso_rear_full = torso_base_unsplit - rear_cut
     # Clean physical 2.6 mm IP54 clearance split: hatch uses h_in_prism (-1.3 mm), rear clamshell cuts h_out_prism (+1.3 mm)!
     torso_battery_hatch = torso_rear_full & h_in_prism
@@ -475,6 +517,16 @@ def make_precision_torso_monocoque_brep(
         torso_rear_clamshell = torso_rear_clamshell + br
     for ac in clamshell_access_cuts:
         torso_rear_clamshell = torso_rear_clamshell - ac
+
+    # 6c. Stationary Internal Rear OLED Carrier (`rear_oled_module_fixed`, bolted strictly ABOVE Z=310 mm battery bay!)
+    #     Holds the Waveshare 1.5" 128x128 RGB OLED rigid behind the passive hatch smoked window (2.5 mm air-seal gap,
+    #     ZERO electronics or wires on the removable hatch, +5 mm clear above battery extraction corridor!).
+    x_roled_outer = float(np.interp(z_rear_oled_loc + waist_z, ref["z_torso"], ref["side"]["torso_x_rear"]))
+    x_mod_rear = x_roled_outer + 0.0095   # 9.5 mm inset from outer skin -> ~5.5 mm clear behind inner hatch wall
+    oled_carrier = bd.Pos(x_mod_rear + 0.005, 0.0, z_rear_oled_loc) * bd.Box(0.010, 0.046, 0.046, mode=bd.Mode.PRIVATE)
+    oled_bridge_l = bd.Pos(x_mod_rear + 0.042, +0.020, 0.356) * bd.Box(0.072, 0.006, 0.010, mode=bd.Mode.PRIVATE)
+    oled_bridge_r = bd.Pos(x_mod_rear + 0.042, -0.020, 0.356) * bd.Box(0.072, 0.006, 0.010, mode=bd.Mode.PRIVATE)
+    rear_oled_module_fixed = (oled_carrier + oled_bridge_l + oled_bridge_r) & inner_cav
 
     # 4x EXTERIOR-ACCESSIBLE counterbored captive M4 rear battery hatch bolts + 4x MATING M4 insert receiver flanges!
     # Lower bolts placed at Z=148 mm (9 mm BELOW battery Z=162..310 mm -> ZERO battery aperture pinch!)
@@ -518,6 +570,8 @@ def make_precision_torso_monocoque_brep(
             "eye_right": eye_solids[1],
             "visor_gloss_black": visor_gloss_black,
             "eyes_glowing_white": eyes_glowing_white,
+            "rear_oled_window_smoked": rear_oled_window_smoked,
+            "rear_oled_module_fixed": rear_oled_module_fixed,
         },
         "eye_socket_center_local": [round(eye_cx, 4), round(eye_cy, 4), round(eye_cz, 4)],
         "rear_x_lift": round(rear_x_lift, 4),

@@ -64,7 +64,7 @@
     "near_foot_vision": "1x Intel RealSense D435i (-52 deg pitch at [172, 0, 105] mm -> true floor strike 0.311 m = 7.9 cm ahead of claws!)",
     "spatial_and_all_weather": "Unitree 4D LiDAR L2 (12V, ~210 deg front+sides chest arc) fused with 2x internal TI IWR6843AOPEVM 60 GHz point-cloud radars (front+rear masked PA12 windows -> honest 360-deg rain/glass spatial coverage) + 2x VL53L8CX glass ToF + 2x Qorvo DWM3000 UWB anchors",
     "tactile_and_force": "6x 8x12mm JLCPCB MLX90393+BMP390 tactile fingertips + 2x palm FSRs + MPR121 internal capacitive body touch (crown + L/R shoulders) + 8x hermetically sealed FlexiForce A201-100 500 Hz foot-sole force/CoP pucks",
-    "audio_and_pixel_screens": "ReSpeaker XMOS XVF3800 4-mic disk in crown (Z=480mm) + Visaton K50WP IP65 waterproof speaker in 150cc chest box + 2x Waveshare ESP32-S3-AMOLED-1.64 living animated eyes + Waveshare 1.5in 128x128 dead-front rear OLED (Z=428mm above battery hatch) + baffled VEML7700 ambient lux",
+    "audio_and_pixel_screens": "ReSpeaker XMOS XVF3800 4-mic disk in crown (Z=480mm) + Visaton K50WP IP65 waterproof speaker in 150cc chest box + 2x Waveshare 2.41in AMOLED (450x600, 36.7x49.0mm active) living animated eyes + Waveshare 1.5in 128x128 dead-front rear OLED on fixed internal chassis carrier (Z=338mm, strictly above Z=310mm battery bay, viewing through passive smoked hatch window) + baffled VEML7700 ambient lux",
     "gantry_lift_point": "Load-rated M8 forged steel/7075 lifting eye bolted directly into top aluminum shoulder spine"
   }
 }

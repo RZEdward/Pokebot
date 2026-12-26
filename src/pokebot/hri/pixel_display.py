@@ -2,8 +2,8 @@
 
 Reusable across all 151 Pokebots:
   - Renders smoothly at ANY native resolution (e.g., 64x32 preview OR native
-    280x456 / 456x280 Waveshare ESP32-S3-AMOLED-1.64 eye panels via normalized
-    vector geometry — zero blocky low-res upscaling!).
+    450x600 Waveshare 2.41" AMOLED eye panels, 36.7x49.0 mm active area, via
+    normalized vector geometry — 1:1 coverage for Hitmonlee's 35.5x45.7 mm U-eyes!).
   - Supports paired Left/Right rendering (`render_eye_pair`) so symmetric modes
     (like fierce Hayyaa brow slits) mirror properly while text modes (`Zzz`) stay upright.
   - Supports living animated eyelid opening (`wake_eyelid_curve`), natural blinks,
@@ -90,7 +90,7 @@ def render_eye_oled_bitmap(
     """Render a crisp resolution-independent frame (`H x W x 3` uint8) for one AMOLED eye.
 
     Works identically at preview (`64x32`), medium (`240x128`), or native Waveshare
-    `1.64"` AMOLED (`456x280` landscape) resolution!
+    `2.41"` AMOLED (`450x600`, `36.7x49.0 mm` active) resolution!
     """
     im = Image.new("RGB", (width, height), (0, 0, 0))
     dr = ImageDraw.Draw(im)
@@ -109,24 +109,33 @@ def render_eye_oled_bitmap(
 
     if mode == EyePixelMode.CANON_U_EYES:
         if lid <= 0.04:
-            dr.rectangle([w * 0.24, h * 0.48, w * 0.76, h * 0.54], fill=(85, 102, 125))
+            dr.rectangle([w * 0.30, h * 0.52, w * 0.70, h * 0.58], fill=(85, 102, 125))
             return np.asarray(im, dtype=np.uint8)
-        cx = w * (0.50 + 0.08 * gx)
-        cy = h * (0.52 + 0.08 * gy)
-        rx = w * 0.30
-        ry = max(h * 0.06, h * 0.32 * lid)
-        dr.ellipse([cx - rx, cy - ry, cx + rx, cy + ry], fill=color)
-        # Iconic Hitmonlee upper-brow slant & inner pupil cutout (scales smoothly at any DPI!)
-        px = w * (0.50 + 0.11 * gx)
-        nw = w * 0.085
-        nh = ry * 0.92
-        dr.ellipse([px - nw, cy - ry * 1.15, px + nw, cy - ry * 1.15 + nh], fill=(0, 0, 0))
-        # Subtle angry/determined brow slant (mirrors cleanly left vs right)
-        slant = h * 0.14 * lid
+        # Canonical upright Hitmonlee U-eye (matches eyes_glowing_white.stl: ~0.78 W:H upright cup)
+        # Eye center shifts subtly toward nose bridge + tracks voice DoA gaze
+        cx = w * (0.50 + 0.10 * gx)
+        cy = h * (0.52 + 0.06 * gy)
+        # Compute upright U dimensions anchored to canvas height so aspect stays iconic (~0.78 W:H)
+        eye_h = max(h * 0.14, h * 0.84 * lid)
+        eye_w = min(w * 0.54, h * 0.66)
+        x0, x1 = cx - eye_w * 0.50, cx + eye_w * 0.50
+        y0, y1 = cy - eye_h * 0.50, cy + eye_h * 0.50
+        r_bot = eye_w * 0.48
+        # Outer white U body: straight upper sides + rounded lower U bowl
+        dr.rounded_rectangle([x0, y0, x1, y1], radius=r_bot, fill=color)
+        dr.rectangle([x0, y0, x1, y0 + eye_h * 0.38], fill=color)
+        # Deep central vertical black pupil trough descending ~62% down into the white U
+        inner_w = eye_w * 0.40
+        ix0 = cx - inner_w * 0.50 + gx * eye_w * 0.08
+        ix1 = ix0 + inner_w
+        iy_bot = y0 + eye_h * 0.64
+        dr.rounded_rectangle([ix0, y0 - eye_h * 0.12, ix1, iy_bot], radius=inner_w * 0.48, fill=(0, 0, 0))
+        # Subtle inward upper-brow angle matching the smoked visor upper rim (mirrors cleanly L vs R)
+        brow_drop = eye_h * 0.34
         if not is_right:
-            dr.polygon([(0, 0), (w, 0), (w, cy - ry + slant), (0, cy - ry * 0.85)], fill=(0, 0, 0))
+            dr.polygon([(0, 0), (w, 0), (w, y0 + brow_drop), (0, y0 - eye_h * 0.02)], fill=(0, 0, 0))
         else:
-            dr.polygon([(0, 0), (w, 0), (w, cy - ry * 0.85), (0, cy - ry + slant)], fill=(0, 0, 0))
+            dr.polygon([(0, 0), (w, 0), (w, y0 - eye_h * 0.02), (0, y0 + brow_drop)], fill=(0, 0, 0))
         return np.asarray(im, dtype=np.uint8)
 
     if mode == EyePixelMode.UWU_HEARTS:
@@ -271,6 +280,46 @@ def render_rear_matrix_bitmap(
         dr.line([(w * 0.42, h * 0.68), (w * 0.58, h * 0.68)], fill=(255, 220, 140), width=lw)
         return np.asarray(im, dtype=np.uint8)
 
+    if mode == RearPixelMode.QR_PROVISIONING:
+        import hashlib
+
+        dr.rectangle([0, 0, w, h], fill=(255, 255, 255))
+        hdr_h = int(h * 0.14)
+        dr.rectangle([0, 0, w, hdr_h], fill=(12, 16, 24))
+        dr.text((w * 0.14, h * 0.02), "WI-FI SETUP", fill=(242, 196, 138), font=_load_font(int(h * 0.095), cjk=False))
+        n = 21
+        grid = np.zeros((n, n), dtype=np.uint8)
+        for r0, c0 in ((0, 0), (0, n - 7), (n - 7, 0)):
+            grid[r0 : r0 + 7, c0 : c0 + 7] = 1
+            grid[r0 + 1 : r0 + 6, c0 + 1 : c0 + 6] = 0
+            grid[r0 + 2 : r0 + 5, c0 + 2 : c0 + 5] = 1
+        digest = hashlib.sha256((label or "Hitmonlee-Setup-106").encode("utf-8")).digest() * 16
+        bit_i = 0
+        for r in range(n):
+            for c in range(n):
+                in_f = (r < 8 and c < 8) or (r < 8 and c >= n - 8) or (r >= n - 8 and c < 8)
+                if not in_f:
+                    grid[r, c] = (digest[bit_i // 8] >> (bit_i % 8)) & 1
+                    bit_i += 1
+        qr_sz = min(w, h - hdr_h) * 0.80
+        cell = qr_sz / n
+        ox = (w - qr_sz) * 0.5
+        oy = hdr_h + ((h - hdr_h) - qr_sz) * 0.5
+        for r in range(n):
+            for c in range(n):
+                if grid[r, c]:
+                    dr.rectangle([ox + c * cell, oy + r * cell, ox + (c + 1) * cell, oy + (r + 1) * cell], fill=(8, 10, 14))
+        return np.asarray(im, dtype=np.uint8)
+
+    if mode == RearPixelMode.PRIVACY_MUTE:
+        c = (245, 165, 36)
+        dr.rectangle([4, 4, w - 5, h * 0.10], fill=c)
+        dr.rectangle([4, h * 0.90, w - 5, h - 5], fill=c)
+        dr.text((w * 0.14, h * 0.28), "PRIVACY", fill=c, font=_load_font(int(h * 0.16), cjk=False))
+        dr.text((w * 0.14, h * 0.54), "CAM OFF", fill=(238, 242, 248), font=_load_font(int(h * 0.14), cjk=False))
+        dr.text((w * 0.14, h * 0.72), "MIC MUTE", fill=(160, 175, 195), font=f_sm)
+        return np.asarray(im, dtype=np.uint8)
+
     # MANDARIN_CARD: draws the actual `label` string directly onto the OLED pixel buffer!
     dr.rectangle([6, 6, w - 7, 10], fill=color)
     dr.rectangle([6, h - 11, w - 7, h - 7], fill=color)
@@ -348,11 +397,16 @@ class PixelDisplayController:
             self.eye_rgb = (255, 92, 48)
             self.rear_mode = RearPixelMode.MANDARIN_CARD
             self.rear_label = mandarin_hint or ("哈呀!" if aid == "hayyaa" else "防御")
-        elif aid in ("wave", "dab"):
+        elif aid == "dab":
+            self.eye_mode = EyePixelMode.HAYYAA_FIERCE
+            self.eye_rgb = (255, 168, 72)
+            self.rear_mode = RearPixelMode.HAPPY_EMOTE
+            self.rear_label = mandarin_hint or "DAB!"
+        elif aid == "wave":
             self.eye_mode = EyePixelMode.CANON_U_EYES
             self.eye_rgb = (238, 246, 255)
             self.rear_mode = RearPixelMode.HAPPY_EMOTE
-            self.rear_label = mandarin_hint or aid.upper()
+            self.rear_label = mandarin_hint or "HELLO!"
         else:
             self.eye_mode = EyePixelMode.CANON_U_EYES
             self.eye_rgb = (238, 246, 255)
@@ -364,6 +418,26 @@ class PixelDisplayController:
         self.default_rear_stealth = bool(enabled)
         self.rear_mode = RearPixelMode.STEALTH_OFF if enabled else RearPixelMode.STATUS_HUD
         self.rear_label = "STEALTH" if enabled else "STATUS"
+        return self.current_state()
+
+    def sync_for_privacy(self, muted: bool) -> PixelDisplayState:
+        """Show unmistakable amber `CAM OFF / MIC MUTE` lock card on rear OLED when Privacy Mode is active."""
+        if muted:
+            self.rear_mode = RearPixelMode.PRIVACY_MUTE
+            self.rear_label = "CAM OFF"
+        else:
+            self.rear_mode = RearPixelMode.STEALTH_OFF if self.default_rear_stealth else RearPixelMode.STATUS_HUD
+            self.rear_label = "STEALTH" if self.default_rear_stealth else "READY"
+        return self.current_state()
+
+    def sync_for_qr(self, active: bool, ssid: str = "Hitmonlee-Setup-106") -> PixelDisplayState:
+        """Switch rear OLED to live Wi-Fi onboarding QR matrix."""
+        if active:
+            self.rear_mode = RearPixelMode.QR_PROVISIONING
+            self.rear_label = ssid
+        else:
+            self.rear_mode = RearPixelMode.STEALTH_OFF if self.default_rear_stealth else RearPixelMode.STATUS_HUD
+            self.rear_label = "STEALTH" if self.default_rear_stealth else "READY"
         return self.current_state()
 
     def current_state(self) -> PixelDisplayState:

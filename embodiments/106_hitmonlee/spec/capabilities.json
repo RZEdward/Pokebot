@@ -19,6 +19,11 @@
       "requires": "physical_jbd_bms_uart",
       "description": "Live JBD 200A 13S BMS + STM32 watchdog + IDEC/RF E-stop UART telemetry."
     },
+    "l0_onbody_displays_hw": {
+      "enabled": false,
+      "requires": "physical_spi_oled_amoled_bus",
+      "description": "Physical hardware bus for 2x Waveshare 2.41in AMOLED visor eyes (450x600) + fixed 1.5in 128x128 rear SSD1351 SPI OLED."
+    },
     "l1_programmed_actions": {
       "enabled": true,
       "requires": "none",
@@ -43,6 +48,11 @@
       "enabled": true,
       "requires": "none",
       "description": "Gamepad/keyboard teleop override with 250 ms dead-man switch."
+    },
+    "l2_onbody_display_hri": {
+      "enabled": true,
+      "requires": "none",
+      "description": "Live on-body AMOLED eye & rear 128x128 OLED HRI controller (action sync, wake/blink/gaze, 5W torch dim, privacy mute & QR modes)."
     },
     "l3_vla_remote_endpoint": {
       "enabled": false,

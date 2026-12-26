@@ -3,9 +3,9 @@
   "height_m": 1.35,
   "bom_summary": {
     "line_items": 20,
-    "total_mass_kg": 38.955,
-    "base_cost_usd": 17944.0,
-    "all_in_15pct_contingency_usd": 20635.6,
+    "total_mass_kg": 38.973,
+    "base_cost_usd": 17964.0,
+    "all_in_15pct_contingency_usd": 20658.6,
     "vendor_breakdown": {
       "RobStride Official (www.robstride.com / \u6dd8\u5b9d\u7075\u8db3\u65f6\u4ee3\u5b98\u65b9\u4f01\u4e1a\u5e97 \u00a51,199-\u00a51,599)": {
         "line_count": 1,
@@ -89,8 +89,8 @@
       },
       "Waveshare \u5fae\u96ea (Shenzhen -> SG 3-5d)": {
         "line_count": 1,
-        "total_cost_usd": 355.0,
-        "total_mass_kg": 0.392
+        "total_cost_usd": 375.0,
+        "total_mass_kg": 0.41
       },
       "DigiKey SG (BFB0712HH-A)": {
         "line_count": 1,
@@ -105,9 +105,9 @@
     }
   },
   "manufactured_cad_summary": {
-    "total_parts": 72,
-    "step_cnc_ready_count": 66,
-    "stl_mesh_count": 72,
+    "total_parts": 74,
+    "step_cnc_ready_count": 68,
+    "stl_mesh_count": 74,
     "parts": [
       {
         "part_id": "ankle_clevis",
@@ -483,9 +483,9 @@
           38.4,
           47.6
         ],
-        "est_volume_cm3": 138.22,
-        "est_unit_mass_g": 373.2,
-        "est_total_mass_g": 746.4
+        "est_volume_cm3": 138.33,
+        "est_unit_mass_g": 373.5,
+        "est_total_mass_g": 747.0
       },
       {
         "part_id": "foot_claw_outer",
@@ -501,12 +501,12 @@
         "cad_file": "build/step/foot_claw_outer.step",
         "bbox_mm": [
           135.9,
-          38.4,
+          38.5,
           47.7
         ],
-        "est_volume_cm3": 134.34,
-        "est_unit_mass_g": 362.7,
-        "est_total_mass_g": 1450.8
+        "est_volume_cm3": 134.45,
+        "est_unit_mass_g": 363.0,
+        "est_total_mass_g": 1452.0
       },
       {
         "part_id": "foot_left_bronze",
@@ -543,11 +543,11 @@
         "cad_file": "build/meshes/foot_left_claws.stl",
         "bbox_mm": [
           139.9,
-          127.4,
+          127.5,
           47.7
         ],
-        "est_volume_cm3": 406.89,
-        "est_unit_mass_g": 1098.6,
+        "est_volume_cm3": 407.23,
+        "est_unit_mass_g": 1099.5,
         "est_total_mass_g": 0.0
       },
       {
@@ -585,11 +585,11 @@
         "cad_file": "build/meshes/foot_right_claws.stl",
         "bbox_mm": [
           139.9,
-          127.4,
+          127.5,
           47.7
         ],
-        "est_volume_cm3": 406.89,
-        "est_unit_mass_g": 1098.6,
+        "est_volume_cm3": 407.23,
+        "est_unit_mass_g": 1099.5,
         "est_total_mass_g": 0.0
       },
       {
@@ -990,6 +990,48 @@
         "est_volume_cm3": 40.66,
         "est_unit_mass_g": 0.0,
         "est_total_mass_g": 0.0
+      },
+      {
+        "part_id": "rear_oled_module_fixed",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
+        "material": "PC_GLOSS",
+        "process": "CNC / Cast Polycarbonate + LED Backlight",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
+        "tolerance": "\u00b10.15 mm",
+        "supplier": "PCBWay / Xometry",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/rear_oled_module_fixed.step",
+        "bbox_mm": [
+          78.0,
+          46.0,
+          46.0
+        ],
+        "est_volume_cm3": 29.32,
+        "est_unit_mass_g": 35.2,
+        "est_total_mass_g": 35.2
+      },
+      {
+        "part_id": "rear_oled_window_smoked",
+        "order_category": "custom_manufactured",
+        "qty_per_robot": 1,
+        "material": "PC_GLOSS",
+        "process": "CNC / Cast Polycarbonate + LED Backlight",
+        "finish": "Optical Gloss Black / Frosted Silicone Diffuser",
+        "tolerance": "\u00b10.15 mm",
+        "supplier": "PCBWay / Xometry",
+        "has_step": true,
+        "has_stl": true,
+        "cad_file": "build/step/rear_oled_window_smoked.step",
+        "bbox_mm": [
+          5.9,
+          51.2,
+          51.2
+        ],
+        "est_volume_cm3": 5.64,
+        "est_unit_mass_g": 6.8,
+        "est_total_mass_g": 6.8
       },
       {
         "part_id": "rear_vent_backing",
@@ -1403,13 +1445,13 @@
         "has_stl": true,
         "cad_file": "build/step/torso_battery_hatch.step",
         "bbox_mm": [
-          59.7,
+          59.3,
           205.4,
           263.4
         ],
-        "est_volume_cm3": 204.47,
-        "est_unit_mass_g": 206.5,
-        "est_total_mass_g": 206.5
+        "est_volume_cm3": 194.38,
+        "est_unit_mass_g": 196.3,
+        "est_total_mass_g": 196.3
       },
       {
         "part_id": "torso_front_clamshell",
@@ -1428,9 +1470,9 @@
           416.0,
           499.2
         ],
-        "est_volume_cm3": 1521.39,
-        "est_unit_mass_g": 1536.6,
-        "est_total_mass_g": 1536.6
+        "est_volume_cm3": 1513.21,
+        "est_unit_mass_g": 1528.3,
+        "est_total_mass_g": 1528.3
       },
       {
         "part_id": "torso_monocoque_bronze",
@@ -1445,12 +1487,12 @@
         "has_stl": true,
         "cad_file": "build/step/torso_monocoque_bronze.step",
         "bbox_mm": [
-          403.7,
+          403.3,
           416.0,
           499.2
         ],
-        "est_volume_cm3": 2592.57,
-        "est_unit_mass_g": 2618.5,
+        "est_volume_cm3": 2582.1,
+        "est_unit_mass_g": 2607.9,
         "est_total_mass_g": 0.0
       },
       {

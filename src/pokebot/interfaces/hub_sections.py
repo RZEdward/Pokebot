@@ -595,7 +595,7 @@ def build_capabilities_chapter_html(
         <div class="tab-panel" id="panel-caps-l4">
           <div class="editorial-grid">
             <div class="editorial-item"><div class="kicker kicker-bronze">ASYNC 3-TIER BRAIN &amp; 3-PILLAR MEMORY</div><h3>Local Qwen 2.5 + Cloud VLM + SQLite Memory</h3><p>Runs local Ollama <code>qwen2.5:3b</code> off-thread (zero L0 stalls), escalates vision queries to Cloud VLM when allowed, persists apartment/episodic/preference memory in SQLite, and cuts speech in <code>18 ms</code> on EN/中文 barge-in.</p></div>
-            <div class="editorial-item"><div class="kicker kicker-bronze">LIVING EYES, LIGHTS &amp; 4-TIER COMMS</div><h3>Expressive Companion + Failover Connectivity</h3><p>Dual 1.64" AMOLED living eyes, multi-color RGBW halos, 5 W TIR night torch, opt-in Homeostatic Free Will drives, and seamless <code>Wi-Fi 6E → Hotspot → 5G SIM → Offline</code> failover.</p></div>
+            <div class="editorial-item"><div class="kicker kicker-bronze">LIVING EYES, LIGHTS &amp; 4-TIER COMMS</div><h3>Expressive Companion + Failover Connectivity</h3><p>Dual 2.41" AMOLED living eyes (450×600), multi-color RGBW halos, 5 W TIR night torch, fixed-chassis rear 128×128 dead-front OLED behind passive smoked hatch window, opt-in Homeostatic Free Will drives, and seamless <code>Wi-Fi 6E → Hotspot → 5G SIM → Offline</code> failover.</p></div>
           </div>
           <div class="stage-grid">
             {_stage_img(out_p, emb / "reports" / "interfaces_software_sheet.png", "FIG 05.H // L4 QWEN, MEMORY & L0 TELEMETRY PROOF", "Live bilingual Qwen responses, dynamic SQLite recall, 18 ms barge-in & <5 ms L0 jitter", contain=True)}
@@ -802,12 +802,12 @@ def build_onbody_oled_emulator_html() -> str:
     """Interactive live preview of Hitmonlee #106's front dual AMOLED eyes + rear dead-front 128x128 OLED."""
     return """
         <div class="oled-lab-grid">
-          <!-- IF-04: FRONT VISOR DUAL 1.64" LIVING AMOLED EYES -->
+          <!-- IF-04: FRONT VISOR DUAL 2.41" LIVING AMOLED EYES -->
           <div class="oled-card">
             <div>
-              <div class="kicker kicker-bronze">IF-04 // FRONT VISOR · 2× WAVESHARE 1.64" AMOLED (456×280)</div>
+              <div class="kicker kicker-bronze">IF-04 // FRONT VISOR · 2× WAVESHARE 2.41" AMOLED (450×600)</div>
               <h3 style="margin:5px 0 4px;">Dual Living AMOLED Eye Screens</h3>
-              <p class="muted" style="margin:0;font-size:13px;">Mounted behind the gloss-black polycarbonate visor cavity. Click any expression below to preview live animated eye states driven by <code>pokebot.hri.pixel_display</code>.</p>
+              <p class="muted" style="margin:0;font-size:13px;">Mounted behind the gloss-black polycarbonate visor cavity (`36.7×49.0 mm` active — 1:1 coverage for Hitmonlee's `35.5×45.7 mm` canonical white U-eyes). Click any expression below to preview live animated states driven by <code>pokebot.hri.pixel_display</code>.</p>
             </div>
             <div class="oled-stage">
               <div class="visor-shell">
@@ -828,21 +828,21 @@ def build_onbody_oled_emulator_html() -> str:
               <button type="button" class="oled-btn" data-eye="estop">E-Stop Red</button>
             </div>
             <div class="oled-spec-foot">
-              <strong>Hardware:</strong> 2× Waveshare ESP32-S3-AMOLED-1.64 (456×280) · <strong>Location:</strong> Front visor recess (Z = 1,148 mm) · <strong>Pairing:</strong> Multi-color RGBW shoulder/knee halos + twin baffled 5 W TIR beams.
+              <strong>Hardware:</strong> 2× Waveshare 2.41" AMOLED (450×600, 36.7×49.0 mm active) · <strong>Location:</strong> Front visor cassette (Z = 1,179 mm world / 404 mm torso) · <strong>Pairing:</strong> Multi-color RGBW halos + twin baffled 5 W Cree TIR torches.
             </div>
           </div>
 
-          <!-- IF-03: REAR UPPER TORSO DEAD-FRONT 128x128 STEALTH OLED -->
+          <!-- IF-03: REAR HATCH DEAD-FRONT 128x128 STEALTH OLED -->
           <div class="oled-card">
             <div>
-              <div class="kicker kicker-bronze">IF-03 // REAR TORSO BAY · WAVESHARE 1.5" 128×128 RGB OLED</div>
+              <div class="kicker kicker-bronze">IF-03 // REAR HATCH POCKET · WAVESHARE 1.5" 128×128 RGB OLED</div>
               <h3 style="margin:5px 0 4px;">Rear Dead-Front Stealth OLED &amp; Wi-Fi QR</h3>
-              <p class="muted" style="margin:0;font-size:13px;">Hidden behind smoked polycarbonate strictly above the rear battery slot (<code>Z = 428 mm</code>). Invisible when <code>STEALTH_OFF</code>; lights up on demand for QR Wi-Fi onboarding, telemetry, privacy mute, or E-Stop.</p>
+              <p class="muted" style="margin:0;font-size:13px;">The 1.5" OLED PCB is <strong>fixed to the stationary internal chassis</strong> (<code>rear_oled_module_fixed</code>, <code>Z = 338 mm</code>, strictly above the <code>Z = 310 mm</code> battery slide-out bay) and shines through a <strong>100% passive smoked polycarbonate window</strong> (<code>rear_oled_window_smoked</code>) in the removable hatch — zero electronics or wires on the removable door.</p>
             </div>
             <div class="oled-stage">
               <div class="rear-bezel">
                 <canvas id="rearOledCanvas" width="160" height="160" aria-label="Rear 128x128 Stealth OLED"></canvas>
-                <div class="mono" style="font-size:9.5px;color:#CBB299;letter-spacing:0.08em;">REAR UPPER BAY · Z = 428 MM (ABOVE BATTERY SLOT)</div>
+                <div class="mono" style="font-size:9.5px;color:#CBB299;letter-spacing:0.08em;">FIXED CHASSIS OLED · Z = 338 MM (PASSIVE HATCH WINDOW)</div>
               </div>
               <div id="rearStateCap" class="mono dim" style="font-size:11px;margin-top:10px;">MODE: STATUS_HUD · 128×128 RGB OLED ACTIVE</div>
             </div>
@@ -856,7 +856,7 @@ def build_onbody_oled_emulator_html() -> str:
               <button type="button" class="oled-btn" data-rear="stealth">Stealth Off</button>
             </div>
             <div class="oled-spec-foot">
-              <strong>Hardware:</strong> Waveshare 1.5" 128×128 RGB OLED (SSD1351 SPI) · <strong>Location:</strong> Upper rear carapace above 20 s rear battery cartridge (Z = 162–310 mm) so swaps never pull display cables.
+              <strong>Hardware:</strong> Waveshare 1.5" 128×128 RGB OLED (SSD1351 SPI) · <strong>Location:</strong> Fixed internal chassis carrier (<code>Z = 338 mm</code>, strictly above <code>Z = 310 mm</code> battery bay) behind passive flush smoked hatch window (zero wires/electronics on removable door).
             </div>
           </div>
         </div>"""
@@ -935,23 +935,44 @@ ONBODY_OLED_JS = """
           const gx = mode === "canon" ? Math.sin(tSec * 0.9) * 5 : 0;
           if (lid <= 0.08) {
             ctx.fillStyle = "#5B6D86";
-            ctx.fillRect(w * 0.20, h * 0.48, w * 0.60, 6);
+            ctx.fillRect(w * 0.28, h * 0.52, w * 0.44, 6);
             return;
           }
+          // Iconic upright Hitmonlee white U-eye matching sheet1_hero_turnaround.png
+          const cx = w * 0.50 + gx, cy = h * 0.54;
+          const eyeH = Math.max(h * 0.16, h * 0.82 * lid);
+          const eyeW = Math.min(w * 0.46, h * 0.64);
+          const x0 = cx - eyeW / 2, y0 = cy - eyeH / 2, rBot = eyeW * 0.48;
           ctx.fillStyle = "#EEF6FF";
           ctx.beginPath();
-          ctx.ellipse(w * 0.50 + gx, h * 0.54, w * 0.34, h * 0.33 * lid, 0, 0, Math.PI * 2);
+          ctx.moveTo(x0, y0);
+          ctx.lineTo(x0 + eyeW, y0);
+          ctx.lineTo(x0 + eyeW, y0 + eyeH - rBot);
+          ctx.arcTo(x0 + eyeW, y0 + eyeH, x0 + eyeW - rBot, y0 + eyeH, rBot);
+          ctx.lineTo(x0 + rBot, y0 + eyeH);
+          ctx.arcTo(x0, y0 + eyeH, x0, y0 + eyeH - rBot, rBot);
+          ctx.closePath();
           ctx.fill();
-          // Signature angled upper brow & dark inner pupil cutout
+          // Deep vertical black U-trough (pupil cutout ~64% down)
+          const innerW = eyeW * 0.40, ix0 = cx - innerW / 2 + gx * 0.25, ir = innerW * 0.48;
+          const iyBot = y0 + eyeH * 0.64;
           ctx.fillStyle = "#040406";
           ctx.beginPath();
-          ctx.ellipse(w * 0.50 + gx * 1.25, h * (0.37 - 0.06 * lid), w * 0.13, h * 0.18 * lid, 0, 0, Math.PI * 2);
+          ctx.moveTo(ix0, y0 - 6);
+          ctx.lineTo(ix0 + innerW, y0 - 6);
+          ctx.lineTo(ix0 + innerW, iyBot - ir);
+          ctx.arcTo(ix0 + innerW, iyBot, ix0 + innerW - ir, iyBot, ir);
+          ctx.lineTo(ix0 + ir, iyBot);
+          ctx.arcTo(ix0, iyBot, ix0, iyBot - ir, ir);
+          ctx.closePath();
           ctx.fill();
+          // Subtle inward upper-brow angle matching the smoked visor edge
+          const browDrop = eyeH * 0.34;
           ctx.beginPath();
           if (side === "L") {
-            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.32); ctx.lineTo(0, h * 0.14);
+            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, y0 + browDrop); ctx.lineTo(0, y0 - 2);
           } else {
-            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, h * 0.14); ctx.lineTo(0, h * 0.32);
+            ctx.moveTo(0, 0); ctx.lineTo(w, 0); ctx.lineTo(w, y0 - 2); ctx.lineTo(0, y0 + browDrop);
           }
           ctx.closePath(); ctx.fill();
         }

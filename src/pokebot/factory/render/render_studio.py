@@ -174,6 +174,10 @@ def build_robot_scene(mesh_dir: Path, xray: bool = False):
     import_stl(mesh_dir, "torso_vent_back", "rear_vent_backing.stl", m_gunmetal, torso)
     import_stl(mesh_dir, "torso_visor", "visor_gloss_black.stl", m_visor, torso)
     import_stl(mesh_dir, "torso_eyes", "eyes_glowing_white.stl", m_eyes, torso)
+    if (mesh_dir / "rear_oled_window_smoked.stl").exists():
+        import_stl(mesh_dir, "torso_rear_oled_window", "rear_oled_window_smoked.stl", m_visor, torso)
+    if (mesh_dir / "rear_oled_module_fixed.stl").exists():
+        import_stl(mesh_dir, "torso_rear_oled_module", "rear_oled_module_fixed.stl", m_elec, torso)
 
     pushrod_pairs = []
 

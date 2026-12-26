@@ -143,7 +143,7 @@
       "passed": true,
       "part_a": "torso_battery_hatch",
       "part_b": "torso_rear_clamshell",
-      "pct_a_inside_b": 0.17,
+      "pct_a_inside_b": 0.33,
       "max_clash_pct": 0.5
     },
     {
@@ -885,7 +885,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 1521.39,
+      "volume_cm3": 1513.21,
       "passed": true
     },
     {
@@ -901,7 +901,7 @@
       "has_step": true,
       "has_stl": true,
       "watertight": true,
-      "volume_cm3": 204.47,
+      "volume_cm3": 194.38,
       "passed": true
     },
     {

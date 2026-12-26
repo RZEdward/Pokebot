@@ -286,14 +286,14 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
           <geom name="{side}_hip_armor_cap" type="mesh" mesh="vis_hip_armor_cap_{side}" material="bronze" contype="0" conaffinity="0"/>
           <body name="{side}_thigh" pos="0 0 0">
             <joint name="{side}_hip_pitch" type="hinge" axis="0 1 0" range="-95 40" damping="2.2" armature="0.045"/>
-            <inertial pos="0 0 {-THIGH_LEN*0.5:.4f}" mass="3.25" diaginertia="0.028 0.028 0.007"/>
+            <inertial pos="0 0 {-THIGH_LEN*0.5:.4f}" mass="3.39" diaginertia="0.029 0.029 0.007"/>
             <geom name="{side}_thigh_spine" type="mesh" mesh="vis_thigh_spine_7075" pos="0 0 {-THIGH_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
             <geom name="{side}_thigh_bellows" type="mesh" mesh="vis_thigh_bellows" pos="0 0 {-THIGH_LEN:.4f}" material="bellows" contype="0" conaffinity="0"/>
             <geom name="{side}_knee_drum" type="mesh" mesh="vis_rs04_drum_y" pos="0 0 {-THIGH_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms("thigh", f"{side}_thigh")}
             <body name="{side}_shank" pos="0 0 {-THIGH_LEN:.4f}">
               <joint name="{side}_knee" type="hinge" axis="0 1 0" range="0 110" damping="2.2" armature="0.045"/>
-              <inertial pos="0 0 {-SHANK_LEN*0.5:.4f}" mass="2.95" diaginertia="0.024 0.024 0.006"/>
+              <inertial pos="0 0 {-SHANK_LEN*0.5:.4f}" mass="3.09" diaginertia="0.025 0.025 0.006"/>
               <geom name="{side}_knee_guard" type="mesh" mesh="vis_knee_guard_{side}" material="bronze" contype="0" conaffinity="0"/>
               <geom name="{side}_shank_spine" type="mesh" mesh="vis_shank_spine_7075" pos="0 0 {-SHANK_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
               <geom name="{side}_shank_bellows" type="mesh" mesh="vis_shank_bellows" pos="0 0 {-SHANK_LEN:.4f}" material="bellows" contype="0" conaffinity="0"/>
@@ -305,6 +305,10 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                 <inertial pos="0.025 0 -0.055" mass="1.55" diaginertia="0.007 0.011 0.013"/>
                 <site name="{side}_toe_site" pos="{sp['toe_x']:.4f} 0 {sp['sole_z']:.4f}" size="0.008"/>
                 <site name="{side}_heel_site" pos="{sp['heel_x']:.4f} 0 {sp['sole_z']:.4f}" size="0.008"/>
+                <site name="sole_{'l' if side=='left' else 'r'}_toe_in" type="box" pos="0.142 {-0.040 if side=='left' else 0.040:.4f} -0.0930" size="0.092 0.044 0.0120" rgba="0 0 0 0"/>
+                <site name="sole_{'l' if side=='left' else 'r'}_toe_out" type="box" pos="0.142 {0.040 if side=='left' else -0.040:.4f} -0.0930" size="0.092 0.044 0.0120" rgba="0 0 0 0"/>
+                <site name="sole_{'l' if side=='left' else 'r'}_heel_in" type="box" pos="-0.030 {-0.040 if side=='left' else 0.040:.4f} -0.0930" size="0.092 0.044 0.0120" rgba="0 0 0 0"/>
+                <site name="sole_{'l' if side=='left' else 'r'}_heel_out" type="box" pos="-0.030 {0.040 if side=='left' else -0.040:.4f} -0.0930" size="0.092 0.044 0.0120" rgba="0 0 0 0"/>
                 <geom name="{side}_ankle_clevis" type="mesh" mesh="vis_ankle_clevis" material="gunmetal" contype="0" conaffinity="0"/>
                 <geom name="{side}_foot_bronze" type="mesh" mesh="vis_foot_{side}_bronze" material="bronze" contype="0" conaffinity="0"/>
                 <geom name="{side}_foot_sole_plate" type="mesh" mesh="vis_foot_sole_plate" material="bellows" contype="0" conaffinity="0"/>
@@ -337,14 +341,14 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
             <geom name="{side}_pauldron" type="mesh" mesh="vis_shoulder_pauldron_{side}" material="bronze" contype="0" conaffinity="0"/>
             <body name="{side}_upper_arm" pos="0 0 0">
               <joint name="{side}_shoulder_yaw" type="hinge" axis="0 0 1" range="-45 45" damping="0.5" armature="0.008"/>
-              <inertial pos="0 0 {-UPPER_ARM_LEN*0.5:.4f}" mass="0.88" diaginertia="0.004 0.004 0.001"/>
+              <inertial pos="0 0 {-UPPER_ARM_LEN*0.5:.4f}" mass="0.93" diaginertia="0.004 0.004 0.001"/>
               <geom name="{side}_uarm_spine" type="mesh" mesh="vis_upper_arm_spine_7075" pos="0 0 {-UPPER_ARM_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
               <geom name="{side}_uarm_bellows" type="mesh" mesh="vis_upper_arm_bellows" pos="0 0 {-UPPER_ARM_LEN:.4f}" material="bellows" contype="0" conaffinity="0"/>
               <geom name="{side}_elbow_drum" type="mesh" mesh="vis_rs00_drum_y" pos="0 0 {-UPPER_ARM_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms("uarm", f"{side}_uarm")}
               <body name="{side}_forearm" pos="0 0 {-UPPER_ARM_LEN:.4f}">
                 <joint name="{side}_elbow" type="hinge" axis="0 1 0" range="-115 0" damping="0.5" armature="0.008"/>
-                <inertial pos="0 0 {-FOREARM_LEN*0.5:.4f}" mass="0.92" diaginertia="0.004 0.004 0.001"/>
+                <inertial pos="0 0 {-FOREARM_LEN*0.5:.4f}" mass="0.978" diaginertia="0.004 0.004 0.001"/>
                 <geom name="{side}_elbow_cuff" type="mesh" mesh="vis_elbow_cuff_{side}" material="bronze" contype="0" conaffinity="0"/>
                 <geom name="{side}_farm_spine" type="mesh" mesh="vis_forearm_spine_7075" pos="0 0 {-FOREARM_LEN:.4f}" material="gunmetal" contype="0" conaffinity="0"/>
                 <geom name="{side}_farm_bellows" type="mesh" mesh="vis_forearm_bellows" pos="0 0 {-FOREARM_LEN:.4f}" material="silver_bellows" contype="0" conaffinity="0"/>
@@ -353,6 +357,8 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                 <body name="{side}_hand" pos="0 0 {-FOREARM_LEN:.4f}">
                   <joint name="{side}_wrist_roll" type="hinge" axis="0 0 1" range="-90 90" damping="0.3" armature="0.008"/>
                   <inertial pos="0 0 -0.05" mass="0.46" diaginertia="0.001 0.001 0.0005"/>
+                  {('<camera name="cam_wrist_inspect_right" pos="0.056 0.032 -0.030" xyaxes="0 -1 0 0.707 0 0.707" fovy="65"/>' if side == 'right' else '')}
+                  <site name="touch_{'l' if side=='left' else 'r'}_palm_site" type="box" pos="0 0 -0.055" size="0.025 0.015 0.025" rgba="0 0 0 0"/>
                   <geom name="{side}_palm_bronze" type="mesh" mesh="vis_hand_palm_bronze{palm_suf}" material="bronze" contype="0" conaffinity="0"/>
                   <geom name="{side}_palm_frame" type="mesh" mesh="vis_hand_palm_frame{palm_suf}" material="gunmetal" contype="0" conaffinity="0"/>
 {col_geoms(pk, f"{side}_palm")}
@@ -368,6 +374,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                       <geom name="{side}_d1d_b" type="mesh" mesh="vis_thumb_dist_bronze" material="bronze" contype="0" conaffinity="0"/>
                       <geom name="{side}_d1d_j" type="mesh" mesh="vis_thumb_dist_joint" material="gunmetal" contype="0" conaffinity="0"/>
                       <geom name="{side}_d1d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.031" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                      <site name="touch_{'l' if side=='left' else 'r'}_thumb_site" type="sphere" pos="0 0 -0.032" size="0.010" rgba="0 0 0 0"/>
                     </body>
                   </body>
                   <body name="{side}_index_prox" pos="0.020 0 -0.085">
@@ -382,6 +389,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                       <geom name="{side}_d2d_b" type="mesh" mesh="vis_finger_dist_bronze" material="bronze" contype="0" conaffinity="0"/>
                       <geom name="{side}_d2d_j" type="mesh" mesh="vis_finger_dist_joint" material="gunmetal" contype="0" conaffinity="0"/>
                       <geom name="{side}_d2d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.038" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                      <site name="touch_{'l' if side=='left' else 'r'}_index_site" type="sphere" pos="0 0 -0.039" size="0.010" rgba="0 0 0 0"/>
                     </body>
                   </body>
                   <body name="{side}_outer_prox" pos="-0.020 0 -0.085">
@@ -396,6 +404,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
                       <geom name="{side}_d3d_b" type="mesh" mesh="vis_finger_dist_bronze" material="bronze" contype="0" conaffinity="0"/>
                       <geom name="{side}_d3d_j" type="mesh" mesh="vis_finger_dist_joint" material="gunmetal" contype="0" conaffinity="0"/>
                       <geom name="{side}_d3d_col" type="capsule" fromto="0 0 -0.004 0 0 -0.038" size="0.008" contype="1" conaffinity="1" group="3" rgba="0 1 0 0"/>
+                      <site name="touch_{'l' if side=='left' else 'r'}_outer_site" type="sphere" pos="0 0 -0.039" size="0.010" rgba="0 0 0 0"/>
                     </body>
                   </body>
                 </body>
@@ -491,15 +500,41 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
       <camera name="overview" mode="trackcom" pos="2.05 -1.45 0.48" xyaxes="0.58 0.81 0 -0.15 0.11 0.98"/>
       <camera name="side_track" mode="trackcom" pos="0.15 -2.45 0.22" xyaxes="1 0 0 0 0.12 0.99"/>
       <camera name="front_track" mode="trackcom" pos="2.15 -0.35 0.28" xyaxes="0.16 0.99 0 -0.14 0.02 0.99"/>
-      <inertial pos="0 0 0.015" mass="2.55" diaginertia="0.025 0.018 0.028"/>
+      <inertial pos="0 0 0.015" mass="2.73" diaginertia="0.026 0.019 0.029"/>
       <site name="imu_site" pos="0 0 0.02"/>
+      <site name="prox_front" pos="0.105 0 -0.010" size="0.006" rgba="0 0 0 0"/>
+      <site name="prox_rear" pos="-0.105 0 -0.010" size="0.006" rgba="0 0 0 0"/>
       <geom name="pelvis_bridge" type="mesh" mesh="vis_pelvis_bridge_7075" material="gunmetal" contype="0" conaffinity="0"/>
       <geom name="pelvis_armor" type="mesh" mesh="vis_pelvis_armor_bronze" material="bronze" contype="0" conaffinity="0"/>
       <geom name="waist_bellows" type="mesh" mesh="vis_waist_bellows" pos="0.010 0 0" material="bellows" contype="0" conaffinity="0"/>
 {col_geoms("pelvis", "pelvis")}
       <body name="torso" pos="0 0 {WAIST_Z - HIP_Z:.4f}">
-        <inertial pos="-0.005 0 0.25" mass="7.80" diaginertia="0.165 0.145 0.095"/>
+        <inertial pos="-0.005 0 0.25" mass="7.816" diaginertia="0.165 0.145 0.095"/>
         <camera name="camera_d435i" pos="0.186 0 0.388" xyaxes="0 -1 0 0.31 0 0.95"/>
+        <camera name="cam_eye_left" pos="0.205 0.028 0.415" xyaxes="0 -1 0 0 0 1" fovy="75"/>
+        <camera name="cam_eye_right" pos="0.205 -0.028 0.415" xyaxes="0 -1 0 0 0 1" fovy="75"/>
+        <camera name="cam_flank_left" pos="0.115 0.205 0.345" xyaxes="0.951 -0.309 0 0.027 0.083 0.996" fovy="85"/>
+        <camera name="cam_flank_right" pos="0.115 -0.205 0.345" xyaxes="-0.951 -0.309 0 0.027 -0.083 0.996" fovy="85"/>
+        <camera name="cam_rear_wide" pos="-0.212 0 0.325" xyaxes="0 1 0 -0.139 0 0.990" fovy="85"/>
+        <camera name="cam_chest_depth" pos="0.188 0 0.105" xyaxes="0 -1 0 0.788 0 0.616" fovy="58"/>
+        <camera name="cam_thermal_lwir" pos="0.205 0 0.438" xyaxes="0 -1 0 0.070 0 0.998" fovy="57"/>
+        <site name="imu_backup_site" pos="0 0 0.160" size="0.006" rgba="0 0 0 0"/>
+        <site name="lidar_waist_origin" pos="0.128 0 0.185" size="0.008" rgba="0 0 0 0"/>
+        <site name="radar_front" pos="0.138 -0.076 0.220" size="0.006" rgba="0 0 0 0"/>
+        <site name="radar_rear" pos="-0.140 0 0.340" size="0.006" rgba="0 0 0 0"/>
+        <site name="uwb_anchor_left" pos="0.010 0.148 0.225" size="0.006" rgba="0 0 0 0"/>
+        <site name="uwb_anchor_right" pos="0.010 -0.148 0.225" size="0.006" rgba="0 0 0 0"/>
+        <site name="mic_array_brow" pos="0 0 0.480" size="0.008" rgba="0 0 0 0"/>
+        <site name="speaker_waist" pos="0.104 0.096 0.240" size="0.008" rgba="0 0 0 0"/>
+        <site name="eye_oled_left" pos="0.132 0.066 0.404" size="0.006" rgba="0 0 0 0"/>
+        <site name="eye_oled_right" pos="0.132 -0.066 0.404" size="0.006" rgba="0 0 0 0"/>
+        <site name="rear_pixel_matrix" pos="-0.184 0 0.338" size="0.006" rgba="0 0 0 0"/>
+        <site name="lux_visor" pos="0.194 0 0.452" size="0.006" rgba="0 0 0 0"/>
+        <site name="gnss_crown_antenna" pos="0 0 0.520" size="0.006" rgba="0 0 0 0"/>
+        <site name="rear_service_flap" pos="-0.124 0.056 0.432" size="0.006" rgba="0 0 0 0"/>
+        <site name="touch_crown_site" type="sphere" pos="0 0 0.578" size="0.018" rgba="0 0 0 0"/>
+        <site name="touch_l_shoulder_site" type="sphere" pos="0 0.212 0.315" size="0.018" rgba="0 0 0 0"/>
+        <site name="touch_r_shoulder_site" type="sphere" pos="0 -0.212 0.315" size="0.018" rgba="0 0 0 0"/>
         <geom name="torso_spine" type="mesh" mesh="vis_torso_spine_7075" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_battery" type="mesh" mesh="vis_battery_pack_13s4p" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_elec" type="mesh" mesh="vis_electronics_stack" material="gunmetal" contype="0" conaffinity="0"/>
@@ -509,6 +544,7 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
         <geom name="torso_vent_back" type="mesh" mesh="vis_rear_vent_backing" material="gunmetal" contype="0" conaffinity="0"/>
         <geom name="torso_visor" type="mesh" mesh="vis_visor_gloss_black" material="visor_black" contype="0" conaffinity="0"/>
         <geom name="torso_eyes" type="mesh" mesh="vis_eyes_glowing_white" material="eye_white" contype="0" conaffinity="0"/>
+        <geom name="torso_rear_oled_window" type="mesh" mesh="vis_rear_oled_window_smoked" material="visor_black" contype="0" conaffinity="0"/>
 {col_geoms("torso", "torso")}
 {build_arm_xml("left")}
 {build_arm_xml("right")}
@@ -524,6 +560,27 @@ def compile_full_body_sim(spec: EmbodimentSpec, sole_pad_box: dict[str, Any] | N
     <gyro name="torso_gyro" site="imu_site"/>
     <accelerometer name="torso_accel" site="imu_site"/>
     <framequat name="torso_quat" objtype="site" objname="imu_site"/>
+    <gyro name="torso_backup_gyro" site="imu_backup_site"/>
+    <accelerometer name="torso_backup_accel" site="imu_backup_site"/>
+    <touch name="touch_crown_pat" site="touch_crown_site"/>
+    <touch name="touch_l_shoulder_tap" site="touch_l_shoulder_site"/>
+    <touch name="touch_r_shoulder_tap" site="touch_r_shoulder_site"/>
+    <touch name="touch_l_thumb" site="touch_l_thumb_site"/>
+    <touch name="touch_l_index" site="touch_l_index_site"/>
+    <touch name="touch_l_outer" site="touch_l_outer_site"/>
+    <touch name="touch_l_palm" site="touch_l_palm_site"/>
+    <touch name="touch_r_thumb" site="touch_r_thumb_site"/>
+    <touch name="touch_r_index" site="touch_r_index_site"/>
+    <touch name="touch_r_outer" site="touch_r_outer_site"/>
+    <touch name="touch_r_palm" site="touch_r_palm_site"/>
+    <touch name="sole_l_toe_in" site="sole_l_toe_in"/>
+    <touch name="sole_l_toe_out" site="sole_l_toe_out"/>
+    <touch name="sole_l_heel_in" site="sole_l_heel_in"/>
+    <touch name="sole_l_heel_out" site="sole_l_heel_out"/>
+    <touch name="sole_r_toe_in" site="sole_r_toe_in"/>
+    <touch name="sole_r_toe_out" site="sole_r_toe_out"/>
+    <touch name="sole_r_heel_in" site="sole_r_heel_in"/>
+    <touch name="sole_r_heel_out" site="sole_r_heel_out"/>
   </sensor>
   <actuator>
 {chr(10).join(act_lines)}

@@ -15,7 +15,7 @@
         "eyes_glowing_white"
       ],
       "parent_structure": "torso_spine_7075",
-      "fastening_method": "4x M3 brass heat-set inserts molded into internal visor perimeter bosses + cast PC lens seated with 1.0 mm EPDM dust gasket; rear LED diffuser PCB clipped behind U-eye apertures.",
+      "fastening_method": "4x M3 brass heat-set inserts molded into internal visor perimeter bosses + cast smoked PC lens seated with 1.0 mm EPDM dust gasket; 2x Waveshare 2.41in AMOLED (450x600, 36.7x49.0mm active) seated behind 40x50 mm backing windows + 2x Ø18 mm outer-corner 5W Cree XHP50.3 HI TIR torch baffle ports.",
       "clamshell_or_access": "Internal access through rear torso battery/service hatch & front/rear vertical split seam (M4 hex key).",
       "concept_deviation_notes": "Zero mouth preserved; temple region locally Taubin-faired to eliminate raw AI vertical crease.",
       "visual_acceptance_criteria": [
@@ -39,6 +39,8 @@
         "torso_front_clamshell",
         "torso_rear_clamshell",
         "torso_battery_hatch",
+        "rear_oled_window_smoked",
+        "rear_oled_module_fixed",
         "gantry_lifting_eye",
         "rear_vent_backing",
         "torso_spine_7075",
@@ -46,7 +48,7 @@
         "electronics_stack"
       ],
       "parent_structure": "torso_spine_7075",
-      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing bolted to inner hatch face); 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
+      "fastening_method": "Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; passive battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing + flush passive smoked lens rear_oled_window_smoked at Z=338 mm — ZERO wires or PCBs on the removable door!); Waveshare 1.5in OLED bolted rigidly onto stationary internal carrier rear_oled_module_fixed strictly above the Z=310 mm battery bay; 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF >= 5.0).",
       "clamshell_or_access": "Rear battery door lifts off in <20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum.",
       "concept_deviation_notes": "Lifting O-ring uses machined 17-4PH circular bail seated in recessed oval pocket; zero protruding AI nub/horn above pocket.",
       "visual_acceptance_criteria": [

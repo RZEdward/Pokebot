@@ -425,13 +425,13 @@ DEFAULT_PROGRAMMED_ACTIONS: dict[str, ProgrammedActionSpec] = {
     ),
     "dab": ProgrammedActionSpec(
         action_id="dab",
-        display_name="Dab (2016 Meme)",
-        description="Left arm extended diagonally skyward, right forearm tucked across visor brow.",
-        enter_s=0.70,
+        display_name="Dab (Athletic Snap)",
+        description="Cam Newton / Migos biomechanical dab: left fly-arm locked straight on a sleek ~18-deg diagonal, right elbow sharply tucked across visor brow, expressive hip-yaw twist & grounded swagger dip.",
+        enter_s=0.45,
         default_hold_s=2.00,
         min_hold_s=0.50,
         max_hold_s=8.0,
-        return_s=0.70,
+        return_s=0.60,
         full_envelope=SpatialEnvelope(
             min_front_m=0.55,
             min_left_m=0.70,

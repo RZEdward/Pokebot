@@ -108,10 +108,10 @@
       "location": "6 Fingertips, 2 Palms, Internal Crown & Shoulder Armor Walls, Left & Right Foot Soles"
     },
     {
-      "id": "LGT-01", "subsystem": "Lighting, Living AMOLED Eyes, Rear OLED & IP65 Audio", "part": "2x Waveshare ESP32-S3-AMOLED-1.64 (280x456 Living Eyes) + 2x Cree XHP50.3 HI + 2x Mean Well LDD-1000H CC Drivers + 940nm IR Ring + 8W Polyimide Anti-Fog Heater + 12V WS2814 RGBW COB Rings + Waveshare 1.5in 128x128 Rear OLED + VEML7700 Lux + ReSpeaker XMOS XVF3800 4-Mic Disk + Visaton K50WP IP65 Speaker & TAS5805M Amp",
-      "qty": 1, "unit_mass_kg": 0.392, "unit_cost_usd": 355.0, "confidence": "VERIFIED_LIVE_PRICE",
+      "id": "LGT-01", "subsystem": "Lighting, Living AMOLED Eyes, Rear OLED & IP65 Audio", "part": "2x Waveshare 2.41in AMOLED (450x600, 36.7x49.0mm Living Eyes) + 2x Cree XHP50.3 HI + 2x Mean Well LDD-1000H CC Drivers + 940nm IR Ring + 8W Polyimide Anti-Fog Heater + 12V WS2814 RGBW COB Rings + Waveshare 1.5in 128x128 Dead-Front Rear OLED (Fixed Chassis Carrier @ Z=338mm Behind Passive Smoked Hatch Window) + VEML7700 Lux + ReSpeaker XMOS XVF3800 4-Mic Disk + Visaton K50WP IP65 Speaker & TAS5805M Amp",
+      "qty": 1, "unit_mass_kg": 0.410, "unit_cost_usd": 375.0, "confidence": "VERIFIED_LIVE_PRICE",
       "suppliers": ["Waveshare 微雪 (Shenzhen -> SG 3-5d)", "Seeed Studio", "DigiKey SG", "Mouser SG", "淘宝 WS2814 COB"], "lead_time_weeks": "1-2",
-      "location": "Visor Cassette, Upper Crown Audio Bay, Front-Left Chest Acoustic Chamber, Joint Gaps & Rear Upper Bay"
+      "location": "Visor Cassette, Upper Crown Audio Bay, Front-Left Chest Acoustic Chamber, Joint Gaps & Fixed Rear Chassis OLED Carrier (Z=338mm)"
     },
     {
       "id": "WIR-01", "subsystem": "Wiring & High-SP Tropical Cooling", "part": "High-Flex Silicone Power/CAN/USB-Coax Harness, Locking XT60/XT30/JST-GH Connectors, 3 W/mK TIM Pads, 2x Delta BFB0712HH-A 75.7x75.7x25mm High-SP Centrifugal Blowers (15.3 CFM @ 0.977 inH2O each!), MG Chemicals 422C Conformal Coat, Gantry M8 Lifting Eye",

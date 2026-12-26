@@ -225,7 +225,7 @@
       "verification_mode": "FULL_STACK",
       "readiness": "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU",
       "passed": true,
-      "evidence": "push_balance ONNX=0.018ms (max|act|=0.400<=1.0); stairs=GATED_NEEDS_GPU_RL"
+      "evidence": "push_balance ONNX=0.019ms (max|act|=0.400<=1.0); stairs=GATED_NEEDS_GPU_RL"
     },
     {
       "idx": 23,
@@ -305,7 +305,7 @@
       "verification_mode": "FULL_STACK",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Self-speech stop-word blocked; human barge-in cut in 1.628 ms"
+      "evidence": "Self-speech stop-word blocked; human barge-in cut in 0.011 ms"
     },
     {
       "idx": 31,
@@ -315,7 +315,7 @@
       "verification_mode": "RT_CONCURRENCY",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "ticks=501, p99_jitter=0.024ms, real_tau_span=34.4Nm"
+      "evidence": "ticks=500, p99_jitter=0.035ms, real_tau_span=34.4Nm"
     },
     {
       "idx": 32,

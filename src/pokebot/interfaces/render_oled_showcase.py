@@ -1,11 +1,12 @@
 """Render real Blender 5.3 Cycles photos & animated MP4 of Hitmonlee #106's On-Body Displays.
 
 Shows BOTH physical OLED/AMOLED screens seated flush on Hitmonlee's actual 3D satin-bronze metallic CAD body:
-  1. Front Visor: 2x Waveshare 1.64" Living AMOLED Eyes (curved seamlessly onto visor_left / visor_right)
-     cycling Wake Ramp -> Canon Blink & Gaze -> UwU Hearts -> Hayyaa Fierce -> Qwen Thinking EQ.
-  2. Rear Upper Torso: 1x Waveshare 1.5" 128x128 Dead-Front Stealth RGB OLED seated flush above the
-     4 rear exhaust louvers (Z=315 mm center, pogo-pin blind-mate) cycling Stealth Off -> Status HUD
-     (88% / 38C / 5G+UWB) -> Wi-Fi Setup QR -> Mandarin Card -> Voice EQ.
+  1. Front Visor: 2x Waveshare 2.41" Living AMOLED Eyes (450x600, 36.7x49.0 mm active, behind visor_left / visor_right)
+     cycling Wake Ramp -> Canon U-Eyes (Blink & Gaze) -> UwU Hearts -> Hayyaa Fierce -> Qwen Thinking EQ.
+  2. Rear Upper Torso: 1x Waveshare 1.5" 128x128 Dead-Front Stealth RGB OLED mounted rigidly on the fixed
+     stationary internal carrier (`rear_oled_module_fixed`, Z=338 mm, strictly above battery bay) viewing
+     through the passive flush smoked hatch window (`rear_oled_window_smoked`), cycling
+     Stealth Off -> Status HUD (88% / 38C / 5G+UWB) -> Wi-Fi Setup QR -> Bilingual Card -> Voice EQ.
 
 Outputs:
   - embodiments/106_hitmonlee/showcase/01_hero_renders/106_hitmonlee__lowlight__cycles__onbody_oled_screens.png
@@ -199,7 +200,7 @@ def _compose_2x2_sheet(panels: list[tuple[Path, str, tuple[int, int, int]]], out
     f_bar = _load_font(17)
 
     dr.text((pad, 14), "HITMONLEE #106 — LIVE ON-BODY OLED & AMOLED SCREENS (BLENDER CYCLES)", fill=(242, 242, 246), font=f_title)
-    dr.text((pad, 46), "FRONT VISOR: 2x WAVESHARE 1.64in LIVING AMOLED EYES  |  UPPER BACK (Z=315mm): 1.5in 128x128 DEAD-FRONT STEALTH OLED", fill=(200, 147, 98), font=f_sub)
+    dr.text((pad, 46), "FRONT VISOR: 2x WAVESHARE 2.41in AMOLED (450x600)  |  FIXED CHASSIS REAR OLED (Z=338mm): 1.5in 128x128 BEHIND PASSIVE HATCH WINDOW", fill=(200, 147, 98), font=f_sub)
 
     for idx, (im, (_, label, accent)) in enumerate(zip(ims, panels)):
         r, c = divmod(idx, 2)
@@ -246,7 +247,7 @@ def _compose_side_by_side_mp4(front_frames: list[Path], rear_frames: list[Path],
             frame = Image.new("RGB", (1280, 720), (7, 7, 10))
             dr = ImageDraw.Draw(frame)
             dr.text((16, 10), "HITMONLEE #106 — ON-BODY SCREENS LIVE CYCLES DEMO", fill=(242, 242, 246), font=f_hdr)
-            dr.text((16, 36), "LEFT: FRONT VISOR 2x 1.64in LIVING AMOLED EYES    |    RIGHT: REAR BACK 1.5in 128x128 DEAD-FRONT STEALTH OLED", fill=(200, 147, 98), font=f_sub)
+            dr.text((16, 36), "LEFT: FRONT VISOR 2x 2.41in AMOLED (450x600)    |    RIGHT: FIXED CHASSIS REAR 1.5in 128x128 OLED (PASSIVE HATCH WINDOW @ Z=338mm)", fill=(200, 147, 98), font=f_sub)
             frame.paste(im_f, (16, 60))
             frame.paste(im_r, (648, 60))
             dr.rectangle([16, 676, 632, 710], fill=(18, 18, 25))
@@ -397,20 +398,15 @@ def _run_blender_oled_render(emb_dir: Path, tex_dir: Path, tmp_out: Path) -> Non
 
     # Front Left & Right Living AMOLED Eyes (curved flush over visor_gloss_black!)
     # Normal at visor_L is (+0.875, +0.358, +0.325) -> grid local +Z must face (+X, +Y, +Z)
-    eye_L = _create_curved_panel("AMOLED_Eye_L", (0.068, 0.042), (0.180, 0.068, 0.405), (90.0, 0.0, 112.0), visor_obj, 0.0012)
-    eye_R = _create_curved_panel("AMOLED_Eye_R", (0.068, 0.042), (0.180, -0.068, 0.405), (90.0, 0.0, 68.0), visor_obj, 0.0012)
+    eye_L = _create_curved_panel("AMOLED_Eye_L", (0.068, 0.050), (0.180, 0.068, 0.404), (90.0, 0.0, 112.0), visor_obj, 0.0012)
+    eye_R = _create_curved_panel("AMOLED_Eye_R", (0.068, 0.050), (0.180, -0.068, 0.404), (90.0, 0.0, 68.0), visor_obj, 0.0012)
 
-    # Rear Upper Torso Dead-Front 128x128 OLED (flush smoked bezel + active screen centered at Z=315 mm above louvers!)
-    rear_bezel = _create_curved_panel("Rear_OLED_Bezel", (0.070, 0.070), (-0.201, 0.0, 0.315), (93.5, 0.0, -90.0), hatch_obj, 0.0010)
-    m_bez = bpy.data.materials.new("SmokedBezelMat")
-    m_bez.use_nodes = True
-    bbsdf = m_bez.node_tree.nodes["Principled BSDF"]
-    bbsdf.inputs["Base Color"].default_value = (0.014, 0.015, 0.020, 1.0)
-    bbsdf.inputs["Metallic"].default_value = 0.25
-    bbsdf.inputs["Roughness"].default_value = 0.09
-    rear_bezel.data.materials.append(m_bez)
-
-    rear_oled = _create_curved_panel("Rear_OLED_Screen", (0.060, 0.060), (-0.202, 0.0, 0.315), (93.5, 0.0, -90.0), hatch_obj, 0.0016)
+    # Rear Upper Torso Dead-Front 128x128 OLED — snap strictly to OUTER (-X) face of `rear_oled_window_smoked` @ Z=338 mm!
+    rear_win_obj = next((o for o in scene.objects if "rear_oled_window" in o.name.lower()), None)
+    rear_target = rear_win_obj if rear_win_obj is not None else hatch_obj
+    rear_oled = _create_curved_panel("Rear_OLED_Screen", (0.044, 0.044), (-0.218, 0.0, 0.338), (94.0, 0.0, -90.0), rear_target, 0.0010)
+    if rear_oled.modifiers.get("Conform"):
+        rear_oled.modifiers["Conform"].wrap_mode = "OUTSIDE_SURFACE"
 
     # Subtle backlit 4-slot rear exhaust louvers (just like s4_night_rear.png)
     bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0))

@@ -26,7 +26,7 @@
 | 19 | **HTTP Owner Spoofing 403 Rejection, 5-Fail PIN Lockout 429 & Audit Log** | `Ops` | `SECURITY_HTTP` | `ACTIVE_TODAY` | PASS | Spoof=403, 5-fail lockout=429, audit JSONL written |
 | 20 | **Manual Teleop Override & 250ms Dead-Man Halt** | `L2/L3` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Teleop held -> TELEOP; 350ms gap -> DAMPED_STOP |
 | 21 | **LeRobot v2.1 + NVIDIA GR00T modality.json & Chunk Data Export** | `L3` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Emitted LeRobot v2.1 meta + episode_000000.npz |
-| 22 | **Graph-Clipped ONNX Policy (<2ms) & Honest GPU-Only Skill Gate** | `L1` | `FULL_STACK` | `SIM_VERIFIED_ARMED_FOR_HW_OR_GPU` | PASS | push_balance ONNX=0.018ms (max|act|=0.400<=1.0); stairs=GATED_NEEDS_GPU_RL |
+| 22 | **Graph-Clipped ONNX Policy (<2ms) & Honest GPU-Only Skill Gate** | `L1` | `FULL_STACK` | `SIM_VERIFIED_ARMED_FOR_HW_OR_GPU` | PASS | push_balance ONNX=0.019ms (max|act|=0.400<=1.0); stairs=GATED_NEEDS_GPU_RL |
 | 23 | **Zero-qpos Contact-Switched State Estimator RMSE Benchmark** | `L2` | `PHYSICS_500HZ` | `ACTIVE_TODAY` | PASS | Height RMSE=0.09 cm (<=2.5 cm gate, zero qpos[0:3] reads) |
 | 24 | **Real 500Hz Whole-Body Blender (Stand->Guard->Crouch->SwapPark->Stand)** | `L0-L2` | `PHYSICS_500HZ` | `ACTIVE_TODAY` | PASS | min_upright=0.999, park_z=0.496m, stand_z=0.644m |
 | 25 | **Thermal 85C Derate -> 100C Latch -> Refuses Until <72C** | `L0/L2` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | 88C derate -> 102C lock -> 80C locked -> 70C cleared |
@@ -34,6 +34,6 @@
 | 27 | **Stale IMU (>50ms) Viscous Damped Stop** | `L0/L2` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Safety latch (watchdog/stale sensor/thermal 100C/batt <5%) -> damped stop. |
 | 28 | **Low-Battery (<15%) Auto-Dock -> Align -> Charging Inhibit** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | LOW_BATT_RTH->DOCK_ALIGN->CHARGING_DRIVE_INHIBIT |
 | 29 | **Quiet Hours (23:20 SGT) Free-Roam Suppression & Low Vol** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Free-will suppressed; vol=35%, OLED=30% |
-| 30 | **Echo-Gated Self-Speech (No False Stop) & <30ms EN/ZH Barge-In Cut** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Self-speech stop-word blocked; human barge-in cut in 1.628 ms |
-| 31 | **500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML** | `L0/OS` | `RT_CONCURRENCY` | `ACTIVE_TODAY` | PASS | ticks=501, p99_jitter=0.024ms, real_tau_span=34.4Nm |
+| 30 | **Echo-Gated Self-Speech (No False Stop) & <30ms EN/ZH Barge-In Cut** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Self-speech stop-word blocked; human barge-in cut in 0.011 ms |
+| 31 | **500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML** | `L0/OS` | `RT_CONCURRENCY` | `ACTIVE_TODAY` | PASS | ticks=500, p99_jitter=0.035ms, real_tau_span=34.4Nm |
 | 32 | **E-Stop Zero-Torque Cut, Signed SHA-256 OTA Auto-Rollback & LKG Restore** | `L0/OS` | `PHYSICS_500HZ` | `ACTIVE_TODAY` | PASS | 0.0 Nm E-Stop cut + signed OTA rolled back to v2.1.0 + LKG restored |

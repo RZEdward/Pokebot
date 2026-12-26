@@ -56,6 +56,9 @@ def _apply_explosion(t: float) -> None:
     # Core Torso & Pelvis (CNC stays centered; Battery slides rear; Electronics forward; Bronze shell lifts up!)
     shift("torso_shell", 0.0, 0.0, 0.34, base)
     shift("torso_lift_ring", -0.18, 0.0, 0.38, base)
+    shift("torso_rear_oled_window", -0.28, 0.0, 0.34, base)
+    # Fixed stationary rear OLED stays attached to internal chassis strictly above battery slide-out!
+    shift("torso_rear_oled_module", -0.05, 0.0, 0.02, base)
     shift("torso_vent_back", -0.20, 0.0, 0.24, base)
     shift("torso_visor", 0.22, 0.0, 0.34, base)
     shift("torso_eyes", 0.30, 0.0, 0.34, base)

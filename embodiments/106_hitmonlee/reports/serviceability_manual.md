@@ -9,7 +9,7 @@
 - **Exterior Open Hatch Bolt Holes (Raycast):** `4/4` · **Hatch-Mounted Vent Mesh:** `True` -> **`PASS`**
 
 ## 2. All-Part Manufacturability & Single-Solid Manifold Audit
-- **Audited STLs:** `72/72` Watertight · **Single-Solid Supplier STEPs:** `66`
+- **Audited STLs:** `74/74` Watertight · **Single-Solid Supplier STEPs:** `68`
 - **Floating-Island & Wall-Floor Gate:** **`PASS`**
 
 ## 3. Real 3D STL Axial Conduit & Cable Harness Routing Audit

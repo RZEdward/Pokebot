@@ -240,21 +240,41 @@ def _make_pose_targets(
         _clench("right", 1.15)
 
     elif action_id == "dab":
-        _set("left_hip_pitch", -0.16)
-        _set("left_knee", +0.32)
-        _set("left_ankle_pitch", -0.16)
-        _set("right_hip_pitch", -0.16)
-        _set("right_knee", +0.32)
-        _set("right_ankle_pitch", -0.16)
-        _set("left_shoulder_pitch", -0.82 * (0.7 + 0.3 * s))
-        _set("left_shoulder_roll", +1.48 * s)
-        _set("left_elbow", -0.05 if variant == "full" else -0.95)
-        _set("right_shoulder_pitch", -1.42)
-        _set("right_shoulder_roll", -0.10)
-        _set("right_shoulder_yaw", +0.72)
-        _set("right_elbow", -1.85)
-        _clench("left", 0.08)
-        _clench("right", 0.25)
+        # Biomechanical Cam Newton / Migos Dab:
+        #   - Extended left "fly" arm locked cleanly on a sleek ~18-deg diagonal (NOT pointing at ceiling!)
+        #   - Crooked right "tuck" arm folded sharply across visor brow parallel to the left fly arm
+        #   - Expressive lower-body swagger: asymmetric grounded knee drop + forward torso lean into the
+        #     crooked elbow + hip-yaw torso twist + lateral hip-roll lean with flat-sole ankle compensation
+        #     + subtle rhythmic beat groove during HOLD!
+        # Forward-leaning athletic drop + wide swagger stance (verified R2-C/B hybrid!)
+        groove = 0.032 * math.sin(2.0 * math.pi * 1.35 * phase_t)
+        _set("left_hip_pitch", -0.40 - 0.04 * groove)
+        _set("left_knee", +0.64 + 0.08 * groove)
+        _set("left_ankle_pitch", -0.34 - 0.04 * groove)
+        _set("right_hip_pitch", -0.50 - 0.04 * groove)
+        _set("right_knee", +0.76 + 0.08 * groove)
+        _set("right_ankle_pitch", -0.38 - 0.04 * groove)
+        # Expressive torso twist & wide lateral weight shift toward tucked right elbow (flat-foot balanced!)
+        _set("left_hip_yaw", -0.28 * s)
+        _set("right_hip_yaw", -0.28 * s)
+        _set("left_hip_roll", -0.07 * s)
+        _set("right_hip_roll", -0.18 * s)
+        _set("left_ankle_roll", +0.07 * s)
+        _set("right_ankle_roll", +0.18 * s)
+        # Extended left "fly" arm: crisp parallel slightly upward wing (~16 deg, NOT pointing at ceiling!)
+        _set("left_shoulder_pitch", -0.50 * (0.65 + 0.35 * s) - 0.04 * groove)
+        _set("left_shoulder_roll", +1.66 * s)
+        _set("left_shoulder_yaw", -0.18 * s)
+        _set("left_elbow", -0.04 if variant == "full" else -0.92)
+        _set("left_wrist_roll", -0.24)
+        # Crooked right "tuck" arm: flared elbow & acute forearm crossing directly over visor brow!
+        _set("right_shoulder_pitch", -1.16 - 0.05 * groove)
+        _set("right_shoulder_roll", -0.84 * s)
+        _set("right_shoulder_yaw", +0.78)
+        _set("right_elbow", -2.00)
+        _set("right_wrist_roll", +0.26)
+        _clench("left", 0.04)
+        _clench("right", 0.16)
 
     elif action_id == "wave":
         wag = math.sin(2.0 * math.pi * 1.45 * phase_t)

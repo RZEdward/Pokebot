@@ -17,6 +17,14 @@
       "cad_mm": 3.8,
       "physical_reason": "3.8 mm MJF PA12 wall and front/rear split seam required to bolt around 7075-T6 internal spine & service 13S4P battery pack.",
       "approved_by_human": true
+    },
+    {
+      "zone_id": "torso_rear_hatch",
+      "feature": "rear_oled_deadfront_window",
+      "concept_mm": 0.0,
+      "cad_mm": 51.2,
+      "physical_reason": "User-approved flush 51.2x51.2 mm passive smoked dead-front acrylic window at Z=338 mm on torso_battery_hatch viewing the fixed stationary internal OLED carrier (rear_oled_module_fixed, strictly above the Z=310 mm battery pull-out path) — zero electronics or wires on the removable battery door.",
+      "approved_by_human": true
     }
   ]
 }

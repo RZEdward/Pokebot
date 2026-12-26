@@ -15,7 +15,7 @@
         0.6
       ],
       "max_p99_mm": 0.4,
-      "point_count": 962,
+      "point_count": 937,
       "ref_npz": "spec/zone_locks_ref/head_brow_eyes_front.npz"
     },
     {

@@ -42,13 +42,13 @@
     },
     "cam_flank_left": {
       "clear": true,
-      "center_ray_hit": "open_space",
-      "center_ray_dist_m": null
+      "center_ray_hit": "floor",
+      "center_ray_dist_m": 12.735
     },
     "cam_flank_right": {
       "clear": true,
-      "center_ray_hit": "open_space",
-      "center_ray_dist_m": null
+      "center_ray_hit": "floor",
+      "center_ray_dist_m": 12.735
     },
     "cam_rear_wide": {
       "clear": true,
@@ -71,16 +71,16 @@
       "center_ray_dist_m": 1.487
     }
   },
-  "live_standing_foot_grf_n": 369.5,
-  "bom_mass_kg": 38.955,
-  "mjcf_mass_kg": 38.955,
-  "mass_parity_error_pct": 0.0,
-  "bom_base_usd": 17944.0,
-  "bom_all_in_usd": 20635.6,
+  "live_standing_foot_grf_n": 369.6,
+  "bom_mass_kg": 38.973,
+  "mjcf_mass_kg": 38.97,
+  "mass_parity_error_pct": 0.008,
+  "bom_base_usd": 17964.0,
+  "bom_all_in_usd": 20658.6,
   "sg_detailed_bom_csv": "C:\\Users\\ross\\Projects\\Pokebot\\embodiments\\106_hitmonlee\\reports\\order_bom_detailed_sg.csv",
   "mujoco_counts": {
     "onboard_robot_cameras": 8,
-    "total_mjcf_cameras": 11,
+    "total_mjcf_cameras": 12,
     "sensors": 24,
     "sensor_dims": 35,
     "sites": 40
@@ -118,14 +118,14 @@
       "hits": []
     },
     "amoled_eye_left": {
-      "obs_clearance_mm": 106.3,
-      "shell_margin_mm": 28.9,
+      "obs_clearance_mm": 104.5,
+      "shell_margin_mm": 18.6,
       "pass": true,
       "hits": []
     },
     "amoled_eye_right": {
-      "obs_clearance_mm": 106.3,
-      "shell_margin_mm": 28.9,
+      "obs_clearance_mm": 104.5,
+      "shell_margin_mm": 18.6,
       "pass": true,
       "hits": []
     },
@@ -167,13 +167,13 @@
     },
     "mmwave_60ghz_rear": {
       "obs_clearance_mm": 19.8,
-      "shell_margin_mm": 54.8,
+      "shell_margin_mm": 54.6,
       "pass": true,
       "hits": []
     },
     "rear_pixel_oled": {
-      "obs_clearance_mm": 11.0,
-      "shell_margin_mm": 33.8,
+      "obs_clearance_mm": 59.8,
+      "shell_margin_mm": 11.3,
       "pass": true,
       "hits": []
     },

@@ -46,6 +46,11 @@ from pokebot.hri.dialogue import LanguageMode
 from pokebot.common.event_bus import FlightRecorder, RuntimeEventBus
 from pokebot.common.config import load_os_config
 from pokebot.control.programmed_actions import EnvironmentSnapshot
+from pokebot.hri.pixel_display import (
+    PixelDisplayController,
+    render_eye_pair,
+    render_rear_matrix_bitmap,
+)
 from pokebot.hri.qr_provisioning import QRProvisioningManager
 from pokebot.autonomy.sensor_fusion import SensorFusionEngine
 from pokebot.control.skill_router import SkillRouter
@@ -249,7 +254,8 @@ class CompanionAppState:
         self.tools = WebToolRegistry(self.caps)
         self.brain = VLMBrainRouter(self.caps, memory=self.memory, tools=self.tools)
 
-        self.qr = QRProvisioningManager(repo_root / "logs" / "wifi_profiles.json")
+        self.pixel_display = PixelDisplayController(default_rear_stealth=False)
+        self.qr = QRProvisioningManager(repo_root / "logs" / "wifi_profiles.json", pixel_display=self.pixel_display)
         _, self._qr_bmp = self.qr.start_setup_ap()
 
         sec_cfg = load_os_config().get("security", {})
@@ -313,6 +319,12 @@ class CompanionAppState:
                 "radar_sectors_16": list(radar_16),
                 "wifi_profile_count": len(profs),
                 "wifi_profiles": profs if caller_role == "owner" else [],
+                "display_state": {
+                    "eye_mode": self.pixel_display.current_state().eye_mode.value,
+                    "rear_mode": self.pixel_display.current_state().rear_mode.value,
+                    "rear_label": self.pixel_display.current_state().rear_label,
+                    "estop_override": self.pixel_display.current_state().estop_override,
+                },
                 "capabilities": [
                     {"name": c.name, "enabled": c.enabled, "requires": c.requires, "description": c.description}
                     for c in self.caps.list_capabilities()
@@ -372,6 +384,7 @@ class CompanionAppState:
                         if jn in jmap:
                             q_tgt[jmap[jn]] = float(val)
                 self.hal.apply_command(JointCommand(mode=ControlMode.POSITION_PD, target_q_rad=q_tgt))
+                self.pixel_display.sync_for_action(dec.selected_skill)
                 self.last_message = disp.detail
                 return 200, {"ok": disp.status in ("EXECUTED_FULL", "EXECUTED_REDUCED"), "bt_mode": dec.mode, "dispatch": disp.status, "detail": disp.detail}
             self.last_message = dec.reason_en
@@ -403,6 +416,7 @@ class CompanionAppState:
             try:
                 if name == "privacy_mode":
                     self.caps.set_privacy_mode(enabled)
+                    self.pixel_display.sync_for_privacy(self.caps.privacy_mode)
                     val = self.caps.privacy_mode
                 else:
                     self.caps.set_enabled(name, enabled)
@@ -417,12 +431,14 @@ class CompanionAppState:
         with self._hal_lock:
             if active:
                 self.hal.trigger_estop("web_dashboard")
+                self.pixel_display.set_estop(True)
                 self.last_bt_mode = "ESTOP"
                 self.last_message = "REMOTE E-STOP TRIGGERED"
                 return 200, {"ok": True, "estop_active": True}
             if caller_role != "owner":
                 return 403, {"ok": False, "error": "Owner auth required to clear E-Stop."}
             self.hal.clear_estop()
+            self.pixel_display.set_estop(False)
             self.last_bt_mode = "STAND_IDLE"
             self.last_message = "E-Stop cleared by owner."
             return 200, {"ok": True, "estop_active": False}
@@ -485,6 +501,23 @@ class CompanionAppState:
     def qr_png_bytes(self) -> bytes:
         buf = io.BytesIO()
         Image.fromarray(self._qr_bmp).save(buf, format="PNG")
+        return buf.getvalue()
+
+    def display_eyes_png_bytes(self) -> bytes:
+        st = self.pixel_display.current_state()
+        left, right = render_eye_pair(st.eye_mode, color=st.eye_rgb, width_per_eye=160, height=96, eyelid_open=st.eyelid_open, gaze_xy=st.gaze_xy)
+        gap = np.zeros((96, 20, 3), dtype=np.uint8)
+        buf = io.BytesIO()
+        Image.fromarray(np.hstack([left, gap, right])).save(buf, format="PNG")
+        return buf.getvalue()
+
+    def display_rear_png_bytes(self) -> bytes:
+        st = self.pixel_display.current_state()
+        if st.rear_mode.value == "QR_PROVISIONING":
+            return self.qr_png_bytes()
+        bmp = render_rear_matrix_bitmap(st.rear_mode, label=st.rear_label, color=st.rear_rgb, width=128, height=128)
+        buf = io.BytesIO()
+        Image.fromarray(bmp).save(buf, format="PNG")
         return buf.getvalue()
 
     def close(self) -> None:
@@ -750,7 +783,7 @@ body {{ padding-top: var(--nav-h); }}
           <div>
             <button class="btn btn-primary btn-sm" id="btnWifi">Save Wi-Fi Profile</button>
           </div>
-          <div id="wifiout" class="mono dim" style="font-size:11px;">Scan rear chest QR from phone when robot is unconfigured.</div>
+          <div id="wifiout" class="mono dim" style="font-size:11px;">Scan rear hatch OLED QR (Z=338 mm) from phone when robot is unconfigured.</div>
         </div>
       </div>
     </section>
@@ -947,6 +980,10 @@ class CompanionWebServer:
                 return 200, "text/event-stream; charset=utf-8", self.format_sse_frame()
             if clean_path == "/api/qr.png":
                 return 200, "image/png", self.state.qr_png_bytes()
+            if clean_path == "/api/display_eyes.png":
+                return 200, "image/png", self.state.display_eyes_png_bytes()
+            if clean_path == "/api/display_rear.png":
+                return 200, "image/png", self.state.display_rear_png_bytes()
             if clean_path == "/api/memory":
                 code, obj = self.state.list_memories(caller_role=role)
                 return code, "application/json; charset=utf-8", json.dumps(obj, ensure_ascii=False).encode("utf-8")
