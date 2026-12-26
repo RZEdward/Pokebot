@@ -93,16 +93,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "hub":
         import webbrowser
 
-        from pokebot.interfaces.pipeline_guide import generate_pipeline_html
         from pokebot.interfaces.site_builder import generate_factory_hub_html
-        from pokebot.interfaces.training_portal import generate_training_dashboard_html
-        from pokebot.interfaces.visual_review import generate_visual_review_html
 
-        generate_visual_review_html(emb, extra_out_html=root / "docs" / "design" / "v2-metallic" / "visual-review.html")
-        generate_pipeline_html(emb, root / "docs" / "factory" / "physical-build-pipeline.html")
-        generate_training_dashboard_html(emb, root / "docs" / "training" / "training-dashboard.html")
         hub = generate_factory_hub_html(root, embodiment_id=args.robot)
-        print(f"[pokebot] Refreshed all 4 portals -> {hub}")
+        print(f"[pokebot] Refreshed central hub -> {hub}")
         if not args.no_open:
             webbrowser.open(hub.as_uri())
         return 0

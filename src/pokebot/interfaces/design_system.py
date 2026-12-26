@@ -236,13 +236,19 @@ OBSIDIAN_CORE_CSS = """
   --mono: "JetBrains Mono", "Cascadia Mono", "Consolas", ui-monospace, monospace;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: #2F2F37 #070708; }
+html { color-scheme: dark; }
 html, body {
   margin: 0; padding: 0;
   background: var(--bg); color: var(--ink);
   font-family: var(--sans); font-size: 13.5px; line-height: 1.56;
   -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
 }
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--rule-strong); border-radius: 1px; border: 1px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover { background: var(--bronze); }
+::-webkit-scrollbar-corner { background: var(--bg); }
 a { color: var(--bronze-hi); text-decoration: none; }
 a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 strong { font-weight: 600; color: var(--ink); }
