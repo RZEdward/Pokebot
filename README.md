@@ -2,7 +2,7 @@
 
 Production engineering platform for physically manufacturable, companion-grade Pokémon humanoid robots (`#001..#151`) under **$20,000 USD**, demonstrated end-to-end through flagship **Hitmonlee V2 Metallic (`#106`, `1.35 m`, `34-DOF`, `38.92 kg`, `$17,954` detailed SG base BOM / `$20,647` SG all-in +15%)**.
 
-- **13-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 Verification` → `10 BOM & Procurement` → `11 Assembly Guide` → `12 Setup Guide` → `13 IRL Demos` · Calm/Expanded toggle & collapsible rail)
+- **12-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 BOM & Procurement` → `10 Assembly Guide` → `11 Setup Guide` → `12 IRL Demos` · Calm/Expanded toggle & collapsible rail)
 - **Headliner Vision & 5-Layer Humanoid Stack:** [`docs/VISION_AND_ARCHITECTURE.md`](docs/VISION_AND_ARCHITECTURE.md)
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
 - **Visual, CAD & Workbench Playtest Review:** [`docs/design/v2-metallic/visual-review.html`](docs/design/v2-metallic/visual-review.html)
@@ -59,18 +59,17 @@ Pokebot/
 ├── tools/                  # Cloud GPU RL trainer (`gpu_train_cp2.py`), ONNX benchmarker & flight replay CLI
 ├── environment.yml         # Reproducible Miniconda `pokebot` environment (Python 3.11, MuJoCo, SB3, ONNX, Whisper, Pytest)
 ├── src/
-│   ├── pokebot/            # Unified 5-Layer Humanoid OS & 151-Robot Factory (strict zero-cycle DAG):
-│   │   ├── common/         #   Paths, os_config, capabilities.json & typed EventBus (0 upward imports)
-│   │   ├── factory/        #   Pure standalone 151-robot CAD, sculpt, Cycles studio, DFM/playtest & exporter
-│   │   ├── hal/            #   Layer 0: MuJoCo & RobStride CAN-FD HALs, wire codecs, BMS/E-stop, Wi-Fi/5G
-│   │   ├── hri/            #   Voice wake, echo-gated audio, bilingual dialogue, RGBW/torch, living eyes, OLED QR
-│   │   ├── control/        #   Layer 1: Zero-qpos state estimator, folded ONNX runner, 500 Hz blender, 7 actions
-│   │   ├── autonomy/       #   Layer 2: World I/O, stimulus matrix, Priority BT, 2D A* nav, clear-glass halt
-│   │   ├── cognition/      #   Layer 3+4: OpenPI/GR00T VLA, wrist-cam inspector, Qwen/Cloud VLM, SQLite memory
-│   │   ├── sim/            #   Digital twin: Live Sandbox Arena, SG Apartment & photoreal arenas, CP2 RL & audits
-│   │   ├── interfaces/     #   Companion Web Cockpit, central docs/pokebot.html builder & design system
-│   │   └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & `pokebot` CLI
-│   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
+│   └── pokebot/            # Unified 5-Layer Humanoid OS & 151-Robot Factory (strict zero-cycle DAG):
+│       ├── common/         #   Paths, os_config, capabilities.json & typed EventBus (0 upward imports)
+│       ├── factory/        #   Pure standalone 151-robot CAD, sculpt, Cycles studio, DFM/playtest & STEP/3MF/Isaac USD export
+│       ├── hal/            #   Layer 0: MuJoCo & RobStride CAN-FD HALs, wire codecs, sim2real (CAN/IMU/I²t), BMS & Wi-Fi/5G
+│       ├── hri/            #   Voice wake, echo-gated audio, bilingual dialogue, RGBW/torch, living eyes, OLED QR
+│       ├── control/        #   Layer 1: Zero-qpos state estimator, folded ONNX runner, 500 Hz blender, 7 actions
+│       ├── autonomy/       #   Layer 2: World I/O, stimulus matrix, Priority BT, 2D A* nav, clear-glass halt
+│       ├── cognition/      #   Layer 3+4: OpenPI/GR00T VLA, wrist-cam inspector, Qwen/Cloud VLM, SQLite memory
+│       ├── sim/            #   Digital twin: Live Sandbox Arena, SG Apartment & photoreal arenas, CP2 RL & audits
+│       ├── interfaces/     #   Companion Web Cockpit, central docs/pokebot.html builder & design system
+│       └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & `pokebot` CLI
 ├── embodiments/
 │   └── hitmonlee_v2/       # Self-contained #106 spec, concepts, 66 STEPs, 54 3MFs, MJCF/URDF, ONNX, renders, reports, irl_demos/
 ├── docs/                   # Central Human Guide (`pokebot.html`) + Exhaustive Technical Markdown Specs

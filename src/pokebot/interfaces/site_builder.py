@@ -1,4 +1,4 @@
-"""POKEBOT OBSIDIAN SPEC v3 — 13-Chapter Central Human-Readable Documentation Hub (`docs/pokebot.html`).
+"""POKEBOT OBSIDIAN SPEC v3 — 12-Chapter Central Human-Readable Documentation Hub (`docs/pokebot.html`).
 
 Framing: General **Pokebot Factory** (151-Robot Hardware, CAD, Simulation, RL & 5-Layer OS),
 demonstrated end-to-end through the selected flagship embodiment (default: **Hitmonlee V2 #106**).
@@ -229,7 +229,7 @@ def generate_factory_hub_html(
     *,
     robot_id: str | None = None,
 ) -> Path:
-    """Generate the Obsidian Spec v3 13-chapter Central Documentation Hub (`docs/pokebot.html`)."""
+    """Generate the Obsidian Spec v3 12-chapter Central Documentation Hub (`docs/pokebot.html`)."""
     rid = robot_id or embodiment_id
     root = Path(repo_root).resolve()
     emb = root / "embodiments" / rid
@@ -827,17 +827,16 @@ def generate_factory_hub_html(
       <a class="nav-item" href="#build-pipeline" data-nav="build-pipeline"><span class="nav-num">04</span>Build Pipeline</a>
       <a class="nav-item" href="#capabilities" data-nav="capabilities"><span class="nav-num">05</span>Capabilities (L0–L4)</a>
 
-      <div class="side-group">Test, Interact &amp; Verify</div>
+      <div class="side-group">Test &amp; Interact</div>
       <a class="nav-item" href="#arenas" data-nav="arenas"><span class="nav-num">06</span>Training Arenas</a>
       <a class="nav-item" href="#sandbox" data-nav="sandbox"><span class="nav-num">07</span>Sandbox Arena</a>
       <a class="nav-item" href="#interfaces" data-nav="interfaces"><span class="nav-num">08</span>Interfaces</a>
-      <a class="nav-item" href="#verification" data-nav="verification"><span class="nav-num">09</span>Verification</a>
 
       <div class="side-group">Procure &amp; Build IRL</div>
-      <a class="nav-item" href="#bom" data-nav="bom"><span class="nav-num">10</span>BOM &amp; Procurement</a>
-      <a class="nav-item" href="#assembly" data-nav="assembly"><span class="nav-num">11</span>Assembly Guide</a>
-      <a class="nav-item" href="#setup" data-nav="setup"><span class="nav-num">12</span>Setup Guide</a>
-      <a class="nav-item" href="#irl-demos" data-nav="irl-demos"><span class="nav-num">13</span>IRL Demos</a>
+      <a class="nav-item" href="#bom" data-nav="bom"><span class="nav-num">09</span>BOM &amp; Procurement</a>
+      <a class="nav-item" href="#assembly" data-nav="assembly"><span class="nav-num">10</span>Assembly Guide</a>
+      <a class="nav-item" href="#setup" data-nav="setup"><span class="nav-num">11</span>Setup Guide</a>
+      <a class="nav-item" href="#irl-demos" data-nav="irl-demos"><span class="nav-num">12</span>IRL Demos</a>
 
       <div class="rail-foot">KEYS: ← / → CHAPTERS<br/>[ TOGGLE RAIL · CLICK TO ZOOM</div>
     </nav>
@@ -923,12 +922,46 @@ def generate_factory_hub_html(
       <!-- ==================== 02 ROADMAP ==================== -->
       <section class="chapter" id="chapter-roadmap">
         <div class="kicker kicker-bronze">02 // EXECUTION &amp; MISSION CONTROL</div>
-        <h1>Master Roadmap — What Can I Work On Next?</h1>
+        <h1>Master Roadmap — Done Until Now &amp; What's Next</h1>
         <p class="lead">
-          Digital twin, CAD ({total_cad_parts} parts), SG BOM ({len(bom_rows)} lines), and the 5-Layer OS are complete. Pick any unblocked track below.
+          All laptop-doable engineering is complete: physical CAD ({total_cad_parts} parts), SG/SZ BOM ({len(bom_rows)} lines), full 5-Layer OS, and local Qwen 2.5 are built and verified. Pick any unblocked next track below.
         </p>
 
-        <h2><span><span class="h2-idx">02.1</span>Next Action Queue</span><span class="kicker">PRIORITIZED SELF-SERVE EXECUTION</span></h2>
+        <h2><span><span class="h2-idx">02.1</span>Completed Until Now</span><span class="sig sig-ok">6 / 6 CORE DIGITAL PHASES DONE</span></h2>
+        <div class="hairline-grid cols-3">
+          <div class="hairline-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">CP1 + H0</span><span class="sig sig-ok">DONE</span></div>
+            <h3 style="margin:6px 0 4px;">Physical CAD, DFM &amp; SG BOM Frozen</h3>
+            <p class="muted" style="margin:0;font-size:12px;">34-DOF metallic Hitmonlee locked to 2D concept, {step_ready} STEP / 54 3MF, 4g FEA, 50/50 ROM, 3D hex-key playtest &amp; {len(bom_rows)}-line BOM (${base_cost:,.0f}).</p>
+          </div>
+          <div class="hairline-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">CP1 PILLAR 5</span><span class="sig sig-ok">DONE</span></div>
+            <h3 style="margin:6px 0 4px;">7 Bilingual Programmed Actions</h3>
+            <p class="muted" style="margin:0;font-size:12px;">Guard, Hayyaa, T-Pose, Crouch, Dab, Wave, Mojimoji UwU + pitch-dark Activate, living AMOLED eyes &amp; RGBW/5W torch.</p>
+          </div>
+          <div class="hairline-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">CP2-FW</span><span class="sig sig-ok">DONE</span></div>
+            <h3 style="margin:6px 0 4px;">9 Un-Cheated RL Envs &amp; Edge ONNX</h3>
+            <p class="muted" style="margin:0;font-size:12px;">True elevation stairs, jumps, dojo bag, fall get-up &amp; Siuuu envs; folded ONNX ({walk_ms:.3f} ms) &amp; portable Cloud GPU pack.</p>
+          </div>
+          <div class="hairline-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">CP3–CP4</span><span class="sig sig-ok">DONE</span></div>
+            <h3 style="margin:6px 0 4px;">360° World-I/O, BT &amp; SG Apartment Nav</h3>
+            <p class="muted" style="margin:0;font-size:12px;">Zero-<code>qpos</code> estimator, 2D A* routing around furniture, 60 GHz clear-glass balcony halt &amp; private room geofences.</p>
+          </div>
+          <div class="hairline-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">CP5–CP6</span><span class="sig sig-ok">DONE</span></div>
+            <h3 style="margin:6px 0 4px;">VLA Bridge, Local Qwen 2.5 &amp; Memory</h3>
+            <p class="muted" style="margin:0;font-size:12px;">OpenPI/GR00T chunking, live wrist-cam inspector, LeRobot v2.1 recorder, async Ollama <code>qwen2.5:3b</code> &amp; SQLite memory.</p>
+          </div>
+          <div class="hairline-cell">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="kicker">CP7–CP8</span><span class="sig sig-ok">DONE</span></div>
+            <h3 style="margin:6px 0 4px;">500 Hz RT OS, Sandbox &amp; Cockpit</h3>
+            <p class="muted" style="margin:0;font-size:12px;">Real-time isolation (&lt;5 ms jitter), CAN-FD/DXL/BMS wire codecs, PIN-gated Web Cockpit, signed OTA &amp; {_esc(playtest_score)} Playtest.</p>
+          </div>
+        </div>
+
+        <h2><span><span class="h2-idx">02.2</span>Next Action Queue</span><span class="kicker">PRIORITIZED SELF-SERVE EXECUTION</span></h2>
 
         <div class="queue-row">
           <div class="queue-idx">01</div>
@@ -994,7 +1027,7 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
               <div><strong>Exit Criteria:</strong> H1 passes single RS-04 CAN-FD bench spin test; H2 receives all {len(bom_rows)} BOM lines &amp; {step_ready} CNC parts in SG.</div>
             </div>
             <div class="btn-row" style="margin:8px 0 0;">
-              <a class="btn btn-sm btn-primary" href="#bom" data-nav="bom">10 · Open BOM</a>
+              <a class="btn btn-sm btn-primary" href="#bom" data-nav="bom">09 · Open BOM</a>
               {_link_btn(out_p, bom_csv_p, "SG BOM CSV", small=True)}
               {_link_btn(out_p, sourcing_md_p, "EN + 中文 Sourcing Playbook", small=True)}
             </div>
@@ -1010,14 +1043,14 @@ python tools/gpu_train_cp2.py --skill all --n-envs 32 --steps 3000000 --device c
             </div>
             <div class="queue-meta">
               <div><strong>Depends on:</strong> Step #04 H2 hardware arrival + 4040 overhead gantry built</div>
-              <div><strong>Exit Criteria:</strong> All 6 steps checked off in Chapter 11, Chapter 12 Setup &amp; <code>pokebot bench</code> pass 34 joints/IMU/FSRs, first IRL MP4 added to Chapter 13.</div>
+              <div><strong>Exit Criteria:</strong> All 6 steps checked off in Chapter 10, Chapter 11 Setup &amp; <code>pokebot bench</code> pass 34 joints/IMU/FSRs, first IRL MP4 added to Chapter 12.</div>
             </div>
             <pre><code>conda activate pokebot
 pokebot bench --robot {_esc(rid)}</code></pre>
           </div>
         </div>
 
-        <h2><span><span class="h2-idx">02.2</span>Parallel Master Tracks</span><span class="kicker">SOFTWARE (CP1–CP8) VS HARDWARE (H0–H4)</span></h2>
+        <h2><span><span class="h2-idx">02.3</span>Parallel Master Tracks</span><span class="kicker">SOFTWARE (CP1–CP8) VS HARDWARE (H0–H4)</span></h2>
         <div class="hairline-grid cols-2">
           <div class="hairline-cell" style="padding:0;">
             <table>
@@ -1048,7 +1081,7 @@ pokebot bench --robot {_esc(rid)}</code></pre>
         </div>
 
         <details class="spec-fold">
-          <summary><span class="fold-title">02.3 // Capability Switchboard (spec/capabilities.json)</span><span class="dim">{caps_live}/{caps_total} LIVE · FILTERABLE</span></summary>
+          <summary><span class="fold-title">02.4 // Capability Switchboard (spec/capabilities.json)</span><span class="dim">{caps_live}/{caps_total} LIVE · FILTERABLE</span></summary>
           <div class="fold-body">
             <div class="filter-bar" style="margin-top:0;">
               <div class="chip-group" id="capFilters">
@@ -1182,8 +1215,8 @@ pokebot bench --robot {_esc(rid)}</code></pre>
 
         <div class="btn-row">
           {_link_btn(out_p, glb_viewer_html, "Interactive 3D GLB Inspector", primary=True)}
-          <a class="btn" href="#bom" data-nav="bom">10 · BOM &amp; Procurement →</a>
-          <a class="btn" href="#assembly" data-nav="assembly">11 · Assembly Guide →</a>
+          <a class="btn" href="#bom" data-nav="bom">09 · BOM &amp; Procurement →</a>
+          <a class="btn" href="#assembly" data-nav="assembly">10 · Assembly Guide →</a>
         </div>
       </section>
 
@@ -1371,7 +1404,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
               <tr><td class="mono dim">IF-02</td><td><strong>Companion Web Cockpit</strong></td><td>Browser (10 Hz SSE)</td><td><span class="sig sig-ok">PIN + HMAC</span></td><td>360° polar scope, privacy-gated cams, actions, Qwen chat, QR, switches</td><td><code>pokebot app --port 8765</code></td></tr>
               <tr><td class="mono dim">IF-03</td><td><strong>Rear 128×128 Stealth OLED</strong></td><td>Waveshare 1.5" RGB OLED</td><td><span class="sig sig-ok">QR TOKEN</span></td><td>Dead-front SOC/temp/mode + scannable QR Wi-Fi provisioning</td><td><code>pokebot.hri.qr_provisioning</code></td></tr>
               <tr><td class="mono dim">IF-04</td><td><strong>Living Dual-AMOLED Eyes</strong></td><td>2× Waveshare 1.64" AMOLED</td><td><span class="sig">VOICE/AUTO</span></td><td>Animated pupils (Idle, Guard, UwU, Qwen EQ, E-Stop) + RGBW + 5W torch</td><td><code>pokebot.hri.pixel_display</code></td></tr>
-              <tr><td class="mono dim">IF-05</td><td><strong>Central Factory Hub</strong></td><td>This Single-Page Docs Site</td><td><span class="sig">LOCAL</span></td><td>All 11 chapters: Roadmap, Architecture, Pipeline, RL, BOM, Assembly &amp; IRL</td><td><a class="btn btn-sm" href="#intro" data-nav="intro">Chapter 01</a></td></tr>
+              <tr><td class="mono dim">IF-05</td><td><strong>Central Factory Hub</strong></td><td>This Single-Page Docs Site</td><td><span class="sig">LOCAL</span></td><td>All 12 chapters: Roadmap, Architecture, Pipeline, Arenas, BOM, Assembly &amp; Setup</td><td><a class="btn btn-sm" href="#intro" data-nav="intro">Chapter 01</a></td></tr>
               <tr><td class="mono dim">IF-06</td><td><strong>500 Hz Flight Replay</strong></td><td>Offline Incident Export</td><td><span class="sig">LOCAL</span></td><td>Oscilloscope torque, motor temp, 8× FSR GRF, pack V &amp; event timeline</td><td>{_link_btn(out_p, flight_replay_html, "Open Replay", small=True)}</td></tr>
               <tr><td class="mono dim">IF-07</td><td><strong>Interactive 3D GLB Viewer</strong></td><td>WebGL CAD Inspector</td><td><span class="sig">LOCAL</span></td><td>Orbit &amp; inspect compiled metallic 3D mesh directly in browser</td><td>{_link_btn(out_p, glb_viewer_html, "3D GLB", small=True)}</td></tr>
               <tr><td class="mono dim">IF-08</td><td><strong>Unified CLI Shell</strong></td><td>PowerShell / SSH</td><td><span class="sig">OS USER</span></td><td><code>pokebot</code>, <code>pokebot-factory</code>, <code>pokebot-training</code></td><td><code>pokebot --help</code></td></tr>
@@ -1395,54 +1428,9 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
         </details>
       </section>
 
-      <!-- ==================== 09 VERIFICATION ==================== -->
-      <section class="chapter" id="chapter-verification">
-        <div class="kicker kicker-bronze">09 // ADVERSARIAL QA &amp; PROOF LEDGER</div>
-        <h1>Verification, 32/32 Owner Playtest &amp; Challenger Gates</h1>
-        <p class="lead">
-          Zero fake-green shortcuts. Every physics gate, 500 Hz jitter bound, security boundary, and DAG invariant is continuously audited.
-        </p>
-
-        <div class="hairline-grid cols-5">
-          <div class="hairline-cell"><div class="stat-k">Owner Playtest</div><div class="stat-v" style="color:var(--sig-ok)">{_esc(playtest_score)}</div><div class="stat-s">Physics + Cam + Auth</div></div>
-          <div class="hairline-cell"><div class="stat-k">Challengers</div><div class="stat-v" style="color:var(--sig-ok)">4/4 + 4/4</div><div class="stat-s">HW &amp; OS (0 P0/P1)</div></div>
-          <div class="hairline-cell"><div class="stat-k">World-I/O</div><div class="stat-v" style="color:var(--sig-ok)">{_esc(wio_gates)}</div><div class="stat-s">360° Sensor Parity</div></div>
-          <div class="hairline-cell"><div class="stat-k">Workbench</div><div class="stat-v" style="color:var(--sig-ok)">{_esc(wb_status)}</div><div class="stat-s">3D Hex-Key Sweeps</div></div>
-          <div class="hairline-cell"><div class="stat-k">Layer DAG</div><div class="stat-v" style="color:var(--sig-ok)">0 Cycles</div><div class="stat-s">18 Cold Imports</div></div>
-        </div>
-
-        <div class="btn-row">
-          {_link_btn(out_p, flight_replay_html, "Open 500 Hz Flight Replay (HTML)", primary=True)}
-          {_link_btn(out_p, emb / "reports" / "owner_playtest_log.md", "Owner Playtest Log (MD)")}
-          {_link_btn(out_p, emb / "reports" / "workbench_playtest_log.md", "Workbench Playtest Log (MD)")}
-        </div>
-
-        <details class="spec-fold">
-          <summary><span class="fold-title">09.1 // Full 32-Scenario Physics-Backed Playtest Matrix</span><span class="dim">{_esc(playtest_score)} PASS · FILTERABLE</span></summary>
-          <div class="fold-body">
-            <div class="filter-bar" style="margin-top:0;">
-              <div class="chip-group" id="ptFilters">
-                <button type="button" class="chip-btn active" data-pt-filter="all">All (32)</button>
-                <button type="button" class="chip-btn" data-pt-filter="PHYSICS_500HZ">Physics 500 Hz</button>
-                <button type="button" class="chip-btn" data-pt-filter="LIVE_CAM_PIXELS">Live Cam</button>
-                <button type="button" class="chip-btn" data-pt-filter="RT_CONCURRENCY">RT Jitter</button>
-                <button type="button" class="chip-btn" data-pt-filter="ARMED">Armed</button>
-              </div>
-              <span class="dim mono" id="ptCount" style="font-size:11px;">Showing {len(scenarios)} scenarios</span>
-            </div>
-            <div class="table-wrap" style="margin-bottom:0;">
-              <table id="ptTable">
-                <thead><tr><th>#</th><th>Scenario</th><th>Layers</th><th>Mode</th><th>Readiness</th><th>Status</th><th>Verified Evidence</th></tr></thead>
-                <tbody>{playtest_table_body}</tbody>
-              </table>
-            </div>
-          </div>
-        </details>
-      </section>
-
-      <!-- ==================== 10 BOM ==================== -->
+      <!-- ==================== 09 BOM ==================== -->
       <section class="chapter" id="chapter-bom">
-        <div class="kicker kicker-bronze">10 // PROCUREMENT &amp; SINGAPORE / SHENZHEN SUPPLY CHAIN</div>
+        <div class="kicker kicker-bronze">09 // PROCUREMENT &amp; SINGAPORE / SHENZHEN SUPPLY CHAIN</div>
         <h1>BOM &amp; Procurement</h1>
         <p class="lead">
           Live single-source totals computed directly from <code>order_bom_detailed_sg.csv</code> — every part mapped to a verified SG or Shenzhen supplier.
@@ -1461,7 +1449,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           {_link_btn(out_p, emb / "reports" / "order_pack_summary.md", "CAD Order Summary")}
         </div>
 
-        <h2><span><span class="h2-idx">10.1</span>Subsystem Cost Share</span><span class="kicker">100.0% ACCOUNTED</span></h2>
+        <h2><span><span class="h2-idx">09.1</span>Subsystem Cost Share</span><span class="kicker">100.0% ACCOUNTED</span></h2>
         <div class="hairline-grid cols-2">
           <div class="hairline-cell">{''.join(subsys_bars_html)}</div>
           <div class="hairline-cell" style="display:flex;flex-direction:column;justify-content:flex-start;gap:18px;">
@@ -1472,7 +1460,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
         </div>
 
         <details class="spec-fold">
-          <summary><span class="fold-title">10.2 // Full Itemized BOM Ledger ({len(bom_rows)} Lines · Search &amp; Filter)</span><span class="dim" id="bomCount">SHOWING {len(bom_rows)}/{len(bom_rows)} · ${base_cost:,.0f} · {total_mass:.3f} KG</span></summary>
+          <summary><span class="fold-title">09.2 // Full Itemized BOM Ledger ({len(bom_rows)} Lines · Search &amp; Filter)</span><span class="dim" id="bomCount">SHOWING {len(bom_rows)}/{len(bom_rows)} · ${base_cost:,.0f} · {total_mass:.3f} KG</span></summary>
           <div class="fold-body">
             <div class="filter-bar" style="margin-top:0;">
               <input type="search" id="bomSearch" placeholder="Search part, MPN, or supplier..." style="min-width:260px;"/>
@@ -1491,9 +1479,9 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
         </details>
       </section>
 
-      <!-- ==================== 11 ASSEMBLY GUIDE ==================== -->
+      <!-- ==================== 10 ASSEMBLY GUIDE ==================== -->
       <section class="chapter" id="chapter-assembly">
-        <div class="kicker kicker-bronze">11 // WORKBENCH HEX-KEY MANUAL</div>
+        <div class="kicker kicker-bronze">10 // WORKBENCH HEX-KEY MANUAL</div>
         <h1>Assembly Guide</h1>
         <p class="lead">
           100% hex-key assembleable, zero glued shells, 20-second hot-swap battery. Check off physical build steps below — progress saves locally in your browser.
@@ -1504,14 +1492,14 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           <div class="bar-track"><div class="bar-fill" id="asmProgressBar" style="width:0%"></div></div>
         </div>
 
-        <h2><span><span class="h2-idx">11.1</span>Required Tools</span><span class="kicker">WORKBENCH PREP</span></h2>
+        <h2><span><span class="h2-idx">10.1</span>Required Tools</span><span class="kicker">WORKBENCH PREP</span></h2>
         <div class="hairline-grid cols-2">{tools_html}</div>
 
-        <h2><span><span class="h2-idx">11.2</span>Step-by-Step Build Sequence</span><span class="kicker">CLICK ANY REFERENCE SHEET TO ZOOM</span></h2>
+        <h2><span><span class="h2-idx">10.2</span>Step-by-Step Build Sequence</span><span class="kicker">CLICK ANY REFERENCE SHEET TO ZOOM</span></h2>
         {''.join(lego_steps_html)}
 
         <details class="spec-fold">
-          <summary><span class="fold-title">11.3 // Fastener Torque Schedule, Per-Zone Joinery &amp; DFM Containment</span><span class="dim">{len(assembly_data['fasteners'])} GROUPS · {len(assembly_data['zones'])} ZONES</span></summary>
+          <summary><span class="fold-title">10.3 // Fastener Torque Schedule, Per-Zone Joinery &amp; DFM Containment</span><span class="dim">{len(assembly_data['fasteners'])} GROUPS · {len(assembly_data['zones'])} ZONES</span></summary>
           <div class="fold-body">
             <div class="kicker kicker-bronze" style="margin-bottom:6px;">FASTENER &amp; TORQUE SCHEDULE</div>
             <div class="table-wrap" style="margin-top:0;">
@@ -1533,13 +1521,13 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
         </details>
 
         <div class="btn-row">
-          <a class="btn btn-primary" href="#setup" data-nav="setup">12 · Proceed to Setup Guide →</a>
+          <a class="btn btn-primary" href="#setup" data-nav="setup">11 · Proceed to Setup Guide →</a>
         </div>
       </section>
 
-      <!-- ==================== 12 SETUP GUIDE ==================== -->
+      <!-- ==================== 11 SETUP GUIDE ==================== -->
       <section class="chapter" id="chapter-setup">
-        <div class="kicker kicker-bronze">12 // ONBOARD COMPUTER, NETWORKING &amp; BRINGING HITMONLEE ALIVE</div>
+        <div class="kicker kicker-bronze">11 // ONBOARD COMPUTER, NETWORKING &amp; BRINGING HITMONLEE ALIVE</div>
         <h1>Setup Guide — Bringing the Robot Alive</h1>
         <p class="lead">
           Everything required after the last hex bolt is torqued: configuring the onboard <strong>Jetson Orin NX</strong> computer, bringing up the 4-channel CAN-FD motor buses, pairing Wi-Fi/hotspot via the rear OLED QR, running Day-1 gantry Boot POST, and unlocking capabilities safely.
@@ -1552,7 +1540,7 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           <div class="hairline-cell"><div class="stat-k">Day-1 Safety</div><div class="stat-v">4040 Gantry</div><div class="stat-s">Tether + RF E-Stop mandatory</div></div>
         </div>
 
-        <h2><span><span class="h2-idx">12.1</span>Flash &amp; Provision the Onboard Jetson Orin NX</span><span class="kicker">JETPACK 6 · PREEMPT_RT · LOCAL QWEN</span></h2>
+        <h2><span><span class="h2-idx">11.1</span>Flash &amp; Provision the Onboard Jetson Orin NX</span><span class="kicker">JETPACK 6 · PREEMPT_RT · LOCAL QWEN</span></h2>
         <div class="hairline-grid cols-2">
           <div class="hairline-cell">
             <div class="kicker kicker-bronze">STEP 01 // OS IMAGE &amp; REAL-TIME KERNEL</div>
@@ -1572,7 +1560,7 @@ ollama pull qwen2.5:3b
 # Set your private Owner PIN (never commit to git)
 export POKEBOT_OWNER_PIN="your-private-pin"</code></pre>
 
-        <h2><span><span class="h2-idx">12.2</span>Bring Up CAN-FD Motor Buses &amp; Sensor Calibration</span><span class="kicker">CAN0–CAN3 @ 1/5 MBPS · ZERO OFFSETS</span></h2>
+        <h2><span><span class="h2-idx">11.2</span>Bring Up CAN-FD Motor Buses &amp; Sensor Calibration</span><span class="kicker">CAN0–CAN3 @ 1/5 MBPS · ZERO OFFSETS</span></h2>
         <pre><code># Bring up all 4 isolated RobStride CAN-FD channels (left leg, right leg, left arm, right arm)
 for ch in can0 can1 can2 can3; do
   sudo ip link set $ch type can bitrate 1000000 dbitrate 5000000 fd on
@@ -1582,7 +1570,7 @@ done
 # Verify all 22 RobStride IDs, 12x Dynamixel XC330 hands, dual IMUs &amp; 8x sole FSRs respond
 pokebot bench --robot {_esc(rid)}</code></pre>
 
-        <h2><span><span class="h2-idx">12.3</span>Headless Wi-Fi, Hotspot &amp; 5G Onboarding (Rear OLED QR)</span><span class="kicker">NO MONITOR OR KEYBOARD NEEDED</span></h2>
+        <h2><span><span class="h2-idx">11.3</span>Headless Wi-Fi, Hotspot &amp; 5G Onboarding (Rear OLED QR)</span><span class="kicker">NO MONITOR OR KEYBOARD NEEDED</span></h2>
         <div class="hairline-grid cols-2">
           <div class="hairline-cell">
             <div class="kicker kicker-bronze">STEP 03 // SCAN REAR CHEST QR FROM PHONE</div>
@@ -1594,7 +1582,7 @@ pokebot bench --robot {_esc(rid)}</code></pre>
           </div>
         </div>
 
-        <h2><span><span class="h2-idx">12.4</span>Day-1 Overhead Gantry Power-On &amp; Progressive Activation</span><span class="sig sig-arm">TETHER &amp; E-STOP MANDATORY</span></h2>
+        <h2><span><span class="h2-idx">11.4</span>Day-1 Overhead Gantry Power-On &amp; Progressive Activation</span><span class="sig sig-arm">TETHER &amp; E-STOP MANDATORY</span></h2>
         <div class="hairline-grid cols-2">
           <div class="hairline-cell">
             <div class="kicker kicker-bronze">STEP 05 // GANTRY TETHER &amp; E-STOP PROOF</div>
@@ -1609,7 +1597,7 @@ pokebot bench --robot {_esc(rid)}</code></pre>
 pokebot app --host 0.0.0.0 --port 8765</code></pre>
 
         <details class="spec-fold">
-          <summary><span class="fold-title">12.5 // Pre-Release Home Safety &amp; Privacy Checklist</span><span class="dim">PIN · GEOFENCE · PRIVACY MUTE · E-STOP</span></summary>
+          <summary><span class="fold-title">11.5 // Pre-Release Home Safety &amp; Privacy Checklist</span><span class="dim">PIN · GEOFENCE · PRIVACY MUTE · E-STOP</span></summary>
           <div class="fold-body" style="padding:0;">
             <div class="table-wrap" style="margin:0;border:none;">
               <table>
@@ -1626,9 +1614,9 @@ pokebot app --host 0.0.0.0 --port 8765</code></pre>
         </details>
       </section>
 
-      <!-- ==================== 13 IRL DEMOS ==================== -->
+      <!-- ==================== 12 IRL DEMOS ==================== -->
       <section class="chapter" id="chapter-irl-demos">
-        <div class="kicker kicker-bronze">13 // REAL-WORLD PHYSICAL SHOWCASE</div>
+        <div class="kicker kicker-bronze">12 // REAL-WORLD PHYSICAL SHOWCASE</div>
         <h1>IRL Build &amp; Real-World Demos</h1>
         <p class="lead">
           Drop any matching <code>.mp4</code> or <code>.webm</code> (with optional <code>.png</code>/<code>.jpg</code> poster) into <code>embodiments/{_esc(rid)}/irl_demos/</code> and run <code>pokebot hub</code>.
@@ -1636,7 +1624,7 @@ pokebot app --host 0.0.0.0 --port 8765</code></pre>
 
         <div class="hairline-grid cols-3">{irl_grid_html}</div>
 
-        <pre><code># Auto-publish any newly recorded physical robot video to Chapter 13
+        <pre><code># Auto-publish any newly recorded physical robot video to Chapter 12
 conda activate pokebot
 pokebot hub</code></pre>
       </section>
@@ -1652,14 +1640,14 @@ pokebot hub</code></pre>
     (function () {{
       const ORDER = [
         "intro", "roadmap", "architecture", "build-pipeline", "capabilities",
-        "arenas", "sandbox", "interfaces", "verification", "bom", "assembly", "setup", "irl-demos"
+        "arenas", "sandbox", "interfaces", "bom", "assembly", "setup", "irl-demos"
       ];
       const LABELS = {{
         "intro": "01 Introduction", "roadmap": "02 Roadmap", "architecture": "03 Architecture & CLI",
         "build-pipeline": "04 Build Pipeline", "capabilities": "05 Capabilities",
         "arenas": "06 Training Arenas", "sandbox": "07 Sandbox Arena", "interfaces": "08 Interfaces",
-        "verification": "09 Verification", "bom": "10 BOM & Procurement",
-        "assembly": "11 Assembly Guide", "setup": "12 Setup Guide", "irl-demos": "13 IRL Demos"
+        "bom": "09 BOM & Procurement", "assembly": "10 Assembly Guide",
+        "setup": "11 Setup Guide", "irl-demos": "12 IRL Demos"
       }};
       const sidebar = document.getElementById("sidebar");
       const prevBtn = document.getElementById("prevBtn");

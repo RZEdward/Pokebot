@@ -16,7 +16,7 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from robot_twin.sim_to_real import CANLatencyBuffer, ThermalI2tTracker
+from pokebot.hal.sim_to_real import CANLatencyBuffer, ThermalI2tTracker
 
 from pokebot.hal.actuator_specs import actuator_limits_for_joint
 from pokebot.hal.bms_estop import BMSEstopSupervisor, SafetyAction

@@ -102,7 +102,6 @@ def test_required_top_level_directories_and_clean_embodiment() -> None:
         "src/pokebot/factory/audit",
         "src/pokebot/factory/export",
         "src/pokebot/interfaces",
-        "src/robot_twin",
         "entrypoints",
         "tools",
         "tests",
@@ -122,6 +121,7 @@ def test_required_top_level_directories_and_clean_embodiment() -> None:
         "src/pokebot_os",
         "src/pokebot_factory",
         "src/pokebot_training",
+        "src/robot_twin",
         "src/hitmonlee_sim.egg-info",
     ):
         assert not (REPO_ROOT / dead).exists(), f"Dead legacy directory should be removed: {dead}"
@@ -240,6 +240,7 @@ def test_every_top_level_package_cold_imports_cleanly_in_fresh_process() -> None
         "pokebot",
         "pokebot.common",
         "pokebot.hal",
+        "pokebot.hal.sim_to_real",
         "pokebot.hri",
         "pokebot.control",
         "pokebot.autonomy",
@@ -250,11 +251,11 @@ def test_every_top_level_package_cold_imports_cleanly_in_fresh_process() -> None
         "pokebot.sim.training.cli",
         "pokebot.factory",
         "pokebot.factory.cli",
+        "pokebot.factory.export.isaac_usd",
         "pokebot.interfaces",
         "pokebot.interfaces.site_builder",
         "pokebot.os",
         "pokebot.os.cli",
-        "robot_twin",
     )
     for pkg in packages:
         proc = subprocess.run(

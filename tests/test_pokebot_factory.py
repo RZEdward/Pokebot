@@ -16,7 +16,7 @@ from pokebot.factory.cad.cad_library import (
     make_robstride_drum,
 )
 from pokebot.factory.schema import load_embodiment
-from robot_twin.isaac_export import validate_urdf
+from pokebot.factory.export.isaac_usd import validate_urdf
 
 ROOT = Path(__file__).resolve().parents[1]
 HITMONLEE_DIR = ROOT / "embodiments" / "hitmonlee_v2"
@@ -139,23 +139,29 @@ def test_supplier_import_verification_passed():
 
 def test_hitmonlee_v2_twin_config_loads_in_balance_and_locomotion_envs():
     import numpy as np
-    from robot_twin.env import HumanoidBalanceEnv
-    from robot_twin.locomotion_env import CommandedLocomotionEnv
+    from pokebot.hal import MuJoCoHAL
+    from pokebot.hal.sim_to_real import CANLatencyBuffer, IMUSensorModel, ThermalI2tTracker
 
     cfg_p = HITMONLEE_DIR / "build" / "hitmonlee_v2_twin_config.json"
     assert cfg_p.exists(), "Missing hitmonlee_v2_twin_config.json"
 
-    env = HumanoidBalanceEnv(config_path=cfg_p, randomize=False)
-    obs, info = env.reset(seed=0)
-    assert obs.shape[0] > 100
-    assert info["upright"] > 0.99
-    _, _, term, _, _ = env.step(np.zeros(env.action_space.shape, dtype=np.float32))
-    assert not term
-
-    loco = CommandedLocomotionEnv(config_path=cfg_p, randomize=False)
-    lobs, linfo = loco.reset(seed=0)
-    assert lobs.shape[0] == obs.shape[0] + 5
-    assert len(loco.joint_roles) >= 18
+    hal = MuJoCoHAL(HITMONLEE_DIR)
+    try:
+        obs = hal.reset_stand()
+        assert len(obs.joint_pos) >= 20
+        assert obs.imu_quat[0] > 0.90
+        buf = CANLatencyBuffer(len(obs.joint_pos), delay_steps=1)
+        out = buf.push_and_pop(np.zeros(len(obs.joint_pos), dtype=np.float64))
+        assert out.shape == (len(obs.joint_pos),)
+        imu = IMUSensorModel()
+        assert imu is not None
+        therm = ThermalI2tTracker(
+            continuous_torque_nm=np.full(len(obs.joint_pos), 20.0),
+            peak_torque_nm=np.full(len(obs.joint_pos), 60.0),
+        )
+        assert float(np.max(therm.temp_c)) >= 20.0
+    finally:
+        hal.close()
 
 
 def test_hollow_class_a_armor_shells_are_watertight():

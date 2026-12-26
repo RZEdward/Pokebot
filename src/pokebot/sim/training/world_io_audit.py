@@ -119,7 +119,7 @@ def sync_downstream_sim_artifacts(embodiment_dir: str | Path) -> dict[str, Any]:
     from pokebot.factory.twin_config import generate_twin_config
     from pokebot.sim.arenas.mesh_lod import ensure_interactive_lod_xml
     from pokebot.sim.arenas.presets import build_all_preset_arenas
-    from robot_twin.isaac_export import prepare_isaac_export_bundle
+    from pokebot.factory.export.isaac_usd import prepare_isaac_export_bundle
 
     emb = Path(embodiment_dir).resolve()
     xml_path = emb / "build" / "hitmonlee_v2_metallic.xml"

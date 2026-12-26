@@ -48,7 +48,7 @@ def export_gpu_pack(robot_id: str, out_zip: Path) -> Path:
         "src/pokebot/factory/render/__init__.py",
         "src/pokebot/factory/render/render_studio.py",
         "src/pokebot/factory/render/render_mujoco_cycles.py",
-        "src/robot_twin/**/*.py",
+        "src/pokebot/factory/export/isaac_usd.py",
         f"embodiments/{robot_id}/spec/*.json",
         f"embodiments/{robot_id}/build/build_manifest.json",
         f"embodiments/{robot_id}/build/{robot_id}_metallic.xml",

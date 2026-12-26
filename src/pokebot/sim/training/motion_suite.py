@@ -3,7 +3,7 @@ Pokebot Production Factory — MuJoCo Simple Motion Training, Evaluation & Video
 
 Trains and evaluates real closed-loop + PPO policies on the finalized 30-DOF Hitmonlee V2 Metallic
 MuJoCo digital twin (`hitmonlee_v2_metallic.xml`) with hardware-faithful sim-to-real realism
-(`CANLatencyBuffer`, `IMUSensorModel`, `ThermalI2tTracker` from `robot_twin.sim_to_real`):
+(`CANLatencyBuffer`, `IMUSensorModel`, `ThermalI2tTracker` from `pokebot.hal.sim_to_real`):
 
   Task 1: Quiet Standing & Horizontal Push Disturbance Recovery (PPO + Push Impulse Sweep)
           -> reports/videos/01_standing_push_recovery.mp4
@@ -41,7 +41,7 @@ from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNorm
 
 torch.set_num_threads(2)
 
-from robot_twin.sim_to_real import CANLatencyBuffer, IMUSensorModel, ThermalI2tTracker
+from pokebot.hal.sim_to_real import CANLatencyBuffer, IMUSensorModel, ThermalI2tTracker
 
 # 16 core locomotion DOFs (12 leg + 4 arm counter-swing); remaining 18 DOFs (shoulder_roll/yaw, wrist, fingers)
 # are held smoothly at their athletic neutral posture by real joint PD actuators during walking.

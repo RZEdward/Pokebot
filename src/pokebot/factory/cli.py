@@ -23,7 +23,7 @@ from pokebot.factory.audit.visual_diff_gate import run_visual_diff_gate, verify_
 from pokebot.factory.audit.visual_qa import generate_concept_overlay, run_exploded_animation
 from pokebot.factory.audit.workbench_playtest import run_workbench_playtest
 from pokebot.factory.audit.zone_audit import run_zone_visual_audit
-from robot_twin.isaac_export import prepare_isaac_export_bundle
+from pokebot.factory.export.isaac_usd import prepare_isaac_export_bundle
 
 
 def find_blender() -> Path:

@@ -33,21 +33,12 @@ datasets = ["pyarrow>=15", "h5py>=3.10", "mcap>=1.1", "qrcode>=7.4"]
 pokebot = "pokebot.os.cli:main"
 pokebot-factory = "pokebot.factory.cli:main"
 pokebot-training = "pokebot.sim.training.cli:main"
-robot-twin-train = "robot_twin.train:main"
-robot-twin-evaluate = "robot_twin.evaluate:main"
-robot-twin-train-locomotion = "robot_twin.train_locomotion:main"
-robot-twin-evaluate-locomotion = "robot_twin.evaluate_locomotion_reference:main"
-robot-twin-evaluate-locomotion-policy = "robot_twin.evaluate_locomotion_policy:main"
-robot-twin-monitor = "robot_twin.monitor:main"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-robot_twin = ["robot_config.json", "models/*.xml", "static/*.html"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
