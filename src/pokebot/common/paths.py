@@ -61,6 +61,14 @@ def docs_dir() -> Path:
     return repo_root() / "docs"
 
 
+def showcase_root_dir() -> Path:
+    return repo_root() / "showcase"
+
+
+def showcase_dir(robot_id: str = DEFAULT_ROBOT_ID) -> Path:
+    return showcase_root_dir() / robot_id
+
+
 def data_dir() -> Path:
     return repo_root() / "data"
 

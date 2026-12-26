@@ -525,7 +525,9 @@ def render_oled_showcase(embodiment_dir: str | Path) -> tuple[Path, Path]:
     if res.returncode != 0:
         raise RuntimeError(f"Blender Cycles OLED render failed with exit code {res.returncode}")
 
-    sc_dir = emb.parents[1] / "showcase" / emb.name / "01_hero_renders"
+    from pokebot.common.paths import showcase_dir
+
+    sc_dir = showcase_dir(emb.name) / "01_hero_renders"
     out_sheet = sc_dir / f"{emb.name}__lowlight__cycles__onbody_oled_screens.png"
     out_mp4 = sc_dir / f"{emb.name}__lowlight__cycles__onbody_oled_demo.mp4"
 

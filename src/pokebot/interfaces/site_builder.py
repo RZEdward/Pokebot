@@ -23,6 +23,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from pokebot.common.paths import showcase_dir
 from pokebot.interfaces.design_system import (
     COPY_JS,
     LIGHTBOX_JS,
@@ -423,8 +424,8 @@ def generate_factory_hub_html(
     )
     dfm_items = "\n".join(f"<li>{_md_inline(d)}</li>" for d in assembly_data["dfm_lines"])
 
-    # Chapter 12: Showcase & IRL Demos (single source: root showcase/<robot_id>/)
-    showcase_root = root / "showcase" / rid
+    # Chapter 12: Showcase & IRL Demos (single source via pokebot.common.paths.showcase_dir)
+    showcase_root = showcase_dir(rid)
     irl_dir = showcase_root / "05_irl_demos"
     irl_dir.mkdir(parents=True, exist_ok=True)
     irl_videos = sorted(p for p in irl_dir.iterdir() if p.is_file() and p.suffix.lower() in (".mp4", ".webm"))
