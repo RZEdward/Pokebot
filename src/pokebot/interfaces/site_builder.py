@@ -1279,12 +1279,12 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           <h2><span><span class="h2-idx">08.2</span> Interactive On-Body Screens — Dual Living AMOLED Eyes &amp; Rear 128×128 Stealth OLED (IF-03, IF-04)</span></h2>
           {onbody_oled_html}
 
-          <h2><span><span class="h2-idx">08.3</span> Visual Interface &amp; Night Optics Proofs</span></h2>
+          <h2><span><span class="h2-idx">08.3</span> Real 3D Cycles Renders — Front AMOLED Eyes &amp; Rear 128×128 OLED Live on Body</span></h2>
           <div class="stage-grid">
-            {_stage_img(out_p, emb / "reports" / "interfaces_software_sheet.png", "FIG 08.A // SOFTWARE INTERFACES (#01, #02, #05–#08)", "Sandbox HUD, Companion Cockpit 360° scope, Qwen chat & 500 Hz Flight Replay", contain=True)}
-            {_stage_img(out_p, emb / "reports" / "interfaces_preview_sheet.png", "FIG 08.B // ON-BODY OLEDS (#03, #04)", "Live pixel output from pokebot.hri.pixel_display & qr_provisioning", contain=True)}
-            {_stage_img(out_p, emb / "renders" / "sheet4_lowlight_lighting.png", "FIG 08.C // LOW-LIGHT OPTICS", "Physical placement of living AMOLED eyes, 5 W TIR beam & RGBW halos", contain=True)}
-            {_stage_img(out_p, emb / "renders" / "s4_night_rear.png", "FIG 08.D // REAR STEALTH OLED", "Captive 4-bolt battery hatch + dead-front 128×128 QR/status bay", contain=True)}
+            {_stage_img(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png", "FIG 08.A // REAL 3D CYCLES ON-BODY OLED SHOWCASE", "Front visor living AMOLED eyes (UwU & Hayyaa) + rear upper-back 128×128 Status HUD & Wi-Fi QR", contain=True)}
+            {_stage_video(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_demo.mp4", "VID 08.B // ANIMATED CYCLES FRONT EYES + REAR OLED", "Simultaneous live wake/blink/UwU/Hayyaa/EQ front AMOLEDs + Stealth→HUD→QR→Mandarin→EQ rear OLED", poster=emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png")}
+            {_stage_img(out_p, emb / "reports" / "interfaces_software_sheet.png", "FIG 08.C // OFF-BODY SOFTWARE INTERFACES", "Sandbox HUD, Companion Cockpit 360° scope, Qwen chat & 500 Hz Flight Replay", contain=True)}
+            {_stage_img(out_p, emb / "renders" / "sheet4_lowlight_lighting.png", "FIG 08.D // LOW-LIGHT OPTICS & HALOS", "Full-body low-light optics: living AMOLED eyes, 5 W TIR torch beams & RGBW joint halos", contain=True)}
           </div>
         </section>
 
@@ -1490,8 +1490,10 @@ pokebot bench --robot {_esc(rid)}</code></pre>
 
           <div class="tab-panel" id="panel-show-actions">
             <div class="stage-grid">
-              {_stage_video(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4", "SHOWCASE 02.A // 'HITMONLEE, ACTIVATE' IN PITCH DARK", "AMOLED eye wake animation, RGBW glow & staggered guard footwork", poster=emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")}
-              {_stage_video(out_p, emb / "showcase" / "02_programmed_actions" / "106_hitmonlee__studio__cycles_replay__guard_stance.mp4", "SHOWCASE 02.B // CYCLES PHOTOREAL GUARD REPLAY", "500 Hz MuJoCo martial guard rollout reverse-rendered on the Cycles metallic rig", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
+              {_stage_video(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_demo.mp4", "SHOWCASE 02.A // LIVE ON-BODY AMOLED EYES & REAR 128×128 OLED", "Front visor wake/blink/UwU/Hayyaa/EQ + rear upper-back dead-front Status/QR/Mandarin/EQ", poster=emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png")}
+              {_stage_video(out_p, emb / "reports" / "videos" / "hitmonlee_activate_lowlight.mp4", "SHOWCASE 02.B // 'HITMONLEE, ACTIVATE' IN PITCH DARK", "AMOLED eye wake animation, RGBW glow & staggered guard footwork", poster=emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png")}
+              {_stage_video(out_p, emb / "showcase" / "02_programmed_actions" / "106_hitmonlee__studio__cycles_replay__guard_stance.mp4", "SHOWCASE 02.C // CYCLES PHOTOREAL GUARD REPLAY", "500 Hz MuJoCo martial guard rollout reverse-rendered on the Cycles metallic rig", poster=emb / "reports" / "videos" / "cycles_replay_guard_strip.png")}
+              {_stage_img(out_p, emb / "showcase" / "01_hero_renders" / f"{rid}__lowlight__cycles__onbody_oled_screens.png", "SHOWCASE 02.D // ON-BODY OLED CLOSE-UP SHEET", "4-panel studio close-up: Front UwU & Hayyaa AMOLEDs + Rear 128×128 HUD & Wi-Fi QR", contain=True)}
             </div>
           </div>
 

@@ -20,7 +20,9 @@ embodiments/106_hitmonlee/showcase/
 ├── 01_hero_renders/
 │   ├── 106_hitmonlee__studio__cycles__4view_turnaround.png
 │   ├── 106_hitmonlee__studio__cycles__internal_7075_skeleton.png
-│   └── 106_hitmonlee__lowlight__cycles__eyes_and_halos.png
+│   ├── 106_hitmonlee__lowlight__cycles__eyes_and_halos.png
+│   ├── 106_hitmonlee__lowlight__cycles__onbody_oled_screens.png
+│   └── 106_hitmonlee__lowlight__cycles__onbody_oled_demo.mp4
 ├── 02_programmed_actions/
 │   ├── 106_hitmonlee__pitch_dark__cycles__activate_to_guard.mp4
 │   └── 106_hitmonlee__studio__cycles_replay__guard_stance.mp4
