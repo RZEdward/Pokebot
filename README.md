@@ -13,18 +13,14 @@ Production engineering platform for physically manufacturable, companion-grade P
 - **Cloud GPU RL Training Guide:** [`docs/training/cloud-gpu-rl-guide.md`](docs/training/cloud-gpu-rl-guide.md)
 - **Bilingual Procurement Playbook (EN + 中文 / Shenzhen → Singapore):** [`embodiments/106_hitmonlee/reports/procurement_master_sourcing_sg_sz.md`](embodiments/106_hitmonlee/reports/procurement_master_sourcing_sg_sz.md)
 
-## Current Status (5-Layer Humanoid OS & Physical Factory)
+## Current Status — Foundation Checkpoint Locked (`Stage I: 8/8 DONE`)
 
-- **Checkpoint 1 — Physical Embodiment, World-I/O & Programmed Actions (DONE & LOCKED):**
-  - 1:1 concept-locked B-Rep CAD (`68/68` FreeCAD single-solid `.step`, `74` parts, `55` `.3mf`), `4g` structural FEA (`SF >= 2.0`), full-ROM zero-collision proof, 3D hex-key Workbench Assembly & Field-Service Playtest (`PASS`), `14/14` World-I/O audit (`360°` vision/LiDAR/mmWave/thermal/tactile/8× sole FSRs, `Delta BFB0712HH-A` tropical cooling, dual `2.41"` living AMOLED eyes + fixed-chassis `128×128` rear stealth QR OLED behind passive smoked hatch window), and 7 bilingual EN/中文 Programmed Actions.
-- **Checkpoint 2 — Un-Cheated Athletic RL & Edge ONNX (FRAMEWORK DONE · GPU TRAINING NEXT):**
-  - `9/9` honest un-cheated RL environments (omni-walk, 360° push/wet-tile balance, fall get-up, 90° vertical stairs, flat/box jumps, dojo punching bag, CR7 `"Siuuu!"` spin, obstacle follow), standalone graph-folded ONNX inference (`walk_omni` p99 `0.050 ms`, `push_balance` p99 `0.046 ms`, `<1e-5` parity), and one-command Cloud GPU Training Pack (`entrypoints/training/export_gpu_training_pack.py`).
-- **Checkpoints 3 & 4 — Autonomy, Sense-Stimulus Matrix, Priority BT & SG Apartment A\* Nav (DONE):**
-  - Zero-`qpos` `ContactSwitchedStateEstimator` (dual-IMU Mahony + leg FK + 8× real sole FSRs + wet-tile slip), Priority Behavior Tree, multi-room Singapore apartment 2D A\* navigation (`mean CTE = 0.03 m`), private-room geofences (`bathroom`, `master_bedroom`), and real `mj_ray` 60 GHz clear-glass balcony braking.
-- **Checkpoints 5 & 6 — VLA Bridge, Wrist-Cam Inspection, Local Qwen 2.5 Brain & 3-Pillar Memory (DONE · QWEN READY):**
-  - OpenPI/GR00T action-chunking client, live `cam_wrist_inspect_right` pixel verification, LeRobot v2.1 demo recorder, async local **Qwen 2.5 (`qwen2.5:3b` via Ollama)** + Cloud VLM router, 3-pillar SQLite memory, `<30 ms` echo-gated EN/中文/Singlish barge-in, and opt-in Homeostatic Free-Will drives.
-- **Checkpoints 7 & 8 — 500 Hz Real-Time OS, Authenticated Web Cockpit & Verification (OS DONE · HARDWARE BUILD NEXT):**
-  - Lock-free 500 Hz RT scheduler (`<5 ms` max jitter under `2.0 s` L4 stall), O(1) black-box flight logger + HTML replay, Ed25519 signed A/B OTA rollback, PBKDF2+HMAC Companion Web Cockpit (10 Hz SSE + 360° SVG radar), **32/32 PASS** physics-backed Owner Playtest, and **4/4 PASS** blind Hardware & Software Challenger panels. All unbuilt hardware/GPU/cloud flags stay strictly **fail-closed (`false`)** in `spec/capabilities.json`.
+- **Stage I — Foundation Checkpoint (DONE & LOCKED):**
+  - **Physical Embodiment & CAD (`H0`):** 1:1 concept-locked OpenCASCADE B-Rep CAD (`68/68` FreeCAD single-solid `.step`, `74` parts, `55` `.3mf`, `±0.01%` BOM↔Sim mass parity), `4g` structural FEA (`SF >= 2.0`), full-ROM zero-collision proof, 3D hex-key Workbench Assembly & Field-Service Playtest (`15/15` steps, `11/11` bolts, `6/6` missions, `7/7` conduits), `14/14` World-I/O audit (`360°` vision/LiDAR/mmWave/thermal/tactile/8× live sole FSRs, `Delta BFB0712HH-A` tropical cooling, dual `2.41"` living AMOLED eyes + twin `5 W` Cree torches + fixed-chassis `Z=338 mm` rear `128×128` OLED behind passive smoked hatch window), and 7 bilingual EN/中文 Programmed Actions (incl. upgraded Cam Newton/Migos Dab).
+  - **Athletic RL & Edge ONNX (`CP2` Framework):** `9/9` honest un-cheated RL environments (omni-walk, 360° push/wet-tile balance, fall get-up, 90° vertical stairs, flat/box jumps, dojo punching bag, CR7 `"Siuuu!"` spin, obstacle follow), standalone graph-folded ONNX inference (`walk_omni` p99 `0.050 ms`, `push_balance` p99 `0.046 ms`, `<1e-5` parity), and one-command Cloud GPU Training Pack (`entrypoints/training/export_gpu_training_pack.py`).
+  - **Autonomy, VLA, Local Qwen 2.5 & 500 Hz RT OS (`L0–L4`):** Zero-`qpos` `ContactSwitchedStateEstimator`, Stimulus Matrix, Priority Behavior Tree, SG apartment 2D A\* nav (`0.03 m` CTE), 60 GHz clear-glass braking, OpenPI/GR00T VLA chunking, live `cam_wrist_inspect_right` inspection, LeRobot v2.1 recorder, async local **Qwen 2.5 (`qwen2.5:3b` via Ollama)** + 3-pillar SQLite memory, `<5 ms` RT jitter, PBKDF2+HMAC Companion Web Cockpit (10 Hz SSE, 360° SVG radar, QR & live display endpoints), **32/32 PASS** Owner Playtest, and **4/4 PASS** Challenger panels. All unbuilt hardware/GPU/cloud flags stay fail-closed (`false`) in `spec/capabilities.json`.
+- **Stage II — Complete Digital Twin, Actions & AI Brain (`D1–D4` · NEXT):** Unconstrained hero action library in Sandbox Arenas (`D1`) → Cloud GPU RL training (`D2`, `~$15–$40`) → Input-feed constraints & Sense→Stimulus→Action map (`D3`) → Qwen personality, real apartment memory & first sim VLA demos (`D4`).
+- **Stages III–V — Hardware (`H1–H3`), IRL Sim-to-Real (`R1–R2`) & Frontier GPI (`G1–G3`):** `$755` single-motor RS-04 bench rig (`H1`) → Full SG/Shenzhen BOM & hex-key assembly (`H2–H3`) → Untethered walking & 24/7 home co-existence (`R1–R2`) → Real-world LeRobot/VLA manipulation, Jetson Thor (`E1`) + latent World Model, and cross-embodiment transfer across `#001..#151` (`G1–G3`).
 
 ## Quick Start (`conda activate pokebot`)
 
@@ -57,6 +53,7 @@ python entrypoints/training/export_gpu_training_pack.py
 
 ```text
 Pokebot/
+├── .agents/                # Agent governance (`rules/`, `workflows/`, reusable `skills/pokebot-hardware-change` & `pokebot-action-and-stimulus`)
 ├── assets/                 # Shared cross-robot vendor CAD/datasheets & open-source hand/skin reference models
 ├── config/                 # Global OS rates, security PIN/TTL/lockout & OTA defaults (`default_os_config.json`)
 ├── data/                   # Multi-robot runtime store partitioned by domain & Pokedex ID (`memory/`, `datasets/`, `telemetry/`, `maps/`, `scans/`)

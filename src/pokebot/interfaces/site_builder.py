@@ -1082,7 +1082,7 @@ python tools/training/train_cp2_gpu.py --skill all --n-envs 32 --steps 3000000 -
           <div class="timeline">
             <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">G1 · VLA</span><strong>Real-World Imitation Learning &amp; Manipulation</strong><span class="muted">Record real human demos (stereo eyes + right wrist-cam + 6× tactile fingertips) in LeRobot v2 → fine-tune &amp; run 20 Hz generalist VLA (<code>π₀</code> / <code>GR00T</code> / <code>Helix S1</code>) over LAN RTX 5090 or onboard compute for zero-shot fetch, tidy &amp; handoff.</span><span class="sig">FRONTIER</span></div>
             <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">G2 · WORLD</span><strong>Jetson Thor Upgrade &amp; Latent World Model</strong><span class="muted">Drop-in compute upgrade in reserved torso Expansion Bay <code>E1</code> → onboard VLM + latent physical World Model (V-JEPA / Dreamer rollout) predicting contact outcomes before acting + safe opt-in Homeostatic Free Will.</span><span class="sig">FRONTIER</span></div>
-            <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">G3 · FLEET</span><strong>Cross-Embodiment Transfer (#002 → #151)</strong><span class="muted">Reuse the exact same <code>src/pokebot/</code> 5-Layer OS, factory skills, and cross-embodiment VLA policy to spin up Embodiment #002+ inside <code>embodiments/&lt;NNN_name&gt;/</code> in days rather than months.</span><span class="sig">FRONTIER</span></div>
+            <div class="timeline-row"><span class="mono" style="color:var(--bronze-hi);font-weight:700;">G3 · FLEET</span><strong>Cross-Embodiment Transfer (#001 → #151)</strong><span class="muted">Reuse the exact same <code>src/pokebot/</code> 5-Layer OS, factory skills, and cross-embodiment VLA policy to spin up the remaining 150 Pokémon (starting from <code>#001</code>) inside <code>embodiments/&lt;NNN_name&gt;/</code> in days rather than months.</span><span class="sig">FRONTIER</span></div>
           </div>
 
           <details class="spec-fold">
@@ -1111,7 +1111,7 @@ python tools/training/train_cp2_gpu.py --skill all --n-envs 32 --steps 3000000 -
                       <tr><td class="mono">H2</td><td>Full Procurement (RobStride, JLCCNC, MJF PA12, 13S4P)</td><td><span class="sig">QUEUED</span></td></tr>
                       <tr><td class="mono">H3</td><td>Hex-Key Assembly, Boot POST &amp; Gantry Stand (V1.0)</td><td><span class="sig">QUEUED</span></td></tr>
                       <tr><td class="mono">H4 (R1–R2)</td><td>Untethered Sim-to-Real Walking, Living Eyes &amp; 5G Street</td><td><span class="sig">QUEUED</span></td></tr>
-                      <tr><td class="mono">V2 / V3</td><td>Expansion Bays E1–E5 (Jetson Thor) + Fleet #002–#151</td><td><span class="sig">FRONTIER</span></td></tr>
+                      <tr><td class="mono">V2 / V3</td><td>Expansion Bays E1–E5 (Jetson Thor) + Fleet #001–#151</td><td><span class="sig">FRONTIER</span></td></tr>
                     </tbody>
                   </table>
                 </div>
