@@ -19,4 +19,4 @@ All persistent rules, workflows, and reusable operational skills governing AI wo
     └── pokebot-action-and-stimulus/SKILL.md  # Add/refine CP1 actions, RL/VLA skills & L2 sense-stimulus reflexes
 ```
 
-Mirrored rule stubs also live in `.cursor/rules/*.mdc` for Cursor/Codex auto-loading, and the top-level summary lives in `AGENTS.md`.
+Top-level agent governance summary lives in `AGENTS.md` (natively loaded by Antigravity, Codex, Claude Code, and Cursor).

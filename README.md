@@ -1,8 +1,8 @@
 # Pokebot — 151-Robot Hardware, CAD, Simulation, RL & 5-Layer Humanoid OS Factory
 
-Production engineering platform for physically manufacturable, companion-grade Pokémon humanoid robots (`#001..#151`) under **$20,000 USD**, demonstrated end-to-end through flagship **Hitmonlee V2 Metallic (`#106`, `1.35 m`, `34-DOF`, `38.92 kg`, `$17,954` detailed SG base BOM / `$20,647` SG all-in +15%)**.
+Production engineering platform for physically manufacturable, companion-grade Pokémon humanoid robots (`#001..#151`) under **$20,000 USD**, demonstrated end-to-end through flagship **Hitmonlee V2 Metallic (`#106`, `1.35 m`, `34-DOF`, `38.97 kg`, `$17,964` detailed SG base BOM / `$20,659` SG all-in +15%)**.
 
-- **13-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 BOM & Procurement` → `10 Assembly Guide` → `11 Setup Guide` → `12 Showcase & IRL Demos` → `13 Robotics 101`)
+- **13-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arenas` → `08 Interfaces` → `09 BOM & Procurement` → `10 Assembly Guide` → `11 Setup Guide` → `12 Showcase & IRL Demos` → `13 Robotics 101`)
 - **Headliner Vision & 5-Layer Humanoid Stack:** [`docs/architecture/vision-and-architecture.md`](docs/architecture/vision-and-architecture.md)
 - **Repository Architecture, Naming & Health Standard:** [`docs/architecture/repository-health.md`](docs/architecture/repository-health.md)
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
@@ -16,7 +16,7 @@ Production engineering platform for physically manufacturable, companion-grade P
 ## Current Status (5-Layer Humanoid OS & Physical Factory)
 
 - **Checkpoint 1 — Physical Embodiment, World-I/O & Programmed Actions (DONE & LOCKED):**
-  - 1:1 concept-locked B-Rep CAD (`66/66` FreeCAD single-solid `.step`, `72` parts, `54` `.3mf`), `4g` structural FEA (`SF >= 2.0`), full-ROM zero-collision proof, 3D hex-key Workbench Assembly & Field-Service Playtest (`PASS`), `14/14` World-I/O audit (`360°` vision/LiDAR/mmWave/thermal/tactile/8× sole FSRs, `Delta BFB0712HH-A` tropical cooling, dual living AMOLED eyes + `128×128` rear stealth QR OLED), and 7 bilingual EN/中文 Programmed Actions.
+  - 1:1 concept-locked B-Rep CAD (`68/68` FreeCAD single-solid `.step`, `74` parts, `55` `.3mf`), `4g` structural FEA (`SF >= 2.0`), full-ROM zero-collision proof, 3D hex-key Workbench Assembly & Field-Service Playtest (`PASS`), `14/14` World-I/O audit (`360°` vision/LiDAR/mmWave/thermal/tactile/8× sole FSRs, `Delta BFB0712HH-A` tropical cooling, dual `2.41"` living AMOLED eyes + fixed-chassis `128×128` rear stealth QR OLED behind passive smoked hatch window), and 7 bilingual EN/中文 Programmed Actions.
 - **Checkpoint 2 — Un-Cheated Athletic RL & Edge ONNX (FRAMEWORK DONE · GPU TRAINING NEXT):**
   - `9/9` honest un-cheated RL environments (omni-walk, 360° push/wet-tile balance, fall get-up, 90° vertical stairs, flat/box jumps, dojo punching bag, CR7 `"Siuuu!"` spin, obstacle follow), standalone graph-folded ONNX inference (`walk_omni` p99 `0.050 ms`, `push_balance` p99 `0.046 ms`, `<1e-5` parity), and one-command Cloud GPU Training Pack (`entrypoints/training/export_gpu_training_pack.py`).
 - **Checkpoints 3 & 4 — Autonomy, Sense-Stimulus Matrix, Priority BT & SG Apartment A\* Nav (DONE):**
@@ -35,7 +35,7 @@ conda activate pokebot
 # 1. Open the 13-chapter Pokebot Factory Hub (Roadmap, Architecture, BOM, Assembly, Setup, Robotics 101)
 pokebot hub
 
-# 2. Live 60 FPS Full-Stack 3D Sandbox Arena (SG Apartment + Async Local Qwen 2.5 + A* + ONNX + F1-F12)
+# 2. Live 60 FPS Full-Stack 3D Sandbox Arenas (SG Apartment + Async Local Qwen 2.5 + A* + ONNX + F1-F12)
 pokebot sandbox --arena sg_apartment --qwen
 
 # 3. Launch Authenticated Companion Web Cockpit (10 Hz SSE, 360° Radar, Chat, Capability Switchboard)
@@ -74,7 +74,7 @@ Pokebot/
 │       ├── control/        #   Layer 1: Zero-qpos state estimator, folded ONNX runner, 500 Hz blender, 7 actions
 │       ├── autonomy/       #   Layer 2: World I/O, stimulus matrix, Priority BT, 2D A* nav, clear-glass halt
 │       ├── cognition/      #   Layer 3+4: OpenPI/GR00T VLA, wrist-cam inspector, Qwen/Cloud VLM, SQLite memory
-│       ├── sim/            #   Digital twin: Live Sandbox Arena, SG Apartment & photoreal arenas, CP2 RL & audits
+│       ├── sim/            #   Digital twin: Live Sandbox Arenas, SG Apartment & photoreal arenas, CP2 RL & audits
 │       ├── interfaces/     #   Companion Web Cockpit, central docs/pokebot.html builder, Robotics 101 & design system
 │       └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & `pokebot` CLI
 ├── tests/                  # Layer-aligned pytest suite (`repo_health/`, `factory/`, `hal_and_os/`, `control_and_autonomy/`, `cognition_and_sim/`, `learning/`)

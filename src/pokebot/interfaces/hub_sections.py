@@ -144,7 +144,7 @@ def build_architecture_tabs_html(out_p: Path, emb: Path, rid: str) -> str:
 ├── control/        # Layer 1: Zero-qpos State Estimator, Folded ONNX Runner, 500 Hz Blender, 7 Actions
 ├── autonomy/       # Layer 2: Vision Health, World I/O, Sensor Fusion, Stimulus Matrix, Priority BT, A* Nav
 ├── cognition/      # Layer 3+4: OpenPI/GR00T VLA, Wrist-Cam Inspector, LeRobot v2.1, Qwen/Cloud VLM, SQLite
-├── sim/            # Digital Twin: Live Sandbox Arena, SG Apartment &amp; Photoreal Arenas, CP2 RL &amp; Audits
+├── sim/            # Digital Twin: Live Sandbox Arenas, SG Apartment &amp; Photoreal Arenas, CP2 RL &amp; Audits
 ├── interfaces/     # Obsidian Spec v3: Companion Web Cockpit, Central Hub &amp; Robotics 101 Course
 └── os/             # Runtime Spine: 500 Hz Scheduler, Flight Logger/Replay, Signed OTA, Playtest &amp; CLI</code></pre>
 
@@ -201,7 +201,7 @@ def build_architecture_tabs_html(out_p: Path, emb: Path, rid: str) -> str:
             </table>
           </div>
           <div class="callout">
-            <strong>Zero-Umbilical 20 s Battery Extraction:</strong> The 13S4P cartridge slides straight aft along <code>−X</code> (<code>Z = 162..310 mm</code>). All rear service hardware (Weipu SP21 30A charge port, ISO 13850 IDEC E-Stop, and 128×128 rear OLED) sits strictly above <code>Z = 410 mm</code> so trackside swaps never pull a single cable.
+            <strong>Zero-Umbilical 20 s Battery Extraction:</strong> The 13S4P cartridge slides straight aft along <code>−X</code> (<code>Z = 162..310 mm</code>). The rear 1.5&quot; 128×128 OLED bolts onto a fixed stationary chassis carrier (<code>Z = 338 mm</code>, strictly above the battery bay) behind a 100% passive smoked hatch window, and the Weipu SP21 charge port &amp; ISO 13850 E-Stop sit above <code>Z = 410 mm</code> — so trackside swaps never pull a single cable.
           </div>
         </div>
 
@@ -233,7 +233,7 @@ def build_architecture_tabs_html(out_p: Path, emb: Path, rid: str) -> str:
             <table>
               <thead><tr><th>Workflow</th><th>Unified CLI Command</th><th>Direct Entrypoint</th></tr></thead>
               <tbody>
-                <tr><td>Live 3D Sandbox Arena (SG Apartment + Async Qwen)</td><td><code>pokebot sandbox --arena sg_apartment --qwen</code></td><td><code>python entrypoints/runtime/launch_sandbox_arena.py --qwen</code></td></tr>
+                <tr><td>Live 3D Sandbox Arenas (SG Apartment + Async Qwen)</td><td><code>pokebot sandbox --arena sg_apartment --qwen</code></td><td><code>python entrypoints/runtime/launch_sandbox_arena.py --qwen</code></td></tr>
                 <tr><td>Sandbox Flags (Language, No-Mic, Full-Mesh)</td><td><code>pokebot sandbox --lang zh --no-mic --full-mesh</code></td><td><code>python entrypoints/runtime/launch_sandbox_arena.py --help</code></td></tr>
                 <tr><td>Authenticated Companion Web Cockpit (10 Hz SSE)</td><td><code>pokebot app --port 8765</code></td><td><code>python entrypoints/runtime/launch_companion_cockpit.py</code></td></tr>
                 <tr><td>Rebuild &amp; Open Central Hub (<code>docs/pokebot.html</code>)</td><td><code>pokebot hub</code></td><td><code>python entrypoints/runtime/open_documentation_hub.py</code></td></tr>

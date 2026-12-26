@@ -297,7 +297,7 @@ body {{ padding-top: var(--nav-h); }}
 
   <h2><span><span class="h2-idx">07</span>Quick Launch Commands</span><span class="kicker">CONDA ACTIVATE POKEBOT</span></h2>
   <pre><code>conda activate pokebot
-# Launch Live Interactive 3D Sandbox Arena (SG Apartment + Qwen 2.5 + Bilingual Voice)
+# Launch Live Interactive 3D Sandbox Arenas (SG Apartment + Qwen 2.5 + Bilingual Voice)
 python -m pokebot sandbox --arena sg_apartment --qwen
 
 # Launch Authenticated Companion Web Cockpit (10 Hz SSE + 360° Radar + QR)
