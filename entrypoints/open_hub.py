@@ -1,4 +1,4 @@
-"""Refresh and open the single central Pokebot documentation hub (`docs/index.html`).
+"""Refresh and open the single central Pokebot documentation hub (`docs/pokebot.html`).
 
 Usage:
     conda activate pokebot
@@ -22,9 +22,9 @@ from pokebot.interfaces.site_builder import generate_factory_hub_html
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Refresh and open the central docs/index.html hub")
+    parser = argparse.ArgumentParser(description="Refresh and open the central docs/pokebot.html hub")
     parser.add_argument("--robot", default="hitmonlee_v2")
-    parser.add_argument("--no-open", action="store_true", help="Refresh docs/index.html without launching browser")
+    parser.add_argument("--no-open", action="store_true", help="Refresh docs/pokebot.html without launching browser")
     args = parser.parse_args()
 
     hub = generate_factory_hub_html(REPO_ROOT, embodiment_id=args.robot)

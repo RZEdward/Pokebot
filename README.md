@@ -2,7 +2,7 @@
 
 Production engineering platform for physically manufacturable, companion-grade Pokémon humanoid robots (`#001..#151`) under **$20,000 USD**, demonstrated end-to-end through flagship **Hitmonlee V2 Metallic (`#106`, `1.35 m`, `34-DOF`, `38.92 kg`, `$17,954` detailed SG base BOM / `$20,647` SG all-in +15%)**.
 
-- **11-Chapter Engineering Documentation Hub (Start Here):** [`docs/index.html`](docs/index.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Sandbox Arena` → `07 Interfaces` → `08 Verification` → `09 BOM` → `10 Assembly Guide` → `11 IRL Demos`)
+- **13-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 Verification` → `10 BOM & Procurement` → `11 Assembly Guide` → `12 Setup Guide` → `13 IRL Demos` · Calm/Expanded toggle & collapsible rail)
 - **Headliner Vision & 5-Layer Humanoid Stack:** [`docs/VISION_AND_ARCHITECTURE.md`](docs/VISION_AND_ARCHITECTURE.md)
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
 - **Visual, CAD & Workbench Playtest Review:** [`docs/design/v2-metallic/visual-review.html`](docs/design/v2-metallic/visual-review.html)
@@ -68,12 +68,12 @@ Pokebot/
 │   │   ├── autonomy/       #   Layer 2: World I/O, stimulus matrix, Priority BT, 2D A* nav, clear-glass halt
 │   │   ├── cognition/      #   Layer 3+4: OpenPI/GR00T VLA, wrist-cam inspector, Qwen/Cloud VLM, SQLite memory
 │   │   ├── sim/            #   Digital twin: Live Sandbox Arena, SG Apartment & photoreal arenas, CP2 RL & audits
-│   │   ├── interfaces/     #   Companion Web Cockpit, 11-chapter docs/index.html builder & portals
+│   │   ├── interfaces/     #   Companion Web Cockpit, central docs/pokebot.html builder & design system
 │   │   └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & `pokebot` CLI
 │   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
 ├── embodiments/
 │   └── hitmonlee_v2/       # Self-contained #106 spec, concepts, 66 STEPs, 54 3MFs, MJCF/URDF, ONNX, renders, reports, irl_demos/
-├── docs/                   # 11-Chapter Engineering Hub (`index.html`), Visual Review, Pipeline Guide & Training Dashboard
+├── docs/                   # Central Human Guide (`pokebot.html`) + Exhaustive Technical Markdown Specs
 └── tests/                  # Automated unit, physics, RT isolation, Sandbox & strict Layer-DAG test suite (`pytest`)
 ```
 

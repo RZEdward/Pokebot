@@ -158,7 +158,7 @@ body {{ padding-top: var(--nav-h); }}
 </style></head><body>
 <header class="topbar">
   <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-    <a class="brand" href="../../../docs/index.html#interfaces">
+    <a class="brand" href="../../../docs/pokebot.html#interfaces">
       {mark_img}
       <span class="brand-title">POKEBOT FLIGHT RECORDER</span>
       <span class="brand-sep"></span>
@@ -167,7 +167,7 @@ body {{ padding-top: var(--nav-h); }}
   </div>
   <div class="topbar-right">
     <span class="sig sig-ok">{len(t_s):,} SAMPLES · {hz_est:.0f} HZ</span>
-    <a class="btn btn-sm" href="../../../docs/index.html#interfaces">← Pokebot Hub</a>
+    <a class="btn btn-sm" href="../../../docs/pokebot.html#interfaces">← Pokebot Hub</a>
   </div>
 </header>
 

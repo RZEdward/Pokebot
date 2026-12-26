@@ -435,16 +435,28 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select {
 input::placeholder { color: var(--ink-3); }
 input:focus, select:focus { outline: none; border-color: var(--bronze); }
 
-/* Collapsible Technical Details */
-details.spec-fold { border: 1px solid var(--rule); background: var(--surface); margin: 14px 0; }
+/* Collapsible Technical Details (Calm-first rotating chevron) */
+details.spec-fold {
+  border: 1px solid var(--rule); background: var(--surface); margin: 20px 0 14px;
+  transition: border-color 0.14s;
+}
+details.spec-fold:hover { border-color: var(--rule-strong); }
 details.spec-fold summary {
-  cursor: pointer; padding: 10px 14px; font-family: var(--mono); font-size: 11px;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
-  display: flex; justify-content: space-between; align-items: center; list-style: none;
+  cursor: pointer; padding: 11px 15px; font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none;
+  user-select: none;
 }
 details.spec-fold summary::-webkit-details-marker { display: none; }
-details.spec-fold[open] summary { border-bottom: 1px solid var(--rule); color: var(--bronze-hi); }
-details.spec-fold .fold-body { padding: 12px 14px; }
+details.spec-fold summary .fold-title { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+details.spec-fold summary .fold-title::before {
+  content: "▸"; display: inline-block; font-size: 11px; color: var(--bronze);
+  transition: transform 0.14s ease;
+}
+details.spec-fold[open] summary .fold-title::before { transform: rotate(90deg); }
+details.spec-fold[open] summary { border-bottom: 1px solid var(--rule); background: var(--surface-2); }
+details.spec-fold[open] summary .fold-title { color: var(--bronze-hi); }
+details.spec-fold .fold-body { padding: 14px 16px; background: var(--bg); }
 
 /* Click-to-Zoom Fullscreen Lightbox */
 .lightbox-backdrop {

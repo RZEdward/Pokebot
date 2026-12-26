@@ -19,7 +19,7 @@ Enforces permanent architectural hygiene across the unified `src/pokebot/` repos
        - `os` (Top Spine/CLI) -> NEVER `tools`
   7. Cold-subprocess import test for EVERY `pokebot.*` subpackage + critical deep submodules.
   8. Every console script declared in `pyproject.toml` resolves to a valid importable callable + version parity.
-  9. Zero broken local relative links (`href` / `src` / `poster`) inside `docs/index.html`.
+  9. Zero broken local relative links (`href` / `src` / `poster`) inside `docs/pokebot.html`.
 """
 
 from __future__ import annotations
@@ -280,9 +280,9 @@ def test_pyproject_console_scripts_and_version_parity() -> None:
         assert callable(fn), f"Console script '{name}' -> '{target}' is not callable"
 
 
-def test_docs_index_has_zero_broken_relative_links() -> None:
-    idx_p = REPO_ROOT / "docs" / "index.html"
-    assert idx_p.exists(), "Missing docs/index.html"
+def test_docs_pokebot_has_zero_broken_relative_links() -> None:
+    idx_p = REPO_ROOT / "docs" / "pokebot.html"
+    assert idx_p.exists(), "Missing docs/pokebot.html"
     html_txt = idx_p.read_text(encoding="utf-8")
     refs = re.findall(r'(?:href|src|poster)="([^"]+)"', html_txt)
     assert len(refs) >= 5
@@ -293,4 +293,4 @@ def test_docs_index_has_zero_broken_relative_links() -> None:
         if not clean:
             continue
         target = (idx_p.parent / clean).resolve()
-        assert target.exists(), f"Broken relative link in docs/index.html: '{ref}' -> {target}"
+        assert target.exists(), f"Broken relative link in docs/pokebot.html: '{ref}' -> {target}"

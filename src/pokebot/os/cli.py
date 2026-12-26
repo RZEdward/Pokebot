@@ -30,7 +30,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
 
-    p_hub = sub.add_parser("hub", help="Refresh 11-chapter docs/index.html & HTML portals")
+    p_hub = sub.add_parser("hub", help="Refresh and open the central docs/pokebot.html documentation hub")
     p_hub.add_argument("--robot", default="hitmonlee_v2")
     p_hub.add_argument("--no-open", action="store_true")
 

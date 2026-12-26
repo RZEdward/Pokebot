@@ -229,16 +229,28 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select {
 input::placeholder { color: var(--ink-3); }
 input:focus, select:focus { outline: none; border-color: var(--bronze); }
 
-/* Collapsible Technical Details */
-details.spec-fold { border: 1px solid var(--rule); background: var(--surface); margin: 14px 0; }
+/* Collapsible Technical Details (Calm-first rotating chevron) */
+details.spec-fold {
+  border: 1px solid var(--rule); background: var(--surface); margin: 20px 0 14px;
+  transition: border-color 0.14s;
+}
+details.spec-fold:hover { border-color: var(--rule-strong); }
 details.spec-fold summary {
-  cursor: pointer; padding: 10px 14px; font-family: var(--mono); font-size: 11px;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink);
-  display: flex; justify-content: space-between; align-items: center; list-style: none;
+  cursor: pointer; padding: 11px 15px; font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2);
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; list-style: none;
+  user-select: none;
 }
 details.spec-fold summary::-webkit-details-marker { display: none; }
-details.spec-fold[open] summary { border-bottom: 1px solid var(--rule); color: var(--bronze-hi); }
-details.spec-fold .fold-body { padding: 12px 14px; }
+details.spec-fold summary .fold-title { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-weight: 600; }
+details.spec-fold summary .fold-title::before {
+  content: "▸"; display: inline-block; font-size: 11px; color: var(--bronze);
+  transition: transform 0.14s ease;
+}
+details.spec-fold[open] summary .fold-title::before { transform: rotate(90deg); }
+details.spec-fold[open] summary { border-bottom: 1px solid var(--rule); background: var(--surface-2); }
+details.spec-fold[open] summary .fold-title { color: var(--bronze-hi); }
+details.spec-fold .fold-body { padding: 14px 16px; background: var(--bg); }
 
 /* Click-to-Zoom Fullscreen Lightbox */
 .lightbox-backdrop {
@@ -250,15 +262,38 @@ details.spec-fold .fold-body { padding: 12px 14px; }
 .lightbox-backdrop img { max-width: 94vw; max-height: 84vh; border: 1px solid var(--rule-strong); background: var(--bg); }
 .lightbox-bar { display: flex; align-items: center; gap: 16px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
 
-    .menu-toggle { display: none; }
+    .rail-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 28px; height: 26px; padding: 0; font-family: var(--mono); font-size: 12px;
+      background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+      color: var(--ink-2); cursor: pointer; flex-shrink: 0;
+    }
+    .rail-toggle:hover { color: var(--bronze-hi); border-color: var(--bronze); }
+
+    /* Global Calm / Expanded Mode Switch in Topbar */
+    .mode-switch {
+      display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--radius);
+      overflow: hidden; background: var(--surface);
+    }
+    .mode-btn {
+      background: transparent; border: none; border-right: 1px solid var(--rule);
+      padding: 4px 9px; font-family: var(--mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); cursor: pointer;
+    }
+    .mode-btn:last-child { border-right: none; }
+    .mode-btn:hover { color: var(--ink); }
+    .mode-btn.active { background: var(--bronze-dim); color: var(--bronze-hi); }
+
     .shell { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
 
-    /* Fixed Left Chapter Rail */
+    /* Fixed Left Chapter Rail (Collapsible on Desktop & Mobile!) */
     .sidebar {
       position: fixed; top: var(--nav-h); left: 0; bottom: 0; width: var(--side-w);
       background: var(--bg); border-right: 1px solid var(--rule);
       overflow-y: auto; padding: 14px 0 28px; z-index: 50;
+      transition: transform 0.16s ease;
     }
+    body.rail-collapsed .sidebar { transform: translateX(-100%); }
     .side-group {
       font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
       color: var(--ink-3); padding: 16px 18px 6px;
@@ -282,8 +317,12 @@ details.spec-fold .fold-body { padding: 12px 14px; }
       font-family: var(--mono); font-size: 10px; color: var(--ink-3); letter-spacing: 0.05em;
     }
 
-    /* Main Editorial Canvas */
-    .main { margin-left: var(--side-w); flex: 1; padding: 34px 48px 72px; max-width: calc(1160px + var(--side-w)); }
+    /* Main Editorial Canvas (centers smoothly when sidebar collapses!) */
+    .main {
+      margin-left: var(--side-w); flex: 1; padding: 34px 48px 72px;
+      max-width: calc(1140px + var(--side-w)); transition: margin-left 0.16s ease;
+    }
+    body.rail-collapsed .main { margin-left: auto; margin-right: auto; max-width: 1140px; }
     .chapter { display: none; }
     .chapter.active { display: block; animation: chIn 0.12s ease; }
     @keyframes chIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
@@ -408,8 +447,7 @@ details.spec-fold .fold-body { padding: 12px 14px; }
     }
 
     @media (max-width: 960px) {
-      .menu-toggle { display: inline-flex; }
-      .sidebar { transform: translateX(-100%); transition: transform 0.16s ease; }
+      .sidebar { transform: translateX(-100%); }
       .sidebar.open { transform: translateX(0); }
       .main { margin-left: 0; padding: 24px 18px 64px; }
       .hero-split { grid-template-columns: 1fr; }
@@ -426,7 +464,7 @@ details.spec-fold .fold-body { padding: 12px 14px; }
 <body>
   <header class="topbar">
     <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-      <button class="btn btn-sm menu-toggle" id="menuToggle" type="button">MENU</button>
+      <button class="rail-toggle" id="menuToggle" type="button" title="Toggle chapter sidebar ([)">«</button>
       <a class="brand" href="#intro" data-nav="intro">
         <img class="brand-mark" src="assets/hitmonlee_v2-mark.png" alt="Hitmonlee #106"/>
         <span class="brand-title">POKEBOT FACTORY</span>
@@ -438,6 +476,10 @@ details.spec-fold .fold-body { padding: 12px 14px; }
       <div class="topbar-telemetry">
         <span class="sig sig-ok">PLAYTEST 32/32</span>
         <span class="sig sig-bronze">CAPS 10/20</span>
+      </div>
+      <div class="mode-switch" role="group" aria-label="View density mode">
+        <button type="button" class="mode-btn active" id="modeCalm" data-density="calm">Calm</button>
+        <button type="button" class="mode-btn" id="modeExpanded" data-density="expanded">Expanded</button>
       </div>
       <a class="btn btn-sm hide-xs" href="#roadmap" data-nav="roadmap">Roadmap →</a>
       <a class="btn btn-sm btn-primary" href="#sandbox" data-nav="sandbox">Sandbox</a>
@@ -467,7 +509,7 @@ details.spec-fold .fold-body { padding: 12px 14px; }
       <a class="nav-item" href="#setup" data-nav="setup"><span class="nav-num">12</span>Setup Guide</a>
       <a class="nav-item" href="#irl-demos" data-nav="irl-demos"><span class="nav-num">13</span>IRL Demos</a>
 
-      <div class="rail-foot">KEYS: ← / → CHAPTERS<br/>CLICK IMAGES TO ZOOM</div>
+      <div class="rail-foot">KEYS: ← / → CHAPTERS<br/>[ TOGGLE RAIL · CLICK TO ZOOM</div>
     </nav>
 
     <main class="main">
@@ -524,24 +566,28 @@ details.spec-fold .fold-body { padding: 12px 14px; }
           </div>
         </div>
 
-        <h2><span><span class="h2-idx">01.2</span>5-Layer Humanoid Stack</span><span class="kicker">SHARED ACROSS ALL 151 EMBODIMENTS</span></h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Layer</th><th>Rate</th><th>Responsibility</th><th>Package</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td><strong>L4 · Brain &amp; Memory</strong></td><td class="mono">0.2–2 Hz</td><td>Async Local Qwen 2.5 / Cloud VLM · 3-Pillar SQLite Memory · Free Will</td><td><code>pokebot.cognition</code></td><td><span class="sig sig-ok">LIVE · QWEN READY</span></td></tr>
-              <tr><td><strong>L3 · VLA Manipulation</strong></td><td class="mono">5–20 Hz</td><td>OpenPI / GR00T Action Chunking · Right-Wrist Cam · LeRobot v2.1</td><td><code>pokebot.cognition</code></td><td><span class="sig sig-arm">SIM VERIFIED</span></td></tr>
-              <tr><td><strong>L2 · Autonomy &amp; Safety</strong></td><td class="mono">10–30 Hz</td><td>Priority BT · Sense-Stimulus Matrix · 2D A* Nav · 60 GHz Glass Halt</td><td><code>pokebot.autonomy</code></td><td><span class="sig sig-ok">LIVE (32/32)</span></td></tr>
-              <tr><td><strong>L1 · Whole-Body Control</strong></td><td class="mono">50–500 Hz</td><td>Zero-<code>qpos</code> Estimator · Folded ONNX (0.050 ms) · 7 Actions</td><td><code>pokebot.control</code></td><td><span class="sig sig-ok">LIVE · GPU ARMED</span></td></tr>
-              <tr><td><strong>L0 · Hardware Spine</strong></td><td class="mono">500 Hz RT</td><td>RobStride CAN-FD MIT · 12× DXL · JBD 200A BMS · STM32 Watchdog</td><td><code>pokebot.hal</code></td><td><span class="sig sig-ok">MUJOCO · CAN ARMED</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-
         <div class="stage-grid">
           <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet1_hero_turnaround.png" alt="FIG 01.A // STUDIO TURNAROUND — Cycles 4-view locked to 2D concept silhouette" loading="lazy"/><figcaption><strong>FIG 01.A // STUDIO TURNAROUND</strong><span>Cycles 4-view locked to 2D concept silhouette</span></figcaption></figure>
           <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet3_engineering_closeups.png" alt="FIG 01.B // INTERNAL 7075-T6 SKELETON — Hollow aluminum spines, closed-chain ankles, visor optics" loading="lazy"/><figcaption><strong>FIG 01.B // INTERNAL 7075-T6 SKELETON</strong><span>Hollow aluminum spines, closed-chain ankles, visor optics</span></figcaption></figure>
         </div>
+
+        <details class="spec-fold">
+          <summary><span class="fold-title">01.2 // 5-Layer Humanoid OS Summary Table</span><span class="dim">L0–L4 RATES &amp; PACKAGES</span></summary>
+          <div class="fold-body" style="padding:0;">
+            <div class="table-wrap" style="margin:0;border:none;">
+              <table>
+                <thead><tr><th>Layer</th><th>Rate</th><th>Responsibility</th><th>Package</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>L4 · Brain &amp; Memory</strong></td><td class="mono">0.2–2 Hz</td><td>Async Local Qwen 2.5 / Cloud VLM · 3-Pillar SQLite Memory · Free Will</td><td><code>pokebot.cognition</code></td><td><span class="sig sig-ok">LIVE · QWEN READY</span></td></tr>
+                  <tr><td><strong>L3 · VLA Manipulation</strong></td><td class="mono">5–20 Hz</td><td>OpenPI / GR00T Action Chunking · Right-Wrist Cam · LeRobot v2.1</td><td><code>pokebot.cognition</code></td><td><span class="sig sig-arm">SIM VERIFIED</span></td></tr>
+                  <tr><td><strong>L2 · Autonomy &amp; Safety</strong></td><td class="mono">10–30 Hz</td><td>Priority BT · Sense-Stimulus Matrix · 2D A* Nav · 60 GHz Glass Halt</td><td><code>pokebot.autonomy</code></td><td><span class="sig sig-ok">LIVE (32/32)</span></td></tr>
+                  <tr><td><strong>L1 · Whole-Body Control</strong></td><td class="mono">50–500 Hz</td><td>Zero-<code>qpos</code> Estimator · Folded ONNX (0.050 ms) · 7 Actions</td><td><code>pokebot.control</code></td><td><span class="sig sig-ok">LIVE · GPU ARMED</span></td></tr>
+                  <tr><td><strong>L0 · Hardware Spine</strong></td><td class="mono">500 Hz RT</td><td>RobStride CAN-FD MIT · 12× DXL · JBD 200A BMS · STM32 Watchdog</td><td><code>pokebot.hal</code></td><td><span class="sig sig-ok">MUJOCO · CAN ARMED</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 02 ROADMAP ==================== -->
@@ -671,19 +717,21 @@ pokebot bench --robot hitmonlee_v2</code></pre>
           </div>
         </div>
 
-        <h2><span><span class="h2-idx">02.3</span>Capability Switchboard</span><span class="kicker">SPEC/CAPABILITIES.JSON · 10/20 LIVE</span></h2>
-        <div class="filter-bar">
-          <div class="chip-group" id="capFilters">
-            <button type="button" class="chip-btn active" data-cap-filter="all">All (20)</button>
-            <button type="button" class="chip-btn" data-cap-filter="live">Live (10)</button>
-            <button type="button" class="chip-btn" data-cap-filter="armed">Armed (10)</button>
-          </div>
-          <span class="dim mono" style="font-size:11px;">All unbuilt hardware, GPU &amp; cloud flags remain strictly fail-closed (false).</span>
-        </div>
-        <div class="table-wrap">
-          <table id="capTable">
-            <thead><tr><th>Flag</th><th>State</th><th>Requires</th><th>Description</th></tr></thead>
-            <tbody><tr data-cap="live"><td><code>l0_mujoco_hal</code></td><td><span class="sig sig-ok">LIVE</span></td><td><code>local_mujoco</code></td><td class="muted">500 Hz MuJoCo Hardware Abstraction Layer digital twin backend.</td></tr>
+        <details class="spec-fold">
+          <summary><span class="fold-title">02.3 // Capability Switchboard (spec/capabilities.json)</span><span class="dim">10/20 LIVE · FILTERABLE</span></summary>
+          <div class="fold-body">
+            <div class="filter-bar" style="margin-top:0;">
+              <div class="chip-group" id="capFilters">
+                <button type="button" class="chip-btn active" data-cap-filter="all">All (20)</button>
+                <button type="button" class="chip-btn" data-cap-filter="live">Live (10)</button>
+                <button type="button" class="chip-btn" data-cap-filter="armed">Armed (10)</button>
+              </div>
+              <span class="dim mono" style="font-size:11px;">All unbuilt hardware, GPU &amp; cloud flags remain strictly fail-closed (false).</span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table id="capTable">
+                <thead><tr><th>Flag</th><th>State</th><th>Requires</th><th>Description</th></tr></thead>
+                <tbody><tr data-cap="live"><td><code>l0_mujoco_hal</code></td><td><span class="sig sig-ok">LIVE</span></td><td><code>local_mujoco</code></td><td class="muted">500 Hz MuJoCo Hardware Abstraction Layer digital twin backend.</td></tr>
 <tr data-cap="armed"><td><code>l0_robstride_can_hw</code></td><td><span class="sig sig-arm">ARMED</span></td><td><code>physical_can_fd_bus</code></td><td class="muted">Real 4-ch CAN-FD RobStride RS-04/03/02/00 + 12x Dynamixel XC330 hardware driver.</td></tr>
 <tr data-cap="armed"><td><code>l0_bms_hardware_telemetry</code></td><td><span class="sig sig-arm">ARMED</span></td><td><code>physical_jbd_bms_uart</code></td><td class="muted">Live JBD 200A 13S BMS + STM32 watchdog + IDEC/RF E-stop UART telemetry.</td></tr>
 <tr data-cap="live"><td><code>l1_programmed_actions</code></td><td><span class="sig sig-ok">LIVE</span></td><td><code>none</code></td><td class="muted">7 deterministic bilingual programmed actions (Guard, Hayyaa, T-Pose, Crouch, Dab, Wave, UwU).</td></tr>
@@ -703,8 +751,10 @@ pokebot bench --robot hitmonlee_v2</code></pre>
 <tr data-cap="live"><td><code>ops_qr_wifi_provisioning</code></td><td><span class="sig sig-ok">LIVE</span></td><td><code>none</code></td><td class="muted">Rear 128x128 OLED QR code Wi-Fi setup + local captive portal.</td></tr>
 <tr data-cap="live"><td><code>ops_companion_web_dashboard</code></td><td><span class="sig sig-ok">LIVE</span></td><td><code>none</code></td><td class="muted">Local Hitmonlee Companion Web Dashboard (telemetry, chat, actions, capability toggles, Wi-Fi setup).</td></tr>
 <tr data-cap="armed"><td><code>ops_zenoh_transport</code></td><td><span class="sig sig-arm">ARMED</span></td><td><code>zenoh_router_multi_board</code></td><td class="muted">Optional Zenoh distributed pub/sub bridge for tetherless Wi-Fi/5G telemetry &amp; fleet debugging.</td></tr></tbody>
-          </table>
-        </div>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 03 ARCHITECTURE & CLI ==================== -->
@@ -792,7 +842,16 @@ pokebot bench --robot hitmonlee_v2</code></pre>
     </div>
     
 
-        <pre class="tree-pre"><code>src/pokebot/
+        <h2><span><span class="h2-idx">03.2</span>Hardware Topology &amp; Mass Parity</span><span class="kicker">V1.0 → V3.0 FUTURE-PROOFING</span></h2>
+        <div class="stage-grid">
+          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png" alt="FIG 03.A // SHEET 7 WORLD-I/O TOPOLOGY — 6 cams, 4D LiDAR, 2× 60 GHz radar, FLIR LWIR, tactile fingertips, 8× FSR, 5-rail DC-DC" loading="lazy"/><figcaption><strong>FIG 03.A // SHEET 7 WORLD-I/O TOPOLOGY</strong><span>6 cams, 4D LiDAR, 2× 60 GHz radar, FLIR LWIR, tactile fingertips, 8× FSR, 5-rail DC-DC</span></figcaption></figure>
+          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/weight_load_distribution.png" alt="FIG 03.B // STRUCTURAL MASS &amp; 4G FEA — 38.92 kg · SF &gt;= 2.0 across 7075-T6 spines, hip yokes &amp; ankle pushrods" loading="lazy"/><figcaption><strong>FIG 03.B // STRUCTURAL MASS &amp; 4G FEA</strong><span>38.92 kg · SF &gt;= 2.0 across 7075-T6 spines, hip yokes &amp; ankle pushrods</span></figcaption></figure>
+        </div>
+
+        <details class="spec-fold">
+          <summary><span class="fold-title">03.3 // Package Tree (src/pokebot/) &amp; Reserved Expansion Bays (E1–E5)</span><span class="dim">10 SUBPACKAGES · 5 BAYS</span></summary>
+          <div class="fold-body">
+            <pre class="tree-pre" style="margin-top:0;"><code>src/pokebot/
 ├── common/         # Layer 0-Base: paths, os_config, capabilities.json, EventBus (0 upward imports)
 ├── factory/        # Pure Standalone 151-Robot CAD/Render/DFM/Export Pillar (only imports common)
 ├── hal/            # Layer 0: RobotHAL, MuJoCoHAL, RobStride CAN-FD, DXL/JBD/STM32 codecs, Wi-Fi/5G
@@ -801,46 +860,45 @@ pokebot bench --robot hitmonlee_v2</code></pre>
 ├── autonomy/       # Layer 2: Vision Health, World I/O, Sensor Fusion, Stimulus Matrix, Priority BT, A* Nav
 ├── cognition/      # Layer 3+4: OpenPI/GR00T VLA, Wrist-Cam Inspector, LeRobot v2.1, Qwen/Cloud VLM, SQLite
 ├── sim/            # Digital Twin: Live Sandbox Arena, SG Apartment &amp; Photoreal Arenas, CP2 RL &amp; Audits
-├── interfaces/     # Obsidian Spec v3: Companion Web Cockpit, 11-Chapter Site Builder &amp; Static Portals
+├── interfaces/     # Obsidian Spec v3: Companion Web Cockpit, Central Hub &amp; Standalone Tools
 └── os/             # Runtime Spine: 500 Hz Scheduler, Flight Logger/Replay, Signed OTA, Playtest &amp; CLI</code></pre>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table>
+                <thead><tr><th>Bay</th><th>Location</th><th>Reserved Interface</th><th>Future Upgrade Unlocked</th></tr></thead>
+                <tbody>
+                  <tr><td><code>E1</code></td><td>Torso Upper Compute Tray</td><td>PCIe Gen4 · 19V 10A · 2× high-SP ducts</td><td>Drop-in Jetson Thor for onboard 20 Hz local VLA</td></tr>
+                  <tr><td><code>E2</code></td><td>Torso Side M.2 Key-B</td><td>USB 3.2 · Dual Taoglas RF bulkhead</td><td>Quectel RM520N-GL 5G SIM failover + Tailscale VPN</td></tr>
+                  <tr><td><code>E3</code></td><td>Rear Pelvis Charging Bay</td><td>Weipu SP21 30A blind-mate + drive-inhibit</td><td>Autonomous self-docking pad &amp; hot-swap bay</td></tr>
+                  <tr><td><code>E4</code></td><td>Left &amp; Right Wrist Hollows</td><td>Shielded USB-2.0 flex coax · 5V clean</td><td>Dual wrist-cam stereo &amp; dense tactile skin</td></tr>
+                  <tr><td><code>E5</code></td><td>Pelvis AUX CAN-FD Bus</td><td>Isolated 48V 20A tap · spare CAN-FD</td><td>Active waist DOF / tail / modular #001..#151 packs</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
 
-        <h2><span><span class="h2-idx">03.2</span>Hardware Topology &amp; Expansion Bays</span><span class="kicker">V1.0 → V3.0 FUTURE-PROOFING</span></h2>
-        <div class="stage-grid">
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png" alt="FIG 03.A // SHEET 7 WORLD-I/O TOPOLOGY — 6 cams, 4D LiDAR, 2× 60 GHz radar, FLIR LWIR, tactile fingertips, 8× FSR, 5-rail DC-DC" loading="lazy"/><figcaption><strong>FIG 03.A // SHEET 7 WORLD-I/O TOPOLOGY</strong><span>6 cams, 4D LiDAR, 2× 60 GHz radar, FLIR LWIR, tactile fingertips, 8× FSR, 5-rail DC-DC</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/weight_load_distribution.png" alt="FIG 03.B // STRUCTURAL MASS &amp; 4G FEA — 38.92 kg · SF &gt;= 2.0 across 7075-T6 spines, hip yokes &amp; ankle pushrods" loading="lazy"/><figcaption><strong>FIG 03.B // STRUCTURAL MASS &amp; 4G FEA</strong><span>38.92 kg · SF &gt;= 2.0 across 7075-T6 spines, hip yokes &amp; ankle pushrods</span></figcaption></figure>
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Bay</th><th>Location</th><th>Reserved Interface</th><th>Future Upgrade Unlocked</th></tr></thead>
-            <tbody>
-              <tr><td><code>E1</code></td><td>Torso Upper Compute Tray</td><td>PCIe Gen4 · 19V 10A · 2× high-SP ducts</td><td>Drop-in Jetson Thor for onboard 20 Hz local VLA</td></tr>
-              <tr><td><code>E2</code></td><td>Torso Side M.2 Key-B</td><td>USB 3.2 · Dual Taoglas RF bulkhead</td><td>Quectel RM520N-GL 5G SIM failover + Tailscale VPN</td></tr>
-              <tr><td><code>E3</code></td><td>Rear Pelvis Charging Bay</td><td>Weipu SP21 30A blind-mate + drive-inhibit</td><td>Autonomous self-docking pad &amp; hot-swap bay</td></tr>
-              <tr><td><code>E4</code></td><td>Left &amp; Right Wrist Hollows</td><td>Shielded USB-2.0 flex coax · 5V clean</td><td>Dual wrist-cam stereo &amp; dense tactile skin</td></tr>
-              <tr><td><code>E5</code></td><td>Pelvis AUX CAN-FD Bus</td><td>Isolated 48V 20A tap · spare CAN-FD</td><td>Active waist DOF / tail / modular #001..#151 packs</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h2><span><span class="h2-idx">03.3</span>CLI &amp; Entrypoints Reference</span><span class="kicker">CONDA ACTIVATE POKEBOT</span></h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Workflow</th><th>Unified CLI (`pokebot` / `python -m pokebot`)</th><th>Direct Entrypoint</th></tr></thead>
-            <tbody>
-              <tr><td>Live 3D Sandbox Arena (SG Apartment + Async Qwen)</td><td><code>pokebot sandbox --arena sg_apartment --qwen</code></td><td><code>python entrypoints/sandbox_arena.py --qwen</code></td></tr>
-              <tr><td>Authenticated Companion Web Cockpit (10 Hz SSE)</td><td><code>pokebot app --port 8765</code></td><td><code>python entrypoints/launch_companion_app.py</code></td></tr>
-              <tr><td>Rebuild &amp; Open 11-Chapter Hub + All 4 Portals</td><td><code>pokebot hub</code></td><td><code>python entrypoints/open_hub.py</code></td></tr>
-              <tr><td>32-Scenario Physics-Backed Owner Playtest</td><td><code>pokebot playtest --robot hitmonlee_v2</code></td><td><code>python entrypoints/run_owner_playtest.py</code></td></tr>
-              <tr><td>Day-1 Gantry Boot POST &amp; Bring-Up</td><td><code>pokebot bench --robot hitmonlee_v2</code></td><td><code>python entrypoints/bench_bringup.py</code></td></tr>
-              <tr><td>Verify All 9 Un-Cheated CP2 RL Envs</td><td><code>pokebot verify-cp2 --robot hitmonlee_v2</code></td><td><code>python entrypoints/train_checkpoint2.py</code></td></tr>
-              <tr><td>Black-Box 500 Hz Flight Replay HTML</td><td><code>pokebot replay-flight --npz ... --out ...</code></td><td><code>python tools/replay_flight.py</code></td></tr>
-              <tr><td>Physical CAD Checkpoint &amp; Workbench Playtest</td><td><code>pokebot-factory verify-checkpoint embodiments/hitmonlee_v2</code></td><td><code>python entrypoints/verify_embodiment.py</code></td></tr>
-              <tr><td>Cloud GPU RL Training Pack (RunPod / Lambda)</td><td class="dim">—</td><td><code>python entrypoints/export_gpu_training_pack.py --robot hitmonlee_v2</code></td></tr>
-              <tr><td>14-Gate World-I/O &amp; Sensor Parity Audit</td><td class="dim">—</td><td><code>python entrypoints/audit_world_io.py</code></td></tr>
-            </tbody>
-          </table>
-        </div>
+        <details class="spec-fold">
+          <summary><span class="fold-title">03.4 // Complete CLI &amp; Entrypoints Reference</span><span class="dim">10 WORKFLOWS · CONDA ACTIVATE POKEBOT</span></summary>
+          <div class="fold-body" style="padding:0;">
+            <div class="table-wrap" style="margin:0;border:none;">
+              <table>
+                <thead><tr><th>Workflow</th><th>Unified CLI (`pokebot` / `python -m pokebot`)</th><th>Direct Entrypoint</th></tr></thead>
+                <tbody>
+                  <tr><td>Live 3D Sandbox Arena (SG Apartment + Async Qwen)</td><td><code>pokebot sandbox --arena sg_apartment --qwen</code></td><td><code>python entrypoints/sandbox_arena.py --qwen</code></td></tr>
+                  <tr><td>Authenticated Companion Web Cockpit (10 Hz SSE)</td><td><code>pokebot app --port 8765</code></td><td><code>python entrypoints/launch_companion_app.py</code></td></tr>
+                  <tr><td>Rebuild &amp; Open Central Hub (`docs/pokebot.html`)</td><td><code>pokebot hub</code></td><td><code>python entrypoints/open_hub.py</code></td></tr>
+                  <tr><td>32-Scenario Physics-Backed Owner Playtest</td><td><code>pokebot playtest --robot hitmonlee_v2</code></td><td><code>python entrypoints/run_owner_playtest.py</code></td></tr>
+                  <tr><td>Day-1 Gantry Boot POST &amp; Bring-Up</td><td><code>pokebot bench --robot hitmonlee_v2</code></td><td><code>python entrypoints/bench_bringup.py</code></td></tr>
+                  <tr><td>Verify All 9 Un-Cheated CP2 RL Envs</td><td><code>pokebot verify-cp2 --robot hitmonlee_v2</code></td><td><code>python entrypoints/train_checkpoint2.py</code></td></tr>
+                  <tr><td>Black-Box 500 Hz Flight Replay HTML</td><td><code>pokebot replay-flight --npz ... --out ...</code></td><td><code>python tools/replay_flight.py</code></td></tr>
+                  <tr><td>Physical CAD Checkpoint &amp; Workbench Playtest</td><td><code>pokebot-factory verify-checkpoint embodiments/hitmonlee_v2</code></td><td><code>python entrypoints/verify_embodiment.py</code></td></tr>
+                  <tr><td>Cloud GPU RL Training Pack (RunPod / Lambda)</td><td class="dim">—</td><td><code>python entrypoints/export_gpu_training_pack.py --robot hitmonlee_v2</code></td></tr>
+                  <tr><td>14-Gate World-I/O &amp; Sensor Parity Audit</td><td class="dim">—</td><td><code>python entrypoints/audit_world_io.py</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 04 BUILD PIPELINE ==================== -->
@@ -860,23 +918,23 @@ pokebot bench --robot hitmonlee_v2</code></pre>
           <div class="hairline-cell"><div class="kicker kicker-bronze">STAGE 05 // DIGITAL TWIN</div><h3>MJCF · URDF · 60 FPS LOD</h3><p class="muted" style="margin:0;font-size:12.5px;">Exact CAD inertia, CoACD hulls, dual-IMU, 8× sole FSRs, 6 cameras &amp; lightweight interactive LODs.</p></div>
         </div>
 
-        <h2><span><span class="h2-idx">04.1</span>Visual QA, Overlays, Articulation &amp; Playtest Proofs</span><span class="kicker">CLICK ANY SHEET TO ZOOM</span></h2>
+        <h2><span><span class="h2-idx">04.1</span>Visual Lock &amp; Interactive Exploded Assembly</span><span class="kicker">CLICK ANY SHEET TO ZOOM</span></h2>
         <div class="stage-grid">
           <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/concept_vs_3d_diff_sheet.png" alt="FIG 04.A // CONCEPT VS 3D DIFF — 1:1 front, side &amp; rear silhouette lock" loading="lazy"/><figcaption><strong>FIG 04.A // CONCEPT VS 3D DIFF</strong><span>1:1 front, side &amp; rear silhouette lock</span></figcaption></figure>
           <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/zone_audit_sheet.png" alt="FIG 04.B // 9-ZONE CYCLES AUDIT — Zoomed inspection of eyes, shoulders, elbows, hands, knees &amp; claws" loading="lazy"/><figcaption><strong>FIG 04.B // 9-ZONE CYCLES AUDIT</strong><span>Zoomed inspection of eyes, shoulders, elbows, hands, knees &amp; claws</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet2_articulation_poses.png" alt="FIG 04.C // FULL ARTICULATION — 100° deep crouch, mid-walk, martial fist &amp; balance kick" loading="lazy"/><figcaption><strong>FIG 04.C // FULL ARTICULATION</strong><span>100° deep crouch, mid-walk, martial fist &amp; balance kick</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet5_flexibility_rom_proof.png" alt="FIG 04.D // FULL-ROM ZERO-COLLISION — 90° wing raise, deep squat, high kick &amp; 95° fist clench" loading="lazy"/><figcaption><strong>FIG 04.D // FULL-ROM ZERO-COLLISION</strong><span>90° wing raise, deep squat, high kick &amp; 95° fist clench</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet6_workbench_playtest.png" alt="FIG 04.E // 3D WORKBENCH PLAYTEST — 20 s battery swap, 2 min talon swap, RS-04 knee access" loading="lazy"/><figcaption><strong>FIG 04.E // 3D WORKBENCH PLAYTEST</strong><span>20 s battery swap, 2 min talon swap, RS-04 knee access</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/blueprints/blueprints_index.png" alt="FIG 04.F // 2D ENGINEERING BLUEPRINTS — Orthographic + isometric drawings with mm envelopes &amp; tolerances" loading="lazy"/><figcaption><strong>FIG 04.F // 2D ENGINEERING BLUEPRINTS</strong><span>Orthographic + isometric drawings with mm envelopes &amp; tolerances</span></figcaption></figure>
         </div>
-
-        <h2><span><span class="h2-idx">04.2</span>Interactive Exploded Assembly &amp; CAD Parts Registry</span><span class="kicker">66 STEP · 72 MANUFACTURED PARTS</span></h2>
         <div class="exp-box"><div class="exp-head"><div><div class="kicker kicker-bronze">INTERACTIVE EXPLODED-TO-ASSEMBLED · CYCLES</div><div class="muted" style="font-size:11.5px;margin-top:2px;">Blue = CNC 7075-T6 (.step) · Orange = 13S4P Battery · Green = Jetson/OVP · Bronze = MJF PA12 (.3mf) · Charcoal = TPU + RobStride</div></div><div class="btn-row" style="margin:0;"><button class="btn btn-primary btn-sm" id="expPlayBtn" type="button">Pause</button><button class="btn btn-sm" id="expStartBtn" type="button">100% Exploded</button><button class="btn btn-sm" id="expEndBtn" type="button">0% Assembled</button></div></div><div class="exp-stage"><img id="expImg" class="zoomable" src="../embodiments/hitmonlee_v2/renders/exploded/frame_00.png" alt="Interactive Exploded Assembly"/></div><div class="exp-controls"><span class="kicker">EXPLODED</span><input id="expSlider" type="range" min="0" max="5" value="0" step="1"/><span class="kicker">ASSEMBLED</span><span id="expLabel" class="sig sig-ok">100% EXPLODED</span></div></div>
 
         <details class="spec-fold">
-          <summary><span>Orderable Manufactured CAD Parts Registry (72 parts · .step / .3mf)</span><span class="dim">EXPAND ▾</span></summary>
-          <div class="fold-body" style="padding:0;">
-            <div class="table-wrap" style="margin:0;border:none;">
+          <summary><span class="fold-title">04.2 // Full CAD Proofs (Articulation, ROM, Playtest, Blueprints) &amp; 72-Part Registry</span><span class="dim">66 STEP · 72 PARTS</span></summary>
+          <div class="fold-body">
+            <div class="stage-grid" style="margin-top:0;">
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet2_articulation_poses.png" alt="FIG 04.C // FULL ARTICULATION — 100° deep crouch, mid-walk, martial fist &amp; balance kick" loading="lazy"/><figcaption><strong>FIG 04.C // FULL ARTICULATION</strong><span>100° deep crouch, mid-walk, martial fist &amp; balance kick</span></figcaption></figure>
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet5_flexibility_rom_proof.png" alt="FIG 04.D // FULL-ROM ZERO-COLLISION — 90° wing raise, deep squat, high kick &amp; 95° fist clench" loading="lazy"/><figcaption><strong>FIG 04.D // FULL-ROM ZERO-COLLISION</strong><span>90° wing raise, deep squat, high kick &amp; 95° fist clench</span></figcaption></figure>
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet6_workbench_playtest.png" alt="FIG 04.E // 3D WORKBENCH PLAYTEST — 20 s battery swap, 2 min talon swap, RS-04 knee access" loading="lazy"/><figcaption><strong>FIG 04.E // 3D WORKBENCH PLAYTEST</strong><span>20 s battery swap, 2 min talon swap, RS-04 knee access</span></figcaption></figure>
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/blueprints/blueprints_index.png" alt="FIG 04.F // 2D ENGINEERING BLUEPRINTS — Orthographic + isometric drawings with mm envelopes &amp; tolerances" loading="lazy"/><figcaption><strong>FIG 04.F // 2D ENGINEERING BLUEPRINTS</strong><span>Orthographic + isometric drawings with mm envelopes &amp; tolerances</span></figcaption></figure>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
               <table>
                 <thead><tr><th>Part ID</th><th>Material</th><th>Process</th><th>Envelope</th><th class="num">Mass</th><th>Files</th><th>Supplier</th></tr></thead>
                 <tbody><tr><td><code>ankle_clevis</code></td><td>7075-T6</td><td>CNC 5-Axis Machining (STEP)</td><td class="mono">180 × 118 × 94 mm</td><td class="num">753 g</td><td><code>STEP + STL</code></td><td class="muted">JLCPCB CNC / Xometry</td></tr>
@@ -994,7 +1052,13 @@ pokebot bench --robot hitmonlee_v2</code></pre>
         </div>
 
         <h2 id="cap-l1b"><span><span class="h2-idx">L1B</span>Athletic RL &amp; Edge ONNX Inference</span><span class="sig sig-bronze">WALK 0.050 MS · PUSH 0.046 MS</span></h2>
-        <div class="hairline-grid cols-2"><div class="hairline-cell" style="padding:10px;"><svg viewBox="0 0 560 192" style="width:100%;display:block;background:#0D0D0F;">
+        <div class="stage-grid">
+          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/videos/checkpoint2_skills_grid.png" alt="FIG 05.C // CP2 9-SKILL SUITE (9/9) — Un-cheated vertical stairs, jumps, dojo bag, fall get-up &amp; Siuuu" loading="lazy"/><figcaption><strong>FIG 05.C // CP2 9-SKILL SUITE (9/9)</strong><span>Un-cheated vertical stairs, jumps, dojo bag, fall get-up &amp; Siuuu</span></figcaption></figure>
+          <figure class="stage-frame"><video controls preload="metadata" playsinline poster="../embodiments/hitmonlee_v2/reports/videos/cp2_walk_omni_cycles_strip.png"><source src="../embodiments/hitmonlee_v2/reports/videos/cp2_walk_omni_cycles.mp4" type="video/mp4"/></video><figcaption><strong>VID 05.D // CYCLES MOTION REPLAY</strong><span>Photoreal metallic replay of MuJoCo joint rollouts</span></figcaption></figure>
+        </div>
+        <details class="spec-fold">
+          <summary><span class="fold-title">L1B // Live RL Training Telemetry Oscilloscopes</span><span class="dim">REWARD &amp; FORWARD VELOCITY</span></summary>
+          <div class="fold-body" style="padding:10px;"><div class="hairline-grid cols-2"><div class="hairline-cell" style="padding:10px;"><svg viewBox="0 0 560 192" style="width:100%;display:block;background:#0D0D0F;">
       <text x="14" y="20" fill="#F2F2F4" font-size="11" font-weight="600" letter-spacing="0.06em" font-family="monospace">MEAN EPISODE REWARD (pts)</text>
       <text x="546" y="20" text-anchor="end" fill="#9A9AA6" font-size="10.5" font-family="monospace">min 864.71 · max 4944.05 · latest 4944.05</text>
       <line x1="52" y1="32" x2="544" y2="32" stroke="#1E1E22" stroke-dasharray="2,3"/>
@@ -1026,11 +1090,8 @@ pokebot bench --robot hitmonlee_v2</code></pre>
       <text x="544" y="183" text-anchor="end" fill="#8E8E9E" font-size="10" font-family="monospace">500,004</text>
       <polygon fill="rgba(110,168,254,0.10)" points="52.0,164.0 52.0,164.0 175.0,71.1 298.0,50.1 421.0,32.0 544.0,33.7 544.0,164.0"/>
       <polyline fill="none" stroke="#6EA8FE" stroke-width="1.9" stroke-linejoin="round" points="52.0,164.0 175.0,71.1 298.0,50.1 421.0,32.0 544.0,33.7"/>
-    </svg></div></div>
-        <div class="stage-grid">
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/videos/checkpoint2_skills_grid.png" alt="FIG 05.C // CP2 9-SKILL SUITE (9/9) — Un-cheated vertical stairs, jumps, dojo bag, fall get-up &amp; Siuuu" loading="lazy"/><figcaption><strong>FIG 05.C // CP2 9-SKILL SUITE (9/9)</strong><span>Un-cheated vertical stairs, jumps, dojo bag, fall get-up &amp; Siuuu</span></figcaption></figure>
-          <figure class="stage-frame"><video controls preload="metadata" playsinline poster="../embodiments/hitmonlee_v2/reports/videos/cp2_walk_omni_cycles_strip.png"><source src="../embodiments/hitmonlee_v2/reports/videos/cp2_walk_omni_cycles.mp4" type="video/mp4"/></video><figcaption><strong>VID 05.D // CYCLES MOTION REPLAY</strong><span>Photoreal metallic replay of MuJoCo joint rollouts</span></figcaption></figure>
-        </div>
+    </svg></div></div></div>
+        </details>
         <div class="btn-row">
           <a class="btn btn-primary" href="training/cloud-gpu-rl-guide.md" target="_blank" rel="noopener">Cloud GPU RL Guide (MD)</a>
           <a class="btn" href="#arenas" data-nav="arenas">06 · Training Arenas →</a>
@@ -1080,16 +1141,18 @@ pokebot bench --robot hitmonlee_v2</code></pre>
           <figure class="stage-frame contain"><img src="training/city_arenas_photoreal_cycles.png" alt="FIG 06.B // TIER B · PHOTOREAL CYCLES CITIES — Singapore Marina Bay, Hong Kong Mid-Levels &amp; Tokyo Shibuya" loading="lazy"/><figcaption><strong>FIG 06.B // TIER B · PHOTOREAL CYCLES CITIES</strong><span>Singapore Marina Bay, Hong Kong Mid-Levels &amp; Tokyo Shibuya</span></figcaption></figure>
         </div>
 
-        <h2><span><span class="h2-idx">06.2</span>Out-of-Sample Fresh-Arena Generalization</span><span class="kicker">UNSEEN SEEDS · MASS &amp; FRICTION RANDOMIZATION</span></h2>
-        <details class="spec-fold"><summary><span>Out-of-Sample Fresh-Arena Scorecard (4 unseen arenas)</span><span class="dim">EXPAND ▾</span></summary><div class="fold-body" style="padding:0;"><div class="table-wrap" style="margin:0;border:none;"><table><thead><tr><th>Arena</th><th class="num">Seed</th><th>Mass / μ</th><th class="num">Survived</th><th class="num">Dist X</th><th class="num">Max Clr</th><th>Torque / Temp</th><th>Status</th></tr></thead><tbody><tr><td><code>flat_track</code></td><td class='num'>101</td><td class='mono'>1.02× · μ=1.01</td><td class='num'>8.0 s</td><td class='num'>+4.61 m</td><td class='num'>6.0 cm</td><td class='mono'>100% · 38.6°C</td><td><span class="sig sig-ok">PASS</span></td></tr><tr><td><code>wet_tile_curb</code></td><td class='num'>202</td><td class='mono'>1.02× · μ=0.86</td><td class='num'>8.0 s</td><td class='num'>+4.58 m</td><td class='num'>6.3 cm</td><td class='mono'>100% · 38.0°C</td><td><span class="sig sig-ok">PASS</span></td></tr><tr><td><code>sidewalk_obstacles</code></td><td class='num'>303</td><td class='mono'>1.02× · μ=0.83</td><td class='num'>5.5 s</td><td class='num'>+2.42 m</td><td class='num'>19.4 cm</td><td class='mono'>100% · 36.8°C</td><td><span class="sig sig-err">FALL</span></td></tr><tr><td><code>push_arena</code></td><td class='num'>404</td><td class='mono'>0.98× · μ=0.85</td><td class='num'>8.0 s</td><td class='num'>+0.02 m</td><td class='num'>0.6 cm</td><td class='mono'>70% · 25.0°C</td><td><span class="sig sig-ok">PASS</span></td></tr></tbody></table></div></div></details>
-
-        <h2><span><span class="h2-idx">06.3</span>Arena Generation &amp; Out-of-Sample Commands</span><span class="kicker">CONDA ACTIVATE POKEBOT</span></h2>
-        <pre><code>conda activate pokebot
+        <details class="spec-fold">
+          <summary><span class="fold-title">06.2 // Out-of-Sample Scorecard &amp; Arena CLI Commands</span><span class="dim">UNSEEN SEEDS · CLOUD GPU PACK</span></summary>
+          <div class="fold-body">
+            <details class="spec-fold"><summary><span>Out-of-Sample Fresh-Arena Scorecard (4 unseen arenas)</span><span class="dim">EXPAND ▾</span></summary><div class="fold-body" style="padding:0;"><div class="table-wrap" style="margin:0;border:none;"><table><thead><tr><th>Arena</th><th class="num">Seed</th><th>Mass / μ</th><th class="num">Survived</th><th class="num">Dist X</th><th class="num">Max Clr</th><th>Torque / Temp</th><th>Status</th></tr></thead><tbody><tr><td><code>flat_track</code></td><td class='num'>101</td><td class='mono'>1.02× · μ=1.01</td><td class='num'>8.0 s</td><td class='num'>+4.61 m</td><td class='num'>6.0 cm</td><td class='mono'>100% · 38.6°C</td><td><span class="sig sig-ok">PASS</span></td></tr><tr><td><code>wet_tile_curb</code></td><td class='num'>202</td><td class='mono'>1.02× · μ=0.86</td><td class='num'>8.0 s</td><td class='num'>+4.58 m</td><td class='num'>6.3 cm</td><td class='mono'>100% · 38.0°C</td><td><span class="sig sig-ok">PASS</span></td></tr><tr><td><code>sidewalk_obstacles</code></td><td class='num'>303</td><td class='mono'>1.02× · μ=0.83</td><td class='num'>5.5 s</td><td class='num'>+2.42 m</td><td class='num'>19.4 cm</td><td class='mono'>100% · 36.8°C</td><td><span class="sig sig-err">FALL</span></td></tr><tr><td><code>push_arena</code></td><td class='num'>404</td><td class='mono'>0.98× · μ=0.85</td><td class='num'>8.0 s</td><td class='num'>+0.02 m</td><td class='num'>0.6 cm</td><td class='mono'>70% · 25.0°C</td><td><span class="sig sig-ok">PASS</span></td></tr></tbody></table></div></div></details>
+            <pre style="margin-bottom:0;"><code>conda activate pokebot
 # Run 4-arena unseen out-of-sample evaluation grid &amp; scorecard
 python -m pokebot.sim.training.cli eval-oos embodiments/hitmonlee_v2
 
 # Export portable Cloud GPU RL training pack (RTX 4090 / A100)
 python entrypoints/export_gpu_training_pack.py --robot hitmonlee_v2</code></pre>
+          </div>
+        </details>
         <div class="btn-row">
           <a class="btn btn-primary" href="#sandbox" data-nav="sandbox">07 · Enter Interactive Sandbox Arena →</a>
         </div>
@@ -1147,10 +1210,15 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           </div>
         </div>
 
-        <div class="stage-grid">
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/videos/cp4_sg_apartment_preview.png" alt="FIG 07.A // SG APARTMENT SANDBOX — Default multi-room apartment arena" loading="lazy"/><figcaption><strong>FIG 07.A // SG APARTMENT SANDBOX</strong><span>Default multi-room apartment arena</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/videos/mujoco_pbr_showcase_preview.png" alt="FIG 07.B // 60 FPS INTERACTIVE LOD — ~40x faster visual meshes, 100% identical physics" loading="lazy"/><figcaption><strong>FIG 07.B // 60 FPS INTERACTIVE LOD</strong><span>~40x faster visual meshes, 100% identical physics</span></figcaption></figure>
-        </div>
+        <details class="spec-fold">
+          <summary><span class="fold-title">07.3 // Interactive Sandbox Visual Previews</span><span class="dim">SG APARTMENT &amp; 60 FPS LOD</span></summary>
+          <div class="fold-body">
+            <div class="stage-grid" style="margin:0;">
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/videos/cp4_sg_apartment_preview.png" alt="FIG 07.A // SG APARTMENT SANDBOX — Default multi-room apartment arena" loading="lazy"/><figcaption><strong>FIG 07.A // SG APARTMENT SANDBOX</strong><span>Default multi-room apartment arena</span></figcaption></figure>
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/videos/mujoco_pbr_showcase_preview.png" alt="FIG 07.B // 60 FPS INTERACTIVE LOD — ~40x faster visual meshes, 100% identical physics" loading="lazy"/><figcaption><strong>FIG 07.B // 60 FPS INTERACTIVE LOD</strong><span>~40x faster visual meshes, 100% identical physics</span></figcaption></figure>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 08 INTERFACES ==================== -->
@@ -1177,13 +1245,20 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           </table>
         </div>
 
-        <h2><span><span class="h2-idx">08.1</span>Visual Interface Proofs (Click to Zoom)</span><span class="kicker">ALL 8 SURFACES COVERED</span></h2>
+        <h2><span><span class="h2-idx">08.1</span>Visual Interface Proofs (Click to Zoom)</span><span class="kicker">SOFTWARE + ON-BODY OLEDS</span></h2>
         <div class="stage-grid">
           <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/interfaces_software_sheet.png" alt="FIG 08.A // SOFTWARE INTERFACES (#01, #02, #05–#08) — Sandbox HUD, Companion Web Cockpit 360° scope, Qwen chat, 500 Hz Replay &amp; CLI" loading="lazy"/><figcaption><strong>FIG 08.A // SOFTWARE INTERFACES (#01, #02, #05–#08)</strong><span>Sandbox HUD, Companion Web Cockpit 360° scope, Qwen chat, 500 Hz Replay &amp; CLI</span></figcaption></figure>
           <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/reports/interfaces_preview_sheet.png" alt="FIG 08.B // ON-BODY OLEDS (#03, #04) — Live pixel output from pokebot.hri.pixel_display &amp; qr_provisioning" loading="lazy"/><figcaption><strong>FIG 08.B // ON-BODY OLEDS (#03, #04)</strong><span>Live pixel output from pokebot.hri.pixel_display &amp; qr_provisioning</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet4_lowlight_lighting.png" alt="FIG 08.C // LOW-LIGHT OPTICS — Physical placement of living AMOLED eyes, 5 W TIR beam &amp; RGBW halos" loading="lazy"/><figcaption><strong>FIG 08.C // LOW-LIGHT OPTICS</strong><span>Physical placement of living AMOLED eyes, 5 W TIR beam &amp; RGBW halos</span></figcaption></figure>
-          <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/s4_night_rear.png" alt="FIG 08.D // REAR STEALTH OLED — Captive 4-bolt battery hatch + dead-front 128×128 QR/status bay" loading="lazy"/><figcaption><strong>FIG 08.D // REAR STEALTH OLED</strong><span>Captive 4-bolt battery hatch + dead-front 128×128 QR/status bay</span></figcaption></figure>
         </div>
+        <details class="spec-fold">
+          <summary><span class="fold-title">08.2 // Low-Light Optics &amp; Rear Stealth OLED Close-Ups</span><span class="dim">NIGHT STUDIO CYCLES RENDERS</span></summary>
+          <div class="fold-body">
+            <div class="stage-grid" style="margin:0;">
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/sheet4_lowlight_lighting.png" alt="FIG 08.C // LOW-LIGHT OPTICS — Physical placement of living AMOLED eyes, 5 W TIR beam &amp; RGBW halos" loading="lazy"/><figcaption><strong>FIG 08.C // LOW-LIGHT OPTICS</strong><span>Physical placement of living AMOLED eyes, 5 W TIR beam &amp; RGBW halos</span></figcaption></figure>
+              <figure class="stage-frame contain"><img src="../embodiments/hitmonlee_v2/renders/s4_night_rear.png" alt="FIG 08.D // REAR STEALTH OLED — Captive 4-bolt battery hatch + dead-front 128×128 QR/status bay" loading="lazy"/><figcaption><strong>FIG 08.D // REAR STEALTH OLED</strong><span>Captive 4-bolt battery hatch + dead-front 128×128 QR/status bay</span></figcaption></figure>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 09 VERIFICATION ==================== -->
@@ -1208,21 +1283,23 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           <a class="btn" href="../embodiments/hitmonlee_v2/reports/workbench_playtest_log.md" target="_blank" rel="noopener">Workbench Playtest Log (MD)</a>
         </div>
 
-        <h2><span><span class="h2-idx">09.1</span>32-Scenario Physics-Backed Playtest Matrix</span><span class="kicker">LIVE FROM OWNER_PLAYTEST_REPORT.JSON</span></h2>
-        <div class="filter-bar">
-          <div class="chip-group" id="ptFilters">
-            <button type="button" class="chip-btn active" data-pt-filter="all">All (32)</button>
-            <button type="button" class="chip-btn" data-pt-filter="PHYSICS_500HZ">Physics 500 Hz</button>
-            <button type="button" class="chip-btn" data-pt-filter="LIVE_CAM_PIXELS">Live Cam</button>
-            <button type="button" class="chip-btn" data-pt-filter="RT_CONCURRENCY">RT Jitter</button>
-            <button type="button" class="chip-btn" data-pt-filter="ARMED">Armed</button>
-          </div>
-          <span class="dim mono" id="ptCount" style="font-size:11px;">Showing 32 scenarios</span>
-        </div>
-        <div class="table-wrap">
-          <table id="ptTable">
-            <thead><tr><th>#</th><th>Scenario</th><th>Layers</th><th>Mode</th><th>Readiness</th><th>Status</th><th>Verified Evidence</th></tr></thead>
-            <tbody><tr data-mode="PHYSICS_500HZ" data-ready="ACTIVE_TODAY"><td class="mono dim">01</td><td><strong>Cold Boot POST Pass (Precharge, 34-DOF, Dual-IMU, 8x Real FSR)</strong></td><td><code>L0/L2</code></td><td><code>PHYSICS_500HZ</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">POST PASS — cleared for stand torque | 8x FSR=383.3N</td></tr>
+        <details class="spec-fold">
+          <summary><span class="fold-title">09.1 // Full 32-Scenario Physics-Backed Playtest Matrix</span><span class="dim">32/32 PASS · FILTERABLE</span></summary>
+          <div class="fold-body">
+            <div class="filter-bar" style="margin-top:0;">
+              <div class="chip-group" id="ptFilters">
+                <button type="button" class="chip-btn active" data-pt-filter="all">All (32)</button>
+                <button type="button" class="chip-btn" data-pt-filter="PHYSICS_500HZ">Physics 500 Hz</button>
+                <button type="button" class="chip-btn" data-pt-filter="LIVE_CAM_PIXELS">Live Cam</button>
+                <button type="button" class="chip-btn" data-pt-filter="RT_CONCURRENCY">RT Jitter</button>
+                <button type="button" class="chip-btn" data-pt-filter="ARMED">Armed</button>
+              </div>
+              <span class="dim mono" id="ptCount" style="font-size:11px;">Showing 32 scenarios</span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table id="ptTable">
+                <thead><tr><th>#</th><th>Scenario</th><th>Layers</th><th>Mode</th><th>Readiness</th><th>Status</th><th>Verified Evidence</th></tr></thead>
+                <tbody><tr data-mode="PHYSICS_500HZ" data-ready="ACTIVE_TODAY"><td class="mono dim">01</td><td><strong>Cold Boot POST Pass (Precharge, 34-DOF, Dual-IMU, 8x Real FSR)</strong></td><td><code>L0/L2</code></td><td><code>PHYSICS_500HZ</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">POST PASS — cleared for stand torque | 8x FSR=383.3N</td></tr>
 <tr data-mode="FULL_STACK" data-ready="ACTIVE_TODAY"><td class="mono dim">02</td><td><strong>Boot POST Fault Abort on Missing CAN Node</strong></td><td><code>L0</code></td><td><code>FULL_STACK</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">POST FAILED — torque locked out</td></tr>
 <tr data-mode="FULL_STACK" data-ready="ACTIVE_TODAY"><td class="mono dim">03</td><td><strong>54.6V Weipu Charger-Plugged Drive-Inhibit</strong></td><td><code>L0/L2</code></td><td><code>FULL_STACK</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">Charger plugged in — motion commands inhibited.</td></tr>
 <tr data-mode="FULL_STACK" data-ready="ACTIVE_TODAY"><td class="mono dim">04</td><td><strong>Morning Briefing (Fail-Closed Live Guard + Weather/MRT + Spatial Recall)</strong></td><td><code>L1/L4</code></td><td><code>FULL_STACK</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">Live fail-closed OK | I remember your water_bottle is in the study_desk.</td></tr>
@@ -1254,8 +1331,10 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
 <tr data-mode="FULL_STACK" data-ready="ACTIVE_TODAY"><td class="mono dim">30</td><td><strong>Echo-Gated Self-Speech (No False Stop) &amp; &lt;30ms EN/ZH Barge-In Cut</strong></td><td><code>L2/L4</code></td><td><code>FULL_STACK</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">Self-speech stop-word blocked; human barge-in cut in 0.011 ms</td></tr>
 <tr data-mode="RT_CONCURRENCY" data-ready="ACTIVE_TODAY"><td class="mono dim">31</td><td><strong>500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML</strong></td><td><code>L0/OS</code></td><td><code>RT_CONCURRENCY</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">ticks=500, p99_jitter=0.353ms, real_tau_span=34.4Nm</td></tr>
 <tr data-mode="PHYSICS_500HZ" data-ready="ACTIVE_TODAY"><td class="mono dim">32</td><td><strong>E-Stop Zero-Torque Cut, Signed SHA-256 OTA Auto-Rollback &amp; LKG Restore</strong></td><td><code>L0/OS</code></td><td><code>PHYSICS_500HZ</code></td><td><span class="sig sig-ok">ACTIVE</span></td><td><span class="sig sig-ok">PASS</span></td><td class="muted">0.0 Nm E-Stop cut + signed OTA rolled back to v2.1.0 + LKG restored</td></tr></tbody>
-          </table>
-        </div>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 10 BOM ==================== -->
@@ -1289,12 +1368,14 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
           </div>
         </div>
 
-        <h2><span><span class="h2-idx">10.2</span>Itemized BOM Ledger</span><span class="kicker" id="bomCount">SHOWING 35/35 · $17,954 · 38.915 KG</span></h2>
-        <div class="filter-bar">
-          <input type="search" id="bomSearch" placeholder="Search part, MPN, or supplier..." style="min-width:260px;"/>
-          <select id="bomSubFilter">
-            <option value="">All Subsystems</option>
-            <option value="Actuators">Actuators ($4,150)</option>
+        <details class="spec-fold">
+          <summary><span class="fold-title">10.2 // Full Itemized BOM Ledger (35 Lines · Search &amp; Filter)</span><span class="dim" id="bomCount">SHOWING 35/35 · $17,954 · 38.915 KG</span></summary>
+          <div class="fold-body">
+            <div class="filter-bar" style="margin-top:0;">
+              <input type="search" id="bomSearch" placeholder="Search part, MPN, or supplier..." style="min-width:260px;"/>
+              <select id="bomSubFilter">
+                <option value="">All Subsystems</option>
+                <option value="Actuators">Actuators ($4,150)</option>
 <option value="Structure &amp; CNC">Structure &amp; CNC ($2,600)</option>
 <option value="Exterior Armor">Exterior Armor ($1,350)</option>
 <option value="Compute &amp; Comms">Compute &amp; Comms ($1,350)</option>
@@ -1319,12 +1400,12 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
 <option value="Pixel Screen">Pixel Screen ($25)</option>
 <option value="Touch Sensor">Touch Sensor ($20)</option>
 <option value="Light Sensor">Light Sensor ($5)</option>
-          </select>
-        </div>
-        <div class="table-wrap">
-          <table id="bomTable">
-            <thead><tr><th>ID</th><th>Subsystem</th><th>Part / MPN</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Ext</th><th class="num">Mass</th><th>SG / SZ Supplier</th><th class="num">Lead</th></tr></thead>
-            <tbody><tr data-sub="Actuators" data-cost="1020.00" data-mass="5.6800"><td><code>ACT-01</code></td><td>Actuators</td><td>RobStride RS-04 QDD (120 Nm peak, 9:1, 48V, CAN-FD) — 灵足时代官方直营</td><td class="num">4</td><td class="num">$255</td><td class="num"><strong>$1,020</strong></td><td class="num">5.680 kg</td><td class="muted">RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥1,199-¥1,599)</td><td class="num">1-2w</td></tr>
+              </select>
+            </div>
+            <div class="table-wrap" style="margin-bottom:0;">
+              <table id="bomTable">
+                <thead><tr><th>ID</th><th>Subsystem</th><th>Part / MPN</th><th class="num">Qty</th><th class="num">Unit</th><th class="num">Ext</th><th class="num">Mass</th><th>SG / SZ Supplier</th><th class="num">Lead</th></tr></thead>
+                <tbody><tr data-sub="Actuators" data-cost="1020.00" data-mass="5.6800"><td><code>ACT-01</code></td><td>Actuators</td><td>RobStride RS-04 QDD (120 Nm peak, 9:1, 48V, CAN-FD) — 灵足时代官方直营</td><td class="num">4</td><td class="num">$255</td><td class="num"><strong>$1,020</strong></td><td class="num">5.680 kg</td><td class="muted">RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥1,199-¥1,599)</td><td class="num">1-2w</td></tr>
 <tr data-sub="Actuators" data-cost="1800.00" data-mass="7.0400"><td><code>ACT-02</code></td><td>Actuators</td><td>RobStride RS-03 QDD (60 Nm peak, 9:1, 48V, CAN-FD) — 灵足时代官方直营</td><td class="num">8</td><td class="num">$225</td><td class="num"><strong>$1,800</strong></td><td class="num">7.040 kg</td><td class="muted">RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥999)</td><td class="num">1-2w</td></tr>
 <tr data-sub="Actuators" data-cost="580.00" data-mass="1.6200"><td><code>ACT-03</code></td><td>Actuators</td><td>RobStride RS-02 QDD (17 Nm peak, dual magnetic encoder, 48V) — 灵足时代官方直营</td><td class="num">4</td><td class="num">$145</td><td class="num"><strong>$580</strong></td><td class="num">1.620 kg</td><td class="muted">RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥699)</td><td class="num">1-2w</td></tr>
 <tr data-sub="Actuators" data-cost="750.00" data-mass="1.8600"><td><code>ACT-04</code></td><td>Actuators</td><td>RobStride RS-00 QDD (14 Nm peak, 10:1, 48V) — 灵足时代官方直营</td><td class="num">6</td><td class="num">$125</td><td class="num"><strong>$750</strong></td><td class="num">1.860 kg</td><td class="muted">RobStride Official (www.robstride.com / 淘宝灵足时代官方企业店 ¥598)</td><td class="num">1-2w</td></tr>
@@ -1359,8 +1440,10 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
 <tr data-sub="Force &amp; Tactile Sensor" data-cost="170.00" data-mass="0.0300"><td><code>SEN-03:tactile_fingertips_and_palms</code></td><td>Force &amp; Tactile Sensor</td><td>6x Custom 8x12mm JLCPCB Flex PCBs (MLX90393 + BMP390) + 2x Palm FSR Grip Pads</td><td class="num">8</td><td class="num">$21</td><td class="num"><strong>$170</strong></td><td class="num">0.030 kg</td><td class="muted">JLCPCB Flex PCBA + DigiKey SG (MLX90393/BMP390)</td><td class="num">1-3w</td></tr>
 <tr data-sub="Force Sensor" data-cost="170.00" data-mass="0.0800"><td><code>SEN-03:force_foot_soles</code></td><td>Force Sensor</td><td>8x Tekscan FlexiForce A201-100 (0.203mm thin, 51mm trimmed, epoxy edge-sealed IP67)</td><td class="num">8</td><td class="num">$21</td><td class="num"><strong>$170</strong></td><td class="num">0.080 kg</td><td class="muted">DigiKey SG / Mouser SG</td><td class="num">1-3w</td></tr>
 <tr data-sub="IMU" data-cost="450.00" data-mass="0.0250"><td><code>SEN-01:imu_dual_redundant</code></td><td>IMU</td><td>Xsens MTi-3 Primary IMU + Bosch BMI088 Backup IMU (lever-arm compensated voting)</td><td class="num">2</td><td class="num">$225</td><td class="num"><strong>$450</strong></td><td class="num">0.025 kg</td><td class="muted">DigiKey SG / Mouser SG</td><td class="num">1-3w</td></tr></tbody>
-          </table>
-        </div>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 11 ASSEMBLY GUIDE ==================== -->
@@ -1385,12 +1468,14 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
         <h2><span><span class="h2-idx">11.2</span>Step-by-Step Build Sequence</span><span class="kicker">CLICK ANY REFERENCE SHEET TO ZOOM</span></h2>
         <div class="lego-row" data-step-id="asm-01"><label class="lego-check"><input type="checkbox" class="asm-check" data-key="pokebot_asm_hitmonlee_v2_01"/><span class="mono">STEP 01</span></label><div class="lego-body"><h3>Bench Pre-Prep</h3><p class="muted">Press M3/M4 brass heat-set inserts into all PA12 MJF bronze armor bosses and apply Loctite 243 only to metal-to-metal threads.</p></div><img class="step-thumb zoomable" src="../embodiments/hitmonlee_v2/reports/blueprints/blueprints_index.png" alt="Step 01 — Bench Pre-Prep" loading="lazy"/></div><div class="lego-row" data-step-id="asm-02"><label class="lego-check"><input type="checkbox" class="asm-check" data-key="pokebot_asm_hitmonlee_v2_02"/><span class="mono">STEP 02</span></label><div class="lego-body"><h3>Core Skeleton &amp; Pelvis Bridge</h3><p class="muted">Bolt <code>torso_spine_7075</code> directly onto <code>pelvis_bridge_7075</code> via the rigid 4× M5 waist flange (matches rigid torso-pelvis weld in MJCF; 0 waist actuators) and slide the flexible thin-walled <code>waist_bellows</code> over the central column.</p></div><img class="step-thumb zoomable" src="../embodiments/hitmonlee_v2/renders/s3_xray_fullbody.png" alt="Step 02 — Core Skeleton &amp; Pelvis Bridge" loading="lazy"/></div><div class="lego-row" data-step-id="asm-03"><label class="lego-check"><input type="checkbox" class="asm-check" data-key="pokebot_asm_hitmonlee_v2_03"/><span class="mono">STEP 03</span></label><div class="lego-body"><h3>Legs &amp; Closed-Chain Ankles</h3><p class="muted">Bolt <code>RS-04</code> hip/knee drums to <code>thigh_spine_7075</code> &amp; <code>shank_spine_7075</code>, slide <code>thigh_bellows</code> &amp; <code>shank_bellows</code> into retention collars, link <code>ankle_collar_cranks</code> to <code>ankle_clevis</code> via twin <code>ankle_rod_short/long</code> pushrods, then seat <code>foot_*_bronze</code> + <code>foot_*_claws</code> with 4× M5 SHCS per foot.</p></div><img class="step-thumb zoomable" src="../embodiments/hitmonlee_v2/renders/s3_closeup_ankle_crouch.png" alt="Step 03 — Legs &amp; Closed-Chain Ankles" loading="lazy"/></div><div class="lego-row" data-step-id="asm-04"><label class="lego-check"><input type="checkbox" class="asm-check" data-key="pokebot_asm_hitmonlee_v2_04"/><span class="mono">STEP 04</span></label><div class="lego-body"><h3>Arms &amp; Active 3-Finger Hands</h3><p class="muted">Mount <code>RS-02</code> shoulders + <code>shoulder_collar_*</code>, <code>upper_arm_spine_7075</code>, <code>RS-00</code> elbows, <code>forearm_spine_7075</code>, <code>RS-00</code> wrists, and tendon-routed 3-finger hands (<code>hand_palm_frame</code> + <code>hand_palm_bronze</code> + articulated phalanges).</p></div><img class="step-thumb zoomable" src="../embodiments/hitmonlee_v2/renders/s3_closeup_fist.png" alt="Step 04 — Arms &amp; Active 3-Finger Hands" loading="lazy"/></div><div class="lego-row" data-step-id="asm-05"><label class="lego-check"><input type="checkbox" class="asm-check" data-key="pokebot_asm_hitmonlee_v2_05"/><span class="mono">STEP 05</span></label><div class="lego-body"><h3>Internal Electronics, Audio &amp; Lighting</h3><p class="muted">Install Jetson Orin NX + PDB + 57 V OVP chopper (<code>electronics_stack</code>), 2× Delta BFB0712HH-A 75.7×75.7×25 mm high-SP centrifugal blowers (<code>WIR-01</code>), <code>realsense_d435i</code>, <code>LGT-01</code> 2× Waveshare 1.64&quot; Living AMOLED Eyes + 5 W TIR torch + 12 V WS2814 RGBW COB halo rings + rear 128×128 stealth OLED + 15 W IP65 speaker / ReSpeaker 4-mic array, and route CAN harnesses straight through the axial bores of all four hollow 7075-T6 limb spines.</p></div><img class="step-thumb zoomable" src="../embodiments/hitmonlee_v2/reports/sheet7_world_interaction_io.png" alt="Step 05 — Internal Electronics, Audio &amp; Lighting" loading="lazy"/></div><div class="lego-row" data-step-id="asm-06"><label class="lego-check"><input type="checkbox" class="asm-check" data-key="pokebot_asm_hitmonlee_v2_06"/><span class="mono">STEP 06</span></label><div class="lego-body"><h3>Clamshell Closure &amp; Quick-Swap Battery</h3><p class="muted">Close <code>pelvis_front_clamshell</code> + <code>pelvis_rear_clamshell</code> (4× M4×20 from exterior rear pockets), close <code>torso_front_clamshell</code> (pre-fitted with <code>visor_left/right</code> &amp; <code>eye_left/right</code>) + <code>torso_rear_clamshell</code> (6× M4×25 from exterior rear pockets + EPDM cord), slide in the <code>13S4P 842 Wh</code> battery cartridge straight along <code>-X</code>, and lock <code>torso_battery_hatch</code> (pre-fitted with <code>rear_vent_backing</code>) with 4× exterior captive M4×14 screws.</p></div><img class="step-thumb zoomable" src="../embodiments/hitmonlee_v2/renders/sheet6_workbench_playtest.png" alt="Step 06 — Clamshell Closure &amp; Quick-Swap Battery" loading="lazy"/></div>
 
-        <details class="spec-fold" open>
-          <summary><span>11.3 // Fastener, Insert &amp; Torque Schedule</span><span class="dim">11 HARDWARE GROUPS</span></summary>
-          <div class="fold-body" style="padding:0;">
-            <table>
-              <thead><tr><th>Fastener / Hardware</th><th class="num">Qty</th><th>Tool</th><th class="num">Torque</th><th>Locations</th></tr></thead>
-              <tbody><tr><td><strong>M8 × 25 mm Forged Shoulder Bolt &amp; Lifting Bail Hardware (17-4PH / 12.9)</strong></td><td class="num">1</td><td><code>6 mm hex key</code></td><td class="num">18.0 Nm</td><td class="muted">Gantry lifting O-ring directly into 7075-T6 torso spine crown lug (1×)</td></tr>
+        <details class="spec-fold">
+          <summary><span class="fold-title">11.3 // Fastener Torque Schedule, Per-Zone Joinery &amp; DFM Containment</span><span class="dim">11 GROUPS · 9 ZONES</span></summary>
+          <div class="fold-body">
+            <div class="kicker kicker-bronze" style="margin-bottom:6px;">FASTENER &amp; TORQUE SCHEDULE</div>
+            <div class="table-wrap" style="margin-top:0;">
+              <table>
+                <thead><tr><th>Fastener / Hardware</th><th class="num">Qty</th><th>Tool</th><th class="num">Torque</th><th>Locations</th></tr></thead>
+                <tbody><tr><td><strong>M8 × 25 mm Forged Shoulder Bolt &amp; Lifting Bail Hardware (17-4PH / 12.9)</strong></td><td class="num">1</td><td><code>6 mm hex key</code></td><td class="num">18.0 Nm</td><td class="muted">Gantry lifting O-ring directly into 7075-T6 torso spine crown lug (1×)</td></tr>
 <tr><td><strong>M5 × 20 mm ISO 4762 SHCS (12.9 Alloy Steel)</strong></td><td class="num">20</td><td><code>4 mm hex key</code></td><td class="num">5.5 Nm</td><td class="muted">Rigid 7075-T6 torso-to-pelvis waist flange (4×), Foot boots through 14 mm sole plinth into ankle_clevis M5 taps (8×), Ankle/Knee yoke tie bolts (8×)</td></tr>
 <tr><td><strong>M4 × 25 mm ISO 4762 SHCS (A2-70 Stainless)</strong></td><td class="num">6</td><td><code>3 mm hex key</code></td><td class="num">2.6 Nm</td><td class="muted">Rear-accessible Torso clamshell perimeter through rear counterbores into front M4 inserts (6×, &gt;=8 mm thread engagement)</td></tr>
 <tr><td><strong>M4 × 20 mm ISO 4762 SHCS (A2-70 Stainless)</strong></td><td class="num">10</td><td><code>3 mm hex key</code></td><td class="num">2.6 Nm</td><td class="muted">Rear-accessible Pelvis clamshell bolts (4×), Foot talon vertical cross-lock bolts through sole ports into drilled shanks (6×)</td></tr>
@@ -1401,16 +1486,13 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
 <tr><td><strong>Precision Dowel Pins (Ø3×10 mm &amp; Ø4×12 mm Hardened Steel)</strong></td><td class="num">18</td><td><code>Light arbor press</code></td><td class="num">—</td><td class="muted">Clamshell alignment (torso &amp; pelvis), knee guard anti-rotation, foot talon shear alignment</td></tr>
 <tr><td><strong>EPDM 1.5 mm O-Ring Weather-Seal Cord (IP54)</strong></td><td class="num">2</td><td><code>Cyanoacrylate splice</code></td><td class="num">—</td><td class="muted">Torso clamshell seam &amp; rear battery hatch perimeter (rain/splash protection)</td></tr>
 <tr><td><strong>Loctite 243 (Medium-Strength Blue Threadlocker)</strong></td><td class="num">1</td><td><code>10 ml bottle</code></td><td class="num">—</td><td class="muted">All metal-to-metal aluminum &amp; actuator flange fasteners (NEVER apply to PA12 plastic!)</td></tr></tbody>
-            </table>
-          </div>
-        </details>
-
-        <details class="spec-fold">
-          <summary><span>11.4 // Per-Zone Joinery &amp; Field-Service Access</span><span class="dim">9 ZONES</span></summary>
-          <div class="fold-body" style="padding:0;">
-            <table>
-              <thead><tr><th>Zone</th><th>Parent</th><th>Fastening</th><th>Service Access</th></tr></thead>
-              <tbody><tr><td><strong>1. Head Crown, Brow &amp; Recessed Visor Eyes</strong></td><td><code>torso_spine_7075</code></td><td>4x M3 brass heat-set inserts molded into internal visor perimeter bosses + cast PC lens seated with 1.0 mm EPDM dust gasket; rear LED diffuser PCB clipped behind U-eye apertures.</td><td class="muted">Internal access through rear torso battery/service hatch &amp; front/rear vertical split seam (M4 hex key).</td></tr>
+              </table>
+            </div>
+            <div class="kicker kicker-bronze" style="margin:14px 0 6px;">PER-ZONE JOINERY &amp; FIELD-SERVICE ACCESS</div>
+            <div class="table-wrap" style="margin-top:0;">
+              <table>
+                <thead><tr><th>Zone</th><th>Parent</th><th>Fastening</th><th>Service Access</th></tr></thead>
+                <tbody><tr><td><strong>1. Head Crown, Brow &amp; Recessed Visor Eyes</strong></td><td><code>torso_spine_7075</code></td><td>4x M3 brass heat-set inserts molded into internal visor perimeter bosses + cast PC lens seated with 1.0 mm EPDM dust gasket; rear LED diffuser PCB clipped behind U-eye apertures.</td><td class="muted">Internal access through rear torso battery/service hatch &amp; front/rear vertical split seam (M4 hex key).</td></tr>
 <tr><td><strong>2. Rear Torso, Lifting O-Ring, Battery Hatch &amp; Cooling Louvers</strong></td><td><code>torso_spine_7075</code></td><td>Front/Rear 2-piece clamshell bolted via 6x rear-accessible counterbored M4x25 SHCS into PA12 front-clamshell M4 heat-set inserts; battery hatch secured by 4x exterior counterbored captive M4x14 SHCS into rear-clamshell M4 insert receivers (with rear_vent_backing bolted to inner hatch face); 17-4PH forged lifting O-ring threaded M8 directly into 7075-T6 spine crown tie beam (SF &gt;= 5.0).</td><td class="muted">Rear battery door lifts off in &lt;20 s for hot-swap 13S4P pack removal; rear blowers tucked +27 mm forward inside recessed exhaust plenum.</td></tr>
 <tr><td><strong>3. Shoulders, Pauldrons &amp; Upper-Arm Collar Interface</strong></td><td><code>shoulder_collar_left</code></td><td>Pauldron bolts via 4x M3 SHCS + heat-set inserts to RS-02 outer rotor flange; upper-arm TPU 90A bellows seats into machined 3 mm retention groove on dark-gunmetal shoulder collar.</td><td class="muted">2-piece clamshell or slip-over outer cap fastened from inner collar rim before sliding upper-arm bellows up.</td></tr>
 <tr><td><strong>4. Elbows, Hinge Shroud &amp; Forearm Bellows Collar</strong></td><td><code>forearm_spine_7075</code></td><td>2-piece bolted bronze cuff (2x M3 lateral SHCS into 7075-T6 elbow clevis ears); top and bottom machined dark-gunmetal bellows clamping rings retain upper-arm &amp; pewter forearm TPU sleeves.</td><td class="muted">Outer/rear armor half bolts onto forearm clevis after RS-00 elbow drum is pinned; full hex-key access from rear.</td></tr>
@@ -1419,19 +1501,17 @@ pokebot sandbox --arena sg_apartment --qwen</code></pre>
 <tr><td><strong>7. Outer Hip Caps, Hip Shrouds &amp; Thigh Bellows</strong></td><td><code>hip_shroud_left</code></td><td>Outer bronze hip cap bolts directly onto RS-04 hip-pitch rotor flange (4x M4); machined dark-gunmetal hip shroud clamps top end of corrugated thigh TPU bellows.</td><td class="muted">Direct outward bolt-on removal of bronze hip dome exposes RS-04 CAN connector and encoder zeroing port.</td></tr>
 <tr><td><strong>8. Sculpted Knee Guards &amp; Closed-Chain Rear Ankle Pushrods</strong></td><td><code>ankle_collar_cranks</code></td><td>Beveled bronze knee shield bolts via 2x M4 SHCS + dowel pins to front faces of knee yoke; twin rear two-stage 7075-T6 pushrods pin via M5 spherical rod ends between rear knee yoke and heel clevis ears.</td><td class="muted">Front knee cap unbolts with 2 M4 screws for immediate RS-04 knee servicing; rear pushrods detach via 2 M5 clevis bolts.</td></tr>
 <tr><td><strong>9. Sculpted Bronze Foot Boots, 3 Curved Talons &amp; Rubber Sole</strong></td><td><code>ankle_clevis</code></td><td>Hollow sculpted bronze boot drops over 7075-T6 ankle clevis + sole core and bolts upward via 4x M5 counterbored SHCS from bottom sole plate; 3 discrete CNC 6061-T6 talons seat in recessed bronze toe sockets and bolt via 3x M4 SHCS from underneath; Shore 65A rubber tread bonds to bottom sole plate.</td><td class="muted">Bottom-up M5 sole plate bolting gives clean exterior bronze with zero exposed top fasteners; individual talons replaceable in 2 min.</td></tr></tbody>
-            </table>
-          </div>
-        </details>
-
-        <details class="spec-fold">
-          <summary><span>11.5 // Automated DFM Containment Verification</span><span class="sig sig-ok">ALL PASS</span></summary>
-          <div class="fold-body"><ul style="margin:0;padding-left:18px;color:var(--ink-2);font-size:12.5px;"><li>Overall DFM Audit: <code>PASS</code> (<code>6</code> containment checks, <code>5</code> watertight split clamshells)</li>
+              </table>
+            </div>
+            <div class="kicker kicker-bronze" style="margin:14px 0 6px;">AUTOMATED DFM CONTAINMENT CHECKS</div>
+            <ul style="margin:0;padding-left:18px;color:var(--ink-2);font-size:12.5px;"><li>Overall DFM Audit: <code>PASS</code> (<code>6</code> containment checks, <code>5</code> watertight split clamshells)</li>
 <li><code>battery_pack_13s4p</code> inside <code>torso_monocoque_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>1.5 mm</code>)</li>
 <li><code>electronics_stack</code> inside <code>torso_monocoque_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>1.5 mm</code>)</li>
 <li><code>rear_vent_backing</code> inside <code>torso_monocoque_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>1.5 mm</code>)</li>
 <li><code>torso_spine_7075</code> inside <code>torso_monocoque_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>2.0 mm</code>)</li>
 <li><code>pelvis_bridge_7075</code> inside <code>pelvis_armor_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>2.0 mm</code>)</li>
-<li><code>hand_palm_frame</code> inside <code>hand_palm_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>2.5 mm</code>)</li></ul></div>
+<li><code>hand_palm_frame</code> inside <code>hand_palm_bronze</code>: <code>PASS</code> (max outside hull = <code>0.0 mm</code>, limit <code>2.5 mm</code>)</li></ul>
+          </div>
         </details>
 
         <div class="btn-row">
@@ -1510,18 +1590,22 @@ pokebot bench --robot hitmonlee_v2</code></pre>
         <pre><code># Launch the authenticated Companion Cockpit on the robot (open from phone or laptop)
 pokebot app --host 0.0.0.0 --port 8765</code></pre>
 
-        <h2><span><span class="h2-idx">12.5</span>Pre-Release Home Safety &amp; Privacy Checklist</span><span class="kicker">CONFIG/DEFAULT_OS_CONFIG.JSON</span></h2>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Safety / Privacy Gate</th><th>Mechanism</th><th>Verify Before Untethered Home Use</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Owner Authentication</strong></td><td>PBKDF2-SHA256 PIN + HMAC</td><td>Confirm custom PIN works &amp; Guest role is blocked from E-Stop clear, cameras &amp; memory wipe</td></tr>
-              <tr><td><strong>Private Room Geofence</strong></td><td><code>bathroom</code>, <code>bedroom</code> polygons</td><td>Command "Go to the bathroom" — robot must verbally refuse &amp; block camera stream</td></tr>
-              <tr><td><strong>Privacy Mute Mode</strong></td><td>Hardware mic + cam cut</td><td>Toggle Privacy Mute in Cockpit — rear OLED displays <code>CAM OFF</code> &amp; API returns <code>403</code></td></tr>
-              <tr><td><strong>Wireless E-Stop &amp; Watchdog</strong></td><td>433/920 MHz ISM + STM32</td><td>Confirm <code>&lt;10 ms</code> torque-zero cut &amp; safe zero-torque fallback if Jetson stalls</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <details class="spec-fold">
+          <summary><span class="fold-title">12.5 // Pre-Release Home Safety &amp; Privacy Checklist</span><span class="dim">PIN · GEOFENCE · PRIVACY MUTE · E-STOP</span></summary>
+          <div class="fold-body" style="padding:0;">
+            <div class="table-wrap" style="margin:0;border:none;">
+              <table>
+                <thead><tr><th>Safety / Privacy Gate</th><th>Mechanism</th><th>Verify Before Untethered Home Use</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Owner Authentication</strong></td><td>PBKDF2-SHA256 PIN + HMAC</td><td>Confirm custom PIN works &amp; Guest role is blocked from E-Stop clear, cameras &amp; memory wipe</td></tr>
+                  <tr><td><strong>Private Room Geofence</strong></td><td><code>bathroom</code>, <code>bedroom</code> polygons</td><td>Command "Go to the bathroom" — robot must verbally refuse &amp; block camera stream</td></tr>
+                  <tr><td><strong>Privacy Mute Mode</strong></td><td>Hardware mic + cam cut</td><td>Toggle Privacy Mute in Cockpit — rear OLED displays <code>CAM OFF</code> &amp; API returns <code>403</code></td></tr>
+                  <tr><td><strong>Wireless E-Stop &amp; Watchdog</strong></td><td>433/920 MHz ISM + STM32</td><td>Confirm <code>&lt;10 ms</code> torque-zero cut &amp; safe zero-torque fallback if Jetson stalls</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <!-- ==================== 13 IRL DEMOS ==================== -->
@@ -1599,13 +1683,56 @@ pokebot hub</code></pre>
       });
       prevBtn.addEventListener("click", () => { const i = ORDER.indexOf(current); if (i > 0) showChapter(ORDER[i - 1], true); });
       nextBtn.addEventListener("click", () => { const i = ORDER.indexOf(current); if (i < ORDER.length - 1) showChapter(ORDER[i + 1], true); });
-      document.getElementById("menuToggle").addEventListener("click", () => sidebar.classList.toggle("open"));
+      // Collapsible sidebar (desktop + mobile) + Global Calm / Expanded Density Switch
+      const railBtn = document.getElementById("menuToggle");
+      function setRailCollapsed(collapsed) {
+        document.body.classList.toggle("rail-collapsed", collapsed);
+        if (railBtn) railBtn.textContent = collapsed ? "»" : "«";
+        try { localStorage.setItem("pokebot_rail_collapsed", collapsed ? "1" : "0"); } catch (e) {}
+      }
+      if (railBtn) {
+        railBtn.addEventListener("click", () => {
+          if (window.innerWidth <= 960) {
+            sidebar.classList.toggle("open");
+          } else {
+            setRailCollapsed(!document.body.classList.contains("rail-collapsed"));
+          }
+        });
+      }
+      try {
+        if (window.innerWidth > 960 && localStorage.getItem("pokebot_rail_collapsed") === "1") {
+          setRailCollapsed(true);
+        }
+      } catch (e) {}
+
+      const modeCalmBtn = document.getElementById("modeCalm");
+      const modeExpBtn = document.getElementById("modeExpanded");
+      function setDensityMode(mode, persist) {
+        const expanded = (mode === "expanded");
+        if (modeCalmBtn) modeCalmBtn.classList.toggle("active", !expanded);
+        if (modeExpBtn) modeExpBtn.classList.toggle("active", expanded);
+        document.querySelectorAll("details.spec-fold").forEach((d) => { d.open = expanded; });
+        if (persist) { try { localStorage.setItem("pokebot_view_density", expanded ? "expanded" : "calm"); } catch (e) {} }
+      }
+      if (modeCalmBtn) modeCalmBtn.addEventListener("click", () => setDensityMode("calm", true));
+      if (modeExpBtn) modeExpBtn.addEventListener("click", () => setDensityMode("expanded", true));
+      try {
+        const savedDensity = localStorage.getItem("pokebot_view_density") || "calm";
+        setDensityMode(savedDensity, false);
+      } catch (e) { setDensityMode("calm", false); }
+
       window.addEventListener("hashchange", () => showChapter((location.hash || "#intro").slice(1), false));
       window.addEventListener("popstate", () => showChapter((location.hash || "#intro").slice(1), false));
 
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName || "").toUpperCase();
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === "[") {
+          e.preventDefault();
+          if (window.innerWidth <= 960) sidebar.classList.toggle("open");
+          else setRailCollapsed(!document.body.classList.contains("rail-collapsed"));
+          return;
+        }
         const idx = ORDER.indexOf(current);
         if (e.key === "ArrowLeft" && idx > 0) { e.preventDefault(); showChapter(ORDER[idx - 1], true); }
         else if (e.key === "ArrowRight" && idx < ORDER.length - 1) { e.preventDefault(); showChapter(ORDER[idx + 1], true); }
