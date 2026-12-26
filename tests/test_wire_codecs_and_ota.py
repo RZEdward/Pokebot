@@ -10,7 +10,7 @@ import mujoco
 import numpy as np
 import pytest
 
-from pokebot_hardware import (
+from pokebot.hal import (
     JointCommand,
     MuJoCoRobotHAL,
     ankle_joint_to_pushrods,
@@ -26,7 +26,7 @@ from pokebot_hardware import (
     unpack_stm32_heartbeat,
     verify_dxl_packet_crc,
 )
-from pokebot_os.ota_manager import SignedOTAManager
+from pokebot.os.ota_manager import SignedOTAManager
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

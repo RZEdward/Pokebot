@@ -25,7 +25,7 @@ flowchart LR
         S4["4-Mic DoA + UWB + Dual IMU"]
     end
 
-    subgraph BUS["Decoupled Core Contracts (src/pokebot_runtime/)"]
+    subgraph BUS["Decoupled Core Contracts (src/pokebot/{hri,control,autonomy}/)"]
         WIO["WorldIO Snapshot<br/>(world_io.py)"]
         VH["VisionHealthMonitor<br/>(vision_health.py)"]
         ARB["BehaviorTree & Safety Arbiter<br/>(CP3 Upgradeable)"]

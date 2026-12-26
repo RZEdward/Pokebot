@@ -30,7 +30,7 @@ def main() -> int:
     parser.add_argument("--stride", type=int, default=1)
     args = parser.parse_args()
 
-    from pokebot_factory.render_mujoco_cycles import export_mujoco_replay_bundle, render_cycles_replay_video
+    from pokebot.factory.render.render_mujoco_cycles import export_mujoco_replay_bundle, render_cycles_replay_video
 
     emb = REPO_ROOT / "embodiments" / args.robot
     xml_p = emb / "build" / f"{args.robot}_metallic.xml"
@@ -40,7 +40,7 @@ def main() -> int:
         out_mp4 = Path(args.out).resolve() if args.out else bundle_p.with_suffix(".mp4")
     elif args.demo:
         import numpy as np
-        from pokebot_training.programmed_actions_sim import record_action_qpos_trajectory
+        from pokebot.sim.training.programmed_actions_sim import record_action_qpos_trajectory
 
         qpos_seq, fps = record_action_qpos_trajectory(emb, args.demo, fps=20)
         bundle_p = emb / "reports" / "videos" / f"cycles_replay_{args.demo}.npz"

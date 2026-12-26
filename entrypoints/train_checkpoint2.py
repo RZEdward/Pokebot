@@ -37,7 +37,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    from pokebot_training.checkpoint2_rl import verify_checkpoint2_framework
+    from pokebot.sim.training.checkpoint2_rl import verify_checkpoint2_framework
 
     emb = REPO_ROOT / "embodiments" / args.robot
     rep = verify_checkpoint2_framework(

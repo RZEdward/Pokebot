@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pokebot_os.owner_playtest import run_owner_playtest
+from pokebot.os.owner_playtest import run_owner_playtest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

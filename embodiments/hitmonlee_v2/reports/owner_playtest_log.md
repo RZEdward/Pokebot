@@ -35,5 +35,5 @@
 | 28 | **Low-Battery (<15%) Auto-Dock -> Align -> Charging Inhibit** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | LOW_BATT_RTH->DOCK_ALIGN->CHARGING_DRIVE_INHIBIT |
 | 29 | **Quiet Hours (23:20 SGT) Free-Roam Suppression & Low Vol** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Free-will suppressed; vol=35%, OLED=30% |
 | 30 | **Echo-Gated Self-Speech (No False Stop) & <30ms EN/ZH Barge-In Cut** | `L2/L4` | `FULL_STACK` | `ACTIVE_TODAY` | PASS | Self-speech stop-word blocked; human barge-in cut in 0.011 ms |
-| 31 | **500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML** | `L0/OS` | `RT_CONCURRENCY` | `ACTIVE_TODAY` | PASS | ticks=500, p99_jitter=0.016ms, real_tau_span=34.4Nm |
+| 31 | **500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML** | `L0/OS` | `RT_CONCURRENCY` | `ACTIVE_TODAY` | PASS | ticks=500, p99_jitter=0.353ms, real_tau_span=34.4Nm |
 | 32 | **E-Stop Zero-Torque Cut, Signed SHA-256 OTA Auto-Rollback & LKG Restore** | `L0/OS` | `PHYSICS_500HZ` | `ACTIVE_TODAY` | PASS | 0.0 Nm E-Stop cut + signed OTA rolled back to v2.1.0 + LKG restored |

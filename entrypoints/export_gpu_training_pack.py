@@ -20,8 +20,8 @@ if str(SRC_DIR) not in sys.path:
 
 
 def export_gpu_pack(robot_id: str, out_zip: Path) -> Path:
-    from pokebot_training.checkpoint2_rl import require_checkpoint1_training_authority
-    from pokebot_training.cp2_envs import ALL_CP2_SKILLS, ensure_cp2_arena_xml
+    from pokebot.sim.training.checkpoint2_rl import require_checkpoint1_training_authority
+    from pokebot.sim.training.cp2_envs import ALL_CP2_SKILLS, ensure_cp2_arena_xml
 
     emb = (REPO_ROOT / "embodiments" / robot_id).resolve()
     require_checkpoint1_training_authority(emb)
@@ -31,18 +31,23 @@ def export_gpu_pack(robot_id: str, out_zip: Path) -> Path:
         ensure_cp2_arena_xml(sid, emb)
 
     include_globs = [
+        "pyproject.toml",
         "environment.yml",
         "tools/gpu_train_cp2.py",
         "entrypoints/train_checkpoint2.py",
         "docs/training/cloud-gpu-rl-guide.md",
-        "src/pokebot_factory/__init__.py",
-        "src/pokebot_factory/motion_suite.py",
-        "src/pokebot_factory/render_mujoco_cycles.py",
-        "src/pokebot_training/__init__.py",
-        "src/pokebot_training/cp2_envs.py",
-        "src/pokebot_training/checkpoint2_rl.py",
-        "src/pokebot_training/mesh_lod.py",
-        "src/pokebot_training/pbr_showcase.py",
+        "src/pokebot/__init__.py",
+        "src/pokebot/common/*.py",
+        "src/pokebot/hal/*.py",
+        "src/pokebot/hri/*.py",
+        "src/pokebot/control/*.py",
+        "src/pokebot/autonomy/*.py",
+        "src/pokebot/cognition/*.py",
+        "src/pokebot/sim/**/*.py",
+        "src/pokebot/factory/__init__.py",
+        "src/pokebot/factory/render/__init__.py",
+        "src/pokebot/factory/render/render_studio.py",
+        "src/pokebot/factory/render/render_mujoco_cycles.py",
         "src/robot_twin/**/*.py",
         f"embodiments/{robot_id}/spec/*.json",
         f"embodiments/{robot_id}/build/build_manifest.json",
@@ -50,17 +55,19 @@ def export_gpu_pack(robot_id: str, out_zip: Path) -> Path:
         f"embodiments/{robot_id}/build/{robot_id}_metallic_interactive.xml",
         f"embodiments/{robot_id}/build/arenas/cp2_*.xml",
         f"embodiments/{robot_id}/build/meshes_vis_lod/*.obj",
-        f"embodiments/{robot_id}/build/collision_meshes/*.stl",
+        f"embodiments/{robot_id}/build/collision/*.stl",
         f"embodiments/{robot_id}/build/textures_pbr/*.png",
         f"embodiments/{robot_id}/policies/*/policy.zip",
         f"embodiments/{robot_id}/policies/*/vecnorm.pkl",
     ]
 
     files_to_pack: set[Path] = set()
+    optional_globs = {f"embodiments/{robot_id}/policies/*/policy.zip", f"embodiments/{robot_id}/policies/*/vecnorm.pkl"}
     for pattern in include_globs:
-        for p in REPO_ROOT.glob(pattern):
-            if p.is_file():
-                files_to_pack.add(p.resolve())
+        matched = [p.resolve() for p in REPO_ROOT.glob(pattern) if p.is_file()]
+        if not matched and pattern not in optional_globs:
+            raise FileNotFoundError(f"GPU pack required glob matched 0 files: {pattern}")
+        files_to_pack.update(matched)
 
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:

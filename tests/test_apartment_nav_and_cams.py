@@ -11,19 +11,19 @@ from PIL import Image, ImageDraw
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
-from pokebot_brain import WristCamInspector
-from pokebot_factory.motion_suite import HitmonleeWalkEnv
-from pokebot_hardware import JointCommand, MuJoCoRobotHAL
-from pokebot_runtime.apartment_nav import (
+from pokebot.cognition import WristCamInspector
+from pokebot.sim.training.motion_suite import HitmonleeWalkEnv
+from pokebot.hal import JointCommand, MuJoCoRobotHAL
+from pokebot.autonomy.apartment_nav import (
     MuJoCoCameraRenderer,
     OccupancyGrid2D,
     raycast_multiwave_clearance,
     render_apartment_nav_overlay,
 )
-from pokebot_runtime.behavior_tree import PendingCommand, PriorityBehaviorTree
-from pokebot_runtime.capabilities import CapabilityRegistry
-from pokebot_runtime.sensor_fusion import SensorFusionEngine
-from pokebot_training.apartment_arena import build_sg_apartment_arena_xml
+from pokebot.autonomy.behavior_tree import PendingCommand, PriorityBehaviorTree
+from pokebot.common.capabilities import CapabilityRegistry
+from pokebot.autonomy.sensor_fusion import SensorFusionEngine
+from pokebot.sim.arenas.apartment import build_sg_apartment_arena_xml
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

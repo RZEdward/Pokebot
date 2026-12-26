@@ -1,5 +1,5 @@
 """
-Comprehensive unit & MuJoCo integration tests for `pokebot_training.scan_to_arena`.
+Comprehensive unit & MuJoCo integration tests for `pokebot.sim.arenas.scan_to_arena`.
 
 Covers all 4 conversion paths:
   1. Declarative `ArenaBlueprint` (curb + stairs + ramp + friction patches + obstacles + moving pedestrian + UWB path)
@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pokebot_training.scan_to_arena import (
+from pokebot.sim.arenas.scan_to_arena import (
     ArenaBlueprint,
     CurbSpec,
     FrictionPatchSpec,

@@ -1,6 +1,6 @@
 # Hitmonlee V2 — Workbench Hex-Key Assembly & Service Manual
 
-**Robot ID:** `hitmonlee_v2` · **Mass Target:** `38.0 kg` · **Height:** `1.35 m`
+**Robot ID:** `hitmonlee_v2` · **Mass Target:** `38.96 kg` · **Height:** `1.35 m`
 
 ## 1. Required Tools
 - 2.0 / 2.5 / 3.0 / 4.0 / 6.0 mm metric hex keys
@@ -28,7 +28,7 @@
 2. **Core Skeleton & Pelvis Bridge:** Bolt `torso_spine_7075` directly onto `pelvis_bridge_7075` via the rigid 4× M5 waist flange (matches rigid torso-pelvis weld in MJCF; 0 waist actuators) and slide the flexible thin-walled `waist_bellows` over the central column.
 3. **Legs & Closed-Chain Ankles:** Bolt `RS-04` hip/knee drums to `thigh_spine_7075` & `shank_spine_7075`, slide `thigh_bellows` & `shank_bellows` into retention collars, link `ankle_collar_cranks` to `ankle_clevis` via twin `ankle_rod_short/long` pushrods, then seat `foot_*_bronze` + `foot_*_claws` with 4× M5 SHCS per foot.
 4. **Arms & Active 3-Finger Hands:** Mount `RS-02` shoulders + `shoulder_collar_*`, `upper_arm_spine_7075`, `RS-00` elbows, `forearm_spine_7075`, `RS-00` wrists, and tendon-routed 3-finger hands (`hand_palm_frame` + `hand_palm_bronze` + articulated phalanges).
-5. **Internal Electronics, Audio & Lighting:** Install Jetson Orin NX + PDB + 57 V OVP chopper (`electronics_stack`), twin 40 mm exhaust blowers, `realsense_d435i`, `LGT-01` OLED/5W TIR eye module + recessed monochrome COB halos + 15 W speaker/MEMS mic, and route CAN harnesses straight through the axial bores of all four hollow 7075-T6 limb spines.
+5. **Internal Electronics, Audio & Lighting:** Install Jetson Orin NX + PDB + 57 V OVP chopper (`electronics_stack`), 2× Delta BFB0712HH-A 75.7×75.7×25 mm high-SP centrifugal blowers (`WIR-01`), `realsense_d435i`, `LGT-01` 2× Waveshare 1.64" Living AMOLED Eyes + 5 W TIR torch + 12 V WS2814 RGBW COB halo rings + rear 128×128 stealth OLED + 15 W IP65 speaker / ReSpeaker 4-mic array, and route CAN harnesses straight through the axial bores of all four hollow 7075-T6 limb spines.
 6. **Clamshell Closure & Quick-Swap Battery:** Close `pelvis_front_clamshell` + `pelvis_rear_clamshell` (4× M4×20 from exterior rear pockets), close `torso_front_clamshell` (pre-fitted with `visor_left/right` & `eye_left/right`) + `torso_rear_clamshell` (6× M4×25 from exterior rear pockets + EPDM cord), slide in the `13S4P 842 Wh` battery cartridge straight along `-X`, and lock `torso_battery_hatch` (pre-fitted with `rear_vent_backing`) with 4× exterior captive M4×14 screws.
 
 ## 4. Per-Zone Joinery & Tool Access Reference

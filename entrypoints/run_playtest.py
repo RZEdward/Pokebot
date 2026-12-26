@@ -16,7 +16,7 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pokebot_factory.cli import main as factory_cli_main
+from pokebot.factory.cli import main as factory_cli_main
 
 
 def main() -> int:

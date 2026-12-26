@@ -7,7 +7,7 @@
 Pokebot/
 ├── AGENTS.md / .agents/      # Mandatory agent rules & quality gates
 ├── src/
-│   ├── pokebot_factory/      # Generic 151-robot build, CAD, sculpt, sim, blueprint & HTML engine
+│   ├── pokebot/              # Unified 151-robot factory (`factory/`) & 5-Layer OS (`common/`, `hal/`, `hri/`, `control/`, `autonomy/`, `cognition/`, `sim/`, `interfaces/`, `os/`)
 │   └── robot_twin/           # Embodiment-agnostic RL, sim-to-real & Isaac Sim OpenUSD runtime
 ├── embodiments/<robot_id>/   # Self-contained per-robot workspace (e.g., hitmonlee_v2)
 │   ├── spec/                 # 6 authoritative JSON specs
@@ -19,7 +19,7 @@ Pokebot/
 ├── assets/                   # Shared vendor CAD/datasheets & official refs reused across all 151
 ├── docs/                     # factory/ standard + design/<robot_id>/ records
 ├── tests/                    # Automated pytest regression suite (always 100% green)
-├── tools/engineering/        # Reusable bundle & screening scripts
+├── tools/                    # Cloud GPU training, ONNX benchmarking & flight replay utilities
 └── _archive/                 # Preserved legacy experiments (never imported by active code)
 ```
 

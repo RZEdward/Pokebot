@@ -4,17 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pokebot_brain import (
+from pokebot.cognition import (
     FreeWillDriveLoop,
     PersistentMemoryStore,
     VLMBrainRouter,
     WebToolRegistry,
 )
-from pokebot_hardware import MuJoCoRobotHAL
-from pokebot_runtime.capabilities import CapabilityRegistry
-from pokebot_runtime.dialogue import LanguageMode
-from pokebot_runtime.sensor_fusion import SensorFusionEngine
-from pokebot_runtime.world_io import MultiWaveClearance
+from pokebot.hal import MuJoCoRobotHAL
+from pokebot.common.capabilities import CapabilityRegistry
+from pokebot.hri.dialogue import LanguageMode
+from pokebot.autonomy.sensor_fusion import SensorFusionEngine
+from pokebot.autonomy.world_io import MultiWaveClearance
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

@@ -56,9 +56,17 @@ Pokebot/
 ├── entrypoints/            # One-line launchers (`conda activate pokebot` -> `python entrypoints/<script>.py`)
 ├── environment.yml         # Reproducible Miniconda `pokebot` environment (Python 3.11, MuJoCo, SB3, Whisper, Pytest)
 ├── src/
-│   ├── pokebot_factory/    # B-Rep CAD, 9-zone Cycles QA, DFM/ROM/Serviceability, Playtest, World-IO Audit, Cycles Physics Replay
-│   ├── pokebot_runtime/    # Companion OS: Bilingual EN/ZH Voice Wake, Dialogue/LLM, Programmed Actions, Living Eyes, VisionHealth, WorldIO
-│   ├── pokebot_training/   # PBR Interactive Voice Arena, Preset & Scan-to-Arena, Checkpoint 2 9-Skill RL Suite & Dashboards
+│   ├── pokebot/            # Unified 5-Layer Humanoid OS & 151-Robot Factory:
+│   │   ├── common/         #   Paths, os_config, capabilities.json & typed EventBus
+│   │   ├── hal/            #   Layer 0: MuJoCo & RobStride CAN-FD HALs, wire codecs, BMS/E-stop, Wi-Fi/5G
+│   │   ├── hri/            #   Voice wake, echo-gated audio, bilingual dialogue, RGBW/torch, living eyes, OLED QR
+│   │   ├── control/        #   Layer 1: Zero-qpos state estimator, folded ONNX runner, 500 Hz blender, 7 actions
+│   │   ├── autonomy/       #   Layer 2: World I/O, stimulus matrix, Priority BT, 2D A* nav, clear-glass halt
+│   │   ├── cognition/      #   Layer 3+4: OpenPI/GR00T VLA, wrist-cam inspector, Qwen/Cloud VLM, SQLite memory
+│   │   ├── sim/            #   Digital twin: Live Sandbox Arena, SG Apartment & photoreal arenas, CP2 RL
+│   │   ├── factory/        #   Pure standalone 151-robot CAD, sculpt, Cycles studio, DFM/playtest & exporter
+│   │   ├── interfaces/     #   Companion Web Cockpit, 11-chapter docs/index.html builder & portals
+│   │   └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & CLI
 │   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
 ├── embodiments/
 │   └── hitmonlee_v2/       # Self-contained #106 spec, locked concepts, 66 STEPs, 54 3MFs, MJCF/URDF, policies, renders, reports

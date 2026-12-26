@@ -18,12 +18,12 @@ if str(SRC_DIR) not in sys.path:
 
 
 def run_cp3_suite(robot_id: str = "hitmonlee_v2") -> dict:
-    from pokebot_hardware import MuJoCoRobotHAL
-    from pokebot_runtime.behavior_tree import PendingCommand, PriorityBehaviorTree
-    from pokebot_runtime.capabilities import CapabilityRegistry
-    from pokebot_runtime.event_bus import FlightRecorder, RuntimeEventBus
-    from pokebot_runtime.sensor_fusion import CarryState, SensorFusionEngine, SensorTimestamps, TeleopInput
-    from pokebot_runtime.world_io import MultiWaveClearance, TactileFingerSample
+    from pokebot.hal import MuJoCoRobotHAL
+    from pokebot.autonomy.behavior_tree import PendingCommand, PriorityBehaviorTree
+    from pokebot.common.capabilities import CapabilityRegistry
+    from pokebot.common.event_bus import FlightRecorder, RuntimeEventBus
+    from pokebot.autonomy.sensor_fusion import CarryState, SensorFusionEngine, SensorTimestamps, TeleopInput
+    from pokebot.autonomy.world_io import MultiWaveClearance, TactileFingerSample
 
     emb = REPO_ROOT / "embodiments" / robot_id
     caps = CapabilityRegistry.load(emb)

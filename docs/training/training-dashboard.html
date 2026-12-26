@@ -49,7 +49,7 @@
       <p class="muted">Trained with PPO + <code>VecNormalize</code>, 2 ms CAN latency buffer, IMU noise, and real winding <code>I²t</code> thermal protection across all 34 joints. Converts safe velocity/mode commands <code>(vx, vy, yaw_rate, mode)</code> into balanced athletic strides, push recovery, and martial guard.</p>
     </div>
     <div class="card">
-      <h3>Layer 2 — Companion Brain (10–20 Hz, <code>src/pokebot_runtime/</code>)</h3>
+      <h3>Layer 2 — Autonomy, Sensing &amp; Safety (10–30 Hz, <code>src/pokebot/autonomy/</code>)</h3>
       <p class="muted">Offline Voice Wake (<code>"Hitmonlee, Activate / Torch / Follow / Guard"</code> + synthesized wake cry), Monochrome Luxury Lighting &amp; 5W TIR Torch state machine, and UWB + 360° LiDAR (<code>mj_ray</code> in sim) Street Follower with <code>&lt; 10 ms</code> E-Stop &amp; <code>0.85 m/s</code> sidewalk speed cap.</p>
     </div>
   </div>
@@ -199,7 +199,7 @@
           </div>
           <div class="card">
             <h3>Tier B — Photorealistic Cycles Replay &amp; Real LiDAR/Photo Scan Import</h3>
-            <p class="muted">Offline Blender Cycles hero replay (<code>photoreal_arena.py</code>) + upgraded <code>scan_3d_to_arena()</code> (preserves decimated <code>&lt;=20k</code>-face visual mesh &amp; embedded textures over <code>&lt;hfield&gt;</code> collision) + <code>street_photo_to_arena()</code> (projects perspective-rectified ground texture &amp; street backdrop directly from real photos), scaling directly to Isaac Sim RTX.</p>
+            <p class="muted">Offline Blender Cycles hero replay (<code>photoreal.py</code>) + upgraded <code>scan_3d_to_arena()</code> (preserves decimated <code>&lt;=20k</code>-face visual mesh &amp; embedded textures over <code>&lt;hfield&gt;</code> collision) + <code>street_photo_to_arena()</code> (projects perspective-rectified ground texture &amp; street backdrop directly from real photos), scaling directly to Isaac Sim RTX.</p>
           </div>
         </div>
         

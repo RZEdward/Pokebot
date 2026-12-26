@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pokebot_hardware import (
+from pokebot.hal import (
     BMSEstopSupervisor,
     ControlMode,
     JointCommand,

@@ -70,7 +70,7 @@
 **Inputs:**
 - `build/<robot_id>_metallic.xml`, `build/build_manifest.json`, `reports/mass_and_load_audit.json`
 - `reports/oos_demo_report.json`, `docs/training/arenas_gallery.png`, `docs/training/city_arenas_photoreal_cycles.png`
-- `src/pokebot_runtime/` & `src/pokebot_training/`
+- `src/pokebot/{hri,control,autonomy}/` & `src/pokebot/sim/`
 
 **Mandatory Downstream Alignment Questions:**
 1. **Contact Geometry & Gait Fidelity:** Do the MuJoCo foot sole boxes and CoACD collision hulls match the actual sculpted boot/claw footprint so walking RL neither floats on invisible air nor snags on oversized collision boxes?

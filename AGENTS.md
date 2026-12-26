@@ -1,6 +1,6 @@
 # Pokebot — Mandatory Agent Operating Rules (`AGENTS.md`)
 
-This repository is a **151-Robot Hardware, CAD, Simulation & RL Production Factory** (`src/pokebot_factory/` + `src/robot_twin/`). Every AI agent (Antigravity/Gemini, Codex, Claude Code, Cursor, or subagents) MUST follow the rules in `.agents/rules/` and workflows in `.agents/workflows/` before editing code, generating 3D assets, or presenting work to the user.
+This repository is a **151-Robot Hardware, CAD, Simulation & RL Production Factory** (`src/pokebot/factory/` + `src/robot_twin/`). Every AI agent (Antigravity/Gemini, Codex, Claude Code, Cursor, or subagents) MUST follow the rules in `.agents/rules/` and workflows in `.agents/workflows/` before editing code, generating 3D assets, or presenting work to the user.
 
 ## Non-Negotiable Rules (Read `.agents/rules/` in Full)
 1. **Visual Quality, Buildability & Per-Zone Audit Gate** (`.agents/rules/01-visual-quality-gate.md`)

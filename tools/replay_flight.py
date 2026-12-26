@@ -1,6 +1,6 @@
 """Standalone Offline Black-Box Flight Replay CLI (`tools/replay_flight.py`).
 
-Thin CLI wrapper around `pokebot_os.flight_replay.build_flight_replay_html`.
+Thin CLI wrapper around `pokebot.os.flight_replay.build_flight_replay_html`.
 
 Usage:
     conda activate pokebot
@@ -17,7 +17,7 @@ SRC_DIR = Path(__file__).resolve().parents[1] / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pokebot_os.flight_replay import build_flight_replay_html
+from pokebot.os.flight_replay import build_flight_replay_html
 
 
 def main() -> int:

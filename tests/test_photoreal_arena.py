@@ -23,16 +23,16 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pokebot_training.dashboard import generate_factory_hub_html, generate_training_dashboard_html
-from pokebot_training.photoreal_arena import stitch_city_showcase_sheet
-from pokebot_training.preset_arenas import get_preset_blueprint, list_preset_arenas
-from pokebot_training.scan_to_arena import (
+from pokebot.interfaces.site_builder import generate_factory_hub_html, generate_training_dashboard_html
+from pokebot.sim.arenas.photoreal import stitch_city_showcase_sheet
+from pokebot.sim.arenas.presets import get_preset_blueprint, list_preset_arenas
+from pokebot.sim.arenas.scan_to_arena import (
     compile_blueprint_to_mjcf,
     scan_3d_to_arena,
     step_arena_dynamics,
     street_photo_to_arena,
 )
-from pokebot_training.textures import TEXTURE_GENERATORS, ensure_arena_textures
+from pokebot.sim.arenas.textures import TEXTURE_GENERATORS, ensure_arena_textures
 
 
 MINIMAL_ROBOT_XML = """<mujoco model="mini_photoreal_bot">

@@ -27,7 +27,7 @@ def main() -> int:
     parser.add_argument("--no-open", action="store_true")
     args = parser.parse_args()
 
-    from pokebot_web import CompanionAppState, CompanionWebServer
+    from pokebot.interfaces.companion_web import CompanionAppState, CompanionWebServer
 
     emb = REPO_ROOT / "embodiments" / args.robot
     state = CompanionAppState(emb, persist_capabilities=True)

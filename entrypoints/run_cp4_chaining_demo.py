@@ -21,14 +21,14 @@ if str(SRC_DIR) not in sys.path:
 
 
 def run_cp4_demo(robot_id: str = "hitmonlee_v2") -> dict:
-    from pokebot_hardware import MuJoCoRobotHAL
-    from pokebot_runtime.action_chainer import ActionChainer, ChainStep
-    from pokebot_runtime.behavior_tree import PriorityBehaviorTree
-    from pokebot_runtime.capabilities import CapabilityRegistry
-    from pokebot_runtime.sensor_fusion import SensorFusionEngine
-    from pokebot_runtime.skill_router import SkillRouter
-    from pokebot_runtime.world_io import MultiWaveClearance
-    from pokebot_training.apartment_arena import SG_APARTMENT_ROOMS, build_sg_apartment_arena_xml
+    from pokebot.hal import MuJoCoRobotHAL
+    from pokebot.autonomy.action_chainer import ActionChainer, ChainStep
+    from pokebot.autonomy.behavior_tree import PriorityBehaviorTree
+    from pokebot.common.capabilities import CapabilityRegistry
+    from pokebot.autonomy.sensor_fusion import SensorFusionEngine
+    from pokebot.control.skill_router import SkillRouter
+    from pokebot.autonomy.world_io import MultiWaveClearance
+    from pokebot.sim.arenas.apartment import SG_APARTMENT_ROOMS, build_sg_apartment_arena_xml
 
     emb = REPO_ROOT / "embodiments" / robot_id
     caps = CapabilityRegistry.load(emb)

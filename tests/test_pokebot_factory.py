@@ -8,14 +8,14 @@ from pathlib import Path
 import mujoco
 import pytest
 
-from pokebot_factory.accounting import classify_part, generate_accounting_pack
-from pokebot_factory.cad_library import (
+from pokebot.factory.accounting import classify_part, generate_accounting_pack
+from pokebot.factory.cad.cad_library import (
     ROBSTRIDE_CATALOG,
     make_active_3finger_hand_parts,
     make_cnc_box_spine,
     make_robstride_drum,
 )
-from pokebot_factory.schema import load_embodiment
+from pokebot.factory.schema import load_embodiment
 from robot_twin.isaac_export import validate_urdf
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,7 +94,7 @@ def test_accounting_and_blueprints_artifacts_exist():
 
 
 def test_zero_floating_connectivity_gate_passes_and_catches_detached_limb(tmp_path):
-    from pokebot_factory.connectivity import check_zero_floating_connectivity
+    from pokebot.factory.audit.connectivity import check_zero_floating_connectivity
 
     mjcf = HITMONLEE_DIR / "build" / "hitmonlee_v2_metallic.xml"
     mesh_dir = HITMONLEE_DIR / "build" / "meshes"
@@ -213,7 +213,7 @@ def test_three_view_visual_fidelity_report_passes():
 
 
 def test_assembly_and_joinery_zone_audit_passes():
-    from pokebot_factory.assembly_audit import run_assembly_and_joinery_audit
+    from pokebot.factory.audit.assembly_audit import run_assembly_and_joinery_audit
 
     asm = run_assembly_and_joinery_audit(HITMONLEE_DIR)
     assert asm["passed"] is True, f"Assembly/joinery audit failed: {asm['failures']}"

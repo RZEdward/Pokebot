@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pokebot_factory.concept_scanner import (
+from pokebot.factory.concept.concept_scanner import (
     CANVAS_H,
     CANVAS_W,
     extract_foreground_mask,
@@ -37,7 +37,7 @@ from pokebot_factory.concept_scanner import (
     normalize_to_ortho_grid,
     segment_materials_lch,
 )
-from pokebot_factory.visual_diff_gate import (
+from pokebot.factory.audit.visual_diff_gate import (
     detect_normal_creases,
     evaluate_zone_pair,
     save_zone_locks,
@@ -214,8 +214,8 @@ def test_3d_spatial_roi_zone_locks_pass_unchanged_and_catch_drift(tmp_path: Path
 
 def test_trunk_flank_kink_and_waist_width_detector():
     """Height-relative 1D flank check catches asymmetric 5 mm jut-out steps & narrow waists across #001..#151."""
-    from pokebot_factory.concept_scanner import CANVAS_H, CANVAS_W, CENTER_COL, z_m_to_row
-    from pokebot_factory.visual_diff_gate import _check_trunk_flank_and_waist
+    from pokebot.factory.concept.concept_scanner import CANVAS_H, CANVAS_W, CENTER_COL, z_m_to_row
+    from pokebot.factory.audit.visual_diff_gate import _check_trunk_flank_and_waist
 
     H = 1.35
     c_fg = np.zeros((CANVAS_H, CANVAS_W), dtype=bool)
@@ -266,7 +266,7 @@ def test_trunk_flank_kink_and_waist_width_detector():
 def test_fail_closed_checkpoint_gate_blocks_red_and_stale_reports(tmp_path: Path):
     """verify_embodiment_checkpoint() MUST fail closed on unwaived red zones OR stale STL timestamps."""
     import json, os, time
-    from pokebot_factory.checkpoint_gate import verify_embodiment_checkpoint
+    from pokebot.factory.audit.checkpoint_gate import verify_embodiment_checkpoint
 
     emb = tmp_path / "bot_gate"
     (emb / "build" / "meshes").mkdir(parents=True)
@@ -310,7 +310,7 @@ def test_fail_closed_checkpoint_gate_blocks_red_and_stale_reports(tmp_path: Path
 def test_wet_puddle_priority_overrides_high_friction_sole_in_mujoco(tmp_path: Path):
     """Verify priority='1' FrictionPatchSpec prevents sole_pad (mu=1.05) from overriding wet puddles (mu=0.38)."""
     import mujoco
-    from pokebot_training.scan_to_arena import ArenaBlueprint, FrictionPatchSpec, compile_blueprint_to_mjcf
+    from pokebot.sim.arenas.scan_to_arena import ArenaBlueprint, FrictionPatchSpec, compile_blueprint_to_mjcf
 
     mini_bot = tmp_path / "bot.xml"
     mini_bot.write_text(
@@ -338,7 +338,7 @@ def test_wet_puddle_priority_overrides_high_friction_sole_in_mujoco(tmp_path: Pa
 
 def test_exterior_pairwise_solid_clash_catches_armor_bellows_bleed(tmp_path: Path):
     """DFM exterior clash check catches armor stabbed into bellows and passes with clean 3 mm clearance."""
-    from pokebot_factory.dfm_audit import _check_pairwise_solid_clash
+    from pokebot.factory.audit.dfm_audit import _check_pairwise_solid_clash
 
     armor_p = tmp_path / "knee_guard.stl"
     bellows_p = tmp_path / "thigh_bellows.stl"
@@ -363,7 +363,7 @@ def test_exterior_pairwise_solid_clash_catches_armor_bellows_bleed(tmp_path: Pat
 
 def test_part_overlay_rasterizer_projects_front_and_side(tmp_path: Path):
     """Fast 3-second part_overlay rasterizer produces exact non-empty masks on Front and Side views."""
-    from pokebot_factory.part_overlay import _rasterize_meshes_ortho
+    from pokebot.factory.render.part_overlay import _rasterize_meshes_ortho
 
     box = trimesh.creation.box(extents=[0.16, 0.12, 0.10])
     box.apply_translation([0.02, 0.0, 0.05])
@@ -376,7 +376,7 @@ def test_part_overlay_rasterizer_projects_front_and_side(tmp_path: Path):
 
 def test_full_rom_articulated_clash_sweep_passes_hitmonlee():
     """Verify real MuJoCo-FK 37-pose Full-ROM 3D solid-clash sweep passes across every joint & coupled pose."""
-    from pokebot_factory.dfm_audit import check_full_rom_cad_clashes
+    from pokebot.factory.audit.dfm_audit import check_full_rom_cad_clashes
 
     emb = Path("embodiments/hitmonlee_v2")
     if not (emb / "build" / "hitmonlee_v2_metallic.xml").exists():
@@ -388,7 +388,7 @@ def test_full_rom_articulated_clash_sweep_passes_hitmonlee():
 
 def test_serviceability_battery_swap_and_zero_floating_islands_hitmonlee():
     """Verify 3D swept battery quick-swap, zero floating solid islands across all 63 parts, and <35% cable harness fill."""
-    from pokebot_factory.serviceability_audit import run_serviceability_and_maintenance_audit
+    from pokebot.factory.audit.serviceability_audit import run_serviceability_and_maintenance_audit
 
     emb = Path("embodiments/hitmonlee_v2")
     if not (emb / "build" / "meshes" / "torso_battery_hatch.stl").exists():
@@ -402,7 +402,7 @@ def test_serviceability_battery_swap_and_zero_floating_islands_hitmonlee():
 
 def test_human_workbench_assembly_and_service_playtest_passes_hitmonlee():
     """Verify 3D Human Workbench Playtest passes 14/14 swept assembly steps, 11/11 hex-key bolt groups, 6/6 missions & 7/7 connector plugs."""
-    from pokebot_factory.workbench_playtest import run_workbench_playtest
+    from pokebot.factory.audit.workbench_playtest import run_workbench_playtest
 
     emb = Path("embodiments/hitmonlee_v2")
     if not (emb / "build" / "meshes" / "foot_sole_plate.stl").exists():

@@ -16,7 +16,7 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pokebot_factory.render_activate_video import render_activate_lowlight_video
+from pokebot.factory.render.render_activate_video import render_activate_lowlight_video
 
 
 def main() -> int:

@@ -1,4 +1,4 @@
-"""Unit & integration tests for `pokebot_training` (Composable Arenas, 360-deg mj_ray LiDAR, Telemetry, Dashboard & Hub)."""
+"""Unit & integration tests for `pokebot.sim` (Composable Arenas, 360-deg mj_ray LiDAR, Telemetry, Dashboard & Hub)."""
 
 from __future__ import annotations
 
@@ -10,11 +10,11 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pokebot_training.arenas import ArenaConfig, compile_arena_xml, scan_mujoco_lidar_360
-from pokebot_training.dashboard import generate_factory_hub_html, generate_training_dashboard_html
-from pokebot_training.preset_arenas import get_preset_blueprint, list_preset_arenas
-from pokebot_training.scan_to_arena import compile_blueprint_to_mjcf, step_arena_dynamics
-from pokebot_training.telemetry import TrainingTelemetryLogger, stitch_tiled_video_grid
+from pokebot.sim.arenas.base import ArenaConfig, compile_arena_xml, scan_mujoco_lidar_360
+from pokebot.interfaces.site_builder import generate_factory_hub_html, generate_training_dashboard_html
+from pokebot.sim.arenas.presets import get_preset_blueprint, list_preset_arenas
+from pokebot.sim.arenas.scan_to_arena import compile_blueprint_to_mjcf, step_arena_dynamics
+from pokebot.sim.training.telemetry import TrainingTelemetryLogger, stitch_tiled_video_grid
 
 
 MINIMAL_ROBOT_XML = """<mujoco model="mini_test_bot">

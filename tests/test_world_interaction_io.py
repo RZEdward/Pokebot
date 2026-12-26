@@ -7,22 +7,11 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from pokebot_factory.sensor_io_audit import audit_world_interaction_io
-from pokebot_runtime import (
-    EyePixelMode,
-    LightingController,
-    MultiWaveClearance,
-    PixelDisplayController,
-    RearPixelMode,
-    SurfaceClass,
-    TactileFingerSample,
-    VisionHealthMonitor,
-    WorldIOHub,
-    classify_touched_surface,
-    compute_foot_sole_state,
-    render_eye_oled_bitmap,
-    render_rear_matrix_bitmap,
-)
+from pokebot.sim.training.world_io_audit import audit_world_interaction_io
+from pokebot.autonomy.vision_health import VisionHealthMonitor
+from pokebot.autonomy.world_io import MultiWaveClearance, SurfaceClass, TactileFingerSample, WorldIOHub, classify_touched_surface, compute_foot_sole_state
+from pokebot.hri.lighting_controller import LightingController
+from pokebot.hri.pixel_display import EyePixelMode, PixelDisplayController, RearPixelMode, render_eye_oled_bitmap, render_rear_matrix_bitmap
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"
@@ -49,7 +38,7 @@ def test_world_interaction_io_audit_100pct_pass_and_mujoco_parity() -> None:
 
 
 def test_mujoco_8x_foot_sole_sensors_live_standing_weight() -> None:
-    from pokebot_factory.motion_suite import HitmonleeWalkEnv
+    from pokebot.sim.training.motion_suite import HitmonleeWalkEnv
 
     env = HitmonleeWalkEnv(EMB_DIR / "build" / "hitmonlee_v2_metallic.xml", episode_seconds=5.0, randomize=False)
     mujoco.mj_resetDataKeyframe(env.model, env.data, env.stand_key_id)

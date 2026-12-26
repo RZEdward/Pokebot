@@ -18,9 +18,10 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pokebot_factory.dashboard import generate_visual_review_html
-from pokebot_factory.pipeline_guide import generate_pipeline_html
-from pokebot_training.dashboard import generate_factory_hub_html, generate_training_dashboard_html
+from pokebot.interfaces.pipeline_guide import generate_pipeline_html
+from pokebot.interfaces.site_builder import generate_factory_hub_html
+from pokebot.interfaces.training_portal import generate_training_dashboard_html
+from pokebot.interfaces.visual_review import generate_visual_review_html
 
 
 def main() -> int:

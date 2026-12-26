@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pokebot_runtime.onnx_policy import (
+from pokebot.control.onnx_policy import (
     ONNXPolicyRunner,
     export_sb3_ppo_to_onnx,
     verify_onnx_parity_and_latency,
 )
-from pokebot_training.cp2_envs import make_cp2_env
+from pokebot.sim.training.cp2_envs import make_cp2_env
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

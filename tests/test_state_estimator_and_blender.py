@@ -10,10 +10,10 @@ import numpy as np
 from stable_baselines3 import PPO
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 
-from pokebot_hardware import JointCommand, MuJoCoRobotHAL
-from pokebot_runtime.skill_blender import WholeBodySkillBlender
-from pokebot_runtime.state_estimator import ContactSwitchedStateEstimator
-from pokebot_training.cp2_envs import make_cp2_env
+from pokebot.hal import JointCommand, MuJoCoRobotHAL
+from pokebot.control.skill_blender import WholeBodySkillBlender
+from pokebot.control.state_estimator import ContactSwitchedStateEstimator
+from pokebot.sim.training.cp2_envs import make_cp2_env
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

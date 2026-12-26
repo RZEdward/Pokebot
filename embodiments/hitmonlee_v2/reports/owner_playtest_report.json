@@ -315,7 +315,7 @@
       "verification_mode": "RT_CONCURRENCY",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "ticks=500, p99_jitter=0.016ms, real_tau_span=34.4Nm"
+      "evidence": "ticks=500, p99_jitter=0.353ms, real_tau_span=34.4Nm"
     },
     {
       "idx": 32,

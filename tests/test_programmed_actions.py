@@ -8,25 +8,10 @@ from pathlib import Path
 
 import pytest
 
-from pokebot_runtime import (
-    ActionDecision,
-    ActionPhase,
-    ActionRequest,
-    DEFAULT_PROGRAMMED_ACTIONS,
-    DialogueEngine,
-    EnvironmentSnapshot,
-    LanguageMode,
-    LightingController,
-    LightingState,
-    ProgrammedActionDispatcher,
-    ProgrammedActionSpec,
-    SkillCommand,
-    SpatialEnvelope,
-    TriggerSource,
-    WakeWordRouter,
-    load_persona_profile,
-    load_programmed_actions_spec,
-)
+from pokebot.control.programmed_actions import ActionDecision, ActionPhase, ActionRequest, DEFAULT_PROGRAMMED_ACTIONS, EnvironmentSnapshot, ProgrammedActionDispatcher, ProgrammedActionSpec, SpatialEnvelope, TriggerSource, load_programmed_actions_spec
+from pokebot.hri.dialogue import DialogueEngine, LanguageMode, load_persona_profile
+from pokebot.hri.lighting_controller import LightingController, LightingState
+from pokebot.hri.voice_wake import SkillCommand, WakeWordRouter
 
 
 def test_default_registry_and_embodiment_json_spec_loader():

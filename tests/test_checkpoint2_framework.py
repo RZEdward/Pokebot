@@ -24,8 +24,8 @@ import numpy as np
 import pytest
 import trimesh
 
-from pokebot_training.checkpoint2_rl import require_checkpoint1_training_authority
-from pokebot_training.cp2_envs import (
+from pokebot.sim.training.checkpoint2_rl import require_checkpoint1_training_authority
+from pokebot.sim.training.cp2_envs import (
     ALL_CP2_SKILLS,
     CP2_SKILL_SPECS,
     ensure_cp2_arena_xml,

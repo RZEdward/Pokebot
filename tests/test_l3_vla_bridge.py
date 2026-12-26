@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pokebot_brain import (
+from pokebot.cognition import (
     DemoDatasetRecorder,
     DemoFrame,
     MockVLAPolicy,
@@ -17,8 +17,8 @@ from pokebot_brain import (
     VLAObservationPacket,
     WristCamInspector,
 )
-from pokebot_runtime.capabilities import CapabilityDisabledError, CapabilityRegistry
-from pokebot_runtime.world_io import SurfaceClass, TactileFingerSample
+from pokebot.common.capabilities import CapabilityDisabledError, CapabilityRegistry
+from pokebot.autonomy.world_io import SurfaceClass, TactileFingerSample
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

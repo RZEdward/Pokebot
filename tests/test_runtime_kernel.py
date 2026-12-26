@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from pokebot_runtime.capabilities import CapabilityDisabledError, CapabilityRegistry
-from pokebot_runtime.event_bus import FlightRecorder, RuntimeEventBus
+from pokebot.common.capabilities import CapabilityDisabledError, CapabilityRegistry
+from pokebot.common.event_bus import FlightRecorder, RuntimeEventBus
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

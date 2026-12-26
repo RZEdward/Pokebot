@@ -20,8 +20,8 @@ SRC_DIR = REPO_ROOT / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from pokebot_hardware import ControlMode, JointCommand, create_hal
-from pokebot_runtime.capabilities import CapabilityRegistry
+from pokebot.hal import ControlMode, JointCommand, create_hal
+from pokebot.common.capabilities import CapabilityRegistry
 
 
 def main() -> int:

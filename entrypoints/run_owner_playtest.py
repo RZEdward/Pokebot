@@ -17,7 +17,7 @@ if str(SRC_DIR) not in sys.path:
 
 
 def main() -> int:
-    from pokebot_os.owner_playtest import run_owner_playtest
+    from pokebot.os.owner_playtest import run_owner_playtest
 
     emb = REPO_ROOT / "embodiments" / "hitmonlee_v2"
     rep = run_owner_playtest(emb)

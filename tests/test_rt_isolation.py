@@ -14,9 +14,9 @@ from pathlib import Path
 
 import numpy as np
 
-from pokebot_os.flight_logger import HighRateFlightLogger
-from pokebot_os.scheduler import MultiRateOSRunner
-from pokebot_runtime.event_bus import RuntimeEvent
+from pokebot.os.flight_logger import HighRateFlightLogger
+from pokebot.os.scheduler import MultiRateOSRunner
+from pokebot.common.event_bus import RuntimeEvent
 
 
 def test_500hz_l0_isolated_during_2s_l4_stall_and_flight_replay(tmp_path: Path) -> None:

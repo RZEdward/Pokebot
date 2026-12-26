@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pokebot_hardware import MuJoCoRobotHAL
-from pokebot_runtime.behavior_tree import BehaviorPriority, PendingCommand, PriorityBehaviorTree
-from pokebot_runtime.capabilities import CapabilityRegistry
-from pokebot_runtime.sensor_fusion import CarryState, SensorFusionEngine, SensorTimestamps, TeleopInput
-from pokebot_runtime.world_io import MultiWaveClearance, TactileFingerSample
+from pokebot.hal import MuJoCoRobotHAL
+from pokebot.autonomy.behavior_tree import BehaviorPriority, PendingCommand, PriorityBehaviorTree
+from pokebot.common.capabilities import CapabilityRegistry
+from pokebot.autonomy.sensor_fusion import CarryState, SensorFusionEngine, SensorTimestamps, TeleopInput
+from pokebot.autonomy.world_io import MultiWaveClearance, TactileFingerSample
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

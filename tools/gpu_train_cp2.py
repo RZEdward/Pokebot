@@ -45,9 +45,9 @@ from stable_baselines3.common.callbacks import CheckpointCallback, EvalCallback
 from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, SubprocVecEnv, VecNormalize
 
-from pokebot_factory.render_mujoco_cycles import export_mujoco_replay_bundle
-from pokebot_training.checkpoint2_rl import require_checkpoint1_training_authority
-from pokebot_training.cp2_envs import ALL_CP2_SKILLS, CP2_SKILL_SPECS, ensure_cp2_arena_xml, make_cp2_env
+from pokebot.factory.render.render_mujoco_cycles import export_mujoco_replay_bundle
+from pokebot.sim.training.checkpoint2_rl import require_checkpoint1_training_authority
+from pokebot.sim.training.cp2_envs import ALL_CP2_SKILLS, CP2_SKILL_SPECS, ensure_cp2_arena_xml, make_cp2_env
 
 
 def _make_worker_fn(skill_id: str, emb_dir: Path, seed: int, randomize: bool) -> Callable:

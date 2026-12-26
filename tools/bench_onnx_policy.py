@@ -19,7 +19,7 @@ if str(SRC_DIR) not in sys.path:
 
 
 def main() -> int:
-    from pokebot_runtime.onnx_policy import export_sb3_ppo_to_onnx, verify_onnx_parity_and_latency
+    from pokebot.control.onnx_policy import export_sb3_ppo_to_onnx, verify_onnx_parity_and_latency
 
     emb = REPO_ROOT / "embodiments" / "hitmonlee_v2"
     results = []

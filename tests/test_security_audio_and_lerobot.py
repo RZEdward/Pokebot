@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pokebot_brain import (
+from pokebot.cognition import (
     ActionChunkQueue,
     DemoDatasetRecorder,
     DemoFrame,
@@ -16,9 +16,9 @@ from pokebot_brain import (
     VLAActionChunk,
     VLMBrainRouter,
 )
-from pokebot_runtime.audio_pipeline import AudioInputEvent, AudioInteractionFSM, AudioState, MockTTSAdapter
-from pokebot_runtime.capabilities import CapabilityRegistry
-from pokebot_web import CompanionAppState, CompanionWebServer
+from pokebot.hri.audio_pipeline import AudioInputEvent, AudioInteractionFSM, AudioState, MockTTSAdapter
+from pokebot.common.capabilities import CapabilityRegistry
+from pokebot.interfaces.companion_web import CompanionAppState, CompanionWebServer
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

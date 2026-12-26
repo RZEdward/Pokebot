@@ -8,7 +8,7 @@
   2. **Assemblability** (real hex-key swept assembly & coaxial bores, zero ship-in-a-bottle traps)
   3. **Serviceability** (field-service missions + rigid connector-plug pull-through)
   4. **Exportability** (FreeCAD-verified single-solid `.step`, mm `.3mf`, supplier BOM, MuJoCo MJCF/URDF/`twin_config.json`, fresh SHA-256 Isaac Sim OpenUSD handoff)
-  5. **Programmed Actions** (`pokebot_runtime.programmed_actions` + `dialogue.py` — trigger-agnostic, stateful, fail-closed sensor-validated `EXECUTE_FULL / EXECUTE_REDUCED / REJECTED`, variable hold duration + return to neutral, bilingual EN/ZH voice & dialogue, verified in MuJoCo physics)
+  5. **Programmed Actions** (`pokebot.control.programmed_actions` + `dialogue.py` — trigger-agnostic, stateful, fail-closed sensor-validated `EXECUTE_FULL / EXECUTE_REDUCED / REJECTED`, variable hold duration + return to neutral, bilingual EN/ZH voice & dialogue, verified in MuJoCo physics)
 - **Checkpoint 2 (Learned / RL Actions):** `training_authority` MUST remain **`false`** in every new/unapproved embodiment manifest and sim bundle until Ross explicitly signs off on Checkpoint 1.
 - `robot_twin.training_gate` MUST remain strictly **fail-closed** (missing, `None`, or `false` always blocks training).
 - **NEVER** launch Checkpoint 2 RL training until the user explicitly approves Checkpoint 1.

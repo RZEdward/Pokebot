@@ -9,7 +9,7 @@ Every major software milestone (and before declaring the full-stack framework re
 ## Challenger 1 — Systems Architect & Repo Health Critic
 **Owns:** Folder structure, module boundaries, dependency direction, zero dead code, zero `tmp/` leaks, fail-closed capability governance.
 - Checks that lower layers NEVER import higher layers (`L0 hardware` never imports `L4 brain`; `L2 safety` never trusts `L4 LLM` unconditionally).
-- Verifies clean `snake_case` naming across `src/{pokebot_factory, pokebot_hardware, pokebot_runtime, pokebot_brain, pokebot_training, pokebot_web, robot_twin}`, `entrypoints/`, `tools/`, `tests/`, `docs/`.
+- Verifies clean `snake_case` naming across `src/pokebot/{common, hal, hri, control, autonomy, cognition, sim, factory, interfaces, os} + src/robot_twin`, `entrypoints/`, `tools/`, `tests/`, `docs/`.
 - Verifies every capability flag in `capabilities.json` fails closed (`false`) when GPU, local LLM, VLA server, 5G modem, or physical CAN bus is absent.
 
 ## Challenger 2 — Safety, Reflex & Edge-Case Adversary

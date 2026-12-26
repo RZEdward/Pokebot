@@ -1,4 +1,4 @@
-"""Comprehensive unit & closed-loop tests for `src/pokebot_runtime/`."""
+"""Comprehensive unit & closed-loop tests for `src/pokebot/{hri,control,autonomy}/`."""
 
 from __future__ import annotations
 
@@ -9,29 +9,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from pokebot_runtime import (
-    COOL_WHITE_RGB,
-    DEFAULT_HITMONLEE_CRY_WAV,
-    FAULT_RED_RGB,
-    ICE_WHITE_RGB,
-    WARM_AMBER_RGB,
-    CompanionMode,
-    LidarScan,
-    LightingConfig,
-    LightingController,
-    LightingState,
-    LocalObstacleAvoidance,
-    SafetyContext,
-    SkillCommand,
-    StreetCompanionController,
-    StreetHealthTelemetry,
-    StreetSafetyConfig,
-    ThermalTelemetry,
-    UWBTrackerFilter,
-    WakeWordRouter,
-    generate_hitmonlee_cry_wav,
-    simulate_street_follow_scenario,
-)
+from pokebot.autonomy.street_follower import CompanionMode, LidarScan, LocalObstacleAvoidance, StreetCompanionController, StreetHealthTelemetry, StreetSafetyConfig, UWBTrackerFilter, simulate_street_follow_scenario
+from pokebot.hri.lighting_controller import COOL_WHITE_RGB, FAULT_RED_RGB, ICE_WHITE_RGB, WARM_AMBER_RGB, LightingConfig, LightingController, LightingState, ThermalTelemetry
+from pokebot.hri.voice_wake import DEFAULT_HITMONLEE_CRY_WAV, SafetyContext, SkillCommand, WakeWordRouter, generate_hitmonlee_cry_wav
 
 
 def _tick_many(

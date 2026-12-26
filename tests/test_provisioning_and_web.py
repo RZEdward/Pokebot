@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from pokebot_runtime.capabilities import CapabilityRegistry
-from pokebot_runtime.connectivity import ConnectivityManager, ConnectivityTier, LinkProbe
-from pokebot_runtime.qr_provisioning import QRProvisioningManager
-from pokebot_web import CompanionAppState, CompanionWebServer
+from pokebot.common.capabilities import CapabilityRegistry
+from pokebot.hal.connectivity import ConnectivityManager, ConnectivityTier, LinkProbe
+from pokebot.hri.qr_provisioning import QRProvisioningManager
+from pokebot.interfaces.companion_web import CompanionAppState, CompanionWebServer
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"

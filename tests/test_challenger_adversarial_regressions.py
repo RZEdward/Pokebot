@@ -12,8 +12,8 @@ import mujoco
 import numpy as np
 import pytest
 
-from pokebot_brain import PersistentMemoryStore, VLMBrainRouter
-from pokebot_hardware import (
+from pokebot.cognition import PersistentMemoryStore, VLMBrainRouter
+from pokebot.hal import (
     ControlMode,
     JointCommand,
     MuJoCoRobotHAL,
@@ -31,16 +31,16 @@ from pokebot_hardware import (
     unpack_stm32_status,
     verify_dxl_packet_crc,
 )
-from pokebot_os.ota_manager import SignedOTAManager
-from pokebot_os.scheduler import MultiRateOSRunner
-from pokebot_runtime.audio_pipeline import AudioInputEvent, AudioInteractionFSM, MockTTSAdapter
-from pokebot_runtime.behavior_tree import PendingCommand, PriorityBehaviorTree
-from pokebot_runtime.capabilities import CapabilityRegistry
-from pokebot_runtime.onnx_policy import ONNXPolicyRunner, build_onboard_policy_obs, export_sb3_ppo_to_onnx
-from pokebot_runtime.sensor_fusion import CarryState, SensorFusionEngine
-from pokebot_runtime.state_estimator import ContactSwitchedStateEstimator
-from pokebot_runtime.world_io import MultiWaveClearance
-from pokebot_web import CompanionAppState, CompanionWebServer
+from pokebot.os.ota_manager import SignedOTAManager
+from pokebot.os.scheduler import MultiRateOSRunner
+from pokebot.hri.audio_pipeline import AudioInputEvent, AudioInteractionFSM, MockTTSAdapter
+from pokebot.autonomy.behavior_tree import PendingCommand, PriorityBehaviorTree
+from pokebot.common.capabilities import CapabilityRegistry
+from pokebot.control.onnx_policy import ONNXPolicyRunner, build_onboard_policy_obs, export_sb3_ppo_to_onnx
+from pokebot.autonomy.sensor_fusion import CarryState, SensorFusionEngine
+from pokebot.control.state_estimator import ContactSwitchedStateEstimator
+from pokebot.autonomy.world_io import MultiWaveClearance
+from pokebot.interfaces.companion_web import CompanionAppState, CompanionWebServer
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 EMB_DIR = REPO_ROOT / "embodiments" / "hitmonlee_v2"
@@ -154,7 +154,7 @@ def test_adversarial_ota_rejects_symlinks_extra_files_and_post_exception_rollbac
         ti.linkname = "/etc/passwd"
         tf.addfile(ti)
     import hashlib, hmac
-    from pokebot_os.ota_manager import _canonical_manifest_bytes, _sha256_file
+    from pokebot.os.ota_manager import _canonical_manifest_bytes, _sha256_file
     man = {"version": "v1.3.0", "robot_id": "hitmonlee_v2", "bundle_file": sym_tar.name, "bundle_sha256": _sha256_file(sym_tar), "files_sha256": {}}
     man["signature_hmac_sha256"] = hmac.new(b"sec", _canonical_manifest_bytes(man), hashlib.sha256).hexdigest()
     sym_man = tmp_path / "b" / "sym.manifest.json"
@@ -238,8 +238,8 @@ def test_adversarial_ankle_virtual_work_and_wire_codecs_and_robstride_hal() -> N
 
 def test_adversarial_onboard_policy_obs_exact_62dim_parity_and_l4_scheduler_isolation() -> None:
     """Verify build_onboard_policy_obs() matches HitmonleeWalkEnv._obs() 1:1 AND L4 crash never halts L0/L1."""
-    from pokebot_factory.motion_suite import HitmonleeWalkEnv
-    from pokebot_runtime.state_estimator import StateEstimate
+    from pokebot.sim.training.motion_suite import HitmonleeWalkEnv
+    from pokebot.control.state_estimator import StateEstimate
 
     env = HitmonleeWalkEnv(EMB_XML, cmd_vx=0.45, cmd_yaw=0.12, randomize=False)
     env_obs, _ = env.reset(seed=0)
@@ -313,7 +313,7 @@ def test_adversarial_dynamic_walk_estimator_tilt_and_zero_dry_false_slips_and_on
     est = ContactSwitchedStateEstimator()
     prev_act = np.zeros(16, dtype=np.float64)
     jmap = {n: i for i, n in enumerate(hal.joint_names)}
-    from pokebot_runtime.onnx_policy import WALK_ACTIVE_JOINTS
+    from pokebot.control.onnx_policy import WALK_ACTIVE_JOINTS
 
     act_ids = [jmap[n] for n in WALK_ACTIVE_JOINTS]
     tilt_errs = []

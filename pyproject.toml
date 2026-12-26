@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pokebot"
-version = "0.2.0"
+version = "2.0.0"
 description = "151-Robot Hardware, CAD, Simulation, RL & 5-Layer Humanoid Companion OS Factory"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
@@ -25,14 +25,14 @@ dev = ["ruff>=0.14,<1", "pytest>=9,<10"]
 design = ["scipy>=1.14,<2", "matplotlib>=3.10,<4"]
 collision-design = ["coacd==1.0.11"]
 cad-qa = ["cadquery-ocp==8.0.1.1.0"]
-speech = ["sounddevice>=0.5,<1", "vosk>=0.3.45,<1"]
+speech = ["sounddevice>=0.5,<1", "faster-whisper>=1.0,<2", "vosk>=0.3.45,<1"]
 edge-deploy = ["onnx>=1.16", "onnxruntime>=1.18"]
 datasets = ["pyarrow>=15", "h5py>=3.10", "mcap>=1.1", "qrcode>=7.4"]
 
 [project.scripts]
-pokebot = "pokebot_os.cli:main"
-pokebot-factory = "pokebot_factory.cli:main"
-pokebot-training = "pokebot_training.cli:main"
+pokebot = "pokebot.os.cli:main"
+pokebot-factory = "pokebot.factory.cli:main"
+pokebot-training = "pokebot.sim.training.cli:main"
 robot-twin-train = "robot_twin.train:main"
 robot-twin-evaluate = "robot_twin.evaluate:main"
 robot-twin-train-locomotion = "robot_twin.train_locomotion:main"
