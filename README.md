@@ -5,9 +5,9 @@ Production engineering platform for physically manufacturable, companion-grade P
 - **12-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 BOM & Procurement` → `10 Assembly Guide` → `11 Setup Guide` → `12 IRL Demos` · Calm/Expanded toggle & collapsible rail)
 - **Headliner Vision & 5-Layer Humanoid Stack:** [`docs/VISION_AND_ARCHITECTURE.md`](docs/VISION_AND_ARCHITECTURE.md)
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
-- **Visual, CAD & Workbench Playtest Review:** [`docs/design/v2-metallic/visual-review.html`](docs/design/v2-metallic/visual-review.html)
-- **Physical Embodiment Pipeline Guide:** [`docs/factory/physical-build-pipeline.html`](docs/factory/physical-build-pipeline.html)
-- **Training, RL & Photoreal Arenas Dashboard:** [`docs/training/training-dashboard.html`](docs/training/training-dashboard.html)
+- **Hardware Architecture, Materials & Blueprint Audit:** [`docs/hardware/README.md`](docs/hardware/README.md)
+- **Physical Build Pipeline Spec (151-Robot Template):** [`docs/factory/physical-build-pipeline.md`](docs/factory/physical-build-pipeline.md)
+- **Cloud GPU RL Training Guide:** [`docs/training/cloud-gpu-rl-guide.md`](docs/training/cloud-gpu-rl-guide.md)
 - **Bilingual Procurement Playbook (EN + 中文 / Shenzhen → Singapore):** [`embodiments/hitmonlee_v2/reports/procurement_master_sourcing_sg_sz.md`](embodiments/hitmonlee_v2/reports/procurement_master_sourcing_sg_sz.md)
 
 ## Current Status (5-Layer Humanoid OS & Physical Factory)
@@ -72,8 +72,8 @@ Pokebot/
 │       └── os/             #   500 Hz RT scheduler, flight logger/replay, signed OTA, 32-scen playtest & `pokebot` CLI
 ├── embodiments/
 │   └── hitmonlee_v2/       # Self-contained #106 spec, concepts, 66 STEPs, 54 3MFs, MJCF/URDF, ONNX, renders, reports, irl_demos/
-├── docs/                   # Central Human Guide (`pokebot.html`) + Exhaustive Technical Markdown Specs
+├── docs/                   # Central Human Guide (`pokebot.html`) + Exhaustive Technical Markdown Specs (`architecture/`, `hardware/`, `factory/`, `training/`)
 └── tests/                  # Automated unit, physics, RT isolation, Sandbox & strict Layer-DAG test suite (`pytest`)
 ```
 
-> Historical research notes and earlier prototype studies live under [`docs/design/archive/`](docs/design/archive/) and [`docs/design/README.md`](docs/design/README.md).
+> Superseded early V1 prototypes and research drafts are archived under `_archive/`.
