@@ -3,7 +3,8 @@
   "source_vecnorm": "vecnorm.pkl",
   "opset_version": 17,
   "vecnorm_folded": true,
+  "output_clip_folded": true,
   "obs_dim": 62,
   "action_dim": 16,
-  "onnx_size_kb": 105.25
+  "onnx_size_kb": 105.38
 }

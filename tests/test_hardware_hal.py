@@ -79,17 +79,19 @@ def test_thermal_cooldown_hysteresis_regen_ovp_and_watchdog() -> None:
 
 
 def test_robstride_can_fail_closed_and_mit_codec() -> None:
+    import struct
+
     with pytest.raises(PermissionError, match="BLOCKED"):
         RobStrideCANHAL(("left_knee",), hardware_enabled=False)
 
     frame = pack_mit_command(p_rad=1.25, v_rad_s=-2.5, kp=250.0, kd=2.5, tau_nm=18.0)
     assert len(frame) == 8
-    # Build synthetic feedback frame (p=1.25, v=-2.5, t=18.0, temp=42.5 C -> 425)
-    p_u = int(round((1.25 + 12.5) * 65535 / 25.0))
-    v_u = int(round((-2.5 + 44.0) * 4095 / 88.0))
-    t_u = int(round((18.0 + 120.0) * 4095 / 240.0))
-    fb = bytes([(p_u >> 8) & 0xFF, p_u & 0xFF, (v_u >> 4) & 0xFF, ((v_u & 0xF) << 4) | ((t_u >> 8) & 0xF), t_u & 0xFF, 0, 0x01, 0xA9])
-    p, v, t, temp = unpack_mit_feedback(fb)
+    # Build authoritative RobStride 29-bit Mode-2 16-bit big-endian feedback frame (`>HHHH`)
+    p_u = int(round((1.25 + 12.57) * 65535 / 25.14))
+    v_u = int(round((-2.5 + 15.0) * 65535 / 30.0))
+    t_u = int(round((18.0 + 120.0) * 65535 / 240.0))
+    fb = struct.pack(">HHHH", p_u, v_u, t_u, 425)  # temp = 42.5 C
+    p, v, t, temp = unpack_mit_feedback(fb, model="RS-04")
     assert abs(p - 1.25) < 0.01
     assert abs(v - (-2.5)) < 0.05
     assert abs(t - 18.0) < 0.1

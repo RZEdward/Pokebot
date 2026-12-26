@@ -49,6 +49,7 @@ def test_authenticated_companion_web_server_all_endpoints(tmp_path: Path) -> Non
         memory_db=tmp_path / "web_mem.sqlite",
         owner_pin="106106",
         audit_log_path=tmp_path / "auth_audit.jsonl",
+        local_time_hhmm="14:00",
     )
     state.qr = QRProvisioningManager(tmp_path / "web_wifi.json")
     _, state._qr_bmp = state.qr.start_setup_ap()

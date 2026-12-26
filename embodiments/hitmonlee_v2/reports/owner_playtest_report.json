@@ -15,7 +15,7 @@
       "verification_mode": "PHYSICS_500HZ",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "POST PASS — cleared for stand torque | 8x FSR=383.2N"
+      "evidence": "POST PASS — cleared for stand torque | 8x FSR=383.3N"
     },
     {
       "idx": 2,
@@ -40,22 +40,22 @@
     {
       "idx": 4,
       "scenario_id": "morning_briefing",
-      "title": "Morning Briefing (EN/ZH Weather + MRT Status)",
+      "title": "Morning Briefing (Fail-Closed Live Guard + Weather/MRT + Spatial Recall)",
       "layers": "L1/L4",
       "verification_mode": "FULL_STACK",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Singapore forecast: 31 C, 82% RH, passing afternoon showers — anti-fog ready. | Singapore MRT: North-South, East-West, Downtown & Thomson-East Coast lines running normally."
+      "evidence": "Live fail-closed OK | I remember your water_bottle is in the study_desk."
     },
     {
       "idx": 5,
       "scenario_id": "physical_astar_apartment_walk",
-      "title": "Physical 500 Hz ONNX A* Walk in SG Apartment",
+      "title": "Physical 500 Hz ONNX A* Walk in SG Apartment (With CTE Gate)",
       "layers": "L1/L2/L4",
       "verification_mode": "PHYSICS_500HZ",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Walked 1.02m via standalone ONNX along 6-wp A* path (fell=False)"
+      "evidence": "Goal progress=1.39m, mean_CTE=0.03m along 6-wp A* (fell=False)"
     },
     {
       "idx": 6,
@@ -70,12 +70,12 @@
     {
       "idx": 7,
       "scenario_id": "real_wrist_cam_pixels",
-      "title": "Real MuJoCo cam_wrist_inspect_right RGB Pixels -> Wrist Inspector",
+      "title": "Real MuJoCo cam_wrist_inspect_right Bottle Verification & Blank-Wall Reject",
       "layers": "L3/L4",
       "verification_mode": "LIVE_CAM_PIXELS",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Wrist-cam verified 'apt_bottle_target' (sharpness=76.0, surface=smooth_glass, grip=4.2 N)."
+      "evidence": "Wrist-cam visually verified 'apt_bottle_target' (match=14.9%, sharpness=82.4, surface=smooth_glass, grip=4.2 N). | blank_wall_rejected=True"
     },
     {
       "idx": 8,
@@ -120,17 +120,17 @@
     {
       "idx": 12,
       "scenario_id": "privacy_mode_hard_mute",
-      "title": "Privacy Mode Hard-Cuts Cameras, VLM Frames, Cloud Web & VLA",
+      "title": "Privacy Mode Hard-Cuts Cameras, Mic, VLM Frames, Cloud Web & VLA",
       "layers": "L1-L4",
       "verification_mode": "FULL_STACK",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Camera JPEG + VLM frames + VLA + Web Search muted"
+      "evidence": "Camera + Mic + VLM frames + VLA + Web Search hard-muted"
     },
     {
       "idx": 13,
       "scenario_id": "private_room_geofence",
-      "title": "Private-Room Geofence (A* & L2 BT Refuse Bathroom/Bedroom)",
+      "title": "Private-Room Geofence (A* & L2 BT Refuse User/VLA Bathroom/Bedroom)",
       "layers": "L2/L4",
       "verification_mode": "FULL_STACK",
       "readiness": "ACTIVE_TODAY",
@@ -180,12 +180,12 @@
     {
       "idx": 18,
       "scenario_id": "live_sse_cockpit_and_cam",
-      "title": "Authenticated Live Web Cockpit, 10Hz SSE 16-Sector Radar & Camera JPEG",
+      "title": "Authenticated Cockpit: 10Hz SSE Radar, Owner Camera 200 & Guest/Privacy 403",
       "layers": "Ops",
       "verification_mode": "SECURITY_HTTP",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "SSE 16-sector radar + JPEG 200 OK"
+      "evidence": "SSE 16-sector radar + Owner Cam=200 + Guest/Privacy Cam=403"
     },
     {
       "idx": 19,
@@ -210,22 +210,22 @@
     {
       "idx": 21,
       "scenario_id": "lerobot_v2_groot_export",
-      "title": "LeRobot v2 + NVIDIA GR00T modality.json Demo Dataset Export",
+      "title": "LeRobot v2.1 + NVIDIA GR00T modality.json & Chunk Data Export",
       "layers": "L3",
       "verification_mode": "FULL_STACK",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Emitted info.json, episodes.jsonl, tasks.jsonl & modality.json"
+      "evidence": "Emitted LeRobot v2.1 meta + episode_000000.npz"
     },
     {
       "idx": 22,
       "scenario_id": "onnx_deploy_and_gpu_gate",
-      "title": "Standalone ONNX Policy (<2ms) & Honest GPU-Only Skill Gate",
+      "title": "Graph-Clipped ONNX Policy (<2ms) & Honest GPU-Only Skill Gate",
       "layers": "L1",
       "verification_mode": "FULL_STACK",
       "readiness": "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU",
       "passed": true,
-      "evidence": "push_balance ONNX ready; stairs=GATED_NEEDS_GPU_RL"
+      "evidence": "push_balance ONNX=0.017ms (max|act|=0.400<=1.0); stairs=GATED_NEEDS_GPU_RL"
     },
     {
       "idx": 23,
@@ -235,7 +235,7 @@
       "verification_mode": "PHYSICS_500HZ",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Height RMSE=0.08 cm (<=2.5 cm gate, zero qpos[0:3] reads)"
+      "evidence": "Height RMSE=0.09 cm (<=2.5 cm gate, zero qpos[0:3] reads)"
     },
     {
       "idx": 24,
@@ -245,7 +245,7 @@
       "verification_mode": "PHYSICS_500HZ",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "min_upright=0.996, park_z=0.496m, stand_z=0.643m"
+      "evidence": "min_upright=0.999, park_z=0.496m, stand_z=0.644m"
     },
     {
       "idx": 25,
@@ -300,22 +300,22 @@
     {
       "idx": 30,
       "scenario_id": "audio_echo_and_barge_in",
-      "title": "Echo-Gated Self-Speech Suppression & <30ms EN/ZH Barge-In Cut",
+      "title": "Echo-Gated Self-Speech (No False Stop) & <30ms EN/ZH Barge-In Cut",
       "layers": "L2/L4",
       "verification_mode": "FULL_STACK",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "Echo blocked; barge-in cut in 0.009 ms"
+      "evidence": "Self-speech stop-word blocked; human barge-in cut in 0.011 ms"
     },
     {
       "idx": 31,
       "scenario_id": "rt_500hz_isolation_and_replay",
-      "title": "500Hz L0 Isolation Under 1.0s L4 Stall + Black-Box Flight Replay HTML",
+      "title": "500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML",
       "layers": "L0/OS",
       "verification_mode": "RT_CONCURRENCY",
       "readiness": "ACTIVE_TODAY",
       "passed": true,
-      "evidence": "ticks=500, p99_jitter=0.067ms, watchdog_trips=0"
+      "evidence": "ticks=500, p99_jitter=0.016ms, real_tau_span=34.4Nm"
     },
     {
       "idx": 32,

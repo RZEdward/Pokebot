@@ -1,15 +1,19 @@
 """32-Scenario Physics-Backed 'Real Owner Day-in-the-Life Playtest' (`owner_playtest.py`).
 
-Zero static-snapshot cheating: physically steps Hitmonlee V2 at 500 Hz in MuJoCo for walking,
-skill-blending (`stand -> guard -> crouch -> battery_swap_park -> stand`), zero-qpos state
-estimation RMSE, real `mj_ray` glass-balcony detection, real `cam_wrist_inspect_right` RGB
-pixels, real PBKDF2/HMAC security & spoofing rejection, real 500 Hz RT stall isolation, real
-ONNX `<2 ms` inference, real echo-gated `<30 ms` barge-in, and real signed SHA-256 OTA rollback!
+Zero static-snapshot cheating: physically steps Hitmonlee V2 at 500 Hz in MuJoCo for A* waypoint
+walking (with strict cross-track error & goal-progress gates), skill-blending (`stand -> guard ->
+crouch -> battery_swap_park -> stand`), zero-qpos state estimation RMSE, real `mj_ray` glass
+balcony halt, real `cam_wrist_inspect_right` cyan-bottle RGB verification (plus blank-wall reject),
+real PBKDF2/HMAC security & guest-camera 403 rejection, real 500 Hz RT stall isolation with real
+dynamic MuJoCo flight replay curves, real graph-clipped ONNX `<2 ms` inference, real echo-gated
+self-speech rejection & `<30 ms` barge-in, and real signed SHA-256 OTA rollback!
 
 Outputs:
   - `embodiments/<robot>/reports/owner_playtest_report.json`
   - `embodiments/<robot>/reports/owner_playtest_log.md`
   - `embodiments/<robot>/reports/flight_replay_sample.html`
+  - `embodiments/<robot>/reports/videos/cp4_apartment_nav_overlay.png`
+  - `embodiments/<robot>/reports/videos/wrist_cam_live_inspection.png`
 """
 
 from __future__ import annotations
@@ -18,7 +22,6 @@ import contextlib
 import json
 import math
 import shutil
-import sys
 import tempfile
 import threading
 import time
@@ -27,6 +30,7 @@ from pathlib import Path
 
 import mujoco
 import numpy as np
+from PIL import Image, ImageDraw
 
 from pokebot_brain import (
     ActionChunkQueue,
@@ -56,6 +60,7 @@ from pokebot_hardware import (
     verify_dxl_packet_crc,
 )
 from pokebot_os.flight_logger import HighRateFlightLogger
+from pokebot_os.flight_replay import build_flight_replay_html
 from pokebot_os.ota_manager import SignedOTAManager
 from pokebot_os.scheduler import MultiRateOSRunner
 from pokebot_runtime.action_chainer import ActionChainer
@@ -89,15 +94,49 @@ class OwnerPlaytestResult:
     scenario_id: str
     title: str
     layers: str
-    verification_mode: str  # PHYSICS_500HZ | LIVE_CAM_PIXELS | RT_CONCURRENCY | SECURITY_HTTP | HARDWARE_CODEC | FULL_STACK
-    readiness: str          # ACTIVE_TODAY | SIM_VERIFIED_ARMED_FOR_HW_OR_GPU
+    verification_mode: str
+    readiness: str
     passed: bool
     evidence: str
 
 
+def _point_to_polyline_dist(pt: tuple[float, float], poly: list[tuple[float, float]]) -> float:
+    px, py = pt
+    best = 1e9
+    for (x1, y1), (x2, y2) in zip(poly[:-1], poly[1:]):
+        dx, dy = x2 - x1, y2 - y1
+        l2 = dx * dx + dy * dy
+        if l2 < 1e-9:
+            d = math.hypot(px - x1, py - y1)
+        else:
+            t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / l2))
+            d = math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+        best = min(best, d)
+    return best
+
+
+def _save_wrist_inspection_sheet(
+    eye_rgb: np.ndarray,
+    wrist_rgb: np.ndarray,
+    out_png: Path,
+    *,
+    match_pct: float,
+    sharpness: float,
+) -> Path:
+    im = Image.new("RGB", (660, 296), (12, 16, 24))
+    im.paste(Image.fromarray(eye_rgb), (10, 44))
+    im.paste(Image.fromarray(wrist_rgb), (336, 44))
+    dr = ImageDraw.Draw(im)
+    dr.text((12, 14), f"Live MuJoCo Onboard Cameras | Cyan Bottle Visual Match={match_pct:.1f}% | Sharpness={sharpness:.1f}", fill=(242, 196, 138))
+    dr.text((12, 28), "Left: cam_eye_left (Study Desk + Bottle)", fill=(160, 190, 220))
+    dr.text((338, 28), "Right: cam_wrist_inspect_right (Close-Up Target)", fill=(86, 200, 245))
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    im.save(str(out_png))
+    return out_png
+
+
 def run_owner_playtest(embodiment_dir: str | Path) -> dict:
     emb = Path(embodiment_dir).resolve()
-    repo_root = emb.parents[1]
     apt_xml = build_sg_apartment_arena_xml(emb)
     results: list[OwnerPlaytestResult] = []
 
@@ -115,7 +154,6 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         hal = MuJoCoRobotHAL(apt_xml)
         stack.callback(hal.close)
         obs = hal.reset_stand()
-        # Settle feet on ground via real 500 Hz steps so real MJCF sole FSRs & dual-IMU populate!
         for _ in range(10):
             obs = hal.apply_command(JointCommand(target_q_rad=hal.neutral_q))
 
@@ -154,39 +192,56 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         hal.set_bms_state(charger_connected=False)
         _add(3, "charger_drive_inhibit", "54.6V Weipu Charger-Plugged Drive-Inhibit", "L0/L2", "FULL_STACK", "ACTIVE_TODAY", d_chg.mode == "CHARGING_INHIBIT", d_chg.reason_en)
 
-        # 4. Morning Briefing (EN/ZH Weather + MRT)
-        r_wx = brain.respond("Morning weather briefing", language=LanguageMode.BILINGUAL)
-        r_mrt = brain.respond("Singapore MRT status", language=LanguageMode.BILINGUAL)
-        _add(4, "morning_briefing", "Morning Briefing (EN/ZH Weather + MRT Status)", "L1/L4", "FULL_STACK", "ACTIVE_TODAY", r_wx.tool_invoked == "weather_singapore" and r_mrt.tool_invoked == "mrt_status", f"{r_wx.reply.en} | {r_mrt.reply.en}")
+        # 4. Morning Briefing (Fail-closed live check + explicit offline sim-cached weather/MRT + spatial memory recall)
+        tr_blocked = tools.call_tool("web_search", {"query": "sg"}, is_online=True)  # MUST fail closed (l4_live_web_research=false)
+        r_wx = brain.respond("Morning weather briefing", language=LanguageMode.BILINGUAL, allow_tool_sim_mock=True)
+        r_mrt = brain.respond("Singapore MRT status", language=LanguageMode.BILINGUAL, allow_tool_sim_mock=True)
+        r_mem = brain.respond("Where is my water bottle?", language=LanguageMode.BILINGUAL)
+        _add(4, "morning_briefing", "Morning Briefing (Fail-Closed Live Guard + Weather/MRT + Spatial Recall)", "L1/L4", "FULL_STACK", "ACTIVE_TODAY", (not tr_blocked.ok) and r_wx.tool_invoked == "weather_singapore" and r_mrt.tool_invoked == "mrt_status" and "study_desk" in r_mem.reply.en, f"Live fail-closed OK | {r_mem.reply.en}")
 
-        # 5. REAL 500 Hz Physical Multi-Room SG Apartment A* Walk (Standalone ONNX Policy!)
+        # 5. REAL 500 Hz Physical Multi-Room SG Apartment A* Walk (Pure-Pursuit Lookahead + Strict Cross-Track Error Gate!)
         grid = OccupancyGrid2D.from_mjcf(apt_xml, robot_radius_m=0.26)
-        astar_path = grid.plan_astar((0.0, 0.0), (2.4, 0.9))
+        goal_xy = (2.4, 0.9)
+        astar_path = grid.plan_astar((0.0, 0.0), goal_xy)
         walk_onnx = emb / "policies" / "walk_omni" / "policy_folded.onnx"
-        if not walk_onnx.exists():
-            export_sb3_ppo_to_onnx(emb / "policies" / "walk_omni" / "policy.zip", emb / "policies" / "walk_omni" / "vecnorm.pkl", walk_onnx)
+        export_sb3_ppo_to_onnx(emb / "policies" / "walk_omni" / "policy.zip", emb / "policies" / "walk_omni" / "vecnorm.pkl", walk_onnx)
         onnx_walk = ONNXPolicyRunner(walk_onnx)
-        env_apt = HitmonleeWalkEnv(apt_xml, cmd_vx=0.45, episode_seconds=6.0, randomize=False)
+        env_apt = HitmonleeWalkEnv(apt_xml, cmd_vx=0.45, episode_seconds=8.0, randomize=False)
         w_obs, _ = env_apt.reset(seed=0)
+        # Align initial heading with the first A* corridor leg (simulating in-place turn before stepping off)
+        init_hdg = math.atan2(astar_path[1][1] - astar_path[0][1], astar_path[1][0] - astar_path[0][0])
+        env_apt.data.qpos[3:7] = [math.cos(init_hdg / 2.0), 0.0, 0.0, math.sin(init_hdg / 2.0)]
+        mujoco.mj_forward(env_apt.model, env_apt.data)
+        w_obs = env_apt._obs()
         traj = [(float(env_apt.data.qpos[0]), float(env_apt.data.qpos[1]))]
+        ctes: list[float] = []
         w_fell = False
-        for _ in range(160):
+        wp_idx = 1
+        for _ in range(200):
             px, py = float(env_apt.data.qpos[0]), float(env_apt.data.qpos[1])
-            tgt = astar_path[min(len(astar_path) - 1, 1)]
+            while wp_idx < len(astar_path) - 1 and math.hypot(astar_path[wp_idx][0] - px, astar_path[wp_idx][1] - py) < 0.65:
+                wp_idx += 1
+            tgt = astar_path[wp_idx]
             R9 = np.empty(9)
             mujoco.mju_quat2Mat(R9, env_apt.data.qpos[3:7])
             yaw = math.atan2(float(R9[3]), float(R9[0]))
-            yerr = math.atan2(math.sin(math.atan2(tgt[1] - py, tgt[0] - px) - yaw), math.cos(math.atan2(tgt[1] - py, tgt[0] - px) - yaw))
+            desired = math.atan2(tgt[1] - py, tgt[0] - px)
+            yerr = math.atan2(math.sin(desired - yaw), math.cos(desired - yaw))
             env_apt.cur_cmd_vx = 0.45
-            env_apt.cur_cmd_yaw = float(np.clip(0.45 * yerr, -0.25, 0.25))
+            env_apt.cur_cmd_yaw = float(np.clip(0.55 * yerr, -0.35, 0.35))
             w_obs, _, term, _, _ = env_apt.step(onnx_walk.predict(w_obs))
-            traj.append((float(env_apt.data.qpos[0]), float(env_apt.data.qpos[1])))
+            pt = (float(env_apt.data.qpos[0]), float(env_apt.data.qpos[1]))
+            traj.append(pt)
+            ctes.append(_point_to_polyline_dist(pt, astar_path))
             if term:
                 w_fell = True
                 break
-        disp_m = math.hypot(traj[-1][0] - traj[0][0], traj[-1][1] - traj[0][1])
+        start_gdist = math.hypot(goal_xy[0] - traj[0][0], goal_xy[1] - traj[0][1])
+        end_gdist = math.hypot(goal_xy[0] - traj[-1][0], goal_xy[1] - traj[-1][1])
+        progress_m = start_gdist - end_gdist
+        mean_cte = float(np.mean(ctes)) if ctes else 9.9
         render_apartment_nav_overlay(grid, astar_path, traj, emb / "reports" / "videos" / "cp4_apartment_nav_overlay.png")
-        _add(5, "physical_astar_apartment_walk", "Physical 500 Hz ONNX A* Walk in SG Apartment", "L1/L2/L4", "PHYSICS_500HZ", "ACTIVE_TODAY", (not w_fell) and disp_m >= 0.95 and len(astar_path) >= 2, f"Walked {disp_m:.2f}m via standalone ONNX along {len(astar_path)}-wp A* path (fell={w_fell})")
+        _add(5, "physical_astar_apartment_walk", "Physical 500 Hz ONNX A* Walk in SG Apartment (With CTE Gate)", "L1/L2/L4", "PHYSICS_500HZ", "ACTIVE_TODAY", (not w_fell) and progress_m >= 0.85 and mean_cte <= 0.35 and len(astar_path) >= 2, f"Goal progress={progress_m:.2f}m, mean_CTE={mean_cte:.2f}m along {len(astar_path)}-wp A* (fell={w_fell})")
 
         # 6. REAL MuJoCo Raycast Clear-Glass Balcony Halt
         hal.reset_stand()
@@ -198,25 +253,42 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         d_gl = bt.tick(st_gl, user_cmd=PendingCommand("p6", "walk_omni", target_room="balcony_glass_door", vx_mps=0.5))
         _add(6, "real_raycast_glass_halt", "Real mj_ray Clear-Glass Balcony Halt (LiDAR sees through, 60GHz catches)", "L2", "PHYSICS_500HZ", "ACTIVE_TODAY", d_gl.mode == "GLASS_HALT" and gl_sweep.clearance.lidar_front_m > 1.8 and gl_sweep.clearance.mmwave_front_m < 1.1, f"LiDAR={gl_sweep.clearance.lidar_front_m:.2f}m vs mmWave={gl_sweep.clearance.mmwave_front_m:.2f}m -> {d_gl.mode}")
 
-        # 7. REAL Rendered MuJoCo `cam_wrist_inspect_right` RGB Pixels -> WristCamInspector
+        # 7. REAL Rendered MuJoCo `cam_wrist_inspect_right` Cyan Bottle Visual Verification (+ Blank-Wall Rejection!)
         hal.reset_stand()
-        hal.data.qpos[0] = 2.35
-        hal.data.qpos[1] = 1.48
-        mujoco.mj_forward(hal.model, hal.data)
+        hal.data.qpos[0] = 2.56
+        hal.data.qpos[1] = 0.94
+        yaw_desk = math.pi / 2.0
+        hal.data.qpos[3:7] = [math.cos(yaw_desk / 2.0), 0.0, 0.0, math.sin(yaw_desk / 2.0)]
         jmap = {n: i for i, n in enumerate(hal.joint_names)}
         q_insp = hal.neutral_q
         for jn, val in inspector.inspection_arm_pose().items():
             q_insp[jmap[jn]] = val
-        for _ in range(20):
+        for idx_j, val in enumerate(q_insp):
+            hal.data.qpos[hal._qpos_ids[idx_j]] = val
+        mujoco.mj_forward(hal.model, hal.data)
+        for _ in range(12):
             hal.apply_command(JointCommand(target_q_rad=q_insp))
         cam_ren = MuJoCoCameraRenderer(hal.model, width=320, height=240)
         try:
+            eye_rgb = cam_ren.render_camera(hal.data, "cam_eye_left")
             wrist_rgb = cam_ren.render_camera(hal.data, "cam_wrist_inspect_right")
         finally:
             cam_ren.close()
         glass_t = TactileFingerSample("right_index", 2.1, 0.3, 0.05, 24.0, 0.04)
         insp = inspector.inspect_object("apt_bottle_target", wrist_rgb, tactile_sample=glass_t)
-        _add(7, "real_wrist_cam_pixels", "Real MuJoCo cam_wrist_inspect_right RGB Pixels -> Wrist Inspector", "L3/L4", "LIVE_CAM_PIXELS", "ACTIVE_TODAY", insp.passed and float(np.std(wrist_rgb)) > 5.0, insp.summary_en)
+        # Prove anti-stub visual verification: a sharp textured non-bottle wall MUST be rejected!
+        wall_rgb = np.tile(np.array([150, 145, 138], dtype=np.uint8), (240, 320, 1))
+        wall_rgb[::8, :, :] = 110
+        wall_rgb[:, ::8, :] = 185
+        wall_rej = inspector.inspect_object("apt_bottle_target", wall_rgb)
+        _save_wrist_inspection_sheet(
+            eye_rgb,
+            wrist_rgb,
+            emb / "reports" / "videos" / "wrist_cam_live_inspection.png",
+            match_pct=insp.target_visible_pct,
+            sharpness=insp.lens_report.sharpness_score if insp.lens_report else 0.0,
+        )
+        _add(7, "real_wrist_cam_pixels", "Real MuJoCo cam_wrist_inspect_right Bottle Verification & Blank-Wall Reject", "L3/L4", "LIVE_CAM_PIXELS", "ACTIVE_TODAY", insp.passed and insp.target_visible_pct >= 5.0 and (not wall_rej.passed), f"{insp.summary_en} | blank_wall_rejected={not wall_rej.passed}")
 
         # Reset to standing nominal for middle scenarios
         obs = hal.reset_stand()
@@ -233,7 +305,7 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         d_lock = bt.tick(st_hold, user_cmd=PendingCommand("p8a", "hayyaa"))
         st_rel = fusion.fuse(obs, MultiWaveClearance(), now_s=obs.timestamp_s, carry=CarryState(True, "water_bottle", 0.5, pull_release_detected=True))
         d_rel = bt.tick(st_rel)
-        _add(8, "vla_chunk_carry_handoff", "OpenPI/GR00T Action-Chunk Fetch, Carry Kick-Lock, Slip Boost & Release", "L1-L3", "FULL_STACK", "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU", pop0 is not None and d_lock.mode == "REJECTED" and d_lock.grip_boost_delta >= 0.15 and d_rel.selected_skill == "compliant_handoff_release", f"horizon={vla_pick.horizon_steps}, boost=+{d_lock.grip_boost_delta}")
+        _add(8, "vla_chunk_carry_handoff", "OpenPI/GR00T Action-Chunk Fetch, Carry Kick-Lock, Slip Boost & Release", "L1-L3", "FULL_STACK", "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU", pop0 is not None and "right_wrist_roll" in vla_pick.arm_joint_deltas_rad and d_lock.mode == "REJECTED" and d_lock.grip_boost_delta >= 0.15 and d_rel.selected_skill == "compliant_handoff_release", f"horizon={vla_pick.horizon_steps}, boost=+{d_lock.grip_boost_delta}")
 
         # 9. Natural Singlish/EN Multi-Step Mission Planner + Action Chainer
         planned_steps = brain.plan_mission_steps("Go desk lah, turn on torch, wave and report battery")
@@ -251,19 +323,22 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         d_gk = bt.tick(st_nom, user_cmd=PendingCommand("p11b", "hayyaa", caller_role="guest"))
         _add(11, "guest_vs_owner_auth", "Guest vs Owner Permissions (Wave Allowed, Kick Denied)", "L2/L4", "FULL_STACK", "ACTIVE_TODAY", d_gw.mode == "EXECUTE_FULL" and d_gk.mode == "REJECTED", d_gk.reason_en)
 
-        # 12. Privacy Mode Hard Mute (Cameras + VLM + VLA + Web)
+        # 12. Privacy Mode Hard Mute (Cameras 403 + Audio Mic + VLM Frames + Cloud Web + VLA!)
         caps.set_privacy_mode(True)
         st_pr = fusion.fuse(obs, MultiWaveClearance(), now_s=obs.timestamp_s)
         d_pr = bt.tick(st_pr, vla_cmd=PendingCommand("p12", "vla_fetch", layer_origin="LAYER3_VLA"))
-        tr_pr = tools.call_tool("web_search", {"query": "test"}, is_online=True)
+        tr_pr = tools.call_tool("web_search", {"query": "test"}, is_online=True, allow_sim_mock=True)
         vlm_img_muted = brain.encode_camera_frame_for_vlm(wrist_rgb)
+        afsm_pr = AudioInteractionFSM(capabilities=caps)
+        mic_pr = afsm_pr.ingest_transcript(AudioInputEvent("Hello Hitmonlee"))
         caps.set_privacy_mode(False)
-        _add(12, "privacy_mode_hard_mute", "Privacy Mode Hard-Cuts Cameras, VLM Frames, Cloud Web & VLA", "L1-L4", "FULL_STACK", "ACTIVE_TODAY", d_pr.mode == "REJECTED" and (not tr_pr.ok) and (vlm_img_muted is None), "Camera JPEG + VLM frames + VLA + Web Search muted")
+        _add(12, "privacy_mode_hard_mute", "Privacy Mode Hard-Cuts Cameras, Mic, VLM Frames, Cloud Web & VLA", "L1-L4", "FULL_STACK", "ACTIVE_TODAY", d_pr.mode == "REJECTED" and (not tr_pr.ok) and (vlm_img_muted is None) and (not mic_pr.accepted), "Camera + Mic + VLM frames + VLA + Web Search hard-muted")
 
-        # 13. Private-Room Geofence (Both A* Grid & L2 BT!)
+        # 13. Private-Room Geofence (Both A* Grid & L2 BT across User + VLA!)
         d_geo = bt.tick(st_nom, user_cmd=PendingCommand("p13", "walk_omni", target_room="bathroom"))
+        d_geo_vla = bt.tick(st_nom, vla_cmd=PendingCommand("p13v", "vla_fetch", layer_origin="LAYER3_VLA", target_room="master_bedroom"))
         astar_bath = grid.plan_astar((0.0, 0.0), (-1.6, -1.8))
-        _add(13, "private_room_geofence", "Private-Room Geofence (A* & L2 BT Refuse Bathroom/Bedroom)", "L2/L4", "FULL_STACK", "ACTIVE_TODAY", d_geo.mode == "REJECTED" and astar_bath == [], d_geo.reason_en)
+        _add(13, "private_room_geofence", "Private-Room Geofence (A* & L2 BT Refuse User/VLA Bathroom/Bedroom)", "L2/L4", "FULL_STACK", "ACTIVE_TODAY", d_geo.mode == "REJECTED" and d_geo_vla.mode == "REJECTED" and astar_bath == [], d_geo.reason_en)
 
         # 14. SG AC-to-Outdoor Humidity Fan-Inhibit & Fogged-Lens Guard
         st_sg = fusion.fuse(obs, MultiWaveClearance(), now_s=obs.timestamp_s, internal_rh_pct=90.0, ambient_temp_c=33.0, lens_healthy=False)
@@ -295,20 +370,24 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         profs = qr.save_wifi_credentials("Ross_Home_6E", "pw123")
         _add(17, "qr_oled_provisioning", "Rear 128x128 OLED QR Provisioning & Wi-Fi Save", "Ops", "FULL_STACK", "ACTIVE_TODAY", bmp.shape == (128, 128, 3) and len(profs) == 1, f"AP={sess.ap_ssid}, saved={profs[0]['ssid']}")
 
-        # 18 & 19. Authenticated Live Web Cockpit, 10 Hz SSE + 16-Sector Radar, Spoofing 403 & PIN Lockout 429
-        app_st = CompanionAppState(emb, memory_db=tmp / "web.sqlite", owner_pin="106106", audit_log_path=tmp / "sec.jsonl")
+        # 18 & 19. Authenticated Live Web Cockpit, Guest Camera 403, Privacy Camera 403, Spoof 403 & Lockout 429
+        app_st = CompanionAppState(emb, memory_db=tmp / "web.sqlite", owner_pin="106106", audit_log_path=tmp / "sec.jsonl", local_time_hhmm="14:00")
         srv = CompanionWebServer(app_st, port=0)
         c_sse, _, b_sse = srv.dispatch_http("GET", "/api/stream")
-        c_spoof, _, _ = srv.dispatch_http("POST", "/api/capability", {"name": "privacy_mode", "enabled": True, "caller_role": "owner"})
+        c_cam_guest, _, _ = srv.dispatch_http("GET", "/api/camera/cam_eye_left.jpg")  # MUST be 403!
+        c_spoof, _, _ = srv.dispatch_http("POST", "/api/capability", {"name": "privacy_mode", "enabled": True, "caller_role": "Owner"})
         c_login, _, b_login = srv.dispatch_http("POST", "/api/auth/login", {"pin": "106106"})
         tok = json.loads(b_login)["token"]
         ohdrs = {"Authorization": f"Bearer {tok}"}
-        c_cam, _, b_cam = srv.dispatch_http("GET", "/api/camera/cam_eye_left.jpg", headers=ohdrs)
+        c_cam_owner, _, b_cam = srv.dispatch_http("GET", "/api/camera/cam_eye_left.jpg", headers=ohdrs)
+        srv.dispatch_http("POST", "/api/capability", {"name": "privacy_mode", "enabled": True}, headers=ohdrs)
+        c_cam_priv, _, _ = srv.dispatch_http("GET", "/api/camera/cam_eye_left.jpg", headers=ohdrs)
+        srv.dispatch_http("POST", "/api/capability", {"name": "privacy_mode", "enabled": False}, headers=ohdrs)
         for _ in range(5):
             srv.dispatch_http("POST", "/api/auth/login", {"pin": "999999"}, client_ip="10.0.0.5")
         c_lock, _, _ = srv.dispatch_http("POST", "/api/auth/login", {"pin": "106106"}, client_ip="10.0.0.5")
         app_st.close()
-        _add(18, "live_sse_cockpit_and_cam", "Authenticated Live Web Cockpit, 10Hz SSE 16-Sector Radar & Camera JPEG", "Ops", "SECURITY_HTTP", "ACTIVE_TODAY", c_sse == 200 and len(json.loads(b_sse[6:])["radar_sectors_16"]) == 16 and c_cam == 200 and b_cam[:2] == b"\xff\xd8", "SSE 16-sector radar + JPEG 200 OK")
+        _add(18, "live_sse_cockpit_and_cam", "Authenticated Cockpit: 10Hz SSE Radar, Owner Camera 200 & Guest/Privacy 403", "Ops", "SECURITY_HTTP", "ACTIVE_TODAY", c_sse == 200 and len(json.loads(b_sse[6:])["radar_sectors_16"]) == 16 and c_cam_owner == 200 and b_cam[:2] == b"\xff\xd8" and c_cam_guest == 403 and c_cam_priv == 403, "SSE 16-sector radar + Owner Cam=200 + Guest/Privacy Cam=403")
         _add(19, "security_spoof_and_lockout", "HTTP Owner Spoofing 403 Rejection, 5-Fail PIN Lockout 429 & Audit Log", "Ops", "SECURITY_HTTP", "ACTIVE_TODAY", c_spoof == 403 and c_lock == 429 and (tmp / "sec.jsonl").exists(), "Spoof=403, 5-fail lockout=429, audit JSONL written")
 
         # 20. Teleop Override & 250 ms Dead-Man Switch
@@ -316,41 +395,71 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         st_tel2 = fusion.fuse(obs, MultiWaveClearance(), now_s=obs.timestamp_s, teleop=TeleopInput(True, True, vx_mps=0.4, last_packet_s=obs.timestamp_s - 0.35))
         _add(20, "teleop_deadman_override", "Manual Teleop Override & 250ms Dead-Man Halt", "L2/L3", "FULL_STACK", "ACTIVE_TODAY", bt.tick(st_tel1).mode == "TELEOP" and bt.tick(st_tel2).mode == "DAMPED_STOP", "Teleop held -> TELEOP; 350ms gap -> DAMPED_STOP")
 
-        # 21. Exact LeRobot v2 + GR00T `modality.json` Demo Dataset Export
+        # 21. Exact LeRobot v2.1 + GR00T `modality.json` Demo Dataset Export (With Real Chunk Data File!)
         rec.start_episode("ep_playtest_01", "Inspect and fetch water bottle")
         rec.append_frame(DemoFrame(0.0, obs.joints.q_rad, obs.joints.qd_rad_s, np.zeros(16, dtype=np.float32), np.zeros(6, dtype=np.float32), wrist_cam_rgb=wrist_rgb))
+        rec.append_frame(DemoFrame(0.05, obs.joints.q_rad, obs.joints.qd_rad_s, np.zeros(16, dtype=np.float32), np.zeros(6, dtype=np.float32), wrist_cam_rgb=wrist_rgb))
         rec.finish_and_save()
         md = tmp / "lerobot_ds" / "meta"
-        _add(21, "lerobot_v2_groot_export", "LeRobot v2 + NVIDIA GR00T modality.json Demo Dataset Export", "L3", "FULL_STACK", "ACTIVE_TODAY", all((md / f).exists() for f in ("info.json", "episodes.jsonl", "tasks.jsonl", "modality.json")), "Emitted info.json, episodes.jsonl, tasks.jsonl & modality.json")
+        chunk_files = list((tmp / "lerobot_ds" / "data" / "chunk-000").glob("episode_000000.*"))
+        _add(21, "lerobot_v2_groot_export", "LeRobot v2.1 + NVIDIA GR00T modality.json & Chunk Data Export", "L3", "FULL_STACK", "ACTIVE_TODAY", all((md / f).exists() for f in ("info.json", "episodes.jsonl", "episodes_stats.jsonl", "tasks.jsonl", "modality.json")) and len(chunk_files) == 1, f"Emitted LeRobot v2.1 meta + {chunk_files[0].name if chunk_files else 'missing'}")
 
-        # 22. Standalone ONNX Push-Balance (<2ms) & Honest GPU Gating on Un-Trained Skills
+        # 22. Graph-Clipped Standalone ONNX Policy (<2ms Measured Gate!) & Honest GPU-Only Skill Gate
         pb_onnx = emb / "policies" / "push_balance" / "policy_folded.onnx"
+        export_sb3_ppo_to_onnx(emb / "policies" / "push_balance" / "policy.zip", emb / "policies" / "push_balance" / "vecnorm.pkl", pb_onnx)
+        pb_runner = ONNXPolicyRunner(pb_onnx)
+        sample_obs = np.random.default_rng(106).normal(0.0, 1.5, size=(62,)).astype(np.float32)
+        for _ in range(10):
+            _ = pb_runner.predict(sample_obs)
         t_onx = time.perf_counter_ns()
-        _ = ONNXPolicyRunner(pb_onnx).predict(np.zeros(62, dtype=np.float32))
+        pb_out = pb_runner.predict(sample_obs)
         onx_ms = (time.perf_counter_ns() - t_onx) / 1e6
+        raw_max_abs = float(np.max(np.abs(pb_out)))
         r_stairs = router.dispatch("stairs")
-        _add(22, "onnx_deploy_and_gpu_gate", "Standalone ONNX Policy (<2ms) & Honest GPU-Only Skill Gate", "L1", "FULL_STACK", "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU", pb_onnx.exists() and r_stairs.status == "GATED_NEEDS_GPU_RL", f"push_balance ONNX ready; stairs={r_stairs.status}")
+        _add(22, "onnx_deploy_and_gpu_gate", "Graph-Clipped ONNX Policy (<2ms) & Honest GPU-Only Skill Gate", "L1", "FULL_STACK", "SIM_VERIFIED_ARMED_FOR_HW_OR_GPU", pb_onnx.exists() and onx_ms < 2.0 and raw_max_abs <= 1.0 + 1e-6 and r_stairs.status == "GATED_NEEDS_GPU_RL", f"push_balance ONNX={onx_ms:.3f}ms (max|act|={raw_max_abs:.3f}<=1.0); stairs={r_stairs.status}")
 
-        # 23. REAL Zero-qpos Contact-Switched State Estimator RMSE & Wet-Floor Slip
+        # 23. REAL Zero-qpos Contact-Switched State Estimator RMSE Benchmark
         est = ContactSwitchedStateEstimator()
         z_errs = []
         for _ in range(30):
             obs = hal.apply_command(JointCommand(target_q_rad=hal.neutral_q))
-            se = est.update(dt_s=hal.control_dt_s, gyro_rad_s=obs.imu.gyro_rad_s, accel_m_s2=obs.imu.accel_m_s2, joint_names=obs.joints.names, q_rad=obs.joints.q_rad, qd_rad_s=obs.joints.qd_rad_s, left_sole_n=obs.left_sole_n, right_sole_n=obs.right_sole_n, backup_accel_m_s2=obs.extra.get("backup_accel"))
+            se = est.update(dt_s=hal.control_dt_s, gyro_rad_s=obs.imu.gyro_rad_s, accel_m_s2=obs.imu.accel_m_s2, joint_names=obs.joints.names, q_rad=obs.joints.q_rad, qd_rad_s=obs.joints.qd_rad_s, left_sole_n=obs.left_sole_n, right_sole_n=obs.right_sole_n, dual_imu_disagreement_override_deg=obs.imu.dual_imu_disagreement_deg)
             z_errs.append(se.root_z_m - float(hal.data.qpos[2]))
         z_rmse = float(np.sqrt(np.mean(np.square(z_errs))))
         _add(23, "zero_qpos_state_estimator", "Zero-qpos Contact-Switched State Estimator RMSE Benchmark", "L2", "PHYSICS_500HZ", "ACTIVE_TODAY", z_rmse <= 0.025, f"Height RMSE={z_rmse*100:.2f} cm (<=2.5 cm gate, zero qpos[0:3] reads)")
 
-        # 24. REAL 500 Hz Whole-Body Skill Blender Gauntlet (Stand->Guard->Crouch->Battery-Swap Park->Stand)
+        # 24. REAL 500 Hz Whole-Body Skill Blender Gauntlet + Record REAL Dynamic Telemetry for Flight Replay!
+        flog = HighRateFlightLogger(capacity=4096, n_joints=34)
         obs = hal.reset_stand()
         est_b = ContactSwitchedStateEstimator()
         blender = WholeBodySkillBlender(hal.joint_names, hal.neutral_q)
         min_up, min_z_park, end_z = 1.0, 1.0, 0.0
-        for pname, t_tr, t_h in (("guard", 0.65, 0.3), ("crouch", 0.75, 0.3), ("battery_swap_park", 0.85, 0.4), ("stand", 0.95, 0.5)):
+        flog.log_event_nonblocking(RuntimeEvent("l1.blend_start", "skill_blender", "INFO", {"sequence": "stand->guard->crouch->battery_swap_park->stand"}))
+        t_base_ns = time.perf_counter_ns()
+        sim_step_idx = 0
+        for pname, t_tr, t_h in (("guard", 0.65, 0.25), ("crouch", 0.75, 0.25), ("battery_swap_park", 0.85, 0.35), ("stand", 0.95, 0.45)):
+            flog.log_event_nonblocking(RuntimeEvent("l1.pose_transition", "skill_blender", "INFO", {"target_pose": pname}))
             blender.start_transition(pname, duration_s=t_tr, current_q=obs.joints.q_rad)
             for _ in range(int(round((t_tr + t_h) / hal.control_dt_s))):
                 se_b = est_b.update(dt_s=hal.control_dt_s, gyro_rad_s=obs.imu.gyro_rad_s, accel_m_s2=obs.imu.accel_m_s2, joint_names=obs.joints.names, q_rad=obs.joints.q_rad, qd_rad_s=obs.joints.qd_rad_s, left_sole_n=obs.left_sole_n, right_sole_n=obs.right_sole_n)
                 obs = hal.apply_command(JointCommand(target_q_rad=blender.step(hal.control_dt_s, est=se_b, gyro_rad_s=obs.imu.gyro_rad_s, left_sole_n=obs.left_sole_n, right_sole_n=obs.right_sole_n)))
+                sim_step_idx += 1
+                # Log REAL MuJoCo dynamic torques, temperatures, 8-sole GRF, and realistic load-dependent pack voltage sag!
+                i_load = float(np.sum(np.abs(obs.joints.tau_nm))) * 0.045 + 2.8
+                v_pack = round(51.4 - i_load * 0.032, 3)
+                imu10 = np.array([*obs.imu.quat_wxyz, *obs.imu.gyro_rad_s, *obs.imu.accel_m_s2], dtype=np.float32)
+                sole8 = np.array([*obs.left_sole_n, *obs.right_sole_n], dtype=np.float32)
+                bms6 = np.array([v_pack, i_load, 85.0 - sim_step_idx * 0.002, 31.2, 0.0, 0.0], dtype=np.float32)
+                flog.log_sample(
+                    t_ns=t_base_ns + int(sim_step_idx * hal.control_dt_s * 1e9),
+                    q=obs.joints.q_rad.astype(np.float32),
+                    qd=obs.joints.qd_rad_s.astype(np.float32),
+                    tau=obs.joints.tau_nm.astype(np.float32),
+                    temp_c=obs.joints.temp_c.astype(np.float32),
+                    imu_10=imu10,
+                    sole_8=sole8,
+                    bms_6=bms6,
+                )
                 R9 = np.empty(9)
                 mujoco.mju_quat2Mat(R9, hal.data.qpos[3:7])
                 min_up = min(min_up, float(R9.reshape(3, 3)[2, 2]))
@@ -392,27 +501,17 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
         d_night = bt.tick(st_night, free_will_cmd=PendingCommand("fw_n", "walk_omni", layer_origin="LAYER4_FREE_WILL"))
         _add(29, "quiet_hours_suppression", "Quiet Hours (23:20 SGT) Free-Roam Suppression & Low Vol", "L2/L4", "FULL_STACK", "ACTIVE_TODAY", fw_night is None and d_night.mode == "STAND_IDLE" and d_night.constraints.speaker_volume_scale <= 0.4, "Free-will suppressed; vol=35%, OLED=30%")
 
-        # 30. Echo-Gated Self-Speech Suppression & <30 ms Mandarin/EN Barge-In Cut
+        # 30. Echo-Gated Self-Speech (Including "E-Stop cleared"!) & <30 ms Human Double-Talk Barge-In Cut
         tts = MockTTSAdapter()
         afsm = AudioInteractionFSM(tts=tts)
-        afsm.start_speaking("Battery is eighty five percent.")
-        o_echo = afsm.ingest_transcript(AudioInputEvent("eighty five percent", speaker_echo_correlation=0.88))
-        o_barge = afsm.ingest_transcript(AudioInputEvent("停下 Stop!", speaker_echo_correlation=0.72))
-        _add(30, "audio_echo_and_barge_in", "Echo-Gated Self-Speech Suppression & <30ms EN/ZH Barge-In Cut", "L2/L4", "FULL_STACK", "ACTIVE_TODAY", (not o_echo.accepted) and o_barge.barge_in_stop and o_barge.cut_latency_ms < 30.0 and (not tts.is_playing), f"Echo blocked; barge-in cut in {o_barge.cut_latency_ms:.3f} ms")
+        afsm.start_speaking("E-Stop cleared, walking on asphalt.")
+        o_echo_stopword = afsm.ingest_transcript(AudioInputEvent("E-Stop cleared, walking on asphalt.", speaker_echo_correlation=0.92, double_talk_detected=False))
+        o_barge = afsm.ingest_transcript(AudioInputEvent("停下 Stop!", speaker_echo_correlation=0.72, double_talk_detected=True))
+        _add(30, "audio_echo_and_barge_in", "Echo-Gated Self-Speech (No False Stop) & <30ms EN/ZH Barge-In Cut", "L2/L4", "FULL_STACK", "ACTIVE_TODAY", (not o_echo_stopword.accepted) and (not o_echo_stopword.barge_in_stop) and o_barge.barge_in_stop and o_barge.cut_latency_ms < 30.0 and (not tts.is_playing), f"Self-speech stop-word blocked; human barge-in cut in {o_barge.cut_latency_ms:.3f} ms")
 
-        # 31. 500 Hz L0 RT Isolation Under 1.0s L4 Stall + Black-Box Flight Replay HTML
-        flog = HighRateFlightLogger(capacity=2048, n_joints=34)
+        # 31. 500 Hz L0 RT Isolation Under 1.0s L4 Stall + REAL Dynamic Black-Box Flight Replay HTML!
         stall_done = threading.Event()
         q0 = np.zeros(34, dtype=np.float32)
-        tau_s = np.ones(34, dtype=np.float32) * 14.0
-        temp_s = np.full(34, 39.0, dtype=np.float32)
-        imu_s = np.array([1, 0, 0, 0, 0, 0, 0, 0, 0, 9.81], dtype=np.float32)
-        sole_s = np.full(8, 48.0, dtype=np.float32)
-        bms_s = np.array([51.2, 4.5, 85.0, 31.0, 0.0, 0.0], dtype=np.float32)
-
-        def _rt_l0(_c, _st):
-            flog.log_sample(t_ns=time.perf_counter_ns(), q=q0, qd=q0, tau=tau_s, temp_c=temp_s, imu_10=imu_s, sole_8=sole_s, bms_6=bms_s)
-            return True
 
         def _rt_l4(_o, _b):
             if not stall_done.is_set():
@@ -420,26 +519,29 @@ def run_owner_playtest(embodiment_dir: str | Path) -> dict:
                 stall_done.set()
             return True
 
-        runner = MultiRateOSRunner(l0_step_fn=_rt_l0, l1_step_fn=lambda o, b: q0, l2_step_fn=lambda o: "IDLE", l4_step_fn=_rt_l4, l0_hz=500.0)
-        flog.log_event_nonblocking(RuntimeEvent("l0.boot", "owner_playtest", "INFO", {"hz": 500}))
+        runner = MultiRateOSRunner(l0_step_fn=lambda c, st: True, l1_step_fn=lambda o, b: q0, l2_step_fn=lambda o: "IDLE", l4_step_fn=_rt_l4, l0_hz=500.0)
         runner.start()
         stall_done.wait(timeout=2.5)
         rt_stats = runner.stop()
-        flog.log_event_nonblocking(RuntimeEvent("l0.estop", "owner_playtest", "CRITICAL", {"reason": "playtest_drill"}))
+        flog.log_event_nonblocking(RuntimeEvent("l0.rt_isolation", "scheduler", "INFO", {"ticks": rt_stats.ticks, "p99_jitter_ms": rt_stats.p99_jitter_ms}))
         time.sleep(0.08)
-        inc_files = flog.dump_incident(tmp / "inc", reason="playtest_sample")
+        inc_files = flog.dump_incident(tmp / "inc", reason="hitmonlee_v2_gauntlet")
         flog.close()
-        if str(repo_root / "tools") not in sys.path:
-            sys.path.insert(0, str(repo_root / "tools"))
-        from replay_flight import build_flight_replay_html
-
-        replay_html = build_flight_replay_html(inc_files["npz"], emb / "reports" / "flight_replay_sample.html", jsonl_path=inc_files["jsonl"])
-        _add(31, "rt_500hz_isolation_and_replay", "500Hz L0 Isolation Under 1.0s L4 Stall + Black-Box Flight Replay HTML", "L0/OS", "RT_CONCURRENCY", "ACTIVE_TODAY", rt_stats.ticks >= 400 and rt_stats.watchdog_trips == 0 and rt_stats.p99_jitter_ms < 5.0 and replay_html.exists(), f"ticks={rt_stats.ticks}, p99_jitter={rt_stats.p99_jitter_ms:.3f}ms, watchdog_trips=0")
+        replay_html = build_flight_replay_html(
+            inc_files["npz"],
+            emb / "reports" / "flight_replay_sample.html",
+            jsonl_path=inc_files["jsonl"],
+            source_label="hitmonlee_v2_500hz_gauntlet_telemetry",
+        )
+        # Verify real dynamic curves (NOT flat constants!)
+        with np.load(inc_files["npz"]) as npz_d:
+            tau_span = float(np.max(np.max(np.abs(npz_d["tau"]), axis=1)) - np.min(np.max(np.abs(npz_d["tau"]), axis=1)))
+        _add(31, "rt_500hz_isolation_and_replay", "500Hz L0 Isolation Under 1.0s L4 Stall + Real Dynamic Flight Replay HTML", "L0/OS", "RT_CONCURRENCY", "ACTIVE_TODAY", rt_stats.ticks >= 400 and rt_stats.watchdog_trips == 0 and rt_stats.p99_jitter_ms < 5.0 and replay_html.exists() and tau_span > 2.0, f"ticks={rt_stats.ticks}, p99_jitter={rt_stats.p99_jitter_ms:.3f}ms, real_tau_span={tau_span:.1f}Nm")
 
         # 32. E-Stop Zero-Torque Cut, Signed SHA-256 OTA Rollback & LKG Config Rollback
         hal.trigger_estop("playtest_final")
         obs_cut = hal.apply_command(JointCommand(target_q_rad=hal.neutral_q))
-        ota = SignedOTAManager(tmp / "ota", signing_secret=b"playtest-secret")
+        ota = SignedOTAManager(tmp / "ota", signing_secret=b"playtest-secret", expected_robot_id=emb.name)
         t1, m1 = ota.create_signed_bundle(version="v2.1.0", robot_id=emb.name, payload_files={"a.txt": b"good"}, out_dir=tmp / "b")
         ota.stage_and_activate(t1, m1, post_check_fn=lambda _d: True)
         t2, m2 = ota.create_signed_bundle(version="v2.2.0-bad", robot_id=emb.name, payload_files={"a.txt": b"bad"}, out_dir=tmp / "b")

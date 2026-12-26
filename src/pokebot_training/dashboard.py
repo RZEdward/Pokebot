@@ -271,10 +271,10 @@ def generate_training_dashboard_html(
       <h1>MuJoCo Training, Custom Arenas &amp; Out-of-Sample Demo Dashboard</h1>
       <div class="muted">Embodiment: <code>{html.escape(emb.name)}</code> · CPU-Native MuJoCo (500 Hz physics / 50 Hz RL) · Ready for MuJoCo MJX &amp; Isaac Sim GPU scale-out</div>
     </div>
-    <div><span class="badge ok">2-LAYER ARCHITECTURE READY</span></div>
+    <div><span class="badge ok">5-LAYER OS READY</span></div>
   </header>
 
-  <h2>1. Two-Layer Companion &amp; Motion Control Stack</h2>
+  <h2>1. Five-Layer Humanoid Intelligence &amp; Motion Control Stack</h2>
   <div class="grid2">
     <div class="card">
       <h3>Layer 1 — Low-Level Motion RL Policy (50 Hz, MuJoCo)</h3>
@@ -379,8 +379,8 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
 
     bom = om.get("bom_summary", {})
     step_sum = iv.get("step_summary", {})
-    cost_usd = wio.get("bom_base_usd", bom_spec.get("total_base_cost_usd", bom.get("base_cost_usd", 19060)))
-    all_in_usd = wio.get("bom_all_in_usd", bom_spec.get("total_all_in_estimate_usd", cost_usd))
+    cost_usd = wio.get("bom_base_usd", bom_spec.get("total_base_cost_usd", bom.get("base_cost_usd", 17944)))
+    all_in_usd = wio.get("bom_all_in_usd", bom_spec.get("total_all_in_estimate_usd", bom.get("all_in_estimate_usd", 20636)))
     mass_kg = wio.get("bom_mass_kg", ma.get("bom_total_mass_kg", bom.get("total_mass_kg", 38.955)))
     mass_delta = wio.get("mass_parity_error_pct", ma.get("total_mass_delta_pct", 0.0))
     step_str = f"{step_sum.get('valid', 66)}/{step_sum.get('total', 66)}"
@@ -418,6 +418,10 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
     future_href = _rel_href(out_p, root / "docs" / "architecture" / "future-proofing-and-modularity.md")
     os_manual_href = _rel_href(out_p, root / "docs" / "architecture" / "os-control-manual.md")
     owner_log_href = _rel_href(out_p, emb / "reports" / "owner_playtest_log.md")
+    replay_href = _rel_href(out_p, emb / "reports" / "flight_replay_sample.html")
+    onnx_bench_href = _rel_href(out_p, emb / "reports" / "onnx_deployment_benchmark.json")
+    nav_overlay_p = emb / "reports" / "videos" / "cp4_apartment_nav_overlay.png"
+    wrist_cam_p = emb / "reports" / "videos" / "wrist_cam_live_inspection.png"
     diag_stack_p = root / "docs" / "architecture" / "diagrams" / "five_layer_stack_architecture.png"
     diag_mod_p = root / "docs" / "architecture" / "diagrams" / "hardware_modularity_and_expansion_map.png"
     diag_stack_src = _rel_href(out_p, diag_stack_p) if diag_stack_p.exists() else ""
@@ -431,17 +435,20 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
         for k, v in caps_dict.items()
         if isinstance(v, dict)
     )
-    own_score = str(own.get("scenarios_passed", "28/28"))
-    own_active = int(own.get("active_today_count", 25))
+    own_total = len(own.get("scenarios", [])) or 32
+    own_score = str(own.get("scenarios_passed", f"{own_total}/{own_total}"))
+    own_active = int(own.get("active_today_count", 29))
     own_armed = int(own.get("sim_verified_armed_count", 3))
     previews = (
         _img_card("North Star — 5-Layer Humanoid Intelligence Stack (Graphify Map)", diag_stack_p, vision_href)
         + _img_card("Future-Proofing — Hardware Modularity & Reserved Expansion Bays", diag_mod_p, future_href)
+        + _img_card("SG Apartment A* Path vs Real 500 Hz ONNX Trajectory (With Legend & CTE Gate)", nav_overlay_p, _rel_href(out_p, nav_overlay_p))
+        + _img_card("Live MuJoCo Eye + Right-Wrist Camera Cyan Bottle Verification", wrist_cam_p, _rel_href(out_p, wrist_cam_p))
         + _img_card("Checkpoint 2 — 9-Skill Learned RL & Athletic Suite (Tier 1A PBR MuJoCo)", emb / "reports" / "videos" / "checkpoint2_skills_grid.png", train_href)
         + _img_card("Pitch-Dark -> Staggered Boxing Guard \"Hitmonlee, Activate\" (Cycles + Living Eyes)", emb / "reports" / "videos" / "hitmonlee_activate_lowlight_strip.png", act_strip_href)
         + _img_card("Sheet 7 — 360° Sensors, Tactile Fingers, Power Rails & Pixel Screens", emb / "reports" / "sheet7_world_interaction_io.png", s7_href)
-        + _img_card("Checkpoint 1 Pillar 5 — 7 Programmed Actions + Safety Degradation", emb / "reports" / "videos" / "programmed_actions_strip.png", train_href)
-        + _img_card("Sheet 6 — Human Workbench Playtest (15/15 + 11/11 + 6/6 + 7/7 PASS)", emb / "renders" / "sheet6_workbench_playtest.png", vis_href)
+        + _img_card("Tier B — Photorealistic Cycles City Showcases (SG • HK • Tokyo)", root / "docs" / "training" / "city_arenas_photoreal_cycles.png", train_href)
+        + _img_card("Tier A — 7 Fast 500 Hz MuJoCo PBR Arena Presets", root / "docs" / "training" / "arenas_gallery.png", train_href)
         + _img_card("Hero 4-View Cycles Turnaround", emb / "renders" / "sheet1_hero_turnaround.png", vis_href)
     )
 
@@ -522,8 +529,8 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
 <body>
 <div class="wrap">
   <div class="hero">
-    <h1>Pokebot — Personal Humanoid &amp; General Physical Intelligence Factory</h1>
-    <p class="muted">Active Flagship: <strong>Hitmonlee V2 Metallic (#106 · 1.35 m · 34-DOF · 38.955 kg · $17,944 Base / $20,636 SG All-In)</strong> — A complete 5-layer hardware + companion OS framework ready to progress at your own pace from MuJoCo today to physical apartment co-existence &amp; frontier general physical intelligence.</p>
+    <h1>Pokebot — 151-Robot Production Factory Hub &amp; 5-Layer Humanoid OS</h1>
+    <p class="muted">Active Flagship: <strong>Hitmonlee V2 Metallic (#106 · 1.35 m · 34-DOF · {mass_kg:.3f} kg · ${cost_usd:,.0f} Base / ${all_in_usd:,.0f} SG All-In)</strong> — A complete 5-layer hardware + companion OS framework ready to progress at your own pace from MuJoCo today to physical apartment co-existence &amp; frontier general physical intelligence.</p>
     <div class="kpis">
       <div class="kpi"><div class="val">{step_str}</div><div class="lbl">Native-mm CNC STEP + FreeCAD</div></div>
       <div class="kpi"><div class="val">${cost_usd:,.0f} / ${all_in_usd:,.0f}</div><div class="lbl">Live-Verified BOM Base / SG All-In</div></div>
@@ -562,7 +569,7 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
   <div class="card" style="margin-bottom:18px;">
     <div class="card-head">
       <h3>Fail-Closed OS Capability Matrix (<code>spec/capabilities.json</code>)</h3>
-      <div><a href="{os_manual_href}">OS Control &amp; Activation Manual →</a> · <a href="{owner_log_href}">28-Scenario Owner Playtest ({own_score})</a></div>
+      <div><a href="{os_manual_href}">OS Control Manual →</a> · <a href="{owner_log_href}">{own_total}-Scenario Playtest ({own_score})</a> · <a href="{replay_href}">Black-Box Flight Replay HTML</a> · <a href="{onnx_bench_href}">ONNX &lt;2ms Bench</a></div>
     </div>
     <p class="muted">Every module across all 5 layers is built, tested, and wired end-to-end. Green chips run live today on your laptop CPU; amber chips are sim-verified and flip <code>false → true</code> the instant you connect a cloud GPU, local GGUF model, VLA server, or physical CAN bus.</p>
     <div class="cap-grid">{cap_pills_html}</div>
@@ -625,14 +632,18 @@ def generate_factory_hub_html(repo_root: str | Path, embodiment_id: str = "hitmo
 
   <h2>Repository Map &amp; Quick Launch (`conda activate pokebot`)</h2>
   <pre>Pokebot/
-├── entrypoints/            # Clean one-line launchers (`conda activate pokebot` -&gt; `python entrypoints/voice_arena.py`)
-├── environment.yml         # Reproducible Miniconda `pokebot` environment spec
+├── config/                 # Authoritative OS rates, security PIN/TTL/lockout &amp; OTA config (`default_os_config.json`)
+├── entrypoints/            # Clean one-line launchers (`python entrypoints/launch_companion_app.py`, `run_owner_playtest.py`, `voice_arena.py`)
 ├── src/
-│   ├── pokebot_factory/    # Stage 1.5 Concept Scanner, B-Rep CAD, Stage 2.5 Visual Diff &amp; Zone Locks, DFM, BOM, Cycles Studio
-│   ├── pokebot_runtime/    # Layer 2 Companion OS: Offline Bilingual Voice Wake, RGBW LED/5W Torch, Programmed Actions, LLM Dialogue
-│   ├── pokebot_training/   # Layer 1 MuJoCo Arenas, Fast Visual LOD, 60 FPS Voice Arena, Scan-to-Arena, Telemetry &amp; OOS Demos
-│   └── robot_twin/         # Sim-to-Real CAN Latency, IMU Noise, Winding I²t Thermal Tracker, Isaac Sim OpenUSD Handoff
-├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, locked concepts, 66 STEPs, 54 3MFs, MJCF/URDF, renders, reports
+│   ├── pokebot_os/         # Unified `pokebot` CLI, 500 Hz Multi-Rate RT Scheduler, O(1) Flight Logger/Replay, Signed SHA-256 OTA &amp; 32-Scenario Playtest
+│   ├── pokebot_hardware/   # Layer 0: MuJoCo &amp; RobStride CAN-FD HALs, 29-bit MIT/DXL 2.0/JBD BMS/STM32 Wire Codecs, Ankle Virtual-Work Jacobian &amp; BMS/E-Stop
+│   ├── pokebot_runtime/    # Layer 1-2: Zero-qpos State Estimator, 500 Hz Skill Blender, Graph-Clipped ONNX Runner, A* Apartment Nav, Stimulus Matrix, Priority BT &amp; Echo/Barge-In Audio
+│   ├── pokebot_brain/      # Layer 3-4: OpenPI/GR00T Action Chunking, LeRobot v2.1 Demo Recorder, Visual Wrist-Cam Inspector, SQLite 3-Pillar Memory &amp; Bilingual VLM Router
+│   ├── pokebot_web/        # Authenticated Companion Web Cockpit (PBKDF2 PIN + HMAC-SHA256 + CSRF, 10 Hz SSE 16-Sector Radar, Privacy-Gated Cameras &amp; QR Setup)
+│   ├── pokebot_factory/    # Physical Embodiment CAD, Stage 2.5 Visual Diff &amp; Zone Locks, DFM, BOM, Cycles Studio
+│   ├── pokebot_training/   # Un-Cheated CP2 Gym Envs, Multi-Room SG Apartment Arena, Fast Visual LOD, 60 FPS Voice Arena &amp; Dashboards
+│   └── robot_twin/         # Sim-to-Real 2 ms CAN Latency, IMU Noise, Winding I²t Thermal Tracker &amp; Isaac Sim OpenUSD Handoff
+├── embodiments/hitmonlee_v2/  # Self-contained #106 spec, 66 STEPs, 54 3MFs, MJCF/URDF, ONNX policies, renders, flight replay &amp; reports
 ├── docs/index.html         # THIS Central End-to-End Factory Hub
 └── .agents/                # Permanent Visual Quality, DFM, Naming &amp; Stateless Blind Challenger rules</pre>
 </div>

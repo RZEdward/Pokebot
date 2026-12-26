@@ -62,10 +62,10 @@ def _joint_gains_and_limits(jname: str) -> tuple[float, float, float, float]:
         return (260.0, 20.0, 40.0, 108.0)
     if "ankle_roll" in jname:
         return (200.0, 16.0, 28.0, 72.0)
+    if "shoulder_yaw" in jname or "elbow" in jname or "wrist" in jname:
+        return (45.0, 4.5, 5.0, 14.0)
     if "shoulder" in jname:
-        return (55.0, 5.5, 6.5, 17.0)
-    if "elbow" in jname or "wrist" in jname:
-        return (38.0, 4.0, 5.2, 14.0)
+        return (55.0, 4.5, 6.5, 17.0)
     if "prox" in jname:
         return (3.2, 0.14, 0.38, 0.92)
     return (2.4, 0.10, 0.25, 0.60)

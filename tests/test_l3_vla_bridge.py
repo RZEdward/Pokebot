@@ -65,16 +65,24 @@ def test_wrist_cam_inspector_sharp_vs_fogged_and_tactile() -> None:
     caps = CapabilityRegistry.load(EMB_DIR)
     inspector = WristCamInspector(caps)
 
-    # Sharp checkerboard frame + smooth glass tactile sample
+    # Sharp cyan-bottle textured RGB frame + smooth glass tactile sample
     yy, xx = np.indices((64, 64))
-    sharp = (((xx // 4) + (yy // 4)) % 2 * 220 + 20).astype(np.uint8)
-    sharp_rgb = np.stack([sharp, sharp, sharp], axis=-1)
+    chk = (((xx // 4) + (yy // 4)) % 2).astype(np.uint8)
+    sharp_rgb = np.zeros((64, 64, 3), dtype=np.uint8)
+    sharp_rgb[:, :, 0] = 35 + chk * 20
+    sharp_rgb[:, :, 1] = 135 + chk * 75
+    sharp_rgb[:, :, 2] = 175 + chk * 75
     glass_touch = TactileFingerSample("right_index", 2.0, 0.3, vibration_rms=0.05, surface_temp_c=24.0, compliance_mm_per_n=0.04)
 
     res = inspector.inspect_object("water_bottle_label", sharp_rgb, tactile_sample=glass_touch)
     assert res.passed is True
     assert res.surface_class == SurfaceClass.SMOOTH_GLASS
     assert res.recommended_grip_force_n >= 4.0
+
+    # Sharp monochrome non-bottle wall MUST fail visual target check!
+    wall_gray = (((xx // 4) + (yy // 4)) % 2 * 180 + 40).astype(np.uint8)
+    wall_rgb = np.stack([wall_gray, wall_gray, wall_gray], axis=-1)
+    assert inspector.inspect_object("water_bottle_label", wall_rgb).passed is False
 
     # Uniform gray fogged frame MUST fail safely!
     fogged = np.full((64, 64, 3), 128, dtype=np.uint8)

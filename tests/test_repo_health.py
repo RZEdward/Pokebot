@@ -86,7 +86,7 @@ def test_all_entrypoints_parse_cleanly() -> None:
 
 
 def test_no_tmp_desktop_user_or_archive_leaks_in_src() -> None:
-    forbidden = ("/tmp/", "\\tmp\\", "Desktop\\", "C:\\Users\\", "_archive.")
+    forbidden = ("/tmp/", "\\tmp\\", "Desktop\\", "C:\\Users\\", "C:/Users/", "_archive.")
     for pf in SRC_DIR.rglob("*.py"):
         if "_archive" in pf.parts or "__pycache__" in pf.parts:
             continue
@@ -96,16 +96,18 @@ def test_no_tmp_desktop_user_or_archive_leaks_in_src() -> None:
             if stripped.startswith("#"):
                 continue
             for bad in forbidden:
-                assert bad not in stripped, f"Forbidden leak '{bad}' found in {pf}: {stripped}"
+                assert bad.lower() not in stripped.lower(), f"Forbidden leak '{bad}' found in {pf}: {stripped}"
 
 
 def test_strict_full_layer_import_dag() -> None:
-    """Enforce strict one-way architectural dependency DAG across all packages."""
+    """Enforce strict one-way architectural dependency DAG (including pokebot_web never importing pokebot_os)."""
     rules: dict[str, tuple[str, ...]] = {
-        "pokebot_hardware": ("pokebot_runtime", "pokebot_brain", "pokebot_web", "pokebot_os"),
-        "pokebot_runtime": ("pokebot_brain", "pokebot_web", "pokebot_os"),
-        "pokebot_brain": ("pokebot_web", "pokebot_os"),
-        "pokebot_factory": ("pokebot_brain", "pokebot_web", "pokebot_os"),
+        "pokebot_hardware": ("pokebot_factory", "pokebot_training", "pokebot_runtime", "pokebot_brain", "pokebot_web", "pokebot_os", "tools"),
+        "pokebot_runtime": ("pokebot_brain", "pokebot_web", "pokebot_os", "tools"),
+        "pokebot_brain": ("pokebot_web", "pokebot_os", "tools"),
+        "pokebot_web": ("pokebot_os", "tools"),
+        "pokebot_factory": ("pokebot_brain", "pokebot_web", "pokebot_os", "tools"),
+        "pokebot_os": ("tools",),
     }
     for pkg_name, forbidden in rules.items():
         pkg_dir = SRC_DIR / pkg_name
@@ -117,6 +119,21 @@ def test_strict_full_layer_import_dag() -> None:
             pkgs = _imported_top_packages(pf)
             for bad in forbidden:
                 assert bad not in pkgs, f"Layer DAG violation: {pkg_name}/{pf.name} imports {bad}!"
+
+
+def test_every_top_level_package_cold_imports_cleanly_in_fresh_process() -> None:
+    """Catch any hidden circular import crash by cold-importing each package in an isolated subprocess."""
+    import subprocess
+    import sys
+
+    for pkg in ("pokebot_hardware", "pokebot_runtime", "pokebot_brain", "pokebot_web", "pokebot_os", "pokebot_training", "robot_twin"):
+        proc = subprocess.run(
+            [sys.executable, "-c", f"import {pkg}"],
+            capture_output=True,
+            text=True,
+            timeout=20,
+        )
+        assert proc.returncode == 0, f"Cold import failed for '{pkg}': {proc.stderr}"
 
 
 def test_pyproject_console_scripts_resolve() -> None:

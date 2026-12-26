@@ -487,10 +487,10 @@
         "part_id": "knee_guard_left",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 235.51,
+        "volume_cm3": 240.31,
         "extents_mm": [
-          76.09,
-          111.37,
+          69.5,
+          112.72,
           112.0
         ],
         "connected_solids": 1,
@@ -500,10 +500,10 @@
         "part_id": "knee_guard_right",
         "has_step": true,
         "watertight": true,
-        "volume_cm3": 235.51,
+        "volume_cm3": 240.31,
         "extents_mm": [
-          76.09,
-          111.37,
+          69.5,
+          112.72,
           112.0
         ],
         "connected_solids": 1,

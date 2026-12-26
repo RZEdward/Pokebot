@@ -49,8 +49,10 @@ def test_vlm_router_memory_tools_and_privacy_gate(tmp_path: Path) -> None:
     r_obj = brain.respond("Where is my water_bottle?", language=LanguageMode.BILINGUAL)
     assert "study_desk" in r_obj.reply.en and r_obj.tier_used == "memory_tool_offline"
 
-    # Morning briefing weather tool
-    r_wx = brain.respond("Give me the Singapore weather briefing", language=LanguageMode.BILINGUAL)
+    # Morning briefing weather tool fails closed when l4_live_web_research=false, succeeds with explicit sim mock!
+    r_wx_closed = brain.respond("Give me the Singapore weather briefing", language=LanguageMode.BILINGUAL)
+    assert r_wx_closed.tool_invoked == "weather_singapore" and "Offline" in r_wx_closed.reply.en
+    r_wx = brain.respond("Give me the Singapore weather briefing", language=LanguageMode.BILINGUAL, allow_tool_sim_mock=True)
     assert r_wx.tool_invoked == "weather_singapore" and "Singapore" in r_wx.reply.en
 
     # Privacy mode hard-mutes web research tools!

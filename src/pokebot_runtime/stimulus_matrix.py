@@ -4,21 +4,13 @@ Deterministic rule engine mapping EVERY physical sensor modality & operational p
 Hitmonlee V2 to concrete safety constraints, reflex triggers, reduced-motion policies, and
 bilingual/lighting/OLED feedback.
 
-Covers all 14 stimulus families:
-  1. Hardware/RF E-Stop & Watchdog / Stale IMU-CAN
-  2. Charger-Plugged Drive-Inhibit (54.6 V Weipu)
-  3. Fall Detection & Self-Righting Gate
-  4. Thermal (85 C Derate / 100 C Cooldown Latch) & 57 V Regen OVP
-  5. Clear Glass Balcony Hazard (mmWave + ToF catch what LiDAR passes through)
-  6. Human Proximity / Tight Clearance (< 1.0 m blocks/reduces kicks & spins)
-  7. Wet Floor / Low-Friction Slip (caps speed, locks jumps/spins)
-  8. SG AC-to-Outdoor Humidity / Fogged Lens (intake fan-inhibit, anti-fog, blocks blurry triggers)
-  9. Carry-Object & Tactile Slip / Compliant Hand-Off (locks kicks/jumps, boosts grip, safe release)
- 10. Private Room Geofence (refuses master_bedroom / bathroom entry or recording)
- 11. Privacy Mode (hard-mutes cameras/mic/cloud/VLA + rear OLED PRIVACY MUTE badge)
- 12. Quiet Hours (22:30–07:30 SGT: halts free roam, dims OLEDs, lowers speaker volume, caps impact)
- 13. Low Battery (< 15% auto-dock RTH, < 5% critical damped stop)
- 14. Social & Environmental Cues (dark alley <8 lux torch cue, capacitive touch pads, 4-mic DoA)
+STRICT SAFETY PRIORITY ORDER for `force_mode`:
+  0: ESTOP
+  1: CHARGING_INHIBIT
+  2: DAMPED_STOP (watchdog, stale IMU/CAN/BMS/dual-range, 100 C thermal latch, <5% critical batt, dual-IMU fault)
+  3: FALL_GETUP (NEVER preempts 100 C thermal cutoff or <5% critical battery!)
+  4: GLASS_HALT (NEVER preempts DAMPED_STOP or FALL_GETUP!)
+  5: AUTO_DOCK (<15% battery)
 """
 
 from __future__ import annotations
@@ -27,6 +19,23 @@ from dataclasses import dataclass, field
 
 from pokebot_runtime.capabilities import CapabilityRegistry
 from pokebot_runtime.sensor_fusion import WorldState
+
+_FORCE_MODE_RANK: dict[str, int] = {
+    "ESTOP": 0,
+    "CHARGING_INHIBIT": 1,
+    "DAMPED_STOP": 2,
+    "FALL_GETUP": 3,
+    "GLASS_HALT": 4,
+    "AUTO_DOCK": 5,
+}
+
+
+def _escalate_force_mode(current: str | None, candidate: str) -> str:
+    if current is None:
+        return candidate
+    if _FORCE_MODE_RANK.get(candidate, 99) < _FORCE_MODE_RANK.get(current, 99):
+        return candidate
+    return current
 
 
 @dataclass(frozen=True)
@@ -54,8 +63,8 @@ class StimulusConstraints:
     intake_fans_enabled: bool
     grip_boost_delta: float
     suggest_torch: bool
-    force_mode: str | None  # None | "ESTOP" | "DAMPED_STOP" | "CHARGING_INHIBIT" | "FALL_GETUP" | "GLASS_HALT" | "AUTO_DOCK"
-    social_reflex_action: str | None  # e.g. "uwu" from crown pat, "wave" from shoulder tap
+    force_mode: str | None
+    social_reflex_action: str | None
     hits: tuple[StimulusRuleHit, ...] = field(default_factory=tuple)
 
 
@@ -83,13 +92,13 @@ class StimulusResponseMatrix:
         force_mode: str | None = None
         social_reflex: str | None = None
 
-        # 1. E-Stop
+        # 1. E-Stop (Rank 0)
         if state.estop_active:
             allow_motion = False
             allow_dynamic = False
             allow_free_roam = False
             speed_scale = 0.0
-            force_mode = "ESTOP"
+            force_mode = _escalate_force_mode(force_mode, "ESTOP")
             hits.append(
                 StimulusRuleHit(
                     "estop_active", "IDEC+RF_ESTOP", "CRITICAL", "ZERO_TORQUE",
@@ -97,28 +106,13 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 2. Watchdog or stale critical sensors (IMU / CAN joints)
-        if (not state.watchdog_ok) or ("imu" in state.stale_sensors) or ("can_joints" in state.stale_sensors):
-            allow_motion = False
-            allow_dynamic = False
-            allow_free_roam = False
-            speed_scale = 0.0
-            force_mode = force_mode or "DAMPED_STOP"
-            hits.append(
-                StimulusRuleHit(
-                    "critical_sensor_stale_or_watchdog", "STM32_WD+IMU+CAN", "CRITICAL", "DAMPED_STOP",
-                    f"Critical loop/sensor timeout ({', '.join(state.stale_sensors) or 'watchdog'}) -> damped stop.",
-                    "关键传感器或看门狗超时，进入阻尼停机。",
-                )
-            )
-
-        # 3. Charger-plugged hardware drive-inhibit
+        # 2. Charger-plugged hardware drive-inhibit (Rank 1)
         if state.charger_connected:
             allow_motion = False
             allow_dynamic = False
             allow_free_roam = False
             speed_scale = 0.0
-            force_mode = force_mode or "CHARGING_INHIBIT"
+            force_mode = _escalate_force_mode(force_mode, "CHARGING_INHIBIT")
             hits.append(
                 StimulusRuleHit(
                     "charger_drive_inhibit", "WEIPU_54V6_CHARGER", "WARN", "CHARGING_INHIBIT",
@@ -127,21 +121,42 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 4. Fall detection
-        if state.fell_detected:
+        # 3. Watchdog, stale critical sensors (IMU / CAN / BMS / dual LiDAR+mmWave), dual-IMU fault, or offline joints (Rank 2)
+        dual_range_lost = ("lidar" in state.stale_sensors) and ("mmwave" in state.stale_sensors)
+        crit_stale = (
+            (not state.watchdog_ok)
+            or ("imu" in state.stale_sensors)
+            or ("can_joints" in state.stale_sensors)
+            or ("bms" in state.stale_sensors)
+            or dual_range_lost
+            or (state.dual_imu_disagreement_deg > 10.0)
+            or (state.offline_joint_count > 0)
+        )
+        if crit_stale:
+            allow_motion = False
             allow_dynamic = False
             allow_free_roam = False
             speed_scale = 0.0
-            force_mode = force_mode or "FALL_GETUP"
+            force_mode = _escalate_force_mode(force_mode, "DAMPED_STOP")
             hits.append(
                 StimulusRuleHit(
-                    "fall_detected", "DUAL_IMU+SOLE_FSR", "CRITICAL", "FALL_GETUP",
-                    f"Fall detected (z={state.root_z_m:.2f}m, tilt={state.tilt_deg:.0f} deg) -> safe self-righting.",
-                    "检测到跌倒，准备安全起身。",
+                    "critical_sensor_stale_or_watchdog", "STM32_WD+IMU+CAN+BMS", "CRITICAL", "DAMPED_STOP",
+                    f"Critical loop/sensor fault ({', '.join(state.stale_sensors) or 'watchdog/dual_imu'}) -> damped stop.",
+                    "关键传感器或看门狗故障，进入阻尼停机。",
+                )
+            )
+        elif ("lidar" in state.stale_sensors) or ("mmwave" in state.stale_sensors):
+            allow_dynamic = False
+            speed_scale = min(speed_scale, 0.35)
+            hits.append(
+                StimulusRuleHit(
+                    "single_range_sensor_stale", "LIDAR/MMWAVE", "WARN", "CAP_SPEED_35PCT",
+                    "One range modality stale — capping speed to 35% and locking dynamic skills.",
+                    "单路测距传感器超时，已限速35%并锁定动态动作。",
                 )
             )
 
-        # 5. Thermal 85 C derate / 100 C latch + 57 V Regen OVP
+        # 4. Thermal 85 C derate / 100 C cutoff latch (Rank 2 — preempts FALL_GETUP!) + 57 V Regen OVP
         if state.peak_motor_temp_c >= 100.0:
             self._thermal_latched = True
         elif self._thermal_latched and state.peak_motor_temp_c <= 72.0:
@@ -152,7 +167,7 @@ class StimulusResponseMatrix:
             allow_dynamic = False
             allow_free_roam = False
             speed_scale = 0.0
-            force_mode = force_mode or "DAMPED_STOP"
+            force_mode = _escalate_force_mode(force_mode, "DAMPED_STOP")
             hits.append(
                 StimulusRuleHit(
                     "thermal_cutoff_100c", "ROBSTRIDE_I2T", "CRITICAL", "THERMAL_COOLDOWN_LATCH",
@@ -182,12 +197,53 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 6. Clear Glass Balcony / Door Hazard (mmWave + ToF catch what LiDAR misses!)
+        # 5. Critical Battery (<5% or <41.5 V, Rank 2 — preempts FALL_GETUP & GLASS_HALT!) / Low Battery (<15%, Rank 5)
+        if state.battery_soc_pct < 5.0 or state.pack_voltage_v < 41.5:
+            allow_motion = False
+            allow_dynamic = False
+            allow_free_roam = False
+            speed_scale = 0.0
+            force_mode = _escalate_force_mode(force_mode, "DAMPED_STOP")
+            hits.append(
+                StimulusRuleHit(
+                    "battery_critical_5pct", "JBD_200A_BMS", "CRITICAL", "DAMPED_STOP",
+                    f"Critical battery ({state.battery_soc_pct:.0f}%) — entering damped park.",
+                    "电量严重不足，已进入安全停机。",
+                )
+            )
+        elif state.battery_soc_pct < 15.0 and not state.charger_connected:
+            allow_dynamic = False
+            allow_free_roam = False
+            speed_scale = min(speed_scale, 0.50)
+            force_mode = _escalate_force_mode(force_mode, "AUTO_DOCK")
+            hits.append(
+                StimulusRuleHit(
+                    "low_battery_auto_dock", "JBD_200A_BMS", "WARN", "AUTO_DOCK_RTH",
+                    f"Low battery ({state.battery_soc_pct:.0f}%) — aborting roam and returning to charging dock.",
+                    "电量低于15%，正在返回充电座。",
+                )
+            )
+
+        # 6. Fall detection (Rank 3 — NEVER overrides thermal 100 C or <5% battery!)
+        if state.fell_detected:
+            allow_dynamic = False
+            allow_free_roam = False
+            speed_scale = 0.0
+            force_mode = _escalate_force_mode(force_mode, "FALL_GETUP")
+            hits.append(
+                StimulusRuleHit(
+                    "fall_detected", "DUAL_IMU+SOLE_FSR", "CRITICAL", "FALL_GETUP",
+                    f"Fall detected (z={state.root_z_m:.2f}m, tilt={state.tilt_deg:.0f} deg) -> safe self-righting.",
+                    "检测到跌倒，准备安全起身。",
+                )
+            )
+
+        # 7. Clear Glass Balcony / Door Hazard (Rank 4)
         if state.glass_hazard:
             allow_motion = False
             allow_dynamic = False
             speed_scale = 0.0
-            force_mode = force_mode or "GLASS_HALT"
+            force_mode = _escalate_force_mode(force_mode, "GLASS_HALT")
             hits.append(
                 StimulusRuleHit(
                     "clear_glass_hazard", "60GHZ_MMWAVE+VL53L8CX", "CRITICAL", "HALT_GLASS",
@@ -196,11 +252,13 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 7. Human proximity / tight clearance
+        # 8. Human proximity / tight clearance
         min_human_or_front = min(state.clearances.fused_front_m, state.clearances.thermal_person_dist_m)
         if min_human_or_front < 1.0:
             allow_dynamic = False
             speed_scale = min(speed_scale, 0.45 if min_human_or_front >= 0.55 else 0.0)
+            if min_human_or_front < 0.55:
+                allow_motion = False
             hits.append(
                 StimulusRuleHit(
                     "human_or_obstacle_close", "LIDAR+FLIR_THERMAL", "WARN", "LOCK_KICKS_CAP_SPEED",
@@ -209,7 +267,7 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 8. Wet floor / low-friction tile
+        # 9. Wet floor / low-friction tile
         if state.wet_floor_detected:
             allow_dynamic = False
             speed_scale = min(speed_scale, 0.55)
@@ -221,7 +279,7 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 9. SG AC-to-Outdoor Humidity / Unhealthy Camera Lens
+        # 10. SG AC-to-Outdoor Humidity / Unhealthy Camera Lens
         if state.intake_fan_inhibit:
             fans_on = False
             hits.append(
@@ -231,16 +289,16 @@ class StimulusResponseMatrix:
                     "热带高湿环境，已暂停进气风扇并开启防雾加热。",
                 )
             )
-        if not state.lens_healthy:
+        if (not state.lens_healthy) or ("camera" in state.stale_sensors):
             hits.append(
                 StimulusRuleHit(
                     "lens_unhealthy", "VISION_HEALTH_MONITOR", "WARN", "BLOCK_VISUAL_TRIGGERS",
-                    "Camera lens fogged/smudged — ignoring uncorroborated visual stimuli, relying on LiDAR/radar.",
-                    "镜头起雾或有水滴，已屏蔽纯视觉触发，改用雷达避障。",
+                    "Camera lens fogged/stale — ignoring uncorroborated visual triggers, relying on LiDAR/radar.",
+                    "镜头起雾或超时，已屏蔽纯视觉触发，改用雷达避障。",
                 )
             )
 
-        # 10. Carry-Object & Tactile Slip / Compliant Hand-Off
+        # 11. Carry-Object & Tactile Slip / Compliant Hand-Off
         if state.carry.holding_object:
             allow_dynamic = False
             speed_scale = min(speed_scale, 0.65)
@@ -262,7 +320,7 @@ class StimulusResponseMatrix:
                     )
                 )
 
-        # 11. Private Room Geofence
+        # 12. Private Room Geofence
         private_rooms = self.capabilities.private_geofence_rooms()
         if (state.target_room and state.target_room in private_rooms) or (state.current_room in private_rooms):
             allow_rec = False
@@ -278,7 +336,7 @@ class StimulusResponseMatrix:
                     )
                 )
 
-        # 12. Privacy Mode (hard camera/mic/cloud/VLA cut)
+        # 13. Privacy Mode (hard camera/mic/cloud/VLA cut)
         if state.privacy_mode:
             allow_rec = False
             allow_cloud = False
@@ -290,7 +348,7 @@ class StimulusResponseMatrix:
                 )
             )
 
-        # 13. Quiet Hours (22:30–07:30 SGT)
+        # 14. Quiet Hours (22:30–07:30 SGT)
         if state.quiet_hours_active:
             allow_free_roam = False
             allow_dynamic = False
@@ -302,33 +360,6 @@ class StimulusResponseMatrix:
                     "quiet_hours_profile", "LOCAL_CLOCK_SGT", "INFO", "SUPPRESS_ROAM_LOW_VOL",
                     f"Quiet Hours ({state.local_time_hhmm}) — free-roam paused, OLED dimmed, low volume.",
                     "夜间静音时段，暂停自由巡航，调低音量与屏幕亮度。",
-                )
-            )
-
-        # 14. Low Battery (< 15% auto-dock, < 5% critical damped stop)
-        if state.battery_soc_pct < 5.0:
-            allow_motion = False
-            allow_dynamic = False
-            allow_free_roam = False
-            speed_scale = 0.0
-            force_mode = force_mode or "DAMPED_STOP"
-            hits.append(
-                StimulusRuleHit(
-                    "battery_critical_5pct", "JBD_200A_BMS", "CRITICAL", "DAMPED_STOP",
-                    f"Critical battery ({state.battery_soc_pct:.0f}%) — entering damped park.",
-                    "电量严重不足，已进入安全停机。",
-                )
-            )
-        elif state.battery_soc_pct < 15.0 and not state.charger_connected:
-            allow_dynamic = False
-            allow_free_roam = False
-            speed_scale = min(speed_scale, 0.50)
-            force_mode = force_mode or "AUTO_DOCK"
-            hits.append(
-                StimulusRuleHit(
-                    "low_battery_auto_dock", "JBD_200A_BMS", "WARN", "AUTO_DOCK_RTH",
-                    f"Low battery ({state.battery_soc_pct:.0f}%) — aborting roam and returning to charging dock.",
-                    "电量低于15%，正在返回充电座。",
                 )
             )
 

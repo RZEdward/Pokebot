@@ -302,12 +302,16 @@ class OpenAICompatibleLLMBackend:
         api_key: str | None = None,
         timeout_s: float = 4.0,
         fallback: LLMBackend | None = None,
+        capabilities: Any | None = None,
+        required_capability: str | None = None,
     ) -> None:
         self.base_url = base_url
         self.model = model
         self.api_key = api_key
         self.timeout_s = float(timeout_s)
         self.fallback = fallback or RuleBasedBilingualBackend()
+        self.capabilities = capabilities
+        self.required_capability = required_capability
 
     def generate(
         self,
@@ -317,20 +321,43 @@ class OpenAICompatibleLLMBackend:
         user_text: str,
         language: LanguageMode,
         context: dict[str, Any] | None = None,
+        image_data_url: str | None = None,
     ) -> DialogueReply:
+        # Fail closed on Privacy Mode or disabled capability before ANY outbound HTTP call!
+        if self.capabilities is not None:
+            if getattr(self.capabilities, "privacy_mode", False):
+                return self.fallback.generate(
+                    persona=persona, history=history, user_text=user_text, language=language, context=context
+                )
+            if self.required_capability and not self.capabilities.is_enabled(self.required_capability):
+                return self.fallback.generate(
+                    persona=persona, history=history, user_text=user_text, language=language, context=context
+                )
+
         sys_prompt = persona.system_prompt_zh if language == LanguageMode.ZH else persona.system_prompt_en
         if language == LanguageMode.BILINGUAL:
             sys_prompt += (
                 " Always reply concisely in BOTH Simplified Chinese (with Pinyin in parentheses) "
                 "and English so the user can practice Mandarin."
             )
-        messages = [{"role": "system", "content": sys_prompt}]
+        messages: list[dict[str, Any]] = [{"role": "system", "content": sys_prompt}]
         for turn in history[-6:]:
             messages.append({"role": turn.role, "content": turn.text})
-        user_content = user_text
+        user_content_text = user_text
         if context:
-            user_content += f"\n[RobotContext: {json.dumps(context, ensure_ascii=False)}]"
-        messages.append({"role": "user", "content": user_content})
+            user_content_text += f"\n[RobotContext: {json.dumps(context, ensure_ascii=False)}]"
+        if image_data_url:
+            messages.append(
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": user_content_text},
+                        {"type": "image_url", "image_url": {"url": image_data_url}},
+                    ],
+                }
+            )
+        else:
+            messages.append({"role": "user", "content": user_content_text})
 
         payload = json.dumps({"model": self.model, "messages": messages, "temperature": 0.4, "max_tokens": 120}).encode("utf-8")
         headers = {"Content-Type": "application/json"}

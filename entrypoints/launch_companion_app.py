@@ -30,7 +30,7 @@ def main() -> int:
     from pokebot_web import CompanionAppState, CompanionWebServer
 
     emb = REPO_ROOT / "embodiments" / args.robot
-    state = CompanionAppState(emb)
+    state = CompanionAppState(emb, persist_capabilities=True)
     server = CompanionWebServer(state, host=args.host, port=args.port)
     url = f"http://{args.host}:{args.port}"
     print(f"[COMPANION-WEB] Serving Hitmonlee #106 Companion OS Dashboard at {url} (Ctrl+C to stop)")

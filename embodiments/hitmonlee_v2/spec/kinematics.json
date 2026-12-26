@@ -21,11 +21,11 @@
     "ankle_roll": 0.0
   },
   "link_geometry_mm": {
-    "pelvis_height_z": 840.0,
-    "hip_half_width_y": 120.0,
-    "thigh_length": 366.6,
-    "shank_length": 330.2,
-    "ankle_height_z": 145.0,
+    "pelvis_height_z": 655.0,
+    "hip_half_width_y": 132.0,
+    "thigh_length": 280.0,
+    "shank_length": 280.0,
+    "ankle_height_z": 95.0,
     "foot_length_total": 325.0,
     "foot_heel_behind_ankle": 98.0,
     "foot_toe_ahead_of_ankle": 227.0,

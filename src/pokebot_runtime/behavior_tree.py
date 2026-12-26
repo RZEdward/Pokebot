@@ -1,14 +1,14 @@
 """Layer 2 Deterministic Priority Behavior Tree & Command Arbiter (`behavior_tree.py`).
 
 Enforces a non-bypassable safety & ownership priority hierarchy across all 5 layers:
-  P0: E-Stop / Watchdog / Stale Critical Sensor / Charger-Plugged Drive-Inhibit
-  P1: Fall Recovery / Critical Thermal Cooldown Latch / Critical Battery (<5%)
-  P2: Clear Glass Hazard Halt / Private Room Geofence Enforcement
-  P3: Manual Teleop Override (with strict 250 ms dead-man switch)
-  P4: Low-Battery Auto-Dock (<15%) / Carry-Object Tactile Slip Reflex
-  P5: Explicit User Command (Owner vs Guest auth, Privacy, Quiet Hours, Carry-Lock, Clearance)
-  P6: Layer 3 VLA Manipulation / Wrist-Inspection Task (gated by capabilities + privacy + safety)
-  P7: Layer 4 Homeostatic Free-Will Idle Proposal (suppressed in quiet hours / low batt / privacy)
+  P0: E-Stop / Watchdog / Stale Critical Sensor / Charger-Plugged Drive-Inhibit / Thermal 100C / Batt <5%
+  P1: Fall Recovery
+  P2: Clear Glass Hazard Halt / Private Room Geofence Enforcement (ALL command origins: User, VLA, Free-Will!)
+  P3: Manual Teleop Override (capability-gated, owner-auth-checked, strict 250 ms dead-man switch)
+  P4: Compliant Object Hand-Off Release / Low-Battery Auto-Dock (<15%)
+  P5: Explicit User Command (Owner vs Guest auth, Privacy, Quiet Hours, Carry-Lock, Clearance & Motion Gate)
+  P6: Layer 3 VLA Manipulation / Wrist-Inspection Task (gated by `l3_vla_remote_endpoint` + privacy + safety)
+  P7: Layer 4 Homeostatic Free-Will Idle Proposal (gated by `l4_autonomous_free_will` + quiet hours + safety)
   P8: Safe Stand Idle (or Social Touch Reflex when safe)
 """
 
@@ -40,7 +40,7 @@ class PendingCommand:
     """Incoming command from Voice, Dashboard, Controller, Layer 3 VLA, or Layer 4 Free Will."""
 
     command_id: str
-    skill_or_action: str  # e.g. "hayyaa", "wave", "walk_omni", "auto_dock", "battery_swap_park", "vla_fetch"
+    skill_or_action: str
     layer_origin: str = "USER"  # USER | LAYER3_VLA | LAYER4_FREE_WILL
     caller_role: str = "owner"  # "owner" | "guest"
     target_room: str | None = None
@@ -51,7 +51,7 @@ class PendingCommand:
 @dataclass(frozen=True)
 class BTDecision:
     priority: BehaviorPriority
-    mode: str  # ESTOP | DAMPED_STOP | CHARGING_INHIBIT | FALL_GETUP | GLASS_HALT | TELEOP | AUTO_DOCK | EXECUTE_FULL | EXECUTE_REDUCED | REJECTED | VLA_TASK | FREE_WILL | STAND_IDLE
+    mode: str
     selected_skill: str
     vx_mps: float
     yaw_rps: float
@@ -66,6 +66,8 @@ class BTDecision:
 
 class PriorityBehaviorTree:
     """Deterministic Layer 2 safety & autonomy arbiter."""
+
+    STATIONARY_SAFE_SKILLS = frozenset({"stand_idle", "stand_halt", "damped_stop", "zero_torque", "charging_park", "report_battery", "torch_on", "torch_off", "compliant_handoff_release"})
 
     def __init__(
         self,
@@ -114,7 +116,7 @@ class PriorityBehaviorTree:
         vla_cmd: PendingCommand | None,
         free_will_cmd: PendingCommand | None,
     ) -> BTDecision:
-        # P0: E-Stop, Watchdog/Stale IMU-CAN, Charger Drive-Inhibit
+        # P0: E-Stop, Charger Drive-Inhibit, Watchdog/Stale Sensor, Thermal 100C Latch, Batt <5%
         if c.force_mode == "ESTOP":
             return BTDecision(
                 BehaviorPriority.P0_ESTOP_WATCHDOG_CHARGER, "ESTOP", "zero_torque", 0.0, 0.0, 0.0, 0.0,
@@ -135,7 +137,7 @@ class PriorityBehaviorTree:
                 denied_command_id=user_cmd.command_id if user_cmd else None,
             )
 
-        # P1: Fall Recovery
+        # P1: Fall Recovery (only reached when NOT thermally latched & NOT <5% battery!)
         if c.force_mode == "FALL_GETUP":
             return BTDecision(
                 BehaviorPriority.P1_FALL_CRITICAL_FAULT, "FALL_GETUP", "fall_getup", 0.0, 0.0, 0.0, 0.0,
@@ -144,7 +146,7 @@ class PriorityBehaviorTree:
                 denied_command_id=user_cmd.command_id if user_cmd else None,
             )
 
-        # P2: Clear Glass Hazard or Private Room Geofence
+        # P2: Clear Glass Hazard OR Private Room Geofence across ALL command origins (User, State, VLA, Free-Will!)
         if c.force_mode == "GLASS_HALT":
             return BTDecision(
                 BehaviorPriority.P2_GLASS_OR_GEOFENCE_HALT, "GLASS_HALT", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
@@ -153,18 +155,29 @@ class PriorityBehaviorTree:
                 denied_command_id=user_cmd.command_id if user_cmd else None,
             )
         private_rooms = self.capabilities.private_geofence_rooms()
-        req_room = (user_cmd.target_room if user_cmd and user_cmd.target_room else state.target_room)
-        if req_room and req_room.lower().strip() in private_rooms:
-            return BTDecision(
-                BehaviorPriority.P2_GLASS_OR_GEOFENCE_HALT, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
-                f"Private room '{req_room}' is geofenced — refusing entry.",
-                f"私密房间（{req_room}）受地理围栏保护，拒绝进入。", c,
-                denied_command_id=user_cmd.command_id if user_cmd else None,
-                tags=("private_geofence",),
-            )
+        # Check active target_room from world state or user_cmd at P2 (VLA/Free-Will checked at their own layers so disabled P7 never preempts P3/P4/P5!)
+        for src_cmd, room in (
+            (user_cmd, user_cmd.target_room if user_cmd else None),
+            (None, state.target_room),
+        ):
+            if room and room.lower().strip() in private_rooms:
+                return BTDecision(
+                    BehaviorPriority.P2_GLASS_OR_GEOFENCE_HALT, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Private room '{room}' is geofenced — refusing entry.",
+                    f"私密房间（{room}）受地理围栏保护，拒绝进入。", c,
+                    denied_command_id=src_cmd.command_id if src_cmd else None,
+                    tags=("private_geofence",),
+                )
 
-        # P3: Manual Teleop Override (with strict 250 ms dead-man switch!)
+        # P3: Manual Teleop Override (capability-gated, strictly owner-only, strict 250 ms dead-man switch!)
         if state.teleop.active:
+            if not self.capabilities.is_enabled("l2_manual_teleop_override"):
+                return BTDecision(
+                    BehaviorPriority.P3_MANUAL_TELEOP, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    "Manual teleop disabled (`l2_manual_teleop_override: false`).",
+                    "手动遥控功能未启用。", c,
+                    tags=("teleop_disabled",),
+                )
             if state.teleop_deadman_expired:
                 return BTDecision(
                     BehaviorPriority.P3_MANUAL_TELEOP, "DAMPED_STOP", "teleop_deadman_stop", 0.0, 0.0, 0.0, c.grip_boost_delta,
@@ -172,17 +185,41 @@ class PriorityBehaviorTree:
                     "遥控安全开关已松开或超时（>250毫秒），立即停止。", c,
                     tags=("teleop_deadman_stop",),
                 )
+            req_skill = (state.teleop.requested_action or "teleop_walk").lower().strip()
+            if state.teleop.caller_role != "owner":
+                return BTDecision(
+                    BehaviorPriority.P3_MANUAL_TELEOP, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Teleop caller denied protected skill '{req_skill}' — owner auth required.",
+                    "遥控无权执行受保护动作。", c,
+                    tags=("teleop_auth_denied",),
+                )
+            if (req_skill in self.matrix.DYNAMIC_HIGH_ENERGY_SKILLS and not c.allow_dynamic_kicks_and_jumps) or (
+                not c.allow_motion and req_skill not in self.STATIONARY_SAFE_SKILLS
+            ):
+                return BTDecision(
+                    BehaviorPriority.P3_MANUAL_TELEOP, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Teleop action '{req_skill}' blocked by active safety/proximity/carry constraint.",
+                    "安全约束已阻止当前遥控动作。", c,
+                    tags=("teleop_safety_blocked",),
+                )
             vx = state.teleop.vx_mps * c.max_speed_scale
             yaw = state.teleop.yaw_rps * c.max_speed_scale
-            skill = state.teleop.requested_action or "teleop_walk"
             return BTDecision(
-                BehaviorPriority.P3_MANUAL_TELEOP, "TELEOP", skill, vx, yaw, c.max_speed_scale, c.grip_boost_delta,
+                BehaviorPriority.P3_MANUAL_TELEOP, "TELEOP", req_skill, vx, yaw, c.max_speed_scale, c.grip_boost_delta,
                 "Manual teleop override active (dead-man held).",
                 "手动遥控接管中。", c,
                 tags=("teleop",),
             )
 
-        # P4: Low-Battery Auto-Dock (<15%) or Urgent Tactile Carry Slip Reflex
+        # P4: Compliant Object Hand-Off Release FIRST (so owner can ALWAYS retrieve object even at <15% battery!)
+        if state.carry.holding_object and state.carry.pull_release_detected:
+            return BTDecision(
+                BehaviorPriority.P4_AUTODOCK_OR_TACTILE_REFLEX, "EXECUTE_FULL", "compliant_handoff_release",
+                0.0, 0.0, 0.0, 0.0,
+                f"Compliant hand-off: releasing '{state.carry.object_label}'.",
+                "平稳松手交接物体。", c,
+                tags=("compliant_release",),
+            )
         if c.force_mode == "AUTO_DOCK":
             return BTDecision(
                 BehaviorPriority.P4_AUTODOCK_OR_TACTILE_REFLEX, "AUTO_DOCK", "auto_dock_rth",
@@ -192,19 +229,10 @@ class PriorityBehaviorTree:
                 denied_command_id=user_cmd.command_id if user_cmd else None,
                 tags=("auto_dock",),
             )
-        if state.carry.holding_object and state.carry.pull_release_detected:
-            return BTDecision(
-                BehaviorPriority.P4_AUTODOCK_OR_TACTILE_REFLEX, "EXECUTE_FULL", "compliant_handoff_release",
-                0.0, 0.0, 0.0, 0.0,
-                f"Compliant hand-off: releasing '{state.carry.object_label}'.",
-                "平稳松手交接物体。", c,
-                tags=("compliant_release",),
-            )
 
-        # P5: Explicit User Command (Owner vs Guest Auth + Carry Lock + Clearance Degradation)
+        # P5: Explicit User Command (Owner vs Guest Auth + Motion Gate + Carry Lock + Clearance Degradation)
         if user_cmd is not None:
             skill = user_cmd.skill_or_action.lower().strip()
-            # Owner vs Guest authorization check
             if user_cmd.caller_role != "owner" and self.capabilities.requires_owner_auth(skill):
                 return BTDecision(
                     BehaviorPriority.P5_USER_COMMAND, "REJECTED", "stand_idle", 0.0, 0.0, 0.0, c.grip_boost_delta,
@@ -213,9 +241,32 @@ class PriorityBehaviorTree:
                     denied_command_id=user_cmd.command_id,
                     tags=("guest_auth_denied",),
                 )
-            # Dynamic kick/jump blocked or reduced when person close / wet floor / carrying object / quiet hours / warm motors
+            if skill == "wrist_inspect" and not c.allow_camera_and_mic_recording:
+                return BTDecision(
+                    BehaviorPriority.P5_USER_COMMAND, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    "Camera inspection blocked in private geofenced room or Privacy Mode.",
+                    "私密房间或隐私模式下禁止相机检测。", c,
+                    denied_command_id=user_cmd.command_id,
+                    tags=("camera_geofence_blocked",),
+                )
+            if (not c.allow_motion) and (skill not in self.STATIONARY_SAFE_SKILLS):
+                return BTDecision(
+                    BehaviorPriority.P5_USER_COMMAND, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Motion blocked by close proximity/safety constraint — rejecting '{skill}'.",
+                    f"近距离或安全约束已锁定移动，拒绝执行 {skill}。", c,
+                    denied_command_id=user_cmd.command_id,
+                    tags=("motion_blocked",),
+                )
             if skill in self.matrix.DYNAMIC_HIGH_ENERGY_SKILLS and not c.allow_dynamic_kicks_and_jumps:
-                if skill == "hayyaa" and (not state.carry.holding_object) and (not state.wet_floor_detected):
+                if (
+                    skill == "hayyaa"
+                    and c.allow_motion
+                    and c.max_speed_scale > 0.0
+                    and (not state.carry.holding_object)
+                    and (not state.wet_floor_detected)
+                    and (not state.quiet_hours_active)
+                    and state.peak_motor_temp_c < 90.0
+                ):
                     return BTDecision(
                         BehaviorPriority.P5_USER_COMMAND, "EXECUTE_REDUCED", "guard", 0.0, 0.0, c.max_speed_scale, c.grip_boost_delta,
                         "Tight space/safety constraint — degrading 'hayyaa' to compact martial guard.",
@@ -238,41 +289,72 @@ class PriorityBehaviorTree:
                 tags=("user_command",),
             )
 
-        # P6: Layer 3 VLA Task (blocked when privacy mode cuts remote VLA or motion disallowed)
+        # P6: Layer 3 VLA Task (fail-closed on geofence + capability + privacy + motion/dynamic gates)
         if vla_cmd is not None:
-            if not c.allow_cloud_and_vla:
+            vskill = vla_cmd.skill_or_action.lower().strip()
+            if vla_cmd.target_room and vla_cmd.target_room.lower().strip() in private_rooms:
+                return BTDecision(
+                    BehaviorPriority.P2_GLASS_OR_GEOFENCE_HALT, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Private room '{vla_cmd.target_room}' is geofenced — refusing VLA entry.",
+                    f"私密房间（{vla_cmd.target_room}）受地理围栏保护，拒绝VLA进入。", c,
+                    denied_command_id=vla_cmd.command_id,
+                    tags=("private_geofence",),
+                )
+            if (not c.allow_cloud_and_vla) or (not self.capabilities.is_enabled("l3_vla_remote_endpoint")):
                 return BTDecision(
                     BehaviorPriority.P6_LAYER3_VLA_TASK, "REJECTED", "stand_idle", 0.0, 0.0, 0.0, c.grip_boost_delta,
-                    "Privacy Mode active — remote VLA task blocked.",
-                    "隐私模式下已屏蔽远程VLA操作。", c,
+                    "Layer 3 VLA blocked (privacy mode or `l3_vla_remote_endpoint: false`).",
+                    "隐私模式或未启用远程VLA，已屏蔽操作任务。", c,
                     denied_command_id=vla_cmd.command_id,
-                    tags=("privacy_blocked_vla",),
+                    tags=("vla_gated",),
+                )
+            if (not c.allow_motion) or (vskill in self.matrix.DYNAMIC_HIGH_ENERGY_SKILLS and not c.allow_dynamic_kicks_and_jumps):
+                return BTDecision(
+                    BehaviorPriority.P6_LAYER3_VLA_TASK, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Layer 3 VLA task '{vskill}' blocked by L2 safety constraint.",
+                    "二层安全约束已阻止当前VLA任务。", c,
+                    denied_command_id=vla_cmd.command_id,
+                    tags=("vla_safety_blocked",),
                 )
             return BTDecision(
-                BehaviorPriority.P6_LAYER3_VLA_TASK, "VLA_TASK", vla_cmd.skill_or_action,
+                BehaviorPriority.P6_LAYER3_VLA_TASK, "VLA_TASK", vskill,
                 vla_cmd.vx_mps * c.max_speed_scale, vla_cmd.yaw_rps * c.max_speed_scale,
                 c.max_speed_scale, c.grip_boost_delta,
-                f"Running Layer 3 VLA task '{vla_cmd.skill_or_action}' under L2 safety supervision.",
-                f"在二层安全监管下执行操作任务：{vla_cmd.skill_or_action}。", c,
+                f"Running Layer 3 VLA task '{vskill}' under L2 safety supervision.",
+                f"在二层安全监管下执行操作任务：{vskill}。", c,
                 tags=("vla_task",),
             )
 
-        # P7: Layer 4 Homeostatic Free-Will Idle Proposal
+        # P7: Layer 4 Homeostatic Free-Will Idle Proposal (fail-closed on geofence + capability + safety + quiet hours)
         if free_will_cmd is not None:
-            if not c.allow_free_roam:
+            fskill = free_will_cmd.skill_or_action.lower().strip()
+            if free_will_cmd.target_room and free_will_cmd.target_room.lower().strip() in private_rooms:
+                return BTDecision(
+                    BehaviorPriority.P2_GLASS_OR_GEOFENCE_HALT, "REJECTED", "stand_halt", 0.0, 0.0, 0.0, c.grip_boost_delta,
+                    f"Private room '{free_will_cmd.target_room}' is geofenced — refusing free-will entry.",
+                    f"私密房间（{free_will_cmd.target_room}）受地理围栏保护，拒绝自由巡航进入。", c,
+                    denied_command_id=free_will_cmd.command_id,
+                    tags=("private_geofence",),
+                )
+            if (
+                (not self.capabilities.is_enabled("l4_autonomous_free_will"))
+                or (not c.allow_free_roam)
+                or (not c.allow_motion)
+                or (fskill in self.matrix.DYNAMIC_HIGH_ENERGY_SKILLS and not c.allow_dynamic_kicks_and_jumps)
+            ):
                 return BTDecision(
                     BehaviorPriority.P7_LAYER4_FREE_WILL, "STAND_IDLE", "stand_idle", 0.0, 0.0, 0.0, c.grip_boost_delta,
-                    "Free-roam suppressed (quiet hours / low battery / geofence).",
-                    "当前时段或电量状态已暂停自由巡航。", c,
+                    "Free-roam suppressed (disabled / quiet hours / low battery / safety / geofence).",
+                    "当前状态已暂停自由巡航。", c,
                     denied_command_id=free_will_cmd.command_id,
                     tags=("free_roam_suppressed",),
                 )
             return BTDecision(
-                BehaviorPriority.P7_LAYER4_FREE_WILL, "FREE_WILL", free_will_cmd.skill_or_action,
+                BehaviorPriority.P7_LAYER4_FREE_WILL, "FREE_WILL", fskill,
                 free_will_cmd.vx_mps * c.max_speed_scale, free_will_cmd.yaw_rps * c.max_speed_scale,
                 c.max_speed_scale, c.grip_boost_delta,
-                f"Autonomous free-will action '{free_will_cmd.skill_or_action}'.",
-                f"自主活动：{free_will_cmd.skill_or_action}。", c,
+                f"Autonomous free-will action '{fskill}'.",
+                f"自主活动：{fskill}。", c,
                 tags=("free_will",),
             )
 

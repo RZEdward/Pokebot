@@ -99,8 +99,9 @@ class MultiWaveClearance:
 
     @property
     def glass_hazard_detected(self) -> bool:
-        """True when LiDAR sees through clear glass (>1.8m) but mmWave or ToF catches it (<1.2m)."""
-        return self.lidar_front_m > 1.8 and min(self.mmwave_front_m, self.glass_tof_front_m) < 1.2
+        """True when mmWave or ToF catches a near barrier (<1.2m) that LiDAR sees right through (>=0.45m further)."""
+        near_bar = min(self.mmwave_front_m, self.glass_tof_front_m)
+        return near_bar < 1.2 and (self.lidar_front_m - near_bar) >= 0.45
 
 
 def classify_touched_surface(sample: TactileFingerSample) -> TactileAssessment:

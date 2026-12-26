@@ -1,4 +1,4 @@
-"""Run the 28-Scenario 'Real Owner Day-in-the-Life Playtest' across Layers L0 -> L4.
+"""Run the 32-Scenario Physics-Backed 'Real Owner Day-in-the-Life Playtest' across Layers L0 -> L4.
 
 Usage:
     conda activate pokebot

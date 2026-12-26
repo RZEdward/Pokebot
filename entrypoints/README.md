@@ -16,7 +16,7 @@ conda activate pokebot
 entrypoints/
 ├── open_hub.py                 # Refresh all 4 HTML portals & open docs/index.html (Purpose, Architecture & Dual Roadmap)
 ├── launch_companion_app.py     # Launch Hitmonlee Live Web Companion Dashboard (Telemetry, Actions, EN/中文 Chat, QR Wi-Fi, Capabilities)
-├── run_owner_playtest.py       # 28-Scenario Real Owner Day-in-the-Life Playtest across Layers L0 -> L4
+├── run_owner_playtest.py       # 32-Scenario Physics-Backed Real Owner Day-in-the-Life Playtest across Layers L0 -> L4
 ├── bench_bringup.py            # Day-1 Workbench Boot POST & single-joint gantry bring-up verification
 ├── run_cp3_stimulus_suite.py   # Checkpoint 3: Full Sense -> Stimulus -> Response Matrix & Priority Behavior Tree suite
 ├── run_cp4_chaining_demo.py    # Checkpoint 4: Multi-Room SG Apartment Arena & Action Chaining interrupt demo

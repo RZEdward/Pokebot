@@ -183,7 +183,14 @@ class SkillRouter:
         if sid in self.UTILITY_SKILLS:
             return SkillDispatchResult(sid, "UTILITY", "EXECUTED_FULL", f"Executed utility skill '{sid}'.")
 
-        if sid.startswith("vla_") or sid == "wrist_inspect":
+        if sid == "wrist_inspect":
+            if self.capabilities.privacy_mode or not self.capabilities.is_enabled("l3_wrist_cam_inspection"):
+                return SkillDispatchResult(sid, "VLA", "REJECTED", "Wrist-cam inspection blocked (privacy mode or capability disabled).")
+            return SkillDispatchResult(sid, "VLA", "EXECUTED_FULL", f"Routed Layer 3 inspection skill '{sid}'.")
+
+        if sid.startswith("vla_"):
+            if self.capabilities.privacy_mode or not self.capabilities.is_enabled("l3_vla_remote_endpoint"):
+                return SkillDispatchResult(sid, "VLA", "REJECTED", "Remote VLA blocked (privacy mode or `l3_vla_remote_endpoint: false`).")
             return SkillDispatchResult(sid, "VLA", "EXECUTED_FULL", f"Routed Layer 3 manipulation skill '{sid}'.")
 
         return SkillDispatchResult(sid, "UNKNOWN", "REJECTED", f"Unknown skill '{sid}'.")

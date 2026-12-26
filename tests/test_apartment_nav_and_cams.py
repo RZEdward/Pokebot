@@ -56,19 +56,25 @@ def test_astar_apartment_nav_geofence_and_physical_walk_and_glass_halt() -> None
     model = PPO.load(str(pol_zip), device="cpu")
 
     obs, _ = env.reset(seed=0)
+    init_hdg = math.atan2(path[1][1] - path[0][1], path[1][0] - path[0][0])
+    env.data.qpos[3:7] = [math.cos(init_hdg / 2.0), 0.0, 0.0, math.sin(init_hdg / 2.0)]
+    mujoco.mj_forward(env.model, env.data)
+    obs = env._obs()
     traj: list[tuple[float, float]] = [(float(env.data.qpos[0]), float(env.data.qpos[1]))]
     fell = False
+    wp_idx = 1
     for s in range(180):  # 3.6 s real 500 Hz physical walking!
-        # Steer gently toward next A* waypoint
         px, py = float(env.data.qpos[0]), float(env.data.qpos[1])
-        target = path[min(len(path) - 1, 1)]
+        while wp_idx < len(path) - 1 and math.hypot(path[wp_idx][0] - px, path[wp_idx][1] - py) < 0.65:
+            wp_idx += 1
+        target = path[wp_idx]
         R9 = np.empty(9)
         mujoco.mju_quat2Mat(R9, env.data.qpos[3:7])
         yaw = math.atan2(float(R9[3]), float(R9[0]))
         goal_yaw = math.atan2(target[1] - py, target[0] - px)
         yaw_err = math.atan2(math.sin(goal_yaw - yaw), math.cos(goal_yaw - yaw))
         env.cur_cmd_vx = 0.45
-        env.cur_cmd_yaw = float(np.clip(0.45 * yaw_err, -0.25, 0.25))
+        env.cur_cmd_yaw = float(np.clip(0.55 * yaw_err, -0.35, 0.35))
         nobs = vec.normalize_obs(obs[None, :])[0]
         act, _ = model.predict(nobs, deterministic=True)
         obs, _, term, _, _ = env.step(act)
@@ -111,11 +117,11 @@ def test_real_mujoco_wrist_cam_pixels_into_wrist_inspector() -> None:
     apt_xml = build_sg_apartment_arena_xml(EMB_DIR)
     hal = MuJoCoRobotHAL(apt_xml)
     hal.reset_stand()
-    # Position Hitmonlee right in front of the study desk bottle (desk at x=2.95, y=1.75; bottle at 2.80, 1.52, 0.84)
-    hal.data.qpos[0] = 2.35
-    hal.data.qpos[1] = 1.48
-    mujoco.mj_forward(hal.model, hal.data)
-
+    # Position Hitmonlee facing the study desk bottle (desk at x=2.95, y=1.75; bottle at 2.80, 1.52, 0.84)
+    hal.data.qpos[0] = 2.56
+    hal.data.qpos[1] = 0.94
+    yaw_desk = math.pi / 2.0
+    hal.data.qpos[3:7] = [math.cos(yaw_desk / 2.0), 0.0, 0.0, math.sin(yaw_desk / 2.0)]
     caps = CapabilityRegistry.load(EMB_DIR)
     inspector = WristCamInspector(caps)
     pose = inspector.inspection_arm_pose()
@@ -125,7 +131,10 @@ def test_real_mujoco_wrist_cam_pixels_into_wrist_inspector() -> None:
     q_tgt = hal.neutral_q
     for jn, val in pose.items():
         q_tgt[jmap[jn]] = val
-    for _ in range(25):
+    for idx_j, val in enumerate(q_tgt):
+        hal.data.qpos[hal._qpos_ids[idx_j]] = val
+    mujoco.mj_forward(hal.model, hal.data)
+    for _ in range(12):
         hal.apply_command(JointCommand(target_q_rad=q_tgt))
 
     cam_ren = MuJoCoCameraRenderer(hal.model, width=320, height=240)

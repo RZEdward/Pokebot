@@ -60,6 +60,7 @@ class JointCommand:
     kd_scale: float = 1.0
     torque_limit_scale: float = 1.0
     mode: ControlMode = ControlMode.POSITION_PD
+    feedforward_tau_nm: np.ndarray | None = None
 
 
 @dataclass(frozen=True)

@@ -129,8 +129,11 @@ class CapabilityRegistry:
         return out
 
     def requires_owner_auth(self, action_or_op: str) -> bool:
+        key = action_or_op.lower().strip()
+        if key.startswith("vla_") or key.startswith("teleop"):
+            return True
         protected = {str(x).lower() for x in self.policy.get("owner_auth_required_for", [])}
-        return action_or_op.lower().strip() in protected
+        return key in protected
 
     def private_geofence_rooms(self) -> set[str]:
         return {str(r).lower().strip() for r in self.policy.get("private_geofence_rooms", [])}

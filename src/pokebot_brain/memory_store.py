@@ -16,11 +16,19 @@ from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
 
-_TOKEN_RE = re.compile(r"[\w\u4e00-\u9fff]+")
+_LATIN_RE = re.compile(r"[a-z0-9_]+")
+_CJK_RUN_RE = re.compile(r"[\u4e00-\u9fff]+")
 
 
 def _tokenize(text: str) -> Counter[str]:
-    return Counter(_TOKEN_RE.findall(text.lower()))
+    """Bilingual tokenizer emitting Latin words PLUS CJK unigrams & bigrams so unspaced Mandarin recalls cleanly."""
+    low = text.lower()
+    tokens: list[str] = _LATIN_RE.findall(low)
+    for run in _CJK_RUN_RE.findall(low):
+        tokens.extend(list(run))
+        for i in range(len(run) - 1):
+            tokens.append(run[i : i + 2])
+    return Counter(tokens)
 
 
 def _cosine_sim(a: Counter[str], b: Counter[str]) -> float:

@@ -4,12 +4,12 @@ Extends (never duplicates) `WorldIOHub`, `VisionHealthMonitor`, and `RobotObserv
 single immutable `WorldState` consumed by the Stimulus Matrix, Priority Behavior Tree, Layer 3
 VLA bridge, and Layer 4 Companion Brain.
 
-Includes:
-  - Per-sensor staleness matrix checks (IMU, CAN joints, LiDAR, mmWave, BMS, UWB, Camera)
-  - Singapore AC-to-outdoor dew-point & SHT40 fan-inhibit interlock
-  - Tactile fingertip slip & surface classification + Carry-Object lock state
-  - Manual Teleop override & 250 ms dead-man switch tracking
-  - Privacy Mode, Quiet Hours, Room Geofence, and Owner vs. Guest speaker identity
+Sim-to-Real & Safety Guarantees:
+  - Uses onboard `StateEstimate` for `root_z_m` and `upright_cos` whenever attached (no oracle `qpos[2]` leak!).
+  - Checks ALL per-sensor staleness limits (`imu`, `can_joints`, `lidar`, `mmwave`, `bms`, `uwb`, `camera`)
+    including negative/backward clock jumps.
+  - Exposes `dual_imu_disagreement_deg` and `offline_joint_count` directly to Layer 2 safety.
+  - Fails closed on teleop dead-man timeout OR backward packet clock spoof.
 """
 
 from __future__ import annotations
@@ -21,6 +21,7 @@ import numpy as np
 
 from pokebot_hardware.hal import RobotObservation
 from pokebot_runtime.capabilities import CapabilityRegistry
+from pokebot_runtime.state_estimator import StateEstimate
 from pokebot_runtime.world_io import (
     FootSoleState,
     MultiWaveClearance,
@@ -43,6 +44,7 @@ class TeleopInput:
     yaw_rps: float = 0.0
     requested_action: str | None = None
     last_packet_s: float = 0.0
+    caller_role: str = "owner"
 
 
 @dataclass(frozen=True)
@@ -116,19 +118,20 @@ class WorldState:
     teleop: TeleopInput
     teleop_deadman_expired: bool
     stale_sensors: tuple[str, ...]
+    dual_imu_disagreement_deg: float = 0.0
+    offline_joint_count: int = 0
     active_faults: tuple[str, ...] = field(default_factory=tuple)
 
 
 def _upright_from_quat_wxyz(q: tuple[float, float, float, float]) -> tuple[float, float]:
     w, x, y, z = q
-    # z-component of world +Z rotated into body frame (equals 1 - 2*(x^2 + y^2))
     up = max(-1.0, min(1.0, 1.0 - 2.0 * (x * x + y * y)))
     tilt_deg = math.degrees(math.acos(up))
     return up, tilt_deg
 
 
 class SensorFusionEngine:
-    """Fuses `RobotObservation` + `WorldIOHub` + policy flags into a validated `WorldState`."""
+    """Fuses `RobotObservation` + onboard `StateEstimate` + `WorldIOHub` + policy flags into `WorldState`."""
 
     def __init__(
         self,
@@ -144,6 +147,7 @@ class SensorFusionEngine:
         clearances: MultiWaveClearance,
         *,
         now_s: float,
+        state_est: StateEstimate | None = None,
         local_time_hhmm: str = "14:00",
         current_room: str = "living_room",
         target_room: str | None = None,
@@ -159,15 +163,22 @@ class SensorFusionEngine:
         teleop: TeleopInput | None = None,
         timestamps: SensorTimestamps | None = None,
     ) -> WorldState:
-        up, tilt_deg = _upright_from_quat_wxyz(obs.imu.quat_wxyz)
-        rz = float(obs.root_pos_m[2])
+        if state_est is not None:
+            up = float(state_est.upright_cos)
+            tilt_deg = math.degrees(math.acos(max(-1.0, min(1.0, up))))
+            rz = float(state_est.root_z_m)
+            wet_eff = bool(wet_floor_detected or state_est.wet_floor_slip_detected)
+        else:
+            up, tilt_deg = _upright_from_quat_wxyz(obs.imu.quat_wxyz)
+            rz = float(obs.root_pos_m[2])
+            wet_eff = bool(wet_floor_detected)
+
         fell = bool(rz < 0.38 or up < 0.58)
         peak_temp = float(np.max(obs.joints.temp_c)) if len(obs.joints.temp_c) else 30.0
+        offline_cnt = sum(1 for ok in obs.joints.online_mask if not ok)
 
-        # Update WorldIOHub lux, humidity, and DoA
         _, suggest_torch = self.world_io.ingest_ambient_lux(ambient_lux)
         moisture_warn = self.world_io.ingest_internal_climate(internal_rh_pct, ambient_temp_c)
-        # Singapore AC-to-outdoor dew-point fan-inhibit: shut intake fans when humid outside mist threatens cool interior
         intake_fan_inhibit = bool(moisture_warn or (internal_rh_pct >= 85.0 and ambient_temp_c >= 30.0))
         doa_norm = self.world_io.ingest_sound_doa(sound_doa_deg) if sound_doa_deg is not None else None
 
@@ -176,34 +187,35 @@ class SensorFusionEngine:
         any_slip = any(a.slip_detected for a in tact_eval)
         grip_boost = max((a.recommended_grip_boost for a in tact_eval), default=0.0)
 
-        # Check per-sensor staleness matrix from capabilities.json
+        # Check per-sensor staleness matrix (including negative clock jumps!)
         if timestamps is None:
             checks = {
-                "imu": max(0.0, obs.timestamp_s - obs.imu.timestamp_s),
-                "can_joints": max(0.0, obs.timestamp_s - obs.joints.timestamp_s),
+                "imu": obs.timestamp_s - obs.imu.timestamp_s,
+                "can_joints": obs.timestamp_s - obs.joints.timestamp_s,
                 "lidar": 0.0,
                 "mmwave": 0.0,
-                "bms": max(0.0, obs.timestamp_s - obs.bms.timestamp_s),
+                "bms": obs.timestamp_s - obs.bms.timestamp_s,
                 "uwb": 0.0,
                 "camera": 0.0,
             }
         else:
             checks = {
-                "imu": max(0.0, now_s - timestamps.imu_s),
-                "can_joints": max(0.0, now_s - timestamps.can_joints_s),
-                "lidar": max(0.0, now_s - timestamps.lidar_s),
-                "mmwave": max(0.0, now_s - timestamps.mmwave_s),
-                "bms": max(0.0, now_s - timestamps.bms_s),
-                "uwb": max(0.0, now_s - timestamps.uwb_s),
-                "camera": max(0.0, now_s - timestamps.camera_s),
+                "imu": now_s - timestamps.imu_s,
+                "can_joints": now_s - timestamps.can_joints_s,
+                "lidar": now_s - timestamps.lidar_s,
+                "mmwave": now_s - timestamps.mmwave_s,
+                "bms": now_s - timestamps.bms_s,
+                "uwb": now_s - timestamps.uwb_s,
+                "camera": now_s - timestamps.camera_s,
             }
         stale: list[str] = []
         for group, age_s in checks.items():
-            if age_s > self.capabilities.staleness_limit_s(group):
+            if age_s > self.capabilities.staleness_limit_s(group) or age_s < -1e-6:
                 stale.append(group)
 
         tel = teleop or TeleopInput()
-        deadman_expired = bool(tel.active and ((not tel.deadman_held) or ((now_s - tel.last_packet_s) > 0.250)))
+        dt_tel = now_s - tel.last_packet_s
+        deadman_expired = bool(tel.active and ((not tel.deadman_held) or (dt_tel > 0.250) or (dt_tel < -1e-6)))
 
         return WorldState(
             timestamp_s=now_s,
@@ -223,7 +235,7 @@ class SensorFusionEngine:
             peak_motor_temp_c=round(peak_temp, 1),
             clearances=clearances,
             glass_hazard=clearances.glass_hazard_detected,
-            wet_floor_detected=bool(wet_floor_detected),
+            wet_floor_detected=wet_eff,
             ambient_lux=float(ambient_lux),
             suggest_torch=bool(suggest_torch),
             internal_rh_pct=float(internal_rh_pct),
@@ -242,4 +254,6 @@ class SensorFusionEngine:
             teleop=tel,
             teleop_deadman_expired=deadman_expired,
             stale_sensors=tuple(stale),
+            dual_imu_disagreement_deg=float(obs.imu.dual_imu_disagreement_deg),
+            offline_joint_count=offline_cnt,
         )

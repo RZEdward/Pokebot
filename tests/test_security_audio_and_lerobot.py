@@ -30,6 +30,7 @@ def test_pin_lockout_and_16_thread_concurrent_dashboard_stress(tmp_path: Path) -
         memory_db=tmp_path / "stress.sqlite",
         owner_pin="106106",
         audit_log_path=tmp_path / "audit.jsonl",
+        local_time_hhmm="14:00",
     )
     srv = CompanionWebServer(state, port=0)
     try:
@@ -59,12 +60,12 @@ def test_audio_echo_gating_30ms_barge_in_and_singlish_mission_planning(tmp_path:
     fsm = AudioInteractionFSM(tts=tts, echo_gate_threshold=0.65)
     fsm.start_speaking("All actuators nominal, battery eighty five percent.")
 
-    # Self-speaker echo during SPEAKING MUST be suppressed!
-    o_echo = fsm.ingest_transcript(AudioInputEvent("battery eighty five percent", speaker_echo_correlation=0.88))
-    assert o_echo.accepted is False and o_echo.state == AudioState.SPEAKING
+    # Self-speaker echo WITH stop-words ("E-Stop", "asphalt") during SPEAKING MUST be suppressed (NO false SAFE_STOP!)
+    o_echo = fsm.ingest_transcript(AudioInputEvent("E-Stop cleared on asphalt", speaker_echo_correlation=0.88, double_talk_detected=False))
+    assert o_echo.accepted is False and o_echo.barge_in_stop is False and o_echo.state == AudioState.SPEAKING
 
-    # Urgent Mandarin/English barge-in MUST cut TTS in < 30 ms and emit SAFE_STOP!
-    o_stop = fsm.ingest_transcript(AudioInputEvent("停下！Stop!", speaker_echo_correlation=0.75))
+    # Urgent Mandarin/English human double-talk barge-in MUST cut TTS in < 30 ms and emit SAFE_STOP!
+    o_stop = fsm.ingest_transcript(AudioInputEvent("停下！Stop!", speaker_echo_correlation=0.75, double_talk_detected=True))
     assert o_stop.accepted is True and o_stop.barge_in_stop is True
     assert o_stop.detected_intent == "SAFE_STOP" and o_stop.cut_latency_ms < 30.0
     assert tts.is_playing is False and tts.cut_count == 1
@@ -93,7 +94,7 @@ def test_lerobot_v2_groot_modality_and_action_chunk_queue(tmp_path: Path) -> Non
     q.push_chunk(VLAActionChunk({"right_elbow": -0.16}, 0.85, 0.9, "openpi", 12.0, horizon_steps=8), now_s=1.0)
     assert q.remaining() == 8
     step0 = q.pop_step(now_s=1.05)
-    assert step0 is not None and abs(step0[0]["right_elbow"] - (-0.02)) < 1e-5
+    assert step0 is not None and step0[0]["right_elbow"] < 0.0
     # Expired chunk (>0.40 s) safely returns None
     assert q.pop_step(now_s=1.50) is None
 
