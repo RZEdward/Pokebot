@@ -2,7 +2,7 @@
 
 Production engineering platform for physically manufacturable, companion-grade Pokémon humanoid robots (`#001..#151`) under **$20,000 USD**, demonstrated end-to-end through flagship **Hitmonlee V2 Metallic (`#106`, `1.35 m`, `34-DOF`, `38.92 kg`, `$17,954` detailed SG base BOM / `$20,647` SG all-in +15%)**.
 
-- **12-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 BOM & Procurement` → `10 Assembly Guide` → `11 Setup Guide` → `12 IRL Demos` · Calm/Expanded toggle & collapsible rail)
+- **13-Chapter Central Documentation Hub (Start Here):** [`docs/pokebot.html`](docs/pokebot.html) (`01 Introduction` → `02 Roadmap` → `03 Architecture & CLI` → `04 Build Pipeline` → `05 Capabilities` → `06 Training Arenas` → `07 Sandbox Arena` → `08 Interfaces` → `09 BOM & Procurement` → `10 Assembly Guide` → `11 Setup Guide` → `12 IRL Demos` → `13 Robotics 101` · Calm/Expanded toggle & collapsible rail)
 - **Headliner Vision & 5-Layer Humanoid Stack:** [`docs/VISION_AND_ARCHITECTURE.md`](docs/VISION_AND_ARCHITECTURE.md)
 - **Future-Proofing, Modularity & Expansion Bays (`E1–E5`):** [`docs/architecture/future-proofing-and-modularity.md`](docs/architecture/future-proofing-and-modularity.md)
 - **Hardware Architecture, Materials & Blueprint Audit:** [`docs/hardware/README.md`](docs/hardware/README.md)

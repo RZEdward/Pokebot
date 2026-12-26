@@ -1,4 +1,4 @@
-"""POKEBOT OBSIDIAN SPEC v3 — 12-Chapter Central Human-Readable Documentation Hub (`docs/pokebot.html`).
+"""POKEBOT OBSIDIAN SPEC v3 — 13-Chapter Central Human-Readable Documentation Hub (`docs/pokebot.html`).
 
 Framing: General **Pokebot Factory** (151-Robot Hardware, CAD, Simulation, RL & 5-Layer OS),
 demonstrated end-to-end through the selected flagship embodiment (default: **Hitmonlee V2 #106**).
@@ -222,6 +222,215 @@ def _architecture_svg() -> str:
     """
 
 
+def _build_robotics_101_section(out_p: Path, root: Path, rid: str) -> str:
+    """Build Chapter 13 (Robotics 101) — Physics/Quant -> Frontier Humanoid curriculum anchored to Hitmonlee."""
+
+    def _code_chip(rel: str) -> str:
+        p = root / rel
+        if not p.exists():
+            return f"<code>{_esc(Path(rel).name)}</code>"
+        href = _rel_href(out_p, p)
+        return f'<a class="code-link" href="{_esc(href)}" target="_blank" rel="noopener">{_esc(Path(rel).name)}</a>'
+
+    def _ext_link(label: str, url: str, tag: str) -> str:
+        return (
+            f'<a class="ext-card" href="{_esc(url)}" target="_blank" rel="noopener">'
+            f'<span class="kicker kicker-bronze">{_esc(tag)}</span>'
+            f'<strong>{_esc(label)} ↗</strong>'
+            "</a>"
+        )
+
+    modules = [
+        (
+            "M01",
+            "Spatial Mechanics, Closed-Chain Ankles & QDD Actuators",
+            "L0 HARDWARE & KINEMATICS",
+            "Why Hitmonlee uses low-gear-ratio RobStride QDD motors and twin rear 7075-T6 ankle pushrods instead of high-geared servos.",
+            "<b>M</b>(<i>q</i>)<i>q̈</i> + <b>C</b>(<i>q</i>,<i>q̇</i>)<i>q̇</i> + <b>g</b>(<i>q</i>) = <b>τ</b> + <b>J</b><sup>T</sup>(<i>q</i>)<b>f</b><sub>ext</sub> &nbsp;&nbsp;|&nbsp;&nbsp; τ = <i>K<sub>p</sub></i>(<i>q</i>* − <i>q</i>) + <i>K<sub>d</sub></i>(<i>q̇</i>* − <i>q̇</i>) + τ<sub>ff</sub>",
+            "(1.1)",
+            "You already know Euler–Lagrange equations. Modern robotics simply packages them in <b>SE(3)</b> spatial algebra so MuJoCo computes inverse/forward dynamics in O(<i>N</i>) via Featherstone's algorithm, couples Hitmonlee's twin rear pushrods through the ankle Jacobian <b>τ</b><sub>ankle</sub> = <b>J</b><sub>a</sub><sup>T</sup><b>f</b><sub>rods</sub>, and runs soft MIT-mode impedance directly inside each motor's 20 kHz FOC loop.",
+            [
+                ("Kevin Lynch — Modern Robotics (Ch 3–8 Book + 5-Min Videos)", "https://hades.mech.northwestern.edu/index.php/Modern_Robotics", "LECTURE SERIES"),
+                ("Ben Katz — MIT Cheetah QDD Actuator Thesis", "https://dspace.mit.edu/handle/1721.1/118671", "HARDWARE BIBLE"),
+            ],
+            ["src/pokebot/hal/robstride_can.py", "src/pokebot/hal/wire_codecs.py", "src/pokebot/hal/actuator_specs.py"],
+            "conda activate pokebot\npytest tests/test_wire_codecs_and_ota.py -v",
+            "Inspect 8-byte MIT-mode CAN-FD bit packing in <code>wire_codecs.py</code> and verify quantization bounds on <code>Kp / Kd / tau_ff</code>.",
+        ),
+        (
+            "M02",
+            "48 V Power Electronics, Thermal I²t & 500 Hz Real-Time OS",
+            "L0 REAL-TIME & POWER",
+            "Why landing from a jump spikes bus voltage into a 57 V OVP brake chopper, why copper heats as I²t, and why a 2 s LLM pause must never stall L0.",
+            "<i>C</i><sub>th</sub> <i>dT</i>/<i>dt</i> = <i>I</i><sup>2</sup><i>R</i>(<i>T</i>) − (<i>T</i> − <i>T</i><sub>amb</sub>)/<i>R</i><sub>th</sub> &nbsp;&nbsp;|&nbsp;&nbsp; Δφ = −ω<sub>c</sub> Δ<i>t</i><sub>bus</sub>",
+            "(2.1)",
+            "In continuous physics, a 2 ms bus delay looks tiny; in a 500 Hz closed loop it eats phase margin Δφ = −ω<sub>c</sub>Δ<i>t</i> and excites ankle chatter. Meanwhile regenerative back-EMF pumps current back into the 13S4P pack, requiring a hardware OVP chopper, and lock-free atomic double-buffers decouple 500 Hz L0 from slow L4 cognition.",
+            [
+                ("Russ Tedrake — MIT 6.8210 Underactuated Robotics", "https://underactuated.mit.edu/", "MIT COURSE"),
+                ("TI Motor Drives, FOC & Regenerative Braking Notes", "https://www.ti.com/motor-drivers/overview.html", "ELECTRONICS"),
+            ],
+            ["src/pokebot/hal/bms_estop.py", "src/pokebot/hal/sim_to_real.py", "src/pokebot/os/scheduler.py"],
+            "conda activate pokebot\npytest tests/test_rt_isolation.py -v",
+            "Injects a brutal 2.0 s blocking SQLite/LLM stall in L4 and proves L0 p99 jitter stays <code>&lt;5 ms</code> with zero watchdog trips.",
+        ),
+        (
+            "M03",
+            "Manifold State Estimation (SO(3)) & Whole-Body Control",
+            "L1 ESTIMATION & BLENDING",
+            "Real robots have no ground-truth qpos[0:3] oracle — fuse noisy dual IMUs + 8× sole FSRs on SO(3) and detect wet bathroom tile slip.",
+            "<b>e</b><sub>R</sub> = ½ (<b>R</b><sup>T</sup><b>R</b><sub>d</sub> − <b>R</b><sub>d</sub><sup>T</sup><b>R</b>)<sup>∨</sup> &nbsp;&nbsp;|&nbsp;&nbsp; <b>v̂</b><sub>b</sub> = −<b>R</b><sub>b</sub>(<b>J</b><sub>f</sub><i>q̇</i> + <b>ω</b><sub>b</sub> × <b>p</b><sub>bf</sub>)",
+            "(3.1)",
+            "Euler angles hit gimbal lock and break linear error subtraction; attitude lives on the Lie group <b>SO(3)</b>. Hitmonlee fuses dual IMUs (MTi-3 + BMI088) via Mahony/EKF filtering and switches leg-kinematics velocity updates cleanly whenever the 8× sole FSRs confirm foot contact — rejecting wet-tile slip.",
+            [
+                ("Hartley et al. — Contact-Aided Invariant EKF (IJRR)", "https://arxiv.org/abs/1904.09251", "FOUNDATIONAL PAPER"),
+                ("ETH Zurich — Robot Dynamics Lecture Notes", "https://arxiv.org/abs/1705.05065", "REFERENCE NOTES"),
+            ],
+            ["src/pokebot/control/state_estimator.py", "src/pokebot/control/skill_blender.py", "src/pokebot/control/programmed_actions.py"],
+            "conda activate pokebot\npytest tests/test_state_estimator_and_blender.py -v",
+            "Verifies zero-<code>qpos</code> velocity RMSE, wet-tile slip flagging, and smooth 500 Hz transitions across <code>stand → guard → crouch → stand</code>.",
+        ),
+        (
+            "M04",
+            "Deep RL, Asymmetric Actor-Critic & Sim-to-Real Locomotion",
+            "L1 ATHLETIC RL & EDGE ONNX",
+            "How stochastic control / HJB becomes PPO + GAE, why privileged critics beat naive RL, and how policies run in 0.050 ms on CPU.",
+            "<i>L</i><sup>CLIP</sup>(θ) = 𝔼<sub>t</sub>[ min( <i>r<sub>t</sub></i>(θ)<i>Â<sub>t</sub></i> , clip(<i>r<sub>t</sub></i>(θ), 1−ε, 1+ε)<i>Â<sub>t</sub></i> ) ]",
+            "(4.1)",
+            "Your quant intuition maps 1:1 here: RL is stochastic dynamic programming (Bellman/HJB) with GAE(λ) as a bias–variance control variate. During GPU training the <b>privileged Critic</b> sees true COM, friction &amp; pushes while the <b>deployable Actor</b> sees only noisy IMU + encoders, then folds <code>VecNormalize</code> into a single graph-folded ONNX file.",
+            [
+                ("OpenAI Spinning Up — PPO & Policy Gradients", "https://spinningup.openai.com/en/latest/algorithms/ppo.html", "MATH EXPLAINER"),
+                ("Rudin et al. (ETH) — Learning to Walk in Minutes", "https://arxiv.org/abs/2109.11978", "LOCOMOTION PAPER"),
+            ],
+            ["src/pokebot/sim/training/cp2_envs.py", "src/pokebot/sim/training/checkpoint2_rl.py", "src/pokebot/control/onnx_policy.py"],
+            "conda activate pokebot\npython tools/bench_onnx_policy.py",
+            "Measures folded ONNX inference latency (<code>0.050 ms</code> p99) and numerical parity (<code>&lt;1e-5</code>) against PyTorch.",
+        ),
+        (
+            "M05",
+            "Multi-Wave Perception, Occupancy Mapping & Priority Autonomy",
+            "L2 PERCEPTION & SAFETY",
+            "Why optical cameras & LiDAR fail on clear Singapore balcony glass — and why deterministic Behavior Trees guard every user command.",
+            "<b>u</b> ~ <b>K</b>[<b>R</b> | <b>t</b>]<b>X</b><sub>w</sub> &nbsp;&nbsp;|&nbsp;&nbsp; <i>f</i>(<i>n</i>) = <i>g</i>(<i>n</i>) + <i>h</i>(<i>n</i>) &nbsp; (admissible A*)",
+            "(5.1)",
+            "Photons pass straight through glass doors, so optical depth sees empty balcony air. Hitmonlee fuses 360° LiDAR with dual 60 GHz mmWave radar (which reflects cleanly off glass), plans collision-free apartment routes via 2D A*, and enforces hard priority ordering: <code>E-Stop &gt; Fall &gt; Thermal &gt; Glass Halt &gt; Geofence &gt; Goal</code>.",
+            [
+                ("Cyrill Stachniss — Photogrammetry, Mapping & SLAM", "https://www.youtube.com/@CyrillStachniss", "YOUTUBE LECTURES"),
+                ("Colledanchise & Ögren — Behavior Trees in Robotics", "https://arxiv.org/abs/1709.00084", "OPEN BOOK"),
+            ],
+            ["src/pokebot/autonomy/world_io.py", "src/pokebot/autonomy/apartment_nav.py", "src/pokebot/autonomy/behavior_tree.py"],
+            "conda activate pokebot\npytest tests/test_apartment_nav_and_cams.py -v",
+            "Steps real MuJoCo A* navigation around the sofa/doorway and triggers an automatic 60 GHz raycast halt before the glass balcony.",
+        ),
+        (
+            "M06",
+            "Vision-Language-Action (VLA), Action Chunking & Flow Matching",
+            "L3 GENERALIST MANIPULATION",
+            "How π₀, Figure Helix & GR00T turn camera pixels + English/中文 text into smooth 20 Hz multi-step action chunks via optimal transport ODEs.",
+            "<i>dx</i><sub>τ</sub>/<i>d</i>τ = <i>v</i><sub>θ</sub>(<i>x</i><sub>τ</sub>, τ | <i>o<sub>t</sub></i>, ℓ) &nbsp;&nbsp;|&nbsp;&nbsp; ℒ<sub>CFM</sub> = 𝔼‖<i>v</i><sub>θ</sub>(<i>x</i><sub>τ</sub>, τ) − (<i>x</i><sub>1</sub> − <i>x</i><sub>0</sub>)‖<sup>2</sup>",
+            "(6.1)",
+            "Autoregressive action tokens jitter and average across multimodal trajectories (e.g. passing left vs. right of an obstacle). <b>Conditional Flow Matching</b> — literally the continuity equation / optimal-transport ODE from physics &amp; quant SDEs — integrates a learned vector field from Gaussian noise <i>x</i><sub>0</sub> to a smooth 16-step action chunk <b>a</b><sub>t:t+H</sub> in 5–10 Euler steps.",
+            [
+                ("Physical Intelligence — π₀ Flow-Matching VLA", "https://www.physicalintelligence.company/blog/pi0", "FRONTIER VLA"),
+                ("Figure AI — Helix S1/S2 Humanoid VLA Architecture", "https://www.figure.ai/news/helix", "HUMANOID VLA"),
+                ("NVIDIA Isaac GR00T N1 Foundation Model", "https://arxiv.org/abs/2503.14734", "OPEN WEIGHTS"),
+                ("Lipman et al. — Flow Matching for Generative Modeling", "https://arxiv.org/abs/2210.02747", "CORE MATH"),
+            ],
+            ["src/pokebot/cognition/vla_client.py", "src/pokebot/cognition/wrist_inspector.py", "src/pokebot/cognition/demo_recorder.py"],
+            "conda activate pokebot\npytest tests/test_l3_vla_bridge.py -v",
+            "Feeds real MuJoCo <code>cam_wrist_inspect_right</code> RGB frames into the inspector, executes VLA chunks, and writes a LeRobot v2.1 episode.",
+        ),
+        (
+            "M07",
+            "VLMs, World Models & General Physical Intelligence",
+            "L4 COGNITION & WORLD MODELS",
+            "Separating slow semantic reasoning (Qwen 2.5 + SQLite memory) from latent physical prediction (V-JEPA / DreamerV3) and safe free will.",
+            "<i>z</i><sub>t+1</sub> ~ <i>p</i><sub>φ</sub>(<i>z</i><sub>t+1</sub> | <i>z<sub>t</sub></i>, <i>a<sub>t</sub></i>) &nbsp;&nbsp;|&nbsp;&nbsp; S2 (1 Hz VLM) → S1 (20 Hz VLA) → S0 (500 Hz WBC)",
+            "(7.1)",
+            "A chat LLM alone suffers from context amnesia and zero physics intuition. General Physical Intelligence pairs a <b>grounded VLM + persistent episodic/spatial memory</b> (knowing where Ross left his sunglasses) with a <b>Latent World Model</b> predicting future physical states in abstract representation space — letting future hardware (Jetson Thor in Bay E1) imagine rollouts before acting.",
+            [
+                ("Yann LeCun — Autonomous Machine Intelligence (JEPA)", "https://openreview.net/forum?id=BZ5a1r-kVsf", "WORLD MODELS"),
+                ("Hafner et al. — DreamerV3 World Models", "https://arxiv.org/abs/2301.04104", "LATENT DYNAMICS"),
+                ("HuggingFace LeRobot Open Robotics Stack", "https://github.com/huggingface/lerobot", "ECOSYSTEM"),
+            ],
+            ["src/pokebot/cognition/vlm_router.py", "src/pokebot/cognition/memory_store.py", "src/pokebot/cognition/free_will_loop.py"],
+            "conda activate pokebot\npokebot sandbox --arena sg_apartment --qwen",
+            "Tell Hitmonlee <code>\"Remember my sunglasses are on the kitchen\"</code>, query it back, then command <code>\"Go to the bathroom\"</code> to watch L4 memory + L2 geofence arbitration live.",
+        ),
+    ]
+
+    mod_blocks: list[str] = []
+    for mid, title, layer_tag, why, eq_html, eq_num, bridge_html, ext_list, code_list, lab_cmd, lab_note in modules:
+        ext_html = "".join(_ext_link(lbl, url, tag) for lbl, url, tag in ext_list)
+        code_html = " ".join(_code_chip(rel) for rel in code_list)
+        mod_blocks.append(
+            f'<div class="mod-card" data-mod-id="{mid}">'
+            '<div class="mod-top">'
+            f'<label class="mod-check"><input type="checkbox" class="r101-check" data-key="pokebot_r101_{mid}"/>'
+            f'<span class="mono">{mid}</span></label>'
+            '<div class="mod-head-body">'
+            f'<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'
+            f'<h3 style="margin:0;font-size:14.5px;">{_esc(title)}</h3>'
+            f'<span class="kicker kicker-bronze">{_esc(layer_tag)}</span>'
+            "</div>"
+            f'<p class="muted" style="margin:5px 0 10px;font-size:12.5px;"><strong style="color:var(--ink);">Hitmonlee Connection:</strong> {_esc(why)}</p>'
+            f'<div class="eq-box"><span class="eq-math">{eq_html}</span><span class="eq-num">{_esc(eq_num)}</span></div>'
+            "</div></div>"
+            '<details class="spec-fold" style="margin:0;border:none;border-top:1px solid var(--rule);">'
+            f'<summary><span class="fold-title">Open {mid} Deep Dive · External Anchors · Code &amp; 20-Min Lab</span><span class="dim">{len(ext_list)} SOURCES · {len(code_list)} FILES</span></summary>'
+            '<div class="fold-body">'
+            '<div class="kicker kicker-bronze">PHYSICS / QUANT → ROBOTICS BRIDGE</div>'
+            f'<p class="muted" style="margin:6px 0 14px;font-size:12.5px;">{bridge_html}</p>'
+            '<div class="kicker kicker-bronze">CURATED EXTERNAL ANCHORS (BEST-IN-CLASS)</div>'
+            f'<div class="ext-grid">{ext_html}</div>'
+            '<div class="kicker kicker-bronze" style="margin-top:14px;">READ HITMONLEE\'S ACTUAL IMPLEMENTATION</div>'
+            f'<div class="tag-row" style="margin:6px 0 14px;">{code_html}</div>'
+            '<div class="kicker kicker-bronze">20-MIN HANDS-ON LAB (BREAK IT &amp; MEASURE IT)</div>'
+            f'<p class="muted" style="margin:5px 0 6px;font-size:12px;">{lab_note}</p>'
+            f'<pre style="margin:6px 0 0;"><code>{_esc(lab_cmd)}</code></pre>'
+            "</div></details>"
+            "</div>"
+        )
+
+    syllabus_md = root / "docs" / "learning" / "robotics-101.md"
+    syllabus_btn = _link_btn(out_p, syllabus_md, "Full Study Notes (MD)", small=True)
+
+    return f"""
+      <!-- ==================== 13 ROBOTICS 101 ==================== -->
+      <section class="chapter" id="chapter-robotics-101">
+        <div class="kicker kicker-bronze">13 // APPLIED CURRICULUM · ZERO ROBOTICS → FRONTIER HUMANOID</div>
+        <h1>Robotics 101 — Learn Through What You're Building</h1>
+        <p class="lead">
+          Not a generic textbook. A math-first, learning-by-doing curriculum designed specifically for a
+          <strong>Physics Master's / Quantitative Analyst</strong> starting from zero robotics — connecting every
+          equation, external lecture, and 20-minute lab directly back to <strong>Hitmonlee V2 (#106)</strong>.
+        </p>
+
+        <div class="hairline-grid cols-3" style="margin-bottom:16px;">
+          <div class="hairline-cell">
+            <div class="kicker kicker-bronze">TARGET AUDIENCE &amp; PREREQS</div>
+            <p class="muted" style="margin:6px 0 0;font-size:12px;">Assumes fluency in linear algebra, ODEs, Lagrangian mechanics, SDEs/probability &amp; Python. <strong>Skips undergrad filler</strong> — focuses purely on robotics, mechatronics, RL, VLAs &amp; World Models.</p>
+          </div>
+          <div class="hairline-cell">
+            <div class="kicker kicker-bronze">CORE RULE: CONNECT TO HITMONLEE</div>
+            <p class="muted" style="margin:6px 0 0;font-size:12px;">Every module links directly into <code>src/pokebot/</code> and ends with a real MuJoCo/Python experiment so abstract math immediately locks into physical hardware intuition.</p>
+          </div>
+          <div class="hairline-cell">
+            <div class="kicker kicker-bronze">CURATED, NOT REINVENTED</div>
+            <p class="muted" style="margin:6px 0 0;font-size:12px;">Points straight to the 1–2 sharpest external lectures or frontier papers per topic (Lynch, Katz, Tedrake, Rudin, π₀, Helix, GR00T, LeCun) rather than rewriting them.</p>
+          </div>
+        </div>
+
+        <div class="asm-progress">
+          <span class="mono" style="font-size:11px;color:var(--bronze);" id="r101ProgressLabel">0 / {len(modules)} MODULES MASTERED</span>
+          <div class="bar-track"><div class="bar-fill" id="r101ProgressBar" style="width:0%"></div></div>
+          {syllabus_btn}
+        </div>
+
+        <h2><span><span class="h2-idx">13.1</span>7-Module Applied Curriculum (M01 → M07)</span><span class="kicker">EXPAND ANY MODULE OR TOGGLE EXPANDED MODE</span></h2>
+        {''.join(mod_blocks)}
+      </section>"""
+
+
 def generate_factory_hub_html(
     repo_root: str | Path,
     embodiment_id: str = "hitmonlee_v2",
@@ -229,7 +438,7 @@ def generate_factory_hub_html(
     *,
     robot_id: str | None = None,
 ) -> Path:
-    """Generate the Obsidian Spec v3 12-chapter Central Documentation Hub (`docs/pokebot.html`)."""
+    """Generate the Obsidian Spec v3 13-chapter Central Documentation Hub (`docs/pokebot.html`)."""
     rid = robot_id or embodiment_id
     root = Path(repo_root).resolve()
     emb = root / "embodiments" / rid
@@ -746,6 +955,55 @@ def generate_factory_hub_html(
     .exp-controls { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
     .exp-controls input[type=range] { flex: 1; accent-color: var(--bronze); cursor: pointer; }
 
+    /* Robotics 101 Curriculum Cards & Offline Math Typesetting (Chapter 13) */
+    .mod-card { border: 1px solid var(--rule); background: var(--surface); margin-bottom: 12px; }
+    .mod-card.completed { border-color: rgba(47, 209, 128, 0.45); }
+    .mod-card.completed .mod-head-body { opacity: 0.72; }
+    .mod-top { display: grid; grid-template-columns: 78px 1fr; align-items: stretch; }
+    .mod-check {
+      background: var(--bg); border-right: 1px solid var(--rule);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      font-size: 10.5px; color: var(--bronze); cursor: pointer; padding: 12px 6px;
+    }
+    .mod-check input {
+      appearance: none; -webkit-appearance: none; width: 16px; height: 16px;
+      background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+      cursor: pointer; position: relative;
+    }
+    .mod-check input:hover { border-color: var(--bronze); }
+    .mod-check input:checked { background: var(--sig-ok); border-color: var(--sig-ok); }
+    .mod-check input:checked::after {
+      content: ""; position: absolute; left: 4px; top: 1px; width: 5px; height: 9px;
+      border: solid #070708; border-width: 0 2px 2px 0; transform: rotate(45deg);
+    }
+    .mod-head-body { padding: 14px 16px; min-width: 0; }
+    .eq-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      background: var(--bg); border: 1px solid var(--rule); border-left: 2px solid var(--bronze);
+      padding: 9px 14px; overflow-x: auto;
+    }
+    .eq-math {
+      font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif;
+      font-size: 14.5px; color: var(--ink); letter-spacing: 0.015em; white-space: nowrap;
+    }
+    .eq-math b { font-style: normal; font-weight: 700; color: var(--bronze-hi); }
+    .eq-num { font-family: var(--mono); font-size: 10.5px; color: var(--ink-3); flex-shrink: 0; }
+    .ext-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+    @media (max-width: 760px) { .ext-grid { grid-template-columns: 1fr; } .mod-top { grid-template-columns: 1fr; } .mod-check { border-right: none; border-bottom: 1px solid var(--rule); flex-direction: row; } }
+    .ext-card {
+      display: flex; flex-direction: column; gap: 3px; padding: 9px 12px;
+      background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+      text-decoration: none; transition: border-color 0.12s, background 0.12s;
+    }
+    .ext-card:hover { border-color: var(--bronze); background: var(--surface-2); text-decoration: none; }
+    .ext-card strong { font-size: 12px; color: var(--ink); font-weight: 500; }
+    .code-link {
+      font-family: var(--mono); font-size: 11.5px; padding: 3px 8px;
+      background: var(--surface); border: 1px solid var(--rule-strong); border-radius: var(--radius);
+      color: var(--bronze-hi); text-decoration: none;
+    }
+    .code-link:hover { border-color: var(--bronze); color: var(--ink); text-decoration: none; }
+
     /* Chapter 05 Layer Jump Strip */
     .layer-strip { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
 
@@ -837,6 +1095,9 @@ def generate_factory_hub_html(
       <a class="nav-item" href="#assembly" data-nav="assembly"><span class="nav-num">10</span>Assembly Guide</a>
       <a class="nav-item" href="#setup" data-nav="setup"><span class="nav-num">11</span>Setup Guide</a>
       <a class="nav-item" href="#irl-demos" data-nav="irl-demos"><span class="nav-num">12</span>IRL Demos</a>
+
+      <div class="side-group">Learn</div>
+      <a class="nav-item" href="#robotics-101" data-nav="robotics-101"><span class="nav-num">13</span>Robotics 101</a>
 
       <div class="rail-foot">KEYS: ← / → CHAPTERS<br/>[ TOGGLE RAIL · CLICK TO ZOOM</div>
     </nav>
@@ -1638,6 +1899,7 @@ pokebot app --host 0.0.0.0 --port 8765</code></pre>
 conda activate pokebot
 pokebot hub</code></pre>
       </section>
+{_build_robotics_101_section(out_p, root, rid)}
 
       <div class="pager">
         <button class="btn" id="prevBtn" type="button">← Previous</button>
@@ -1650,14 +1912,14 @@ pokebot hub</code></pre>
     (function () {{
       const ORDER = [
         "intro", "roadmap", "architecture", "build-pipeline", "capabilities",
-        "arenas", "sandbox", "interfaces", "bom", "assembly", "setup", "irl-demos"
+        "arenas", "sandbox", "interfaces", "bom", "assembly", "setup", "irl-demos", "robotics-101"
       ];
       const LABELS = {{
         "intro": "01 Introduction", "roadmap": "02 Roadmap", "architecture": "03 Architecture & CLI",
         "build-pipeline": "04 Build Pipeline", "capabilities": "05 Capabilities",
         "arenas": "06 Training Arenas", "sandbox": "07 Sandbox Arena", "interfaces": "08 Interfaces",
         "bom": "09 BOM & Procurement", "assembly": "10 Assembly Guide",
-        "setup": "11 Setup Guide", "irl-demos": "12 IRL Demos"
+        "setup": "11 Setup Guide", "irl-demos": "12 IRL Demos", "robotics-101": "13 Robotics 101"
       }};
       const sidebar = document.getElementById("sidebar");
       const prevBtn = document.getElementById("prevBtn");
@@ -1851,6 +2113,28 @@ pokebot hub</code></pre>
           }}, 750);
         }}
       }}
+
+      // Robotics 101 module mastery progress bar (Chapter 13)
+      const r101Checks = Array.from(document.querySelectorAll(".r101-check"));
+      const r101Lbl = document.getElementById("r101ProgressLabel");
+      const r101Bar = document.getElementById("r101ProgressBar");
+      function syncR101Progress() {{
+        const done = r101Checks.filter((c) => c.checked).length;
+        const pct = r101Checks.length ? (done / r101Checks.length) * 100 : 0;
+        if (r101Lbl) r101Lbl.textContent = done + " / " + r101Checks.length + " MODULES MASTERED";
+        if (r101Bar) r101Bar.style.width = pct.toFixed(1) + "%";
+      }}
+      r101Checks.forEach((cb) => {{
+        const key = cb.getAttribute("data-key");
+        const card = cb.closest(".mod-card");
+        try {{ if (localStorage.getItem(key) === "1") {{ cb.checked = true; if (card) card.classList.add("completed"); }} }} catch (e) {{}}
+        cb.addEventListener("change", () => {{
+          if (card) card.classList.toggle("completed", cb.checked);
+          try {{ localStorage.setItem(key, cb.checked ? "1" : "0"); }} catch (e) {{}}
+          syncR101Progress();
+        }});
+      }});
+      syncR101Progress();
 
       showChapter((location.hash || "#intro").slice(1), false);
     }})();
